@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SlotPool" format=3 uid="uid://bjolrqymu20ws"]
+
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://2bilwk8qtm1n" path="res://environment/building/garage_blue.tscn" id="2_garage_blue"]
+[ext_resource type="PackedScene" uid="uid://cn4uroa1ysqr6" path="res://environment/building/garage_green.tscn" id="3_garage_green"]
+[ext_resource type="PackedScene" uid="uid://d3gsxmnxq3ppa" path="res://environment/building/garage_brown.tscn" id="4_garage_brown"]
+
+[resource]
+script = ExtResource("1_script")
+entries = Array[PackedScene]([ExtResource("2_garage_blue"), ExtResource("3_garage_green"), ExtResource("4_garage_brown")])

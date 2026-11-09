@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://yc0cvcpobvl8" path="res://environment/ground.gd" id="1_egn3p"]
 [ext_resource type="Resource" uid="uid://dmti30p2g75sh" path="res://environment/location_template/pool/templates_village.tres" id="2_0pu8l"]
+[ext_resource type="Resource" uid="uid://0w05yd5jk0pu" path="res://environment/location_template/pool/templates_city.tres" id="7_tcity"]
+[ext_resource type="Resource" uid="uid://bxhb8ljf4r0uk" path="res://environment/location_template/pool/templates_military.tres" id="8_tmil"]
+[ext_resource type="Resource" uid="uid://22ty5cyakpk5" path="res://environment/location_template/pool/templates_hospital.tres" id="9_thosp"]
+[ext_resource type="Resource" uid="uid://c3vxplywnxfs" path="res://environment/location_template/pool/templates_fire_station.tres" id="10_tfire"]
+[ext_resource type="Resource" uid="uid://bt850emhlorvb" path="res://environment/location_template/pool/templates_secret.tres" id="11_tsecret"]
 [ext_resource type="TileSet" uid="uid://rhlox203ltec" path="res://environment/ground_terrain.tres" id="2_6cd8i"]
 [ext_resource type="TileSet" uid="uid://dy13cibxixk7g" path="res://environment/ground_decoration.tres" id="3_jbh0a"]
 [ext_resource type="PackedScene" uid="uid://byae3ru25o6xr" path="res://dev_res/dev_camera.tscn" id="4_7y6t5"]
@@ -12,6 +17,11 @@
 script = ExtResource("1_egn3p")
 map_seed = -6761191175730590720
 village_templates = ExtResource("2_0pu8l")
+city_templates = ExtResource("7_tcity")
+military_templates = ExtResource("8_tmil")
+hospital_templates = ExtResource("9_thosp")
+fire_station_templates = ExtResource("10_tfire")
+secret_templates = ExtResource("11_tsecret")
 
 [node name="GroundLayer" type="TileMapLayer" parent="." unique_id=1640090395]
 unique_name_in_owner = true

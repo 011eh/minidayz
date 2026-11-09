@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SlotPool" format=3 uid="uid://0w05yd5jk0pu"]
+
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://ekq41a65lkat" path="res://environment/location_template/city/city_6.tscn" id="2_city_6"]
+[ext_resource type="PackedScene" uid="uid://bmjb8p1ywxi2t" path="res://environment/location_template/city/city_21.tscn" id="3_city_21"]
+
+[resource]
+script = ExtResource("1_script")
+entries = Array[PackedScene]([ExtResource("2_city_6"), ExtResource("3_city_21")])

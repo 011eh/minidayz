@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SlotPool" format=3 uid="uid://c3vxplywnxfs"]
+
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://ed6gutx2lrsa" path="res://environment/location_template/fire_station/fire_station_15.tscn" id="2_fire_station_15"]
+
+[resource]
+script = ExtResource("1_script")
+entries = Array[PackedScene]([ExtResource("2_fire_station_15")])

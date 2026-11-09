@@ -1,6 +1,6 @@
 extends SceneTree
 
-const TEMPLATE := preload("res://environment/location_template/village_17.tscn")
+const TEMPLATE := preload("res://environment/location_template/village/village_17.tscn")
 const BLOCK := 1020.0
 const MID := BLOCK * 0.5
 

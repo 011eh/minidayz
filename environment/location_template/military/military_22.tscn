@@ -1,0 +1,177 @@
+[gd_scene format=4 uid="uid://40fsufijw6rs"]
+
+[ext_resource type="PackedScene" uid="uid://barn6ej68ry5i" path="res://environment/location_template/location_template.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://blnha8a5y5ygn" path="res://environment/location_template/template_slot.tscn" id="2_slot"]
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="3_pool"]
+[ext_resource type="PackedScene" uid="uid://8jm6np07bgv7" path="res://environment/building/military_barrack_2.tscn" id="4_military_barrack_2"]
+[ext_resource type="PackedScene" uid="uid://bvgy0awef5yt0" path="res://environment/building/militay_tent_east.tscn" id="5_militay_tent_east"]
+[ext_resource type="PackedScene" uid="uid://dpiltwr00obs0" path="res://environment/objects/tower.tscn" id="6_tower"]
+[ext_resource type="Resource" path="res://environment/location_template/pool/trees_town.tres" id="7_trees"]
+[ext_resource type="PackedScene" uid="uid://dfenceh0obs00" path="res://environment/objects/fence_h.tscn" id="8_fence_h"]
+[ext_resource type="PackedScene" uid="uid://dfencev0obs00" path="res://environment/objects/fence_v.tscn" id="9_fence_v"]
+
+[sub_resource type="Resource" id="Pool_military_barrack_2"]
+script = ExtResource("3_pool")
+entries = Array[PackedScene]([ExtResource("4_military_barrack_2")])
+
+[sub_resource type="Resource" id="Pool_militay_tent_east"]
+script = ExtResource("3_pool")
+entries = Array[PackedScene]([ExtResource("5_militay_tent_east")])
+
+[sub_resource type="Resource" id="Pool_tower"]
+script = ExtResource("3_pool")
+entries = Array[PackedScene]([ExtResource("6_tower")])
+
+[sub_resource type="Resource" id="Pool_fence_h"]
+script = ExtResource("3_pool")
+entries = Array[PackedScene]([ExtResource("8_fence_h")])
+
+[sub_resource type="Resource" id="Pool_fence_v"]
+script = ExtResource("3_pool")
+entries = Array[PackedScene]([ExtResource("9_fence_v")])
+
+[node name="Military22" unique_id=1736340443 instance=ExtResource("1_base")]
+category = 2
+
+[node name="Footprint" parent="." index="0" unique_id=71017451]
+tile_map_data = PackedByteArray("AAAPAAkAAAAEAAEAAAAPAAgAAAAAAAEAAAAPAAcAAAAEAAAAAAAOAAkAAAABAAAAAAAOAAgAAAAAAAMAAAAOAAcAAAABAAIAAAANAAkAAAABAAAAAAANAAgAAAAAAAMAAAANAAcAAAABAAIAAAAMAAkAAAABAAAAAAAMAAgAAAAAAAMAAAAMAAcAAAABAAIAAAALAAkAAAABAAAAAAALAAgAAAAAAAMAAAALAAcAAAABAAIAAAAKAA8AAAAEAAEAAAAKAA4AAAAAAAEAAAAKAA0AAAAAAAEAAAAKAAwAAAAAAAEAAAAKAAsAAAAAAAEAAAAKAAoAAAAAAAEAAAAKAAkAAAAAAAAAAAAKAAgAAAAAAAMAAAAKAAcAAAAAAAIAAAAKAAYAAAAAAAEAAAAKAAUAAAAAAAEAAAAKAAQAAAAAAAEAAAAKAAMAAAAAAAEAAAAKAAIAAAAAAAEAAAAKAAEAAAAEAAAAAAAJAA8AAAABAAAAAAAJAA4AAAAAAAMAAAAJAA0AAAAAAAMAAAAJAAwAAAAAAAMAAAAJAAsAAAAAAAMAAAAJAAoAAAABAAMAAAAJAAkAAAAAAAMAAAAJAAgAAAAAAAMAAAAJAAcAAAAAAAMAAAAJAAYAAAAAAAMAAAAJAAUAAAAAAAMAAAAJAAQAAAAAAAMAAAAJAAMAAAAAAAMAAAAJAAIAAAAAAAMAAAAJAAEAAAABAAIAAAAIAA8AAAADAAEAAAAIAA4AAAACAAEAAAAIAA0AAAACAAEAAAAIAAwAAAACAAEAAAAIAAsAAAACAAEAAAAIAAoAAAACAAEAAAAIAAkAAAACAAAAAAAIAAgAAAAAAAMAAAAIAAcAAAACAAIAAAAIAAYAAAACAAEAAAAIAAUAAAACAAEAAAAIAAQAAAACAAEAAAAIAAMAAAACAAEAAAAIAAIAAAACAAEAAAAIAAEAAAADAAAAAAAHAAkAAAABAAAAAAAHAAgAAAAAAAMAAAAHAAcAAAABAAIAAAAGAAkAAAABAAAAAAAGAAgAAAAAAAMAAAAGAAcAAAABAAIAAAAFAAkAAAABAAAAAAAFAAgAAAAAAAMAAAAFAAcAAAABAAIAAAAEAAkAAAABAAAAAAAEAAgAAAAAAAMAAAAEAAcAAAABAAIAAAADAAkAAAABAAAAAAADAAgAAAAAAAMAAAADAAcAAAABAAIAAAACAAkAAAABAAAAAAACAAgAAAAAAAMAAAACAAcAAAABAAIAAAABAAkAAAADAAEAAAABAAgAAAACAAEAAAABAAcAAAADAAAAAAA=")
+
+[node name="Barrack1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="0" unique_id=907125152 instance=ExtResource("2_slot")]
+position = Vector2(125, 378)
+pool = SubResource("Pool_military_barrack_2")
+
+[node name="Barrack2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="1" unique_id=1497810344 instance=ExtResource("2_slot")]
+position = Vector2(312, 378)
+pool = SubResource("Pool_military_barrack_2")
+
+[node name="Barrack3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="2" unique_id=1475005032 instance=ExtResource("2_slot")]
+position = Vector2(733, 377)
+pool = SubResource("Pool_military_barrack_2")
+
+[node name="Barrack4" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="3" unique_id=277665168 instance=ExtResource("2_slot")]
+position = Vector2(918, 377)
+pool = SubResource("Pool_military_barrack_2")
+
+[node name="Tent1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="4" unique_id=1814716889 instance=ExtResource("2_slot")]
+position = Vector2(899, 892)
+pool = SubResource("Pool_militay_tent_east")
+
+[node name="Tent2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="5" unique_id=2117520552 instance=ExtResource("2_slot")]
+position = Vector2(891, 760)
+pool = SubResource("Pool_militay_tent_east")
+
+[node name="Lamp" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="6" unique_id=553177015 instance=ExtResource("2_slot")]
+position = Vector2(636, 430)
+pool = SubResource("Pool_tower")
+
+[node name="Btr1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="7" unique_id=490679287 instance=ExtResource("2_slot")]
+position = Vector2(229, 137)
+
+[node name="Btr2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="8" unique_id=957354414 instance=ExtResource("2_slot")]
+position = Vector2(317, 879)
+
+[node name="Truck1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="9" unique_id=1633883792 instance=ExtResource("2_slot")]
+position = Vector2(674, 602)
+
+[node name="Truck2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="10" unique_id=2146314524 instance=ExtResource("2_slot")]
+position = Vector2(317, 787)
+
+[node name="Tree1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="11" unique_id=5592712 instance=ExtResource("2_slot")]
+position = Vector2(111, 774)
+pool = ExtResource("7_trees")
+
+[node name="Tree2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="12" unique_id=216601908 instance=ExtResource("2_slot")]
+position = Vector2(697, 715)
+pool = ExtResource("7_trees")
+
+[node name="Tree3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="13" unique_id=1394197086 instance=ExtResource("2_slot")]
+position = Vector2(758, 850)
+pool = ExtResource("7_trees")
+
+[node name="Tree4" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="14" unique_id=20211269 instance=ExtResource("2_slot")]
+position = Vector2(381, 653)
+pool = ExtResource("7_trees")
+
+[node name="FenceH1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="15" unique_id=1267754381 instance=ExtResource("2_slot")]
+position = Vector2(42, 59)
+pool = SubResource("Pool_fence_h")
+
+[node name="FenceH2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="16" unique_id=650824848 instance=ExtResource("2_slot")]
+position = Vector2(109, 59)
+pool = SubResource("Pool_fence_h")
+
+[node name="FenceH3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="17" unique_id=1348362644 instance=ExtResource("2_slot")]
+position = Vector2(176, 59)
+pool = SubResource("Pool_fence_h")
+
+[node name="FenceH4" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="18" unique_id=2045044030 instance=ExtResource("2_slot")]
+position = Vector2(243, 59)
+pool = SubResource("Pool_fence_h")
+
+[node name="FenceH5" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="19" unique_id=720879853 instance=ExtResource("2_slot")]
+position = Vector2(310, 59)
+pool = SubResource("Pool_fence_h")
+
+[node name="FenceH6" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="20" unique_id=2046117629 instance=ExtResource("2_slot")]
+position = Vector2(377, 59)
+pool = SubResource("Pool_fence_h")
+
+[node name="FenceH7" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="21" unique_id=1749601882 instance=ExtResource("2_slot")]
+position = Vector2(712, 59)
+pool = SubResource("Pool_fence_h")
+
+[node name="FenceH8" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="22" unique_id=564994279 instance=ExtResource("2_slot")]
+position = Vector2(779, 59)
+pool = SubResource("Pool_fence_h")
+
+[node name="FenceH9" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="23" unique_id=1731569904 instance=ExtResource("2_slot")]
+position = Vector2(846, 59)
+pool = SubResource("Pool_fence_h")
+
+[node name="FenceH10" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="24" unique_id=1280417761 instance=ExtResource("2_slot")]
+position = Vector2(913, 59)
+pool = SubResource("Pool_fence_h")
+
+[node name="FenceH11" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="25" unique_id=1959081713 instance=ExtResource("2_slot")]
+position = Vector2(980, 59)
+pool = SubResource("Pool_fence_h")
+
+[node name="FenceV1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="26" unique_id=1910733409 instance=ExtResource("2_slot")]
+position = Vector2(6, 95)
+pool = SubResource("Pool_fence_v")
+
+[node name="FenceV2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="27" unique_id=136471702 instance=ExtResource("2_slot")]
+position = Vector2(6, 161)
+pool = SubResource("Pool_fence_v")
+
+[node name="FenceV3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="28" unique_id=907415684 instance=ExtResource("2_slot")]
+position = Vector2(6, 228)
+pool = SubResource("Pool_fence_v")
+
+[node name="FenceV4" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="29" unique_id=944203482 instance=ExtResource("2_slot")]
+position = Vector2(6, 294)
+pool = SubResource("Pool_fence_v")
+
+[node name="FenceV5" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="30" unique_id=749703540 instance=ExtResource("2_slot")]
+position = Vector2(6, 361)
+pool = SubResource("Pool_fence_v")
+
+[node name="FenceV6" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="31" unique_id=437740684 instance=ExtResource("2_slot")]
+position = Vector2(1010, 95)
+pool = SubResource("Pool_fence_v")
+
+[node name="FenceV7" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="32" unique_id=1215849648 instance=ExtResource("2_slot")]
+position = Vector2(1010, 161)
+pool = SubResource("Pool_fence_v")
+
+[node name="FenceV8" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="33" unique_id=2032297806 instance=ExtResource("2_slot")]
+position = Vector2(1010, 228)
+pool = SubResource("Pool_fence_v")
+
+[node name="FenceV9" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="34" unique_id=1281935857 instance=ExtResource("2_slot")]
+position = Vector2(1010, 294)
+pool = SubResource("Pool_fence_v")
+
+[node name="FenceV10" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="35" unique_id=1601212378 instance=ExtResource("2_slot")]
+position = Vector2(1010, 361)
+pool = SubResource("Pool_fence_v")

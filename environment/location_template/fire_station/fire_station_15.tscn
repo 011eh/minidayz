@@ -1,0 +1,98 @@
+[gd_scene format=4 uid="uid://ed6gutx2lrsa"]
+
+[ext_resource type="PackedScene" uid="uid://barn6ej68ry5i" path="res://environment/location_template/location_template.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://blnha8a5y5ygn" path="res://environment/location_template/template_slot.tscn" id="2_slot"]
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="3_pool"]
+[ext_resource type="PackedScene" uid="uid://cxaaepbxwisjm" path="res://environment/building/fire_station.tscn" id="4_fire_station"]
+[ext_resource type="Script" uid="uid://b0h3wvlkurxgc" path="res://environment/location_template/slot_entry_offset.gd" id="5_offset"]
+[ext_resource type="PackedScene" uid="uid://cesb8fs8ynlq" path="res://environment/building/village_red.tscn" id="6_village_red"]
+[ext_resource type="PackedScene" uid="uid://cdq7hupfk50xu" path="res://environment/building/village_green.tscn" id="7_village_green"]
+[ext_resource type="PackedScene" uid="uid://b8tbvw8w7j1mc" path="res://environment/building/village_yellow.tscn" id="8_village_yellow"]
+[ext_resource type="Resource" uid="uid://brdxadkn7edup" path="res://environment/location_template/pool/houses_village.tres" id="9_houses"]
+[ext_resource type="PackedScene" uid="uid://cnknximavirof" path="res://environment/building/small_shed.tscn" id="10_small_shed"]
+[ext_resource type="Resource" uid="uid://cpir3x1psitje" path="res://environment/location_template/pool/cars.tres" id="11_cars"]
+[ext_resource type="Resource" path="res://environment/location_template/pool/trees_town.tres" id="12_trees"]
+[ext_resource type="PackedScene" uid="uid://cw4tpump00obs" path="res://environment/objects/waterpump.tscn" id="13_waterpump"]
+
+[sub_resource type="Resource" id="Pool_fire_station"]
+script = ExtResource("3_pool")
+entries = Array[PackedScene]([ExtResource("4_fire_station")])
+
+[sub_resource type="Resource" id="Offset_village_red_1"]
+script = ExtResource("5_offset")
+scene = ExtResource("6_village_red")
+offset = Vector2(-10, 1)
+
+[sub_resource type="Resource" id="Offset_village_green_2"]
+script = ExtResource("5_offset")
+scene = ExtResource("7_village_green")
+offset = Vector2(-15, -8)
+
+[sub_resource type="Resource" id="Offset_village_yellow_3"]
+script = ExtResource("5_offset")
+scene = ExtResource("8_village_yellow")
+offset = Vector2(-10, -23)
+
+[sub_resource type="Resource" id="Pool_small_shed"]
+script = ExtResource("3_pool")
+entries = Array[PackedScene]([ExtResource("10_small_shed")])
+
+[sub_resource type="Resource" id="Pool_waterpump"]
+script = ExtResource("3_pool")
+entries = Array[PackedScene]([ExtResource("13_waterpump")])
+
+[node name="FireStation15" unique_id=639265382 instance=ExtResource("1_base")]
+category = 4
+
+[node name="Footprint" parent="." index="0" unique_id=71017451]
+tile_map_data = PackedByteArray("AAAQAAkAAAAEAAEAAAAQAAgAAAAAAAEAAAAQAAcAAAAEAAAAAAAPAAkAAAABAAAAAAAPAAgAAAAAAAMAAAAPAAcAAAABAAIAAAAOAAkAAAABAAAAAAAOAAgAAAAAAAMAAAAOAAcAAAABAAIAAAANAAkAAAABAAAAAAANAAgAAAAAAAMAAAANAAcAAAAAAAIAAAANAAYAAAAAAAEAAAANAAUAAAAAAAEAAAANAAQAAAAAAAEAAAANAAMAAAAAAAEAAAANAAIAAAAAAAEAAAANAAEAAAAEAAAAAAAMAAkAAAABAAAAAAAMAAgAAAAAAAMAAAAMAAcAAAAAAAMAAAAMAAYAAAAAAAMAAAAMAAUAAAABAAMAAAAMAAQAAAAAAAMAAAAMAAMAAAAAAAMAAAAMAAIAAAAAAAMAAAAMAAEAAAABAAIAAAALAAkAAAABAAAAAAALAAgAAAAAAAMAAAALAAcAAAAAAAMAAAALAAYAAAAAAAMAAAALAAUAAAAAAAMAAAALAAQAAAAAAAMAAAALAAMAAAAAAAMAAAALAAIAAAAAAAMAAAALAAEAAAABAAIAAAAKAAkAAAABAAAAAAAKAAgAAAAAAAMAAAAKAAcAAAAAAAMAAAAKAAYAAAAAAAMAAAAKAAUAAAAAAAMAAAAKAAQAAAAAAAMAAAAKAAMAAAAAAAMAAAAKAAIAAAAAAAMAAAAKAAEAAAABAAIAAAAJAA8AAAAEAAEAAAAJAA4AAAAAAAEAAAAJAA0AAAAAAAEAAAAJAAwAAAAAAAEAAAAJAAsAAAAAAAEAAAAJAAoAAAAAAAEAAAAJAAkAAAAAAAAAAAAJAAgAAAABAAMAAAAJAAcAAAACAAIAAAAJAAYAAAACAAEAAAAJAAUAAAACAAEAAAAJAAQAAAACAAAAAAAJAAMAAAAAAAMAAAAJAAIAAAAAAAMAAAAJAAEAAAABAAIAAAAIAA8AAAABAAAAAAAIAA4AAAAAAAMAAAAIAA0AAAAAAAMAAAAIAAwAAAAAAAMAAAAIAAsAAAAAAAMAAAAIAAoAAAAAAAMAAAAIAAkAAAAAAAMAAAAIAAgAAAAAAAMAAAAIAAcAAAABAAIAAAAIAAQAAAABAAAAAAAIAAMAAAAAAAMAAAAIAAIAAAAAAAMAAAAIAAEAAAABAAIAAAAHAA8AAAABAAAAAAAHAA4AAAAAAAMAAAAHAA0AAAACAAIAAAAHAAwAAAACAAEAAAAHAAsAAAACAAEAAAAHAAoAAAACAAEAAAAHAAkAAAACAAAAAAAHAAgAAAAAAAMAAAAHAAcAAAABAAIAAAAHAAQAAAADAAEAAAAHAAMAAAACAAEAAAAHAAIAAAACAAEAAAAHAAEAAAADAAAAAAAGAA8AAAABAAAAAAAGAA4AAAAAAAMAAAAGAA0AAAABAAIAAAAGAAkAAAABAAAAAAAGAAgAAAAAAAMAAAAGAAcAAAABAAIAAAAFAA8AAAABAAAAAAAFAA4AAAAAAAMAAAAFAA0AAAABAAIAAAAFAAkAAAABAAAAAAAFAAgAAAAAAAMAAAAFAAcAAAABAAIAAAAEAA8AAAABAAAAAAAEAA4AAAAAAAMAAAAEAA0AAAABAAIAAAAEAAkAAAABAAAAAAAEAAgAAAAAAAMAAAAEAAcAAAABAAIAAAADAA8AAAABAAAAAAADAA4AAAAAAAMAAAADAA0AAAABAAIAAAADAAkAAAABAAAAAAADAAgAAAAAAAMAAAADAAcAAAABAAIAAAACAA8AAAABAAAAAAACAA4AAAAAAAMAAAACAA0AAAABAAIAAAACAAkAAAABAAAAAAACAAgAAAAAAAMAAAACAAcAAAABAAIAAAABAA8AAAABAAAAAAABAA4AAAAAAAMAAAABAA0AAAABAAIAAAABAAkAAAABAAAAAAABAAgAAAAAAAMAAAABAAcAAAABAAIAAAAAAA8AAAADAAEAAAAAAA4AAAACAAEAAAAAAA0AAAADAAAAAAAAAAkAAAADAAEAAAAAAAgAAAACAAEAAAAAAAcAAAADAAAAAAAIAAUAAAABAAEAAAA=")
+
+[node name="FireStation" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="0" unique_id=897335761 instance=ExtResource("2_slot")]
+position = Vector2(303, 412)
+pool = SubResource("Pool_fire_station")
+
+[node name="House1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="1" unique_id=1448616399 instance=ExtResource("2_slot")]
+position = Vector2(902, 411)
+pool = ExtResource("9_houses")
+entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_village_red_1"), SubResource("Offset_village_green_2"), SubResource("Offset_village_yellow_3")])
+
+[node name="House2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="2" unique_id=179853808 instance=ExtResource("2_slot")]
+position = Vector2(309, 822)
+pool = ExtResource("9_houses")
+entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_village_red_1"), SubResource("Offset_village_green_2"), SubResource("Offset_village_yellow_3")])
+
+[node name="SmallShed" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="3" unique_id=2126879648 instance=ExtResource("2_slot")]
+position = Vector2(109, 814)
+pool = SubResource("Pool_small_shed")
+
+[node name="Car" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="4" unique_id=1389637584 instance=ExtResource("2_slot")]
+position = Vector2(710, 147)
+pool = ExtResource("11_cars")
+
+[node name="Tree1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="5" unique_id=1287919818 instance=ExtResource("2_slot")]
+position = Vector2(393, 105)
+pool = ExtResource("12_trees")
+
+[node name="Tree2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="6" unique_id=1662199137 instance=ExtResource("2_slot")]
+position = Vector2(104, 127)
+pool = ExtResource("12_trees")
+
+[node name="Tree3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="7" unique_id=2043566071 instance=ExtResource("2_slot")]
+position = Vector2(920, 119)
+pool = ExtResource("12_trees")
+
+[node name="Tree4" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="8" unique_id=869489800 instance=ExtResource("2_slot")]
+position = Vector2(721, 693)
+pool = ExtResource("12_trees")
+
+[node name="Tree5" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="9" unique_id=508066145 instance=ExtResource("2_slot")]
+position = Vector2(896, 818)
+pool = ExtResource("12_trees")
+
+[node name="Tree6" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="10" unique_id=2028007458 instance=ExtResource("2_slot")]
+position = Vector2(353, 948)
+pool = ExtResource("12_trees")
+
+[node name="WaterPump" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="11" unique_id=1157589048 instance=ExtResource("2_slot")]
+position = Vector2(657, 652)
+pool = SubResource("Pool_waterpump")

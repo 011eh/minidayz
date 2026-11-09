@@ -1,8 +1,11 @@
 [gd_resource type="Resource" script_class="SlotPool" format=3 uid="uid://dmti30p2g75sh"]
 
 [ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="1_script"]
-[ext_resource type="PackedScene" uid="uid://cv17vlg17tpl0" path="res://environment/location_template/village_17.tscn" id="2_village_17"]
+[ext_resource type="PackedScene" uid="uid://bocuiqljrwvv4" path="res://environment/location_template/village/village_9.tscn" id="2_village_9"]
+[ext_resource type="PackedScene" uid="uid://brns5mbdvlwia" path="res://environment/location_template/village/village_4.tscn" id="3_village_4"]
+[ext_resource type="PackedScene" uid="uid://3atir2aej10f" path="res://environment/location_template/village/village_16.tscn" id="4_village_16"]
+[ext_resource type="PackedScene" uid="uid://cv17vlg17tpl0" path="res://environment/location_template/village/village_17.tscn" id="5_village_17"]
 
 [resource]
 script = ExtResource("1_script")
-entries = Array[PackedScene]([ExtResource("2_village_17")])
+entries = Array[PackedScene]([ExtResource("2_village_9"), ExtResource("3_village_4"), ExtResource("4_village_16"), ExtResource("5_village_17")])
