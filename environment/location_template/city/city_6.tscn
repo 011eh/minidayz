@@ -12,12 +12,17 @@
 [ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="10_pool"]
 [ext_resource type="PackedScene" uid="uid://dlfph631kco02" path="res://environment/building/piano_house.tscn" id="11_piano_house"]
 [ext_resource type="Resource" uid="uid://cpir3x1psitje" path="res://environment/location_template/pool/cars.tres" id="12_cars"]
-[ext_resource type="Resource" path="res://environment/location_template/pool/trees_town.tres" id="13_trees"]
+[ext_resource type="Resource" uid="uid://brqio6ah3n0og" path="res://environment/location_template/pool/trees_town.tres" id="13_trees"]
+[ext_resource type="PackedScene" uid="uid://baj60ujdvcgi3" path="res://environment/markers/zombie_spawn_point.tscn" id="template_marker"]
 
 [sub_resource type="Resource" id="Offset_city_house_4_0"]
 script = ExtResource("3_offset")
 scene = ExtResource("4_city_house_4")
 offset = Vector2(-1, 0)
+
+[sub_resource type="Resource" id="Pool_piano_house_or_supermarket_or_police_station_or_village_red_2_or_gunshop"]
+script = ExtResource("10_pool")
+entries = Array[PackedScene]([ExtResource("11_piano_house"), ExtResource("6_supermarket"), ExtResource("7_police_station"), ExtResource("8_village_red_2"), ExtResource("9_gunshop")])
 
 [sub_resource type="Resource" id="Offset_supermarket_1"]
 script = ExtResource("3_offset")
@@ -39,12 +44,8 @@ script = ExtResource("3_offset")
 scene = ExtResource("9_gunshop")
 offset = Vector2(27, -57)
 
-[sub_resource type="Resource" id="Pool_piano_house_or_supermarket_or_police_station_or_village_red_2_or_gunshop"]
-script = ExtResource("10_pool")
-entries = Array[PackedScene]([ExtResource("11_piano_house"), ExtResource("6_supermarket"), ExtResource("7_police_station"), ExtResource("8_village_red_2"), ExtResource("9_gunshop")])
-
 [node name="City6" unique_id=1320840089 instance=ExtResource("1_base")]
-category = 1
+crossroad_camp_neighbor = true
 
 [node name="Footprint" parent="." index="0" unique_id=71017451]
 tile_map_data = PackedByteArray("AAAPAAkAAAAEAAEAAAAPAAgAAAAAAAEAAAAPAAcAAAAEAAAAAAAOAAkAAAABAAAAAAAOAAgAAAAAAAMAAAAOAAcAAAAAAAIAAAAOAAYAAAAAAAEAAAAOAAUAAAAAAAEAAAAOAAQAAAAAAAEAAAAOAAMAAAAEAAAAAAANAAkAAAABAAAAAAANAAgAAAAAAAMAAAANAAcAAAAAAAMAAAANAAYAAAAAAAMAAAANAAUAAAAAAAMAAAANAAQAAAAAAAMAAAANAAMAAAABAAIAAAAMAAkAAAABAAAAAAAMAAgAAAAAAAMAAAAMAAcAAAACAAIAAAAMAAYAAAACAAEAAAAMAAUAAAACAAEAAAAMAAQAAAACAAEAAAAMAAMAAAADAAAAAAALAAkAAAABAAAAAAALAAgAAAAAAAMAAAALAAcAAAABAAIAAAAKAA8AAAAEAAEAAAAKAA4AAAAAAAEAAAAKAA0AAAAAAAEAAAAKAAwAAAAAAAEAAAAKAAsAAAAAAAEAAAAKAAoAAAAAAAEAAAAKAAkAAAAAAAAAAAAKAAgAAAAAAAMAAAAKAAcAAAAAAAIAAAAKAAYAAAAAAAEAAAAKAAUAAAAAAAEAAAAKAAQAAAAAAAEAAAAKAAMAAAAAAAEAAAAKAAIAAAAAAAEAAAAKAAEAAAAEAAAAAAAJAA8AAAABAAAAAAAJAA4AAAAAAAMAAAAJAA0AAAAAAAMAAAAJAAwAAAAAAAMAAAAJAAsAAAAAAAMAAAAJAAoAAAAAAAMAAAAJAAkAAAAAAAMAAAAJAAgAAAAAAAMAAAAJAAcAAAAAAAMAAAAJAAYAAAAAAAMAAAAJAAUAAAAAAAMAAAAJAAQAAAAAAAMAAAAJAAMAAAAAAAMAAAAJAAIAAAAAAAMAAAAJAAEAAAABAAIAAAAIAA8AAAADAAEAAAAIAA4AAAACAAEAAAAIAA0AAAACAAEAAAAIAAwAAAACAAEAAAAIAAsAAAACAAEAAAAIAAoAAAACAAEAAAAIAAkAAAACAAAAAAAIAAgAAAAAAAMAAAAIAAcAAAACAAIAAAAIAAYAAAACAAEAAAAIAAUAAAACAAEAAAAIAAQAAAACAAEAAAAIAAMAAAACAAEAAAAIAAIAAAACAAEAAAAIAAEAAAADAAAAAAAHAAkAAAABAAAAAAAHAAgAAAAAAAMAAAAHAAcAAAABAAIAAAAGAAkAAAABAAAAAAAGAAgAAAAAAAMAAAAGAAcAAAABAAIAAAAFAAkAAAABAAAAAAAFAAgAAAAAAAMAAAAFAAcAAAABAAIAAAAEAAkAAAABAAAAAAAEAAgAAAAAAAMAAAAEAAcAAAABAAIAAAADAAkAAAABAAAAAAADAAgAAAAAAAMAAAADAAcAAAABAAIAAAACAAkAAAABAAAAAAACAAgAAAAAAAMAAAACAAcAAAABAAIAAAABAAkAAAADAAEAAAABAAgAAAACAAEAAAABAAcAAAADAAAAAAA=")
@@ -52,32 +53,32 @@ tile_map_data = PackedByteArray("AAAPAAkAAAAEAAEAAAAPAAgAAAAAAAEAAAAPAAcAAAAEAAA
 [node name="CityHouse1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="0" unique_id=1039308531 instance=ExtResource("2_slot")]
 position = Vector2(114, 393)
 pool = ExtResource("5_houses_city")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_city_house_4_0")])
+entry_offsets = Array[ExtResource("3_offset")]([SubResource("Offset_city_house_4_0")])
 
 [node name="CityHouse2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="1" unique_id=474839470 instance=ExtResource("2_slot")]
 position = Vector2(339, 393)
 pool = ExtResource("5_houses_city")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_city_house_4_0")])
+entry_offsets = Array[ExtResource("3_offset")]([SubResource("Offset_city_house_4_0")])
 
 [node name="CityHouse3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="2" unique_id=228483116 instance=ExtResource("2_slot")]
 position = Vector2(114, 895)
 pool = ExtResource("5_houses_city")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_city_house_4_0")])
+entry_offsets = Array[ExtResource("3_offset")]([SubResource("Offset_city_house_4_0")])
 
 [node name="CityHouse4" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="3" unique_id=24876467 instance=ExtResource("2_slot")]
 position = Vector2(339, 895)
 pool = ExtResource("5_houses_city")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_city_house_4_0")])
+entry_offsets = Array[ExtResource("3_offset")]([SubResource("Offset_city_house_4_0")])
 
 [node name="CityHouse5" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="4" unique_id=560291686 instance=ExtResource("2_slot")]
 position = Vector2(820, 895)
 pool = ExtResource("5_houses_city")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_city_house_4_0")])
+entry_offsets = Array[ExtResource("3_offset")]([SubResource("Offset_city_house_4_0")])
 
 [node name="Landmark" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="5" unique_id=750582589 instance=ExtResource("2_slot")]
 position = Vector2(817, 275)
 pool = SubResource("Pool_piano_house_or_supermarket_or_police_station_or_village_red_2_or_gunshop")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_supermarket_1"), SubResource("Offset_police_station_2"), SubResource("Offset_village_red_2_3"), SubResource("Offset_gunshop_4")])
+entry_offsets = Array[ExtResource("3_offset")]([SubResource("Offset_supermarket_1"), SubResource("Offset_police_station_2"), SubResource("Offset_village_red_2_3"), SubResource("Offset_gunshop_4")])
 
 [node name="Car1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="6" unique_id=680975432 instance=ExtResource("2_slot")]
 position = Vector2(455, 455)
@@ -103,3 +104,7 @@ pool = ExtResource("13_trees")
 [node name="Tree4" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="11" unique_id=1000755308 instance=ExtResource("2_slot")]
 position = Vector2(944, 372)
 pool = ExtResource("13_trees")
+
+[node name="CenterSpawn" parent="Markers" parent_id_path=PackedInt32Array(726341224) index="0" unique_id=755476149 instance=ExtResource("template_marker")]
+position = Vector2(500, 500)
+frame_candidates = Array[int]([0])

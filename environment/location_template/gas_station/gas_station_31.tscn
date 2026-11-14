@@ -1,0 +1,121 @@
+[gd_scene format=4 uid="uid://b6lx0sj4sk1mr"]
+
+[ext_resource type="PackedScene" uid="uid://barn6ej68ry5i" path="res://environment/location_template/location_template.tscn" id="r1"]
+[ext_resource type="PackedScene" uid="uid://blnha8a5y5ygn" path="res://environment/location_template/template_slot.tscn" id="r2"]
+[ext_resource type="Script" uid="uid://b0h3wvlkurxgc" path="res://environment/location_template/slot_entry_offset.gd" id="r5"]
+[ext_resource type="Resource" uid="uid://b68pvf6kk2o3y" path="res://environment/location_template/pool/road_gas_station.tres" id="r6"]
+[ext_resource type="Resource" uid="uid://d34ig4lnliyrt" path="res://environment/location_template/pool/road_gas_fuelling_island.tres" id="r7"]
+[ext_resource type="Resource" uid="uid://dnh8lps1euvmt" path="res://environment/location_template/pool/road_small_shed.tres" id="r8"]
+[ext_resource type="Resource" uid="uid://ciqntl7swm32" path="res://environment/location_template/pool/cars_vert.tres" id="r9"]
+[ext_resource type="Resource" uid="uid://biuf8j3xqs6gk" path="res://environment/location_template/pool/trees_wild.tres" id="r10"]
+[ext_resource type="PackedScene" uid="uid://bn3lv1l5leaf1" path="res://environment/objects/tree_leaves_1.tscn" id="r11"]
+[ext_resource type="PackedScene" uid="uid://cn4mw2l6leaf2" path="res://environment/objects/tree_leaves_2.tscn" id="r12"]
+[ext_resource type="PackedScene" uid="uid://dp5nx3l7leaf3" path="res://environment/objects/tree_leaves_3.tscn" id="r13"]
+[ext_resource type="PackedScene" uid="uid://vrse2oy06eod" path="res://environment/objects/tree_leaves_4.tscn" id="r14"]
+[ext_resource type="PackedScene" uid="uid://b25whorq8cii0" path="res://environment/objects/tree_pine_1.tscn" id="r15"]
+[ext_resource type="PackedScene" uid="uid://dn2pq7l4tree2" path="res://environment/objects/tree_pine_2.tscn" id="r16"]
+[ext_resource type="PackedScene" uid="uid://e65m3yyfo6ep" path="res://environment/objects/tree_cluster_a.tscn" id="r17"]
+[ext_resource type="PackedScene" uid="uid://cr4m6x5pj4peb" path="res://environment/objects/tree_cluster_b.tscn" id="r18"]
+[ext_resource type="PackedScene" uid="uid://dadogqk2ths7b" path="res://environment/objects/tree_cluster_c.tscn" id="r19"]
+[ext_resource type="PackedScene" uid="uid://pvxrw1iahglw" path="res://environment/objects/tree_cluster_d.tscn" id="r20"]
+[ext_resource type="Resource" uid="uid://bvtjrpv4esx1e" path="res://environment/location_template/pool/road_pole.tres" id="r21"]
+
+[sub_resource type="Resource" id="Offsettree_leaves_1WildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r11")
+offset = Vector2(-5.0, 41.5)
+
+[sub_resource type="Resource" id="Offsettree_leaves_2WildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r12")
+offset = Vector2(-13.5, 45.0)
+
+[sub_resource type="Resource" id="Offsettree_leaves_3WildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r13")
+offset = Vector2(-24.0, 59.5)
+
+[sub_resource type="Resource" id="Offsettree_leaves_4WildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r14")
+offset = Vector2(-26.5, 58.0)
+
+[sub_resource type="Resource" id="Offsettree_pine_1WildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r15")
+offset = Vector2(-15.0, 48.0)
+
+[sub_resource type="Resource" id="Offsettree_pine_2WildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r16")
+offset = Vector2(-31.5, 59.0)
+
+[sub_resource type="Resource" id="Offsettree_cluster_aWildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r17")
+offset = Vector2(-4, 86)
+
+[sub_resource type="Resource" id="Offsettree_cluster_bWildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r18")
+offset = Vector2(1, 68)
+
+[sub_resource type="Resource" id="Offsettree_cluster_cWildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r19")
+offset = Vector2(-4, 83)
+
+[sub_resource type="Resource" id="Offsettree_cluster_dWildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r20")
+offset = Vector2(-5, 84)
+
+[node name="GasStationV" unique_id=590376318 instance=ExtResource("r1")]
+editor_description = "竖直路加油站模板（31），商店、加油岛、棚屋、车辆、树与电线杆；不实现加油。"
+
+[node name="Footprint" parent="." index="0" unique_id=71017451]
+tile_map_data = PackedByteArray("AAAKABAAAAAEAAEAAAAKAA8AAAAAAAEAAAAKAA4AAAAAAAEAAAAKAA0AAAAAAAEAAAAKAAwAAAAAAAEAAAAKAAsAAAAAAAEAAAAKAAoAAAAAAAEAAAAKAAkAAAAAAAEAAAAKAAgAAAAAAAEAAAAKAAcAAAAAAAEAAAAKAAYAAAAAAAEAAAAKAAUAAAAAAAEAAAAKAAQAAAAAAAEAAAAKAAMAAAAAAAEAAAAKAAIAAAAAAAEAAAAKAAEAAAAAAAEAAAAKAAAAAAAEAAAAAAAJABAAAAABAAAAAAAJAA8AAAAAAAMAAAAJAA4AAAAAAAMAAAAJAA0AAAAAAAMAAAAJAAwAAAAAAAMAAAAJAAsAAAAAAAMAAAAJAAoAAAAAAAMAAAAJAAkAAAAAAAMAAAAJAAgAAAAAAAMAAAAJAAcAAAAAAAMAAAAJAAYAAAAAAAMAAAAJAAUAAAAAAAMAAAAJAAQAAAAAAAMAAAAJAAMAAAAAAAMAAAAJAAIAAAAAAAMAAAAJAAEAAAAAAAMAAAAJAAAAAAABAAIAAAAIABAAAAABAAAAAAAIAA8AAAAAAAMAAAAIAA4AAAAAAAMAAAAIAA0AAAAAAAMAAAAIAAwAAAAAAAMAAAAIAAsAAAAAAAMAAAAIAAoAAAAAAAMAAAAIAAkAAAAAAAMAAAAIAAgAAAAAAAMAAAAIAAcAAAAAAAMAAAAIAAYAAAAAAAMAAAAIAAUAAAAAAAMAAAAIAAQAAAAAAAMAAAAIAAMAAAAAAAMAAAAIAAIAAAAAAAMAAAAIAAEAAAAAAAMAAAAIAAAAAAABAAIAAAAHABAAAAADAAEAAAAHAA8AAAACAAAAAAAHAA4AAAAAAAMAAAAHAA0AAAAAAAMAAAAHAAwAAAAAAAMAAAAHAAsAAAAAAAMAAAAHAAoAAAAAAAMAAAAHAAkAAAAAAAMAAAAHAAgAAAAAAAMAAAAHAAcAAAAAAAMAAAAHAAYAAAAAAAMAAAAHAAUAAAAAAAMAAAAHAAQAAAACAAIAAAAHAAMAAAACAAEAAAAHAAIAAAACAAEAAAAHAAEAAAACAAEAAAAHAAAAAAADAAAAAAAGAA8AAAABAAAAAAAGAA4AAAAAAAMAAAAGAA0AAAAAAAMAAAAGAAwAAAAAAAMAAAAGAAsAAAAAAAMAAAAGAAoAAAAAAAMAAAAGAAkAAAAAAAMAAAAGAAgAAAAAAAMAAAAGAAcAAAAAAAMAAAAGAAYAAAAAAAMAAAAGAAUAAAAAAAMAAAAGAAQAAAABAAIAAAAFAA8AAAADAAEAAAAFAA4AAAACAAAAAAAFAA0AAAAAAAMAAAAFAAwAAAAAAAMAAAAFAAsAAAAAAAMAAAAFAAoAAAAAAAMAAAAFAAkAAAAAAAMAAAAFAAgAAAAAAAMAAAAFAAcAAAAAAAMAAAAFAAYAAAAAAAMAAAAFAAUAAAAAAAMAAAAFAAQAAAABAAIAAAAEAA4AAAABAAAAAAAEAA0AAAAAAAMAAAAEAAwAAAAAAAMAAAAEAAsAAAAAAAMAAAAEAAoAAAAAAAMAAAAEAAkAAAAAAAMAAAAEAAgAAAAAAAMAAAAEAAcAAAAAAAMAAAAEAAYAAAAAAAMAAAAEAAUAAAAAAAMAAAAEAAQAAAABAAIAAAADAA4AAAABAAAAAAADAA0AAAAAAAMAAAADAAwAAAAAAAMAAAADAAsAAAAAAAMAAAADAAoAAAAAAAMAAAADAAkAAAAAAAMAAAADAAgAAAAAAAMAAAADAAcAAAAAAAMAAAADAAYAAAAAAAMAAAADAAUAAAAAAAMAAAADAAQAAAABAAIAAAACAA4AAAABAAAAAAACAA0AAAAAAAMAAAACAAwAAAAAAAMAAAACAAsAAAAAAAMAAAACAAoAAAAAAAMAAAACAAkAAAAAAAMAAAACAAgAAAAAAAMAAAACAAcAAAAAAAMAAAACAAYAAAAAAAMAAAACAAUAAAAAAAMAAAACAAQAAAABAAIAAAABAA4AAAADAAEAAAABAA0AAAACAAEAAAABAAwAAAACAAEAAAABAAsAAAACAAEAAAABAAoAAAACAAEAAAABAAkAAAACAAEAAAABAAgAAAACAAEAAAABAAcAAAACAAEAAAABAAYAAAACAAEAAAABAAUAAAACAAEAAAABAAQAAAADAAAAAAA=")
+
+[node name="GasStation1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="0" unique_id=1385166104 instance=ExtResource("r2")]
+position = Vector2(324, 298)
+pool = ExtResource("r6")
+
+[node name="FuelIsland1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="1" unique_id=1079424789 instance=ExtResource("r2")]
+position = Vector2(250, 628)
+pool = ExtResource("r7")
+
+[node name="SmallShed1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="2" unique_id=1070787041 instance=ExtResource("r2")]
+position = Vector2(185, 301)
+pool = ExtResource("r8")
+
+[node name="Car1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="3" unique_id=818520576 instance=ExtResource("r2")]
+position = Vector2(295, 742)
+pool = ExtResource("r9")
+
+[node name="Car2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="4" unique_id=171161798 instance=ExtResource("r2")]
+position = Vector2(590, 500)
+pool = ExtResource("r9")
+position_jitter = Vector2(0, 250)
+
+[node name="Tree1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="5" unique_id=1603199298 instance=ExtResource("r2")]
+position = Vector2(904, 167)
+pool = ExtResource("r10")
+entry_offsets = Array[ExtResource("r5")]([SubResource("Offsettree_leaves_1WildTrees"), SubResource("Offsettree_leaves_2WildTrees"), SubResource("Offsettree_leaves_3WildTrees"), SubResource("Offsettree_leaves_4WildTrees"), SubResource("Offsettree_pine_1WildTrees"), SubResource("Offsettree_pine_2WildTrees"), SubResource("Offsettree_cluster_aWildTrees"), SubResource("Offsettree_cluster_bWildTrees"), SubResource("Offsettree_cluster_cWildTrees"), SubResource("Offsettree_cluster_dWildTrees")])
+
+[node name="Tree2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="6" unique_id=1905900874 instance=ExtResource("r2")]
+position = Vector2(925, 498)
+pool = ExtResource("r10")
+entry_offsets = Array[ExtResource("r5")]([SubResource("Offsettree_leaves_1WildTrees"), SubResource("Offsettree_leaves_2WildTrees"), SubResource("Offsettree_leaves_3WildTrees"), SubResource("Offsettree_leaves_4WildTrees"), SubResource("Offsettree_pine_1WildTrees"), SubResource("Offsettree_pine_2WildTrees"), SubResource("Offsettree_cluster_aWildTrees"), SubResource("Offsettree_cluster_bWildTrees"), SubResource("Offsettree_cluster_cWildTrees"), SubResource("Offsettree_cluster_dWildTrees")])
+
+[node name="Tree3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="7" unique_id=273924055 instance=ExtResource("r2")]
+position = Vector2(917, 840)
+pool = ExtResource("r10")
+entry_offsets = Array[ExtResource("r5")]([SubResource("Offsettree_leaves_1WildTrees"), SubResource("Offsettree_leaves_2WildTrees"), SubResource("Offsettree_leaves_3WildTrees"), SubResource("Offsettree_leaves_4WildTrees"), SubResource("Offsettree_pine_1WildTrees"), SubResource("Offsettree_pine_2WildTrees"), SubResource("Offsettree_cluster_aWildTrees"), SubResource("Offsettree_cluster_bWildTrees"), SubResource("Offsettree_cluster_cWildTrees"), SubResource("Offsettree_cluster_dWildTrees")])
+
+[node name="Pole1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="8" unique_id=1428075747 instance=ExtResource("r2")]
+position = Vector2(700, 249)
+pool = ExtResource("r21")
+
+[node name="Pole2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="9" unique_id=1263598919 instance=ExtResource("r2")]
+position = Vector2(700, 749)
+pool = ExtResource("r21")

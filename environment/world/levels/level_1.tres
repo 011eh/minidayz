@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LevelProfile" format=3 uid="uid://bgpv5llj0xe8y"]
+
+[ext_resource type="Script" uid="uid://qnkqqtrvkfsw" path="res://environment/world/level_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+village_count = 15
+city_count = 5
+military_count = 2
+hospital_count = 2
+firestation_count = 2
+secret_count = 1
+gas_station_total = 2

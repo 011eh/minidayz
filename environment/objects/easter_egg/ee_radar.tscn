@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dtweo3sov41dh"]
+
+[ext_resource type="PackedScene" uid="uid://dq7w3kx1n6yor" path="res://environment/objects/obstacle.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://be3e2e5cxrya4" path="res://asset/images/environment/easter_gg/ee_radar-sheet0.png" id="2_texture"]
+
+[sub_resource type="AtlasTexture" id="Atlas"]
+atlas = ExtResource("2_texture")
+region = Rect2(0, 0, 166, 203)
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(108, 30)
+
+[node name="EeRadar" unique_id=1653360932 instance=ExtResource("1_base")]
+editor_description = "彩蛋雷达车（对象 t346），仅静态外观。"
+y_sort_enabled = true
+
+[node name="Sprite" parent="." index="0" unique_id=606723850]
+texture = SubResource("Atlas")
+offset = Vector2(-60, -189)
+
+[node name="Shape" parent="." index="1" unique_id=833586808]
+position = Vector2(0, -15)
+shape = SubResource("Body")

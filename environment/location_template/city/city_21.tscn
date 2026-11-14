@@ -10,7 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://2bilwk8qtm1n" path="res://environment/building/garage_blue.tscn" id="8_garage_blue"]
 [ext_resource type="PackedScene" uid="uid://cn4uroa1ysqr6" path="res://environment/building/garage_green.tscn" id="9_garage_green"]
 [ext_resource type="Resource" uid="uid://cpir3x1psitje" path="res://environment/location_template/pool/cars.tres" id="10_cars"]
-[ext_resource type="Resource" path="res://environment/location_template/pool/trees_town.tres" id="11_trees"]
+[ext_resource type="Resource" uid="uid://brqio6ah3n0og" path="res://environment/location_template/pool/trees_town.tres" id="11_trees"]
+[ext_resource type="PackedScene" uid="uid://baj60ujdvcgi3" path="res://environment/markers/zombie_spawn_point.tscn" id="template_marker"]
 
 [sub_resource type="Resource" id="Pool_city_house_3"]
 script = ExtResource("3_pool")
@@ -26,7 +27,6 @@ script = ExtResource("3_pool")
 entries = Array[PackedScene]([ExtResource("8_garage_blue"), ExtResource("9_garage_green"), null])
 
 [node name="City21" unique_id=48494666 instance=ExtResource("1_base")]
-category = 1
 
 [node name="Footprint" parent="." index="0" unique_id=71017451]
 tile_map_data = PackedByteArray("AAALAAwAAAAEAAEAAAALAAsAAAAAAAEAAAALAAoAAAAAAAEAAAALAAkAAAAAAAEAAAALAAgAAAAAAAEAAAALAAcAAAAAAAEAAAALAAYAAAAEAAAAAAAKAAwAAAABAAAAAAAKAAsAAAAAAAMAAAAKAAoAAAAAAAMAAAAKAAkAAAAAAAMAAAAKAAgAAAAAAAMAAAAKAAcAAAAAAAMAAAAKAAYAAAABAAIAAAAJAAwAAAABAAAAAAAJAAsAAAAAAAMAAAAJAAoAAAACAAIAAAAJAAkAAAACAAEAAAAJAAgAAAACAAAAAAAJAAcAAAAAAAMAAAAJAAYAAAABAAIAAAAIAAwAAAABAAAAAAAIAAsAAAAAAAMAAAAIAAoAAAABAAIAAAAIAAgAAAABAAAAAAAIAAcAAAAAAAMAAAAIAAYAAAABAAIAAAAHAAwAAAABAAAAAAAHAAsAAAAAAAMAAAAHAAoAAAAAAAIAAAAHAAkAAAAAAAEAAAAHAAgAAAAAAAAAAAAHAAcAAAAAAAMAAAAHAAYAAAABAAIAAAAGAAwAAAABAAAAAAAGAAsAAAAAAAMAAAAGAAoAAAAAAAMAAAAGAAkAAAAAAAMAAAAGAAgAAAAAAAMAAAAGAAcAAAAAAAMAAAAGAAYAAAABAAIAAAAFAAwAAAADAAEAAAAFAAsAAAACAAEAAAAFAAoAAAACAAEAAAAFAAkAAAACAAEAAAAFAAgAAAACAAEAAAAFAAcAAAACAAEAAAAFAAYAAAADAAAAAAAIAAkAAAABAAEAAAA=")
@@ -42,12 +42,12 @@ pool = SubResource("Pool_city_house_3")
 [node name="CityHouse1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="2" unique_id=611538838 instance=ExtResource("2_slot")]
 position = Vector2(129, 359)
 pool = ExtResource("7_houses_city")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_city_house_4_1")])
+entry_offsets = Array[ExtResource("5_offset")]([SubResource("Offset_city_house_4_1")])
 
 [node name="CityHouse2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="3" unique_id=17373398 instance=ExtResource("2_slot")]
 position = Vector2(355, 359)
 pool = ExtResource("7_houses_city")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_city_house_4_1")])
+entry_offsets = Array[ExtResource("5_offset")]([SubResource("Offset_city_house_4_1")])
 
 [node name="Garage1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="4" unique_id=2115646294 instance=ExtResource("2_slot")]
 position = Vector2(835, 771)
@@ -84,3 +84,7 @@ pool = ExtResource("11_trees")
 [node name="Tree3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="12" unique_id=2140632289 instance=ExtResource("2_slot")]
 position = Vector2(422, 778)
 pool = ExtResource("11_trees")
+
+[node name="CenterSpawn" parent="Markers" parent_id_path=PackedInt32Array(726341224) index="0" unique_id=2087970942 instance=ExtResource("template_marker")]
+position = Vector2(500, 500)
+frame_candidates = Array[int]([0])

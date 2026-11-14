@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://rkvew2cpsh75"]
+
+[ext_resource type="Script" uid="uid://dpn4ili41pnrl" path="res://environment/location_template/location_template.gd" id="r1"]
+[ext_resource type="PackedScene" uid="uid://blnha8a5y5ygn" path="res://environment/location_template/template_slot.tscn" id="r2"]
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="r4"]
+[ext_resource type="Script" uid="uid://b0h3wvlkurxgc" path="res://environment/location_template/slot_entry_offset.gd" id="r5"]
+[ext_resource type="PackedScene" uid="uid://dv2qomeimjixr" path="res://environment/building/bus.tscn" id="r6"]
+[ext_resource type="Resource" uid="uid://brqio6ah3n0og" path="res://environment/location_template/pool/trees_town.tres" id="r7"]
+[ext_resource type="PackedScene" uid="uid://bn3lv1l5leaf1" path="res://environment/objects/tree_leaves_1.tscn" id="r8"]
+[ext_resource type="PackedScene" uid="uid://cn4mw2l6leaf2" path="res://environment/objects/tree_leaves_2.tscn" id="r9"]
+[ext_resource type="PackedScene" uid="uid://dp5nx3l7leaf3" path="res://environment/objects/tree_leaves_3.tscn" id="r10"]
+[ext_resource type="PackedScene" uid="uid://vrse2oy06eod" path="res://environment/objects/tree_leaves_4.tscn" id="r11"]
+[ext_resource type="PackedScene" uid="uid://b25whorq8cii0" path="res://environment/objects/tree_pine_1.tscn" id="r12"]
+[ext_resource type="PackedScene" uid="uid://dn2pq7l4tree2" path="res://environment/objects/tree_pine_2.tscn" id="r13"]
+[ext_resource type="Resource" uid="uid://bvtjrpv4esx1e" path="res://environment/location_template/pool/road_pole.tres" id="r14"]
+
+[sub_resource type="Resource" id="PoolBus"]
+script = ExtResource("r4")
+entries = Array[PackedScene]([ExtResource("r6")])
+
+[sub_resource type="Resource" id="Offsettree_leaves_1Trees"]
+script = ExtResource("r5")
+scene = ExtResource("r8")
+offset = Vector2(-5.0, 41.5)
+
+[sub_resource type="Resource" id="Offsettree_leaves_2Trees"]
+script = ExtResource("r5")
+scene = ExtResource("r9")
+offset = Vector2(-13.5, 45.0)
+
+[sub_resource type="Resource" id="Offsettree_leaves_3Trees"]
+script = ExtResource("r5")
+scene = ExtResource("r10")
+offset = Vector2(-24.0, 59.5)
+
+[sub_resource type="Resource" id="Offsettree_leaves_4Trees"]
+script = ExtResource("r5")
+scene = ExtResource("r11")
+offset = Vector2(-26.5, 58.0)
+
+[sub_resource type="Resource" id="Offsettree_pine_1Trees"]
+script = ExtResource("r5")
+scene = ExtResource("r12")
+offset = Vector2(-15.0, 48.0)
+
+[sub_resource type="Resource" id="Offsettree_pine_2Trees"]
+script = ExtResource("r5")
+scene = ExtResource("r13")
+offset = Vector2(-31.5, 59.0)
+
+[node name="RoadHBus" type="Node2D" unique_id=299500797]
+editor_description = "水平路公交车模板（12），公交车、树与电线杆。"
+y_sort_enabled = true
+script = ExtResource("r1")
+requires_footprint = false
+
+[node name="Slots" type="Node2D" parent="." unique_id=1897012216]
+y_sort_enabled = true
+
+[node name="Bus1" parent="Slots" unique_id=1149559936 instance=ExtResource("r2")]
+position = Vector2(493, 548)
+pool = SubResource("PoolBus")
+position_jitter = Vector2(400, 50)
+
+[node name="Tree1" parent="Slots" unique_id=1497680249 instance=ExtResource("r2")]
+position = Vector2(420, 200)
+pool = ExtResource("r7")
+position_jitter = Vector2(400, 100)
+entry_offsets = Array[ExtResource("r5")]([SubResource("Offsettree_leaves_1Trees"), SubResource("Offsettree_leaves_2Trees"), SubResource("Offsettree_leaves_3Trees"), SubResource("Offsettree_leaves_4Trees"), SubResource("Offsettree_pine_1Trees"), SubResource("Offsettree_pine_2Trees")])
+
+[node name="Tree2" parent="Slots" unique_id=502017509 instance=ExtResource("r2")]
+position = Vector2(420, 200)
+pool = ExtResource("r7")
+position_jitter = Vector2(400, 100)
+entry_offsets = Array[ExtResource("r5")]([SubResource("Offsettree_leaves_1Trees"), SubResource("Offsettree_leaves_2Trees"), SubResource("Offsettree_leaves_3Trees"), SubResource("Offsettree_leaves_4Trees"), SubResource("Offsettree_pine_1Trees"), SubResource("Offsettree_pine_2Trees")])
+
+[node name="Tree3" parent="Slots" unique_id=1709782964 instance=ExtResource("r2")]
+position = Vector2(750, 850)
+pool = ExtResource("r7")
+position_jitter = Vector2(50, 40)
+entry_offsets = Array[ExtResource("r5")]([SubResource("Offsettree_leaves_1Trees"), SubResource("Offsettree_leaves_2Trees"), SubResource("Offsettree_leaves_3Trees"), SubResource("Offsettree_leaves_4Trees"), SubResource("Offsettree_pine_1Trees"), SubResource("Offsettree_pine_2Trees")])
+
+[node name="Tree4" parent="Slots" unique_id=539692796 instance=ExtResource("r2")]
+position = Vector2(750, 850)
+pool = ExtResource("r7")
+position_jitter = Vector2(50, 40)
+entry_offsets = Array[ExtResource("r5")]([SubResource("Offsettree_leaves_1Trees"), SubResource("Offsettree_leaves_2Trees"), SubResource("Offsettree_leaves_3Trees"), SubResource("Offsettree_leaves_4Trees"), SubResource("Offsettree_pine_1Trees"), SubResource("Offsettree_pine_2Trees")])
+
+[node name="Pole1" parent="Slots" unique_id=1304538739 instance=ExtResource("r2")]
+position = Vector2(250, 699)
+pool = ExtResource("r14")
+
+[node name="Pole2" parent="Slots" unique_id=1664274434 instance=ExtResource("r2")]
+position = Vector2(750, 699)
+pool = ExtResource("r14")
+
+[node name="Markers" type="Node2D" parent="." unique_id=707206025]
+y_sort_enabled = true

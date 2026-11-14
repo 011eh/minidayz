@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://dn08qs5at582r"]
+
+[ext_resource type="Script" uid="uid://by36kdl72j1h4" path="res://environment/location_template/road/crossroad_template.gd" id="r1"]
+[ext_resource type="PackedScene" uid="uid://blnha8a5y5ygn" path="res://environment/location_template/template_slot.tscn" id="r2"]
+[ext_resource type="PackedScene" uid="uid://6q33axd0uf6q" path="res://environment/location_template/repeat_line.tscn" id="r3"]
+[ext_resource type="Resource" uid="uid://4qq3rfgcuf1n" path="res://environment/location_template/pool/cars_with_hatch.tres" id="r6"]
+[ext_resource type="Resource" uid="uid://ciqntl7swm32" path="res://environment/location_template/pool/cars_vert.tres" id="r7"]
+[ext_resource type="Resource" uid="uid://nim1515km4cx" path="res://environment/location_template/pool/road_car_btr.tres" id="r8"]
+[ext_resource type="Resource" uid="uid://bhjie07g16mh7" path="res://environment/location_template/pool/road_militay_tent_nato.tres" id="r9"]
+[ext_resource type="Resource" uid="uid://cc8a0lwjvx0bt" path="res://environment/location_template/pool/road_obst_fence_h.tres" id="r10"]
+[ext_resource type="Resource" uid="uid://dwrssh01ctv42" path="res://environment/location_template/pool/road_obst_fence_v.tres" id="r11"]
+[ext_resource type="Resource" uid="uid://bsc6caydrrxgm" path="res://environment/location_template/pool/road_block_h.tres" id="r12"]
+[ext_resource type="Resource" uid="uid://cv607vbeqqnv2" path="res://environment/location_template/pool/road_block_v.tres" id="r13"]
+[ext_resource type="Resource" uid="uid://dqgwjtcw7yt03" path="res://environment/location_template/pool/road_trash_container_h.tres" id="r14"]
+[ext_resource type="Resource" uid="uid://cn3uanldn3jc2" path="res://environment/location_template/pool/road_trash_container_v.tres" id="r15"]
+[ext_resource type="Resource" uid="uid://blbucbfgnc176" path="res://environment/location_template/pool/road_lavka_h.tres" id="r16"]
+[ext_resource type="Resource" uid="uid://j241hhqb1wp0" path="res://environment/location_template/pool/road_pillar_lamp.tres" id="r17"]
+[ext_resource type="PackedScene" uid="uid://baj60ujdvcgi3" path="res://environment/markers/zombie_spawn_point.tscn" id="r18"]
+
+[node name="RoadCrossNato" type="Node2D" unique_id=232258136]
+editor_description = "十字路口北约检查站模板（14），围栏、路障、军用帐篷与车辆。"
+y_sort_enabled = true
+script = ExtResource("r1")
+requires_footprint = false
+
+[node name="Slots" type="Node2D" parent="." unique_id=1552266309]
+y_sort_enabled = true
+
+[node name="Car1" parent="Slots" unique_id=307520042 instance=ExtResource("r2")]
+position = Vector2(62, 672)
+pool = ExtResource("r6")
+
+[node name="Car2" parent="Slots" unique_id=1900446542 instance=ExtResource("r2")]
+position = Vector2(550, 129)
+pool = ExtResource("r7")
+
+[node name="Car3" parent="Slots" unique_id=1144528552 instance=ExtResource("r2")]
+position = Vector2(943, 535)
+pool = ExtResource("r6")
+
+[node name="Car4" parent="Slots" unique_id=1346729838 instance=ExtResource("r2")]
+position = Vector2(505, 563)
+pool = ExtResource("r8")
+
+[node name="TentNato1" parent="Slots" unique_id=1316592737 instance=ExtResource("r2")]
+position = Vector2(130, 413)
+pool = ExtResource("r9")
+
+[node name="TentNato2" parent="Slots" unique_id=115650978 instance=ExtResource("r2")]
+position = Vector2(288, 925)
+pool = ExtResource("r9")
+
+[node name="TentNato3" parent="Slots" unique_id=1043759928 instance=ExtResource("r2")]
+position = Vector2(336, 746)
+pool = ExtResource("r9")
+
+[node name="TentNato4" parent="Slots" unique_id=1796685025 instance=ExtResource("r2")]
+position = Vector2(112, 927)
+pool = ExtResource("r9")
+
+[node name="ObstFenceH1" parent="Slots" unique_id=342406670 instance=ExtResource("r3")]
+position = Vector2(264, 346)
+spacing = Vector2(57, 0)
+pool = ExtResource("r10")
+
+[node name="ObstFenceH2" parent="Slots" unique_id=362249153 instance=ExtResource("r3")]
+position = Vector2(648, 346)
+count = 3
+spacing = Vector2(57, 0)
+pool = ExtResource("r10")
+
+[node name="ObstFenceH3" parent="Slots" unique_id=1925823547 instance=ExtResource("r3")]
+position = Vector2(338, 807)
+spacing = Vector2(57, 0)
+pool = ExtResource("r10")
+
+[node name="ObstFenceH4" parent="Slots" unique_id=511461057 instance=ExtResource("r3")]
+position = Vector2(713, 807)
+spacing = Vector2(57, 0)
+pool = ExtResource("r10")
+
+[node name="ObstFenceV1" parent="Slots" unique_id=752175093 instance=ExtResource("r3")]
+position = Vector2(235, 376)
+count = 4
+spacing = Vector2(0, 29)
+pool = ExtResource("r11")
+
+[node name="ObstFenceV2" parent="Slots" unique_id=1689413798 instance=ExtResource("r3")]
+position = Vector2(793, 376)
+count = 4
+spacing = Vector2(0, 29)
+pool = ExtResource("r11")
+
+[node name="ObstFenceV3" parent="Slots" unique_id=1280089785 instance=ExtResource("r3")]
+position = Vector2(793, 713)
+count = 4
+spacing = Vector2(0, 30.333334)
+pool = ExtResource("r11")
+
+[node name="ObstFenceV4" parent="Slots" unique_id=332867542 instance=ExtResource("r3")]
+position = Vector2(230, 713)
+count = 4
+spacing = Vector2(0, 30.333334)
+pool = ExtResource("r11")
+
+[node name="BlockH1" parent="Slots" unique_id=527216950 instance=ExtResource("r2")]
+position = Vector2(511, 256)
+pool = ExtResource("r12")
+
+[node name="BlockH2" parent="Slots" unique_id=1037365698 instance=ExtResource("r2")]
+position = Vector2(572, 267)
+pool = ExtResource("r12")
+
+[node name="BlockH3" parent="Slots" unique_id=1807656690 instance=ExtResource("r2")]
+position = Vector2(567, 865)
+pool = ExtResource("r12")
+
+[node name="BlockH4" parent="Slots" unique_id=1385405090 instance=ExtResource("r2")]
+position = Vector2(506, 870)
+pool = ExtResource("r12")
+
+[node name="BlockV1" parent="Slots" unique_id=1035878619 instance=ExtResource("r2")]
+position = Vector2(223, 510)
+pool = ExtResource("r13")
+
+[node name="BlockV2" parent="Slots" unique_id=1859292729 instance=ExtResource("r2")]
+position = Vector2(227, 579)
+pool = ExtResource("r13")
+
+[node name="BlockV3" parent="Slots" unique_id=626414422 instance=ExtResource("r2")]
+position = Vector2(824, 504)
+pool = ExtResource("r13")
+
+[node name="BlockV4" parent="Slots" unique_id=439398936 instance=ExtResource("r2")]
+position = Vector2(811, 575)
+pool = ExtResource("r13")
+
+[node name="TrashH1" parent="Slots" unique_id=755462610 instance=ExtResource("r2")]
+position = Vector2(702, 384)
+pool = ExtResource("r14")
+
+[node name="TrashV1" parent="Slots" unique_id=886369621 instance=ExtResource("r2")]
+position = Vector2(762, 398)
+pool = ExtResource("r15")
+
+[node name="BenchH1" parent="Slots" unique_id=1799113255 instance=ExtResource("r2")]
+position = Vector2(269, 377)
+pool = ExtResource("r16")
+
+[node name="Lamp1" parent="Slots" unique_id=1139892281 instance=ExtResource("r2")]
+position = Vector2(426, 347)
+pool = ExtResource("r17")
+
+[node name="Markers" type="Node2D" parent="." unique_id=1726792106]
+y_sort_enabled = true
+
+[node name="ZombieSpawn" parent="Markers" unique_id=1748359140 instance=ExtResource("r18")]
+editor_description = "僵尸刷新点对象（t207）的僵尸类型尚未确认帧（1）。"
+position = Vector2(500, 500)
+frame_candidates = Array[int]([1])

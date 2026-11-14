@@ -1,102 +1,107 @@
 @tool
 extends Node2D
-## 地块模板测试。
-##
-## 场景里直接摆着 [LocationTemplate] 实例 —— 编辑器打开即可见槽位贴图预览，
-## 可直接拖动 Slots 下的 [TemplateSlot] 调位置，保存即生效（所见即所得）。
-##
-## 运行时对场景内每个模板调 build()：槽位按 rng 抽候选、实例化、自身 queue_free。
-## 按 R 重掷种子重建，用于确认同一建筑槽能落到不同建筑。
 
-const BLOCK_PX := 1020
 
-## 0 = 每次运行随机；非 0 = 固定种子，便于复现某次布局。
+@export var template_scenes: Array[PackedScene] = []
 @export var fixed_seed: int = 0
-
-## 画出 1020×1020 的地块边界，确认没有槽位越界。
-@export var draw_block_bounds: bool = true:
+@export var draw_block_bounds := true:
 	set(value):
 		draw_block_bounds = value
 		queue_redraw()
 
-var _sources: Array[PackedScene] = []
-var _origins: Array[Vector2] = []
+var _index := 0
+var _seed_value: int
+var _template: LocationTemplate
 var _label: Label
 
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
-
-	# 记下场景里摆好的模板（场景资源 + 位置），重建时照原样还原。
 	for child in get_children():
-		var block := child as LocationTemplate
-		if block == null:
-			continue
-		_sources.append(load(block.scene_file_path))
-		_origins.append(block.position)
-		block.free()
-
+		if child is LocationTemplate:
+			child.free()
 	var layer := CanvasLayer.new()
+	var scroll := ScrollContainer.new()
+	scroll.position = Vector2(12, 8)
+	scroll.size = Vector2(560, 680)
 	_label = Label.new()
-	_label.position = Vector2(12, 8)
-	_label.add_theme_font_size_override("font_size", 18)
+	_label.add_theme_font_size_override("font_size", 16)
 	_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	_label.add_theme_constant_override("outline_size", 6)
-	layer.add_child(_label)
+	scroll.add_child(_label)
+	layer.add_child(scroll)
 	add_child(layer)
-
 	_rebuild(fixed_seed if fixed_seed != 0 else randi())
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	var key := event as InputEventKey
-	if key != null and key.pressed and not key.echo and key.keycode == KEY_R:
-		_rebuild(randi())
-		get_viewport().set_input_as_handled()
+	if key == null or not key.pressed or key.echo or template_scenes.is_empty():
+		return
+	match key.keycode:
+		KEY_LEFT:
+			_index = posmod(_index - 1, template_scenes.size())
+		KEY_RIGHT:
+			_index = posmod(_index + 1, template_scenes.size())
+		KEY_R:
+			_seed_value = randi()
+		_:
+			return
+	_rebuild(_seed_value)
+	get_viewport().set_input_as_handled()
 
 
 func _rebuild(seed_value: int) -> void:
-	for child in get_children():
-		if child is LocationTemplate:
-			child.free()
-
-	var lines: PackedStringArray = ["seed = %d    (R 重掷)" % seed_value]
-	for i in _sources.size():
-		var block := _sources[i].instantiate() as LocationTemplate
-		add_child(block)
-		block.position = _origins[i]
-
-		var rng := RandomNumberGenerator.new()
-		rng.seed = seed_value + i
-		# 第二参是 ground.gd 用来汇总路面 cells 的共享字典；本测试无全局 GroundLayer，丢弃即可。
-		block.build(rng, {})
-
-		lines.append("%s: %s" % [block.name, _describe(block)])
-
-	if _label != null:
-		_label.text = "\n".join(lines)
+	if is_instance_valid(_template):
+		_template.free()
+	_seed_value = seed_value
+	if template_scenes.is_empty() or template_scenes[_index] == null:
+		_label.text = "未配置可预览的模板。"
+		return
+	var instance := template_scenes[_index].instantiate()
+	_template = instance as LocationTemplate
+	if _template == null:
+		instance.free()
+		_label.text = "所选场景的根节点必须是 LocationTemplate。"
+		return
+	add_child(_template)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	_template.build(rng)
+	_label.text = "\n".join(_report())
 	queue_redraw()
 
 
-## 报告各建筑槽实际落成了什么，用于确认候选确实在变。
-func _describe(block: LocationTemplate) -> String:
-	var slots := block.get_node_or_null(^"Slots")
-	if slots == null:
-		return "?"
-	var names: PackedStringArray = []
-	for child in slots.get_children():
-		if child is Building:
-			names.append(child.scene_file_path.get_file().get_basename())
-	return ", ".join(names)
+func _report() -> PackedStringArray:
+	var lines: PackedStringArray = [
+		"%d / %d  %s" % [_index + 1, template_scenes.size(), _template.scene_file_path.get_file()],
+		"seed = %d    (← / → 切换，R 重掷，滚轮查看清单)" % _seed_value,
+	]
+	if _template.slots == null:
+		return lines
+	for child in _template.slots.get_children():
+		if child is TemplateSlot or child.is_queued_for_deletion():
+			continue
+		var spawned := child as Node2D
+		if spawned == null or spawned.scene_file_path.is_empty():
+			continue
+		var frame_text := ""
+		if spawned is Vehicle:
+			var sprite := spawned.get_node_or_null("Sprite") as Sprite2D
+			if sprite != null:
+				frame_text = "  颜色及开闭状态帧=%d" % sprite.frame
+		lines.append("%s  @ (%.2f, %.2f)%s" % [
+			spawned.scene_file_path.get_file().get_basename(),
+			spawned.position.x, spawned.position.y, frame_text])
+	return lines
 
 
 func _draw() -> void:
 	if not draw_block_bounds:
 		return
 	for child in get_children():
-		var block := child as LocationTemplate
-		if block == null:
-			continue
-		draw_rect(Rect2(block.position, Vector2(BLOCK_PX, BLOCK_PX)),
-			Color(1, 1, 1, 0.35), false, 2.0)
+		var template := child as LocationTemplate
+		if template != null:
+			draw_rect(Rect2(template.position, Vector2.ONE * WorldGrid.BLOCK_PX),
+				Color(1, 1, 1, 0.35), false, 2.0)

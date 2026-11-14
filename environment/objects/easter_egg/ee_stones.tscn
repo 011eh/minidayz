@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://csfhsmgvbwm7k"]
+
+[ext_resource type="Texture2D" uid="uid://du2kgpwktcmkn" path="res://asset/images/environment/easter_gg/ee_stones-sheet0.png" id="2_texture"]
+
+[sub_resource type="AtlasTexture" id="Atlas"]
+atlas = ExtResource("2_texture")
+region = Rect2(1, 43, 33, 29)
+
+[node name="EeStones" type="Node2D" unique_id=966540627]
+editor_description = "彩蛋短石堆帧（0）（对象 t694），仅静态外观。"
+y_sort_enabled = true
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=823453549]
+texture = SubResource("Atlas")
+centered = false
+offset = Vector2(-17, -26)

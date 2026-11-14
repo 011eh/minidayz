@@ -19,8 +19,12 @@ var position_jitter: Vector2 = Vector2.ZERO:
 		position_jitter = value
 		queue_redraw()
 
-## 只登记落点与 marker 不同的候选，其余候选按 marker 原位生成。
-## 原版有的槽位是"二选一、两个候选各有自己的坐标"（村落 17 的教堂/红砖），靠这张表还原。
+@export_range(0.0, 1.0, 0.01) var spawn_chance: float = 1.0:
+	set(value):
+		spawn_chance = value
+		update_configuration_warnings()
+		queue_redraw()
+
 @export
 var entry_offsets: Array[SlotEntryOffset] = []:
 	set(value):
@@ -31,6 +35,8 @@ var entry_offsets: Array[SlotEntryOffset] = []:
 
 ## 候选和位置必须一次定下：位置依赖到底选中了哪个候选，分两次取会错位。
 func pick(rng: RandomNumberGenerator) -> SlotPick:
+	if spawn_chance < 1.0 and (spawn_chance <= 0.0 or rng.randf() >= spawn_chance):
+		return null
 	var scene := pool.pick(rng) if pool != null else null
 	if scene == null:
 		return null
@@ -85,6 +91,12 @@ func _get_configuration_warnings() -> PackedStringArray:
 		warnings.append("未设置 pool：此槽位不会生成任何东西。")
 	elif pool.entries.is_empty():
 		warnings.append("pool 的 entries 为空：此槽位不会生成任何东西。")
+	elif pool.entries.all(func(entry: PackedScene) -> bool: return entry == null):
+		warnings.append("pool 的 entries 全为 null：此槽位不会生成任何东西。")
+	if spawn_chance < 0.0 or spawn_chance > 1.0:
+		warnings.append("spawn_chance 必须在 0 到 1 之间。")
+	elif spawn_chance == 0.0:
+		warnings.append("spawn_chance 为 0：此槽位不会生成任何东西。")
 	return warnings
 
 func _editor_on_pool_changed() -> void:
@@ -116,8 +128,9 @@ func _editor_draw_choice(index: int) -> void:
 	if pool == null or index < 0 or index >= pool.entries.size():
 		return
 	var offset := entry_offset(pool.entries[index])
+	var tint := Color(1, 1, 1, 0.5 if spawn_chance < 1.0 else 1.0)
 	for layer in _editor_sprite_layers(pool.entries[index]):
-		draw_texture_rect_region(layer.texture, Rect2(layer.offset + offset, layer.size), layer.region)
+		draw_texture_rect_region(layer.texture, Rect2(layer.offset + offset, layer.size), layer.region, tint)
 
 func _editor_sprite_layers(scene: PackedScene) -> Array:
 	if scene == null:

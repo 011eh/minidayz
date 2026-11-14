@@ -11,12 +11,15 @@
 [ext_resource type="PackedScene" uid="uid://cfkstqk3d25hn" path="res://environment/building/shed.tscn" id="9_shed"]
 [ext_resource type="PackedScene" uid="uid://jfm75d1ni65g" path="res://environment/building/school.tscn" id="10_school"]
 [ext_resource type="Resource" uid="uid://cpir3x1psitje" path="res://environment/location_template/pool/cars.tres" id="11_cars"]
-[ext_resource type="Resource" path="res://environment/location_template/pool/trees_town.tres" id="12_trees"]
+[ext_resource type="Resource" uid="uid://brqio6ah3n0og" path="res://environment/location_template/pool/trees_town.tres" id="12_trees"]
 [ext_resource type="PackedScene" uid="uid://dpillmp00obs0" path="res://environment/objects/basketball_hoop.tscn" id="13_basketball_hoop"]
 [ext_resource type="PackedScene" uid="uid://dpilsgn00obs0" path="res://environment/objects/sign_red.tscn" id="14_sign_red"]
 [ext_resource type="PackedScene" uid="uid://creyruv0517ol" path="res://environment/objects/lavka_h.tscn" id="15_lavka_h"]
 [ext_resource type="PackedScene" uid="uid://cqbnh8rr87lc6" path="res://environment/objects/trash_container_h.tscn" id="16_trash_container_h"]
 [ext_resource type="PackedScene" uid="uid://cqbninrr87lc6" path="res://environment/objects/trash_container_v.tscn" id="17_trash_container_v"]
+[ext_resource type="PackedScene" uid="uid://baj60ujdvcgi3" path="res://environment/markers/zombie_spawn_point.tscn" id="template_marker"]
+[ext_resource type="PackedScene" uid="uid://dcbcqdxje2bac" path="res://environment/objects/obst_fence_h.tscn" id="template_obst_fence_h"]
+[ext_resource type="PackedScene" uid="uid://dvd45sn17gh3d" path="res://environment/objects/obst_fence_v.tscn" id="template_obst_fence_v"]
 
 [sub_resource type="Resource" id="Offset_village_red_0"]
 script = ExtResource("3_offset")
@@ -61,6 +64,14 @@ entries = Array[PackedScene]([ExtResource("16_trash_container_h")])
 script = ExtResource("8_pool")
 entries = Array[PackedScene]([ExtResource("17_trash_container_v")])
 
+[sub_resource type="Resource" id="Pool_template_obst_fence_h"]
+script = ExtResource("8_pool")
+entries = Array[PackedScene]([ExtResource("template_obst_fence_h")])
+
+[sub_resource type="Resource" id="Pool_template_obst_fence_v"]
+script = ExtResource("8_pool")
+entries = Array[PackedScene]([ExtResource("template_obst_fence_v")])
+
 [node name="Village16" unique_id=2096368743 instance=ExtResource("1_base")]
 
 [node name="Footprint" parent="." index="0" unique_id=71017451]
@@ -69,12 +80,12 @@ tile_map_data = PackedByteArray("AAAOAAkAAAAEAAEAAAAOAAgAAAAAAAEAAAAOAAcAAAAEAAA
 [node name="House1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="0" unique_id=1114664796 instance=ExtResource("2_slot")]
 position = Vector2(894, 460)
 pool = ExtResource("7_houses")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_village_red_0"), SubResource("Offset_village_green_1"), SubResource("Offset_village_yellow_2")])
+entry_offsets = Array[ExtResource("3_offset")]([SubResource("Offset_village_red_0"), SubResource("Offset_village_green_1"), SubResource("Offset_village_yellow_2")])
 
 [node name="House2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="1" unique_id=103163134 instance=ExtResource("2_slot")]
 position = Vector2(126, 724)
 pool = ExtResource("7_houses")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_village_red_0"), SubResource("Offset_village_green_1"), SubResource("Offset_village_yellow_2")])
+entry_offsets = Array[ExtResource("3_offset")]([SubResource("Offset_village_red_0"), SubResource("Offset_village_green_1"), SubResource("Offset_village_yellow_2")])
 
 [node name="Shed1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="2" unique_id=959912966 instance=ExtResource("2_slot")]
 position = Vector2(853, 738)
@@ -132,43 +143,61 @@ position = Vector2(806, 231)
 pool = SubResource("Pool_trash_container_v")
 
 [node name="ObstFenceH1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="15" unique_id=883437696 instance=ExtResource("2_slot")]
-position = Vector2(65, 791)
+position = Vector2(65, 806)
+pool = SubResource("Pool_template_obst_fence_h")
 
 [node name="ObstFenceH2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="16" unique_id=1564224196 instance=ExtResource("2_slot")]
-position = Vector2(122, 791)
+position = Vector2(122, 806)
+pool = SubResource("Pool_template_obst_fence_h")
 
 [node name="ObstFenceH3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="17" unique_id=1987682727 instance=ExtResource("2_slot")]
-position = Vector2(326, 791)
+position = Vector2(326, 806)
+pool = SubResource("Pool_template_obst_fence_h")
 
 [node name="ObstFenceH4" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="18" unique_id=2054112288 instance=ExtResource("2_slot")]
-position = Vector2(65, 969)
+position = Vector2(65, 984)
+pool = SubResource("Pool_template_obst_fence_h")
 
 [node name="ObstFenceH5" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="19" unique_id=1322360191 instance=ExtResource("2_slot")]
-position = Vector2(122, 969)
+position = Vector2(122, 984)
+pool = SubResource("Pool_template_obst_fence_h")
 
 [node name="ObstFenceH6" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="20" unique_id=1134422709 instance=ExtResource("2_slot")]
-position = Vector2(212, 969)
+position = Vector2(212, 984)
+pool = SubResource("Pool_template_obst_fence_h")
 
 [node name="ObstFenceH7" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="21" unique_id=217591655 instance=ExtResource("2_slot")]
-position = Vector2(269, 969)
+position = Vector2(269, 984)
+pool = SubResource("Pool_template_obst_fence_h")
 
 [node name="ObstFenceH8" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="22" unique_id=2135470162 instance=ExtResource("2_slot")]
-position = Vector2(326, 969)
+position = Vector2(326, 984)
+pool = SubResource("Pool_template_obst_fence_h")
 
 [node name="ObstFenceV1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="23" unique_id=2010356625 instance=ExtResource("2_slot")]
-position = Vector2(36, 801)
+position = Vector2(36, 836)
+pool = SubResource("Pool_template_obst_fence_v")
 
 [node name="ObstFenceV2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="24" unique_id=1756362528 instance=ExtResource("2_slot")]
-position = Vector2(36, 830)
+position = Vector2(36, 865)
+pool = SubResource("Pool_template_obst_fence_v")
 
 [node name="ObstFenceV3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="25" unique_id=990811412 instance=ExtResource("2_slot")]
-position = Vector2(36, 879)
+position = Vector2(36, 914)
+pool = SubResource("Pool_template_obst_fence_v")
 
 [node name="ObstFenceV4" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="26" unique_id=1315712504 instance=ExtResource("2_slot")]
-position = Vector2(357, 802)
+position = Vector2(357, 837)
+pool = SubResource("Pool_template_obst_fence_v")
 
 [node name="ObstFenceV5" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="27" unique_id=925588304 instance=ExtResource("2_slot")]
-position = Vector2(357, 831)
+position = Vector2(357, 866)
+pool = SubResource("Pool_template_obst_fence_v")
 
 [node name="ObstFenceV6" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="28" unique_id=442391015 instance=ExtResource("2_slot")]
-position = Vector2(357, 880)
+position = Vector2(357, 915)
+pool = SubResource("Pool_template_obst_fence_v")
+
+[node name="CenterSpawn" parent="Markers" parent_id_path=PackedInt32Array(726341224) index="0" unique_id=522964062 instance=ExtResource("template_marker")]
+position = Vector2(500, 500)
+frame_candidates = Array[int]([0])

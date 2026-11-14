@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://8sl5elqspt3l"]
+
+[ext_resource type="PackedScene" uid="uid://barn6ej68ry5i" path="res://environment/location_template/location_template.tscn" id="base"]
+[ext_resource type="Resource" uid="uid://sgo1huhowvks" path="res://environment/location_template/pool/berries_yellow.tres" id="berries"]
+[ext_resource type="PackedScene" uid="uid://blnha8a5y5ygn" path="res://environment/location_template/template_slot.tscn" id="slot"]
+
+[ext_resource type="Script" uid="uid://tewuhar6w70j" path="res://environment/objects/fishing/fish_nest_slot.gd" id="fishing"]
+
+[node name="WaterEast" unique_id=1003776694 instance=ExtResource("base")]
+editor_description = "池塘模板（3）的东岸变体；水面由 Ground 绘制，黄色灌木落点位于岸上。"
+
+[node name="ShoreBerryBush" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="0" unique_id=1218242025 instance=ExtResource("slot")]
+position = Vector2(950, 509)
+pool = ExtResource("berries")
+position_jitter = Vector2(50, 400)
+
+[node name="Fishing" type="Node2D" parent="." index="3"]
+y_sort_enabled = true
+script = ExtResource("fishing")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DecorationProfile" format=3 uid="uid://dae5ntbhhjy3h"]
+
+[ext_resource type="Script" uid="uid://3jxty575fjnw" path="res://environment/world/decoration_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+display_name = "water_edge"
+atlas_source_id = 5
+scattering = 20.0
+excludes_pavement = false

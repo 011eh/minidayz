@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="BlockTemplateSet" format=3 uid="uid://cl3eib1y07lce"]
+
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="1_hvhn4"]
+[ext_resource type="Resource" uid="uid://dmti30p2g75sh" path="res://environment/location_template/pool/templates_village.tres" id="2_k41nh"]
+[ext_resource type="Resource" uid="uid://0w05yd5jk0pu" path="res://environment/location_template/pool/templates_city.tres" id="3_tbnyi"]
+[ext_resource type="Resource" uid="uid://bxhb8ljf4r0uk" path="res://environment/location_template/pool/templates_military.tres" id="4_dqtqd"]
+[ext_resource type="Resource" uid="uid://22ty5cyakpk5" path="res://environment/location_template/pool/templates_hospital.tres" id="5_1xrbg"]
+[ext_resource type="Resource" uid="uid://c3vxplywnxfs" path="res://environment/location_template/pool/templates_fire_station.tres" id="6_8mvah"]
+[ext_resource type="Resource" uid="uid://bt850emhlorvb" path="res://environment/location_template/pool/templates_secret.tres" id="7_we3th"]
+[ext_resource type="PackedScene" uid="uid://bnihd1we1x2ir" path="res://environment/location_template/military/military_5.tscn" id="8_k41nh"]
+[ext_resource type="Script" uid="uid://b6p6ldnmqmawu" path="res://environment/world/block_template_set.gd" id="8_tq2ep"]
+[ext_resource type="PackedScene" uid="uid://dg4132ooirs3h" path="res://environment/location_template/wild/forest_1.tscn" id="9_5xghe"]
+[ext_resource type="PackedScene" uid="uid://bfqudyivl7rro" path="res://environment/location_template/wild/forest_2.tscn" id="10_m4ttm"]
+[ext_resource type="PackedScene" uid="uid://cq03rqdykj7ku" path="res://environment/location_template/wild/water_3.tscn" id="11_mxavm"]
+[ext_resource type="PackedScene" uid="uid://cgnvyxx3qny4h" path="res://environment/location_template/wild/water_south_3.tscn" id="12_tfqk3"]
+[ext_resource type="PackedScene" uid="uid://btsmtydkdqf5u" path="res://environment/location_template/wild/water_west_3.tscn" id="13_ey01o"]
+[ext_resource type="PackedScene" uid="uid://8sl5elqspt3l" path="res://environment/location_template/wild/water_east_3.tscn" id="14_c5e5f"]
+[ext_resource type="PackedScene" uid="uid://b16dvbsrj4ynp" path="res://environment/location_template/wild/shooting_range_32.tscn" id="15_7eto5"]
+[ext_resource type="PackedScene" uid="uid://d1m371q55fvk8" path="res://environment/location_template/road/road_h_checkpoint_12.tscn" id="16_2hocb"]
+[ext_resource type="PackedScene" uid="uid://de4iydt0rb3bm" path="res://environment/location_template/road/road_h_12.tscn" id="17_ifgdg"]
+[ext_resource type="PackedScene" uid="uid://yibj6q1sprif" path="res://environment/location_template/road/road_h_convoy_12.tscn" id="18_asu7j"]
+[ext_resource type="PackedScene" uid="uid://rkvew2cpsh75" path="res://environment/location_template/road/road_h_bus_12.tscn" id="19_oyivh"]
+[ext_resource type="PackedScene" uid="uid://cafdvhum6ba2k" path="res://environment/location_template/road/road_v_13.tscn" id="20_mbmvi"]
+[ext_resource type="PackedScene" uid="uid://bm6krluotyle" path="res://environment/location_template/road/road_v_convoy_13.tscn" id="21_notl6"]
+[ext_resource type="PackedScene" uid="uid://bx2eilei0ool6" path="res://environment/location_template/road/road_cross_14.tscn" id="22_uc2ca"]
+[ext_resource type="PackedScene" uid="uid://dn08qs5at582r" path="res://environment/location_template/road/road_cross_nato_14.tscn" id="23_km7h7"]
+[ext_resource type="PackedScene" uid="uid://v5x1oof8jbul" path="res://environment/location_template/road/road_cross_sandbags_14.tscn" id="24_qslf2"]
+[ext_resource type="PackedScene" uid="uid://bmppu3w0y5fw8" path="res://environment/location_template/gas_station/gas_station_30.tscn" id="25_psexh"]
+[ext_resource type="PackedScene" uid="uid://b6lx0sj4sk1mr" path="res://environment/location_template/gas_station/gas_station_31.tscn" id="26_es3u8"]
+
+[ext_resource type="Resource" uid="uid://bm4ux6aw3inm6" path="res://environment/world/decorations/grass.tres" id="decoration_grass"]
+
+[ext_resource type="Resource" uid="uid://c3aifmhc004v8" path="res://environment/world/decorations/road_debris.tres" id="decoration_road_debris"]
+
+[ext_resource type="Resource" uid="uid://by7rvicib6jir" path="res://environment/world/decorations/village.tres" id="decoration_village"]
+
+[ext_resource type="Resource" uid="uid://0s73o023b1o8" path="res://environment/world/decorations/city.tres" id="decoration_city"]
+
+[ext_resource type="Resource" uid="uid://ch02qt7ykqoml" path="res://environment/world/decorations/military.tres" id="decoration_military"]
+
+[ext_resource type="Resource" uid="uid://btardhgrncrnq" path="res://environment/world/decorations/hospital.tres" id="decoration_hospital"]
+
+[ext_resource type="Resource" uid="uid://bac2p82hbrsj5" path="res://environment/world/decorations/firestation.tres" id="decoration_firestation"]
+
+[ext_resource type="Resource" uid="uid://dae5ntbhhjy3h" path="res://environment/world/decorations/water_edge.tres" id="decoration_water_edge"]
+
+[ext_resource type="Script" uid="uid://3jxty575fjnw" path="res://environment/world/decoration_profile.gd" id="decoration_profile"]
+
+[sub_resource type="Resource" id="Resource_h4mpo"]
+script = ExtResource("1_hvhn4")
+entries = Array[PackedScene]([ExtResource("9_5xghe"), ExtResource("10_m4ttm")])
+
+[sub_resource type="Resource" id="Resource_fpye0"]
+script = ExtResource("1_hvhn4")
+entries = Array[PackedScene]([ExtResource("11_mxavm"), ExtResource("12_tfqk3"), ExtResource("13_ey01o"), ExtResource("14_c5e5f")])
+
+[sub_resource type="Resource" id="Resource_tbnyi"]
+script = ExtResource("1_hvhn4")
+entries = Array[PackedScene]([ExtResource("8_k41nh")])
+
+[sub_resource type="Resource" id="Resource_xbmwe"]
+script = ExtResource("1_hvhn4")
+entries = Array[PackedScene]([ExtResource("15_7eto5")])
+
+[sub_resource type="Resource" id="Resource_ekx0m"]
+script = ExtResource("1_hvhn4")
+entries = Array[PackedScene]([ExtResource("17_ifgdg"), ExtResource("17_ifgdg"), ExtResource("18_asu7j"), ExtResource("19_oyivh")])
+
+[sub_resource type="Resource" id="Resource_8qpwq"]
+script = ExtResource("1_hvhn4")
+entries = Array[PackedScene]([ExtResource("20_mbmvi"), ExtResource("21_notl6")])
+
+[sub_resource type="Resource" id="Resource_q0g6l"]
+script = ExtResource("1_hvhn4")
+entries = Array[PackedScene]([ExtResource("22_uc2ca"), ExtResource("23_km7h7"), ExtResource("24_qslf2")])
+
+[sub_resource type="Resource" id="Resource_xg2e7"]
+script = ExtResource("1_hvhn4")
+entries = Array[PackedScene]([ExtResource("25_psexh")])
+
+[sub_resource type="Resource" id="Resource_oh8a2"]
+script = ExtResource("1_hvhn4")
+entries = Array[PackedScene]([ExtResource("26_es3u8")])
+
+[resource]
+script = ExtResource("8_tq2ep")
+road_checkpoint = ExtResource("16_2hocb")
+pools = Dictionary[StringName, ExtResource("1_hvhn4")]({
+&"EMPTY": SubResource("Resource_h4mpo"),
+&"VILLAGE": ExtResource("2_k41nh"),
+&"CITY": ExtResource("3_tbnyi"),
+&"MILITARY": ExtResource("4_dqtqd"),
+&"HOSPITAL": ExtResource("5_1xrbg"),
+&"FIRESTATION": ExtResource("6_8mvah"),
+&"ROAD_H": SubResource("Resource_ekx0m"),
+&"ROAD_V": SubResource("Resource_8qpwq"),
+&"ROAD_CROSS": SubResource("Resource_q0g6l"),
+&"ROAD_H_UP": SubResource("Resource_ekx0m"),
+&"ROAD_H_DOWN": SubResource("Resource_ekx0m"),
+&"ROAD_V_LEFT": SubResource("Resource_8qpwq"),
+&"ROAD_V_RIGHT": SubResource("Resource_8qpwq"),
+&"SECRET": ExtResource("7_we3th"),
+&"WATER": SubResource("Resource_fpye0"),
+&"MILITARY_UPGRADED": SubResource("Resource_tbnyi"),
+&"SHOOTING_RANGE": SubResource("Resource_xbmwe"),
+&"GAS_STATION_H": SubResource("Resource_xg2e7"),
+&"GAS_STATION_V": SubResource("Resource_oh8a2")
+})
+
+decorations = Dictionary[StringName, ExtResource("decoration_profile")]({
+&"EMPTY": ExtResource("decoration_grass"),
+&"VILLAGE": ExtResource("decoration_village"),
+&"CITY": ExtResource("decoration_city"),
+&"MILITARY": ExtResource("decoration_military"),
+&"HOSPITAL": ExtResource("decoration_hospital"),
+&"FIRESTATION": ExtResource("decoration_firestation"),
+&"ROAD_H": ExtResource("decoration_grass"),
+&"ROAD_V": ExtResource("decoration_grass"),
+&"ROAD_CROSS": ExtResource("decoration_grass"),
+&"ROAD_H_UP": ExtResource("decoration_grass"),
+&"ROAD_H_DOWN": ExtResource("decoration_grass"),
+&"ROAD_V_LEFT": ExtResource("decoration_grass"),
+&"ROAD_V_RIGHT": ExtResource("decoration_grass"),
+&"SECRET": ExtResource("decoration_grass"),
+&"WATER": ExtResource("decoration_water_edge"),
+&"MILITARY_UPGRADED": ExtResource("decoration_military"),
+&"SHOOTING_RANGE": ExtResource("decoration_grass"),
+&"GAS_STATION_H": ExtResource("decoration_grass"),
+&"GAS_STATION_V": ExtResource("decoration_grass")
+})
+road_debris = ExtResource("decoration_road_debris")

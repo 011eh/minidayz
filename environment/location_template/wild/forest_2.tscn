@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bfqudyivl7rro"]
+
+[ext_resource type="PackedScene" uid="uid://barn6ej68ry5i" path="res://environment/location_template/location_template.tscn" id="base"]
+[ext_resource type="PackedScene" uid="uid://bom2po1h34ak7" path="res://environment/objects/berry_bush_red.tscn" id="berry_red"]
+[ext_resource type="PackedScene" uid="uid://hmxvfct2mqyp" path="res://environment/objects/berry_bush_red_empty.tscn" id="berry_red_empty"]
+[ext_resource type="PackedScene" uid="uid://duygeayf55mom" path="res://environment/objects/berry_bush_blue.tscn" id="berry_blue"]
+[ext_resource type="PackedScene" uid="uid://bdnurp5y1v0q1" path="res://environment/objects/berry_bush_blue_empty.tscn" id="berry_blue_empty"]
+[ext_resource type="PackedScene" uid="uid://djo4u0l5iq8yo" path="res://environment/building/dot.tscn" id="building"]
+[ext_resource type="PackedScene" uid="uid://baj60ujdvcgi3" path="res://environment/markers/zombie_spawn_point.tscn" id="marker"]
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="pool"]
+[ext_resource type="PackedScene" uid="uid://ckwgmut2kctp5" path="res://environment/location_template/scatter_grid.tscn" id="scatter"]
+[ext_resource type="PackedScene" uid="uid://blnha8a5y5ygn" path="res://environment/location_template/template_slot.tscn" id="slot"]
+[ext_resource type="Resource" uid="uid://biuf8j3xqs6gk" path="res://environment/location_template/pool/trees_wild.tres" id="trees"]
+
+[sub_resource type="Resource" id="BuildingPool"]
+script = ExtResource("pool")
+entries = Array[PackedScene]([ExtResource("building")])
+
+[sub_resource type="Resource" id="BerryPool"]
+script = ExtResource("pool")
+entries = Array[PackedScene]([ExtResource("berry_red"), ExtResource("berry_red_empty"), ExtResource("berry_blue"), ExtResource("berry_blue_empty")])
+
+[node name="ForestB" unique_id=1843544086 instance=ExtResource("base")]
+editor_description = "森林变体 B，对应森林变体 B 模板（2）与森林变体 B 模板（8），成对分支无可见区别。"
+
+[node name="Bunker" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="0" unique_id=418728419 instance=ExtResource("slot")]
+position = Vector2(509, 508)
+pool = SubResource("BuildingPool")
+position_jitter = Vector2(450, 450)
+spawn_chance = 0.1111111111111111
+
+[node name="Trees" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="1" unique_id=2095669293 instance=ExtResource("scatter")]
+primary_pool = ExtResource("trees")
+primary_chance = 0.8
+
+[node name="BerryBush" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="2" unique_id=460073126 instance=ExtResource("slot")]
+position = Vector2(500, 500)
+pool = SubResource("BerryPool")
+position_jitter = Vector2(500, 500)
+
+[node name="ZombieSpawn" parent="Markers" parent_id_path=PackedInt32Array(726341224) index="0" unique_id=17356672 instance=ExtResource("marker")]
+editor_description = "僵尸刷新点对象（t207）的候选：僵尸类型尚未确认的帧（0）、僵尸类型尚未确认的帧（3）、僵尸类型尚未确认的帧（4）、僵尸类型尚未确认的帧（6）。"
+position = Vector2(500, 500)
+spawn_chance = 0.2
+frame_candidates = Array[int]([0, 3, 4, 6])

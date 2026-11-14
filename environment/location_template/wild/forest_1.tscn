@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dg4132ooirs3h"]
+
+[ext_resource type="PackedScene" uid="uid://barn6ej68ry5i" path="res://environment/location_template/location_template.tscn" id="base"]
+[ext_resource type="PackedScene" uid="uid://bom2po1h34ak7" path="res://environment/objects/berry_bush_red.tscn" id="berry_red"]
+[ext_resource type="PackedScene" uid="uid://hmxvfct2mqyp" path="res://environment/objects/berry_bush_red_empty.tscn" id="berry_red_empty"]
+[ext_resource type="PackedScene" uid="uid://cd1ee2r3deers" path="res://environment/objects/deer_stand.tscn" id="building"]
+[ext_resource type="PackedScene" uid="uid://baj60ujdvcgi3" path="res://environment/markers/zombie_spawn_point.tscn" id="marker"]
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="pool"]
+[ext_resource type="PackedScene" uid="uid://ckwgmut2kctp5" path="res://environment/location_template/scatter_grid.tscn" id="scatter"]
+[ext_resource type="PackedScene" uid="uid://blnha8a5y5ygn" path="res://environment/location_template/template_slot.tscn" id="slot"]
+[ext_resource type="TileSet" uid="uid://rhlox203ltec" path="res://environment/ground_terrain.tres" id="terrain"]
+[ext_resource type="Resource" uid="uid://biuf8j3xqs6gk" path="res://environment/location_template/pool/trees_wild.tres" id="trees"]
+
+[sub_resource type="Resource" id="BuildingPool"]
+script = ExtResource("pool")
+entries = Array[PackedScene]([ExtResource("building")])
+
+[sub_resource type="Resource" id="BerryPool"]
+script = ExtResource("pool")
+entries = Array[PackedScene]([ExtResource("berry_red"), ExtResource("berry_red_empty")])
+
+[node name="ForestA" unique_id=350280982 instance=ExtResource("base")]
+editor_description = "森林变体 A，对应森林变体 A 模板（1）与森林变体 A 模板（10），成对分支无可见区别。"
+
+[node name="Trees" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="0" unique_id=1990246100 instance=ExtResource("scatter")]
+primary_pool = ExtResource("trees")
+primary_chance = 0.9333333333333332
+fallback_pool = SubResource("BuildingPool")
+
+[node name="BerryBush" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="1" unique_id=511795387 instance=ExtResource("slot")]
+position = Vector2(500, 500)
+pool = SubResource("BerryPool")
+position_jitter = Vector2(500, 500)
+
+[node name="ZombieSpawn" parent="Markers" parent_id_path=PackedInt32Array(726341224) index="0" unique_id=1686255926 instance=ExtResource("marker")]
+editor_description = "僵尸刷新点对象（t207）的候选：僵尸类型尚未确认的帧（3）、僵尸类型尚未确认的帧（4）、僵尸类型尚未确认的帧（6）。"
+position = Vector2(500, 500)
+spawn_chance = 0.5
+frame_candidates = Array[int]([3, 4, 6])
+
+[node name="GroundPattern" type="TileMapLayer" parent="." index="3" unique_id=34914678]
+z_index = -4
+tile_map_data = PackedByteArray(0, 0, 0, 0, 4, 0, 0, 0, 3, 0, 0, 0, 0, 0, 1, 0, 4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 3, 0, 1, 0, 0, 0, 1, 0, 5, 0, 0, 0, 4, 0, 1, 0, 0, 0)
+tile_set = ExtResource("terrain")

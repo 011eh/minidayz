@@ -1,16 +1,41 @@
 extends SceneTree
 
-const TEMPLATE := preload("res://environment/location_template/village/village_17.tscn")
-const BLOCK := 1020.0
+const Support = preload("res://dev_res/verify/verify_support.gd")
+const BLOCK := float(WorldGrid.BLOCK_PX)
 const MID := BLOCK * 0.5
 
 
 func _initialize() -> void:
-	var block := TEMPLATE.instantiate() as LocationTemplate
-	root.add_child(block)
+	var args := Support.parse_args(OS.get_cmdline_user_args(), ["--template"])
+	if args.has("error") or not args.has("--template"):
+		print("ERROR ", args.get("error", "必须指定 --template <res 路径>。"))
+		quit(1)
+		return
+	var template_path: String = args["--template"]
+	var scene := load(template_path) as PackedScene
+	if scene == null:
+		print("ERROR 无法加载模板：", template_path)
+		quit(1)
+		return
+	if not scene.can_instantiate():
+		print("ERROR 模板场景没有可实例化的节点：", template_path)
+		quit(1)
+		return
+	var instance := scene.instantiate()
+	if instance == null:
+		print("ERROR 无法实例化模板：", template_path)
+		quit(1)
+		return
+	var block := instance as LocationTemplate
+	if block == null or block.slots == null:
+		print("ERROR 模板必须是带 Slots 的 LocationTemplate：", template_path)
+		instance.free()
+		quit(1)
+		return
+	print("TEMPLATE=", template_path)
 
 	var rows: Array = []
-	for child in block.get_node(^"Slots").get_children():
+	for child in block.slots.get_children():
 		var slot := child as TemplateSlot
 		if slot == null:
 			continue
@@ -27,7 +52,7 @@ func _initialize() -> void:
 			"bb": bb,
 		})
 
-	print("=== 各槽位 X 对称性（地块 0..1020，中线 510）===")
+	print("=== 各槽位 X 对称性（地块 0..%.0f，中线 %.0f）===" % [BLOCK, MID])
 	print("%-14s %-20s %8s %8s %10s %10s" % ["槽位", "候选池", "posX", "视觉cx", "镜像posX", "偏中线"])
 	for r in rows:
 		print("%-14s %-20s %8.0f %8.0f %10.0f %+10.0f" % [

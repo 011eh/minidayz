@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ckwgmut2kctp5"]
+
+[ext_resource type="Script" uid="uid://bdvklos3itd4a" path="res://environment/location_template/scatter_grid.gd" id="script"]
+
+[node name="ScatterGrid" type="Node2D" unique_id=1416342140]
+y_sort_enabled = true
+script = ExtResource("script")

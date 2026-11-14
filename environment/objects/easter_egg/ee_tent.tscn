@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c25sqgorjtc0c"]
+
+[ext_resource type="PackedScene" uid="uid://dq7w3kx1n6yor" path="res://environment/objects/obstacle.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://bsweldij041qr" path="res://asset/images/environment/easter_gg/ee_tent-sheet0.png" id="2_texture"]
+
+[sub_resource type="AtlasTexture" id="Atlas"]
+atlas = ExtResource("2_texture")
+region = Rect2(1, 1, 82, 47)
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(74, 16)
+
+[node name="EeTent" unique_id=243577032 instance=ExtResource("1_base")]
+editor_description = "彩蛋展开帐篷帧（0）（对象 t691），仅静态外观。"
+y_sort_enabled = true
+
+[node name="Sprite" parent="." index="0" unique_id=606723850]
+texture = SubResource("Atlas")
+offset = Vector2(-41, -43)
+
+[node name="Shape" parent="." index="1" unique_id=833586808]
+position = Vector2(0, -8)
+shape = SubResource("Body")

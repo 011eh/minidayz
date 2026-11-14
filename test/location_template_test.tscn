@@ -1,11 +1,38 @@
 [gd_scene format=3 uid="uid://dlt17tst0test"]
 
 [ext_resource type="Script" uid="uid://dvgogljvqks3h" path="res://test/location_template_test.gd" id="1_lttst"]
+[ext_resource type="PackedScene" uid="uid://bmjb8p1ywxi2t" path="res://environment/location_template/city/city_21.tscn" id="2_6o1vv"]
 [ext_resource type="PackedScene" uid="uid://cv17vlg17tpl0" path="res://environment/location_template/village/village_17.tscn" id="2_v17"]
+[ext_resource type="PackedScene" uid="uid://ekq41a65lkat" path="res://environment/location_template/city/city_6.tscn" id="3_3olwh"]
+[ext_resource type="PackedScene" uid="uid://ed6gutx2lrsa" path="res://environment/location_template/fire_station/fire_station_15.tscn" id="4_xn28b"]
+[ext_resource type="PackedScene" uid="uid://bbmxw7886vi1t" path="res://environment/location_template/hospital/hospital_11.tscn" id="5_w8vk0"]
+[ext_resource type="PackedScene" uid="uid://40fsufijw6rs" path="res://environment/location_template/military/military_22.tscn" id="6_7e2pv"]
+[ext_resource type="PackedScene" uid="uid://bnihd1we1x2ir" path="res://environment/location_template/military/military_5.tscn" id="7_ip7l2"]
+[ext_resource type="PackedScene" uid="uid://joy54nv6jw5r" path="res://environment/location_template/secret/secret_23.tscn" id="8_7b3g8"]
+[ext_resource type="PackedScene" uid="uid://bjr86ormveg3b" path="res://environment/location_template/secret/secret_24.tscn" id="9_wfxca"]
+[ext_resource type="PackedScene" uid="uid://bwuu1iy5f6th3" path="res://environment/location_template/secret/secret_25.tscn" id="10_llq2h"]
+[ext_resource type="PackedScene" uid="uid://113eh17jo4up" path="res://environment/location_template/secret/secret_26.tscn" id="11_opilu"]
+[ext_resource type="PackedScene" uid="uid://3sayatq581ex" path="res://environment/location_template/secret/secret_27.tscn" id="12_u2kt3"]
+[ext_resource type="PackedScene" uid="uid://fyjdgsc5lklp" path="res://environment/location_template/secret/secret_28.tscn" id="13_qdfhe"]
+[ext_resource type="PackedScene" uid="uid://kwodnlnfml3g" path="res://environment/location_template/secret/secret_29.tscn" id="14_tdcnx"]
+[ext_resource type="PackedScene" uid="uid://b1kea5lekoh8w" path="res://environment/location_template/secret/secret_40.tscn" id="15_u85st"]
+[ext_resource type="PackedScene" uid="uid://5yjdrot6hxpk" path="res://environment/location_template/secret/secret_42.tscn" id="16_v8u66"]
+[ext_resource type="PackedScene" uid="uid://bltmvi5fmqrae" path="res://environment/location_template/secret/secret_43.tscn" id="17_uyps1"]
+[ext_resource type="PackedScene" uid="uid://bm3d877pkb2jx" path="res://environment/location_template/secret/secret_44.tscn" id="18_cysep"]
+[ext_resource type="PackedScene" uid="uid://q42uoadidi15" path="res://environment/location_template/secret/secret_45.tscn" id="19_adhbx"]
+[ext_resource type="PackedScene" uid="uid://b37thfnc6sltm" path="res://environment/location_template/secret/secret_46.tscn" id="20_1q8yu"]
+[ext_resource type="PackedScene" uid="uid://krpdcmkj0q8o" path="res://environment/location_template/secret/secret_47.tscn" id="21_64c4v"]
+[ext_resource type="PackedScene" uid="uid://b1j1i3mf84al" path="res://environment/location_template/secret/secret_48.tscn" id="22_wua2y"]
+[ext_resource type="PackedScene" uid="uid://big504xjyn2l7" path="res://environment/location_template/secret/secret_49.tscn" id="23_3nw05"]
+[ext_resource type="PackedScene" uid="uid://3atir2aej10f" path="res://environment/location_template/village/village_16.tscn" id="24_030ih"]
+[ext_resource type="PackedScene" uid="uid://brns5mbdvlwia" path="res://environment/location_template/village/village_4.tscn" id="26_f38lc"]
+[ext_resource type="PackedScene" uid="uid://bocuiqljrwvv4" path="res://environment/location_template/village/village_9.tscn" id="27_dfivy"]
 
 [node name="LocationTemplateTest" type="Node2D" unique_id=1348417938]
+editor_description = "Interactive location-template preview with keyboard template changes, reseeding, and slot diagnostics."
 y_sort_enabled = true
 script = ExtResource("1_lttst")
+template_scenes = Array[PackedScene]([ExtResource("2_6o1vv"), ExtResource("3_3olwh"), ExtResource("4_xn28b"), ExtResource("5_w8vk0"), ExtResource("6_7e2pv"), ExtResource("7_ip7l2"), ExtResource("8_7b3g8"), ExtResource("9_wfxca"), ExtResource("10_llq2h"), ExtResource("11_opilu"), ExtResource("12_u2kt3"), ExtResource("13_qdfhe"), ExtResource("14_tdcnx"), ExtResource("15_u85st"), ExtResource("16_v8u66"), ExtResource("17_uyps1"), ExtResource("18_cysep"), ExtResource("19_adhbx"), ExtResource("20_1q8yu"), ExtResource("21_64c4v"), ExtResource("22_wua2y"), ExtResource("23_3nw05"), ExtResource("24_030ih"), ExtResource("2_v17"), ExtResource("26_f38lc"), ExtResource("27_dfivy")])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=484630229]
 position = Vector2(510, 510)

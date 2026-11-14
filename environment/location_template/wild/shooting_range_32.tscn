@@ -1,0 +1,111 @@
+[gd_scene format=4 uid="uid://b16dvbsrj4ynp"]
+
+[ext_resource type="PackedScene" uid="uid://barn6ej68ry5i" path="res://environment/location_template/location_template.tscn" id="base"]
+[ext_resource type="Resource" uid="uid://4qq3rfgcuf1n" path="res://environment/location_template/pool/cars_with_hatch.tres" id="cars"]
+[ext_resource type="PackedScene" uid="uid://e65m3yyfo6ep" path="res://environment/objects/tree_cluster_a.tscn" id="cluster0"]
+[ext_resource type="PackedScene" uid="uid://cr4m6x5pj4peb" path="res://environment/objects/tree_cluster_b.tscn" id="cluster1"]
+[ext_resource type="PackedScene" uid="uid://dadogqk2ths7b" path="res://environment/objects/tree_cluster_c.tscn" id="cluster2"]
+[ext_resource type="PackedScene" uid="uid://pvxrw1iahglw" path="res://environment/objects/tree_cluster_d.tscn" id="cluster3"]
+[ext_resource type="PackedScene" uid="uid://qi00hijp8nw1" path="res://environment/building/gunshop.tscn" id="Gunshop"]
+[ext_resource type="PackedScene" uid="uid://baj60ujdvcgi3" path="res://environment/markers/zombie_spawn_point.tscn" id="marker"]
+[ext_resource type="PackedScene" uid="uid://5wu6omk7jqmv" path="res://environment/objects/shooting_range_panel.tscn" id="Panel"]
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="pool"]
+[ext_resource type="PackedScene" uid="uid://blnha8a5y5ygn" path="res://environment/location_template/template_slot.tscn" id="slot"]
+[ext_resource type="PackedScene" uid="uid://cnknximavirof" path="res://environment/building/small_shed.tscn" id="SmallShed"]
+[ext_resource type="PackedScene" uid="uid://c2kmcm3x236rm" path="res://environment/objects/shooting_target_base.tscn" id="TargetBase"]
+[ext_resource type="Resource" uid="uid://brqio6ah3n0og" path="res://environment/location_template/pool/trees_town.tres" id="trees"]
+
+[sub_resource type="Resource" id="GunshopPool"]
+script = ExtResource("pool")
+entries = Array[PackedScene]([ExtResource("Gunshop")])
+
+[sub_resource type="Resource" id="SmallShedPool"]
+script = ExtResource("pool")
+entries = Array[PackedScene]([ExtResource("SmallShed")])
+
+[sub_resource type="Resource" id="ClusterPool"]
+script = ExtResource("pool")
+entries = Array[PackedScene]([ExtResource("cluster0"), ExtResource("cluster1"), ExtResource("cluster2"), ExtResource("cluster3")])
+
+[sub_resource type="Resource" id="TargetBasePool"]
+script = ExtResource("pool")
+entries = Array[PackedScene]([ExtResource("TargetBase")])
+
+[sub_resource type="Resource" id="PanelPool"]
+script = ExtResource("pool")
+entries = Array[PackedScene]([ExtResource("Panel")])
+
+[node name="ShootingRange" unique_id=497822709 instance=ExtResource("base")]
+editor_description = "射击场模板，含枪店、棚屋、车辆、树林与两座可切换的靶机。"
+
+[node name="Footprint" parent="." index="0" unique_id=71017451]
+tile_map_data = PackedByteArray("AAACAAMA//////////8DAAMA//////////8EAAMA//////////8FAAMAAAABAAEAAAAGAAMAAAABAAEAAAACAAQAAAABAAEAAAADAAQAAAABAAEAAAAEAAQAAAABAAEAAAAFAAQAAAABAAEAAAAGAAQAAAABAAEAAAACAAUAAAABAAEAAAADAAUAAAABAAEAAAAEAAUAAAABAAEAAAAFAAUAAAABAAEAAAAGAAUAAAABAAEAAAACAAYA//////////8DAAYA//////////8EAAYA//////////8FAAYA//////////8GAAYAAAABAAEAAAACAAcA//////////8DAAcA//////////8EAAcA//////////8FAAcA//////////8GAAcAAAABAAEAAAACAAgA//////////8DAAgA//////////8EAAgA//////////8FAAgA//////////8GAAgAAAABAAEAAAACAAkA//////////8DAAkA//////////8EAAkA//////////8FAAkA//////////8GAAkAAAABAAEAAAACAAoAAAABAAEAAAADAAoAAAABAAEAAAAEAAoAAAABAAEAAAAFAAoAAAABAAEAAAAGAAoAAAABAAEAAAACAAsAAAABAAEAAAADAAsAAAABAAEAAAAEAAsAAAABAAEAAAAFAAsAAAABAAEAAAAGAAsAAAABAAEAAAACAAwAAAABAAEAAAADAAwAAAABAAEAAAAEAAwAAAABAAEAAAAFAAwAAAABAAEAAAAGAAwAAAABAAEAAAAHAAkAAAABAAEAAAAIAAkAAAABAAEAAAAJAAkAAAABAAEAAAAKAAkAAAABAAEAAAALAAkAAAABAAEAAAAMAAkAAAABAAEAAAANAAkAAAABAAEAAAAOAAkAAAABAAEAAAAHAAoAAAABAAEAAAAIAAoAAAABAAEAAAAJAAoAAAABAAEAAAAKAAoAAAABAAEAAAALAAoAAAABAAEAAAAMAAoAAAABAAEAAAANAAoAAAABAAEAAAAOAAoAAAABAAEAAAAKAAMAAAABAAEAAAAKAAQAAAABAAEAAAAKAAUAAAABAAEAAAAKAAYAAAABAAEAAAAKAAcAAAABAAEAAAAKAAgAAAABAAEAAAAOAAMAAAABAAEAAAAOAAQAAAABAAEAAAAOAAUAAAABAAEAAAAOAAYAAAABAAEAAAAOAAcAAAABAAEAAAAOAAgAAAABAAEAAAAHAAYAAAABAAEAAAAHAAcAAAABAAEAAAAHAAgAAAABAAEAAAALAAMAAAABAAEAAAANAAMAAAABAAEAAAALAAQAAAABAAEAAAANAAQAAAABAAEAAAALAAUAAAABAAEAAAANAAUAAAABAAEAAAALAAYAAAABAAEAAAANAAYAAAABAAEAAAALAAcAAAABAAEAAAANAAcAAAABAAEAAAALAAgAAAABAAEAAAANAAgAAAABAAEAAAAHAAUAAAABAAEAAAA=")
+
+[node name="Tree1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="0" unique_id=1549952275 instance=ExtResource("slot")]
+position = Vector2(455, 115)
+pool = ExtResource("trees")
+
+[node name="Tree2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="1" unique_id=1594476959 instance=ExtResource("slot")]
+position = Vector2(503, 423)
+pool = ExtResource("trees")
+
+[node name="Tree3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="2" unique_id=1716532438 instance=ExtResource("slot")]
+position = Vector2(723, 826)
+pool = ExtResource("trees")
+
+[node name="Gunshop" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="3" unique_id=625381826 instance=ExtResource("slot")]
+position = Vector2(177, 529)
+pool = SubResource("GunshopPool")
+
+[node name="SmallShed" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="4" unique_id=1749658785 instance=ExtResource("slot")]
+position = Vector2(149, 234)
+pool = SubResource("SmallShedPool")
+
+[node name="Car1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="5" unique_id=1965142844 instance=ExtResource("slot")]
+position = Vector2(120, 649)
+pool = ExtResource("cars")
+
+[node name="Car2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="6" unique_id=1875516086 instance=ExtResource("slot")]
+position = Vector2(118, 755)
+pool = ExtResource("cars")
+
+[node name="Car3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="7" unique_id=363010268 instance=ExtResource("slot")]
+position = Vector2(118, 859)
+pool = ExtResource("cars")
+
+[node name="Car4" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="8" unique_id=2030021104 instance=ExtResource("slot")]
+position = Vector2(353, 726)
+pool = ExtResource("cars")
+
+[node name="Car5" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="9" unique_id=1087544734 instance=ExtResource("slot")]
+position = Vector2(353, 850)
+pool = ExtResource("cars")
+
+[node name="TreeCluster1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="10" unique_id=10491926 instance=ExtResource("slot")]
+position = Vector2(754, 174)
+pool = SubResource("ClusterPool")
+
+[node name="TreeCluster2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="11" unique_id=808035866 instance=ExtResource("slot")]
+position = Vector2(924, 861)
+pool = SubResource("ClusterPool")
+
+[node name="TreeCluster3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="12" unique_id=1116566489 instance=ExtResource("slot")]
+position = Vector2(555, 964)
+pool = SubResource("ClusterPool")
+
+[node name="TargetBase1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="13" unique_id=199333204 instance=ExtResource("slot")]
+position = Vector2(644, 244)
+pool = SubResource("TargetBasePool")
+
+[node name="TargetBase2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="14" unique_id=1600289487 instance=ExtResource("slot")]
+position = Vector2(840, 244)
+pool = SubResource("TargetBasePool")
+
+[node name="ControlPanel" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="15" unique_id=2117874905 instance=ExtResource("slot")]
+position = Vector2(745, 508)
+pool = SubResource("PanelPool")
+
+[node name="ZombieSpawn" parent="Markers" parent_id_path=PackedInt32Array(726341224) index="0" unique_id=2032442672 instance=ExtResource("marker")]
+editor_description = "僵尸刷新点对象（t207）的候选：僵尸类型尚未确认的帧（0）。"
+position = Vector2(500, 500)
+frame_candidates = Array[int]([0])

@@ -3,15 +3,20 @@ class_name LocationTemplate
 extends Node2D
 
 
-enum Category { VILLAGE, CITY, MILITARY, HOSPITAL, FIRESTATION, SECRET }
+const TILE_PX := WorldGrid.TILE_PX
+const BLOCK_SIZE_IN_TILE := WorldGrid.BLOCK_SIZE_IN_TILE
+const BLOCK_PX := WorldGrid.BLOCK_PX
 
-@export var category: Category = Category.VILLAGE
+@export var requires_footprint := true:
+	set(value):
+		requires_footprint = value
+		update_configuration_warnings()
+@export var crossroad_camp_neighbor := false
+@export var minimap_icon: StringName = &""
 
-const TILE_PX := 60
-const BLOCK_SIZE_IN_TILE := 17
-const BLOCK_PX := BLOCK_SIZE_IN_TILE * TILE_PX
-
-const STANDALONE_PREVIEW_PATH := "res://dev_res/location_template_preview.gd"
+var _footprint_cells: Array[Vector2i] = []
+var _footprint_cached := false
+var _built := false
 
 var footprint: TileMapLayer:
 	get: return get_node_or_null(^"Footprint") as TileMapLayer
@@ -20,58 +25,79 @@ var slots: Node2D:
 	get: return get_node_or_null(^"Slots") as Node2D
 
 
-## 单独运行本场景（F6）时自建一次并挂上调试视图；被 ground.gd 实例化时挂在 Locations 下，不触发。
 func _ready() -> void:
 	if Engine.is_editor_hint() or get_parent() != get_tree().root:
 		return
 	var rng := RandomNumberGenerator.new()
-	var used_seed := rng.seed
-	build(rng, {})
-	var preview_script: GDScript = load(STANDALONE_PREVIEW_PATH)
-	if preview_script == null:
-		return
-	var preview: Node = preview_script.new()
-	preview.seed_value = used_seed
-	add_child(preview)
+	build(rng)
 
-func build(rng: RandomNumberGenerator, pavement_cells: Dictionary) -> void:
-	_collect_footprint(pavement_cells)
+func build(rng: RandomNumberGenerator) -> void:
+	if _built:
+		return
+	_built = true
+	footprint_cells()
 	_build_slots(rng)
-
-func _collect_footprint(pavement_cells: Dictionary) -> void:
+	_build_markers(rng)
 	var footprint := self.footprint
-	if footprint == null:
-		return
-	
-	# 1个 block 为17个 cell，除以 TILE_PX 得 cell 的全局偏移量
-	var tile_origin := Vector2i(roundi(position.x / TILE_PX), roundi(position.y / TILE_PX))
-	for cell in footprint.get_used_cells():
-		pavement_cells[tile_origin + cell] = true
-	footprint.queue_free()
+	if footprint != null:
+		remove_child(footprint)
+		footprint.queue_free()
+
+func footprint_cells() -> Array[Vector2i]:
+	if not _footprint_cached:
+		var footprint := self.footprint
+		if footprint != null:
+			_footprint_cells = footprint.get_used_cells()
+		_footprint_cached = true
+	return _footprint_cells.duplicate()
 
 func _build_slots(rng: RandomNumberGenerator) -> void:
 	var slots := self.slots
 	if slots == null:
 		return
-	# 先快照槽位列表，避免边遍历边 add_child / queue_free。
-	var template_slots: Array[TemplateSlot] = []
 	for child in slots.get_children():
-		if child is TemplateSlot:
-			template_slots.append(child as TemplateSlot)
-	for t_slot in template_slots:
+		if child is RepeatLine:
+			child.expand(rng, slots)
+			slots.remove_child(child)
+			child.queue_free()
+			continue
+		if child is ScatterGrid:
+			child.scatter(rng, slots)
+			slots.remove_child(child)
+			child.queue_free()
+			continue
+		var t_slot := child as TemplateSlot
+		if t_slot == null:
+			continue
 		var choice := t_slot.pick(rng)
+		var slot_name := t_slot.name
+		slots.remove_child(t_slot)
 		if choice != null:
 			var inst := choice.scene.instantiate()
-			slots.add_child(inst)
+			inst.name = slot_name
 			var inst_2d := inst as Node2D
 			if inst_2d != null:
 				inst_2d.position = choice.position
+				inst_2d.y_sort_enabled = true
+			if inst.has_method("apply_spawn_rng"):
+				inst.call("apply_spawn_rng", rng)
+			slots.add_child(inst)
 		t_slot.queue_free()
+
+
+func _build_markers(rng: RandomNumberGenerator) -> void:
+	var markers := get_node_or_null("Markers") as Node2D
+	if markers == null:
+		return
+	markers.y_sort_enabled = true
+	for child in markers.get_children():
+		if child.has_method("apply_spawn_rng"):
+			child.call("apply_spawn_rng", rng)
 
 
 func _get_configuration_warnings() -> PackedStringArray:
 	var warnings: PackedStringArray = []
-	if get_node_or_null("Footprint") == null:
+	if requires_footprint and footprint == null:
 		warnings.append("缺少 Footprint (TileMapLayer) 子节点。")
 	if get_node_or_null("Slots") == null:
 		warnings.append("缺少 Slots (Node2D) 子节点。")

@@ -13,7 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://cfkstqk3d25hn" path="res://environment/building/shed.tscn" id="11_shed"]
 [ext_resource type="Resource" uid="uid://cpir3x1psitje" path="res://environment/location_template/pool/cars.tres" id="12_cars"]
 [ext_resource type="PackedScene" uid="uid://cw4tpump00obs" path="res://environment/objects/waterpump.tscn" id="13_waterpump"]
-[ext_resource type="Resource" path="res://environment/location_template/pool/trees_town.tres" id="14_trees"]
+[ext_resource type="Resource" uid="uid://brqio6ah3n0og" path="res://environment/location_template/pool/trees_town.tres" id="14_trees"]
+[ext_resource type="PackedScene" uid="uid://baj60ujdvcgi3" path="res://environment/markers/zombie_spawn_point.tscn" id="template_marker"]
 
 [sub_resource type="Resource" id="Offset_village_red_0"]
 script = ExtResource("3_offset")
@@ -30,20 +31,21 @@ script = ExtResource("3_offset")
 scene = ExtResource("6_village_yellow")
 offset = Vector2(-10, -23)
 
+[sub_resource type="Resource" id="Pool_shed_or_supermarket"]
+script = ExtResource("10_pool")
+entries = Array[PackedScene]([ExtResource("11_shed"), ExtResource("9_supermarket")])
+
 [sub_resource type="Resource" id="Offset_supermarket_3"]
 script = ExtResource("3_offset")
 scene = ExtResource("9_supermarket")
 offset = Vector2(-4, 14)
-
-[sub_resource type="Resource" id="Pool_shed_or_supermarket"]
-script = ExtResource("10_pool")
-entries = Array[PackedScene]([ExtResource("11_shed"), ExtResource("9_supermarket")])
 
 [sub_resource type="Resource" id="Pool_waterpump"]
 script = ExtResource("10_pool")
 entries = Array[PackedScene]([ExtResource("13_waterpump")])
 
 [node name="Village9" unique_id=1305718015 instance=ExtResource("1_base")]
+crossroad_camp_neighbor = true
 
 [node name="Footprint" parent="." index="0" unique_id=71017451]
 tile_map_data = PackedByteArray("AAAPAA4AAAAEAAEAAAAPAA0AAAAAAAEAAAAPAAwAAAAEAAAAAAAPAAkAAAAEAAEAAAAPAAgAAAAAAAEAAAAPAAcAAAAEAAAAAAAPAAQAAAAEAAEAAAAPAAMAAAAAAAEAAAAPAAIAAAAEAAAAAAAOAA4AAAABAAAAAAAOAA0AAAAAAAMAAAAOAAwAAAABAAIAAAAOAAkAAAABAAAAAAAOAAgAAAAAAAMAAAAOAAcAAAABAAIAAAAOAAQAAAABAAAAAAAOAAMAAAAAAAMAAAAOAAIAAAABAAIAAAANAA4AAAABAAAAAAANAA0AAAAAAAMAAAANAAwAAAABAAIAAAANAAkAAAABAAAAAAANAAgAAAAAAAMAAAANAAcAAAABAAIAAAANAAQAAAABAAAAAAANAAMAAAAAAAMAAAANAAIAAAABAAIAAAAMAA4AAAABAAAAAAAMAA0AAAAAAAMAAAAMAAwAAAABAAIAAAAMAAkAAAABAAAAAAAMAAgAAAAAAAMAAAAMAAcAAAABAAIAAAAMAAQAAAABAAAAAAAMAAMAAAAAAAMAAAAMAAIAAAABAAIAAAALAA4AAAABAAAAAAALAA0AAAAAAAMAAAALAAwAAAABAAIAAAALAAkAAAABAAAAAAALAAgAAAAAAAMAAAALAAcAAAABAAIAAAALAAQAAAABAAAAAAALAAMAAAAAAAMAAAALAAIAAAABAAIAAAAKAA8AAAAEAAEAAAAKAA4AAAAAAAAAAAAKAA0AAAAAAAMAAAAKAAwAAAAAAAIAAAAKAAsAAAAAAAEAAAAKAAoAAAAAAAEAAAAKAAkAAAAAAAAAAAAKAAgAAAAAAAMAAAAKAAcAAAAAAAIAAAAKAAYAAAAAAAEAAAAKAAUAAAAAAAEAAAAKAAQAAAAAAAAAAAAKAAMAAAAAAAMAAAAKAAIAAAAAAAIAAAAKAAEAAAAEAAAAAAAJAA8AAAABAAAAAAAJAA4AAAAAAAMAAAAJAA0AAAAAAAMAAAAJAAwAAAAAAAMAAAAJAAsAAAAAAAMAAAAJAAoAAAAAAAMAAAAJAAkAAAAAAAMAAAAJAAgAAAAAAAMAAAAJAAcAAAAAAAMAAAAJAAYAAAAAAAMAAAAJAAUAAAAAAAMAAAAJAAQAAAABAAMAAAAJAAMAAAAAAAMAAAAJAAIAAAAAAAMAAAAJAAEAAAABAAIAAAAIAA8AAAADAAEAAAAIAA4AAAACAAAAAAAIAA0AAAAAAAMAAAAIAAwAAAACAAIAAAAIAAsAAAACAAEAAAAIAAoAAAACAAEAAAAIAAkAAAACAAAAAAAIAAgAAAAAAAMAAAAIAAcAAAACAAIAAAAIAAYAAAACAAEAAAAIAAUAAAACAAAAAAAIAAQAAAAAAAMAAAAIAAMAAAACAAIAAAAIAAIAAAACAAEAAAAIAAEAAAADAAAAAAAHAA4AAAABAAAAAAAHAA0AAAAAAAMAAAAHAAwAAAABAAIAAAAHAAkAAAABAAAAAAAHAAgAAAAAAAMAAAAHAAcAAAABAAIAAAAHAAUAAAABAAAAAAAHAAQAAAAAAAMAAAAHAAMAAAABAAIAAAAGAA4AAAABAAAAAAAGAA0AAAAAAAMAAAAGAAwAAAABAAIAAAAGAAkAAAABAAAAAAAGAAgAAAABAAMAAAAGAAcAAAABAAIAAAAGAAUAAAABAAAAAAAGAAQAAAAAAAMAAAAGAAMAAAABAAIAAAAFAA4AAAABAAAAAAAFAA0AAAAAAAMAAAAFAAwAAAABAAIAAAAFAAkAAAABAAAAAAAFAAgAAAAAAAMAAAAFAAcAAAABAAIAAAAFAAUAAAABAAAAAAAFAAQAAAAAAAMAAAAFAAMAAAABAAIAAAAEAA4AAAABAAAAAAAEAA0AAAAAAAMAAAAEAAwAAAABAAIAAAAEAAkAAAABAAAAAAAEAAgAAAAAAAMAAAAEAAcAAAABAAIAAAAEAAUAAAABAAAAAAAEAAQAAAAAAAMAAAAEAAMAAAABAAIAAAADAA4AAAABAAAAAAADAA0AAAAAAAMAAAADAAwAAAABAAIAAAADAAkAAAABAAAAAAADAAgAAAAAAAMAAAADAAcAAAABAAIAAAADAAUAAAABAAAAAAADAAQAAAAAAAMAAAADAAMAAAABAAIAAAACAA4AAAABAAAAAAACAA0AAAAAAAMAAAACAAwAAAABAAIAAAACAAkAAAABAAAAAAACAAgAAAAAAAMAAAACAAcAAAAAAAIAAAACAAYAAAAAAAEAAAACAAUAAAAAAAAAAAACAAQAAAAAAAMAAAACAAMAAAABAAIAAAABAA4AAAABAAAAAAABAA0AAAAAAAMAAAABAAwAAAABAAIAAAABAAkAAAABAAAAAAABAAgAAAAAAAMAAAABAAcAAAAAAAMAAAABAAYAAAAAAAMAAAABAAUAAAAAAAMAAAABAAQAAAAAAAMAAAABAAMAAAABAAIAAAAAAA4AAAADAAEAAAAAAA0AAAACAAEAAAAAAAwAAAADAAAAAAAAAAkAAAADAAEAAAAAAAgAAAACAAEAAAAAAAcAAAACAAEAAAAAAAYAAAACAAEAAAAAAAUAAAACAAEAAAAAAAQAAAACAAEAAAAAAAMAAAADAAAAAAADAAYAAAABAAEAAAAEAAYAAAABAAEAAAAFAAYAAAABAAEAAAAGAAYAAAABAAEAAAAHAAYAAAABAAEAAAA=")
@@ -51,22 +53,22 @@ tile_map_data = PackedByteArray("AAAPAA4AAAAEAAEAAAAPAA0AAAAAAAEAAAAPAAwAAAAEAAA
 [node name="House1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="0" unique_id=670731829 instance=ExtResource("2_slot")]
 position = Vector2(837, 166)
 pool = ExtResource("7_houses")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_village_red_0"), SubResource("Offset_village_green_1"), SubResource("Offset_village_yellow_2")])
+entry_offsets = Array[ExtResource("3_offset")]([SubResource("Offset_village_red_0"), SubResource("Offset_village_green_1"), SubResource("Offset_village_yellow_2")])
 
 [node name="House2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="1" unique_id=523654495 instance=ExtResource("2_slot")]
 position = Vector2(858, 419)
 pool = ExtResource("7_houses")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_village_red_0"), SubResource("Offset_village_green_1"), SubResource("Offset_village_yellow_2")])
+entry_offsets = Array[ExtResource("3_offset")]([SubResource("Offset_village_red_0"), SubResource("Offset_village_green_1"), SubResource("Offset_village_yellow_2")])
 
 [node name="House3" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="2" unique_id=2119280613 instance=ExtResource("2_slot")]
 position = Vector2(108, 976)
 pool = ExtResource("7_houses")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_village_red_0"), SubResource("Offset_village_green_1"), SubResource("Offset_village_yellow_2")])
+entry_offsets = Array[ExtResource("3_offset")]([SubResource("Offset_village_red_0"), SubResource("Offset_village_green_1"), SubResource("Offset_village_yellow_2")])
 
 [node name="House4" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="3" unique_id=467184678 instance=ExtResource("2_slot")]
 position = Vector2(339, 976)
 pool = ExtResource("7_houses")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_village_red_0"), SubResource("Offset_village_green_1"), SubResource("Offset_village_yellow_2")])
+entry_offsets = Array[ExtResource("3_offset")]([SubResource("Offset_village_red_0"), SubResource("Offset_village_green_1"), SubResource("Offset_village_yellow_2")])
 
 [node name="Garage1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="4" unique_id=1477524416 instance=ExtResource("2_slot")]
 position = Vector2(722, 730)
@@ -95,7 +97,7 @@ pool = ExtResource("8_garages")
 [node name="ShedOrSupermarket" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="10" unique_id=323058459 instance=ExtResource("2_slot")]
 position = Vector2(243, 304)
 pool = SubResource("Pool_shed_or_supermarket")
-entry_offsets = Array[SlotEntryOffset]([SubResource("Offset_supermarket_3")])
+entry_offsets = Array[ExtResource("3_offset")]([SubResource("Offset_supermarket_3")])
 
 [node name="Car1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="11" unique_id=457869539 instance=ExtResource("2_slot")]
 position = Vector2(635, 195)
@@ -150,3 +152,7 @@ pool = ExtResource("14_trees")
 [node name="Tree9" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="23" unique_id=619253529 instance=ExtResource("2_slot")]
 position = Vector2(187, 65)
 pool = ExtResource("14_trees")
+
+[node name="CenterSpawn" parent="Markers" parent_id_path=PackedInt32Array(726341224) index="0" unique_id=1072706652 instance=ExtResource("template_marker")]
+position = Vector2(500, 500)
+frame_candidates = Array[int]([0])

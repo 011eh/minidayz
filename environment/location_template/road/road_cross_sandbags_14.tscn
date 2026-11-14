@@ -1,0 +1,219 @@
+[gd_scene format=3 uid="uid://v5x1oof8jbul"]
+
+[ext_resource type="Script" uid="uid://by36kdl72j1h4" path="res://environment/location_template/road/crossroad_template.gd" id="r1"]
+[ext_resource type="PackedScene" uid="uid://blnha8a5y5ygn" path="res://environment/location_template/template_slot.tscn" id="r2"]
+[ext_resource type="PackedScene" uid="uid://6q33axd0uf6q" path="res://environment/location_template/repeat_line.tscn" id="r3"]
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="r4"]
+[ext_resource type="Script" uid="uid://b0h3wvlkurxgc" path="res://environment/location_template/slot_entry_offset.gd" id="r5"]
+[ext_resource type="Resource" uid="uid://4qq3rfgcuf1n" path="res://environment/location_template/pool/cars_with_hatch.tres" id="r6"]
+[ext_resource type="PackedScene" uid="uid://bov62rqv2f8xn" path="res://environment/objects/car_btr.tscn" id="r7"]
+[ext_resource type="PackedScene" uid="uid://biog6rwnxxess" path="res://environment/objects/car_truck.tscn" id="r8"]
+[ext_resource type="Resource" uid="uid://bhjie07g16mh7" path="res://environment/location_template/pool/road_militay_tent_nato.tres" id="r9"]
+[ext_resource type="Resource" uid="uid://biuf8j3xqs6gk" path="res://environment/location_template/pool/trees_wild.tres" id="r10"]
+[ext_resource type="PackedScene" uid="uid://bn3lv1l5leaf1" path="res://environment/objects/tree_leaves_1.tscn" id="r11"]
+[ext_resource type="PackedScene" uid="uid://cn4mw2l6leaf2" path="res://environment/objects/tree_leaves_2.tscn" id="r12"]
+[ext_resource type="PackedScene" uid="uid://dp5nx3l7leaf3" path="res://environment/objects/tree_leaves_3.tscn" id="r13"]
+[ext_resource type="PackedScene" uid="uid://vrse2oy06eod" path="res://environment/objects/tree_leaves_4.tscn" id="r14"]
+[ext_resource type="PackedScene" uid="uid://b25whorq8cii0" path="res://environment/objects/tree_pine_1.tscn" id="r15"]
+[ext_resource type="PackedScene" uid="uid://dn2pq7l4tree2" path="res://environment/objects/tree_pine_2.tscn" id="r16"]
+[ext_resource type="PackedScene" uid="uid://e65m3yyfo6ep" path="res://environment/objects/tree_cluster_a.tscn" id="r17"]
+[ext_resource type="PackedScene" uid="uid://cr4m6x5pj4peb" path="res://environment/objects/tree_cluster_b.tscn" id="r18"]
+[ext_resource type="PackedScene" uid="uid://dadogqk2ths7b" path="res://environment/objects/tree_cluster_c.tscn" id="r19"]
+[ext_resource type="PackedScene" uid="uid://pvxrw1iahglw" path="res://environment/objects/tree_cluster_d.tscn" id="r20"]
+[ext_resource type="Resource" uid="uid://j241hhqb1wp0" path="res://environment/location_template/pool/road_pillar_lamp.tres" id="r21"]
+[ext_resource type="PackedScene" uid="uid://csndblkh0aa00" path="res://environment/objects/sandblock_h.tscn" id="r22"]
+[ext_resource type="PackedScene" uid="uid://csndblkv0bb00" path="res://environment/objects/sandblock_v.tscn" id="r23"]
+[ext_resource type="PackedScene" uid="uid://baj60ujdvcgi3" path="res://environment/markers/zombie_spawn_point.tscn" id="r24"]
+
+[sub_resource type="Resource" id="PoolHeavy"]
+script = ExtResource("r4")
+entries = Array[PackedScene]([ExtResource("r7"), ExtResource("r8")])
+
+[sub_resource type="Resource" id="OffsetBtrHeavy"]
+script = ExtResource("r5")
+scene = ExtResource("r7")
+offset = Vector2(0, 28)
+
+[sub_resource type="Resource" id="OffsetTruckHeavy"]
+script = ExtResource("r5")
+scene = ExtResource("r8")
+offset = Vector2(0, 27)
+
+[sub_resource type="Resource" id="Offsettree_leaves_1WildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r11")
+offset = Vector2(-5.0, 41.5)
+
+[sub_resource type="Resource" id="Offsettree_leaves_2WildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r12")
+offset = Vector2(-13.5, 45.0)
+
+[sub_resource type="Resource" id="Offsettree_leaves_3WildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r13")
+offset = Vector2(-24.0, 59.5)
+
+[sub_resource type="Resource" id="Offsettree_leaves_4WildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r14")
+offset = Vector2(-26.5, 58.0)
+
+[sub_resource type="Resource" id="Offsettree_pine_1WildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r15")
+offset = Vector2(-15.0, 48.0)
+
+[sub_resource type="Resource" id="Offsettree_pine_2WildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r16")
+offset = Vector2(-31.5, 59.0)
+
+[sub_resource type="Resource" id="Offsettree_cluster_aWildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r17")
+offset = Vector2(-4, 86)
+
+[sub_resource type="Resource" id="Offsettree_cluster_bWildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r18")
+offset = Vector2(1, 68)
+
+[sub_resource type="Resource" id="Offsettree_cluster_cWildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r19")
+offset = Vector2(-4, 83)
+
+[sub_resource type="Resource" id="Offsettree_cluster_dWildTrees"]
+script = ExtResource("r5")
+scene = ExtResource("r20")
+offset = Vector2(-5, 84)
+
+[sub_resource type="Resource" id="PoolSandblockH"]
+script = ExtResource("r4")
+entries = Array[PackedScene]([ExtResource("r22")])
+
+[sub_resource type="Resource" id="PoolSandblockV"]
+script = ExtResource("r4")
+entries = Array[PackedScene]([ExtResource("r23")])
+
+[node name="RoadCrossSandbags" type="Node2D" unique_id=350312711]
+editor_description = "十字路口沙袋模板（14），沙袋、帐篷、树林与车辆。"
+y_sort_enabled = true
+script = ExtResource("r1")
+requires_footprint = false
+
+[node name="Slots" type="Node2D" parent="." unique_id=118620335]
+y_sort_enabled = true
+
+[node name="Car1" parent="Slots" unique_id=1748796433 instance=ExtResource("r2")]
+position = Vector2(603, 930)
+pool = ExtResource("r6")
+
+[node name="Car2" parent="Slots" unique_id=1579082029 instance=ExtResource("r2")]
+position = Vector2(836, 546)
+pool = ExtResource("r6")
+
+[node name="Car3" parent="Slots" unique_id=888217252 instance=ExtResource("r2")]
+position = Vector2(544, 299)
+pool = ExtResource("r6")
+
+[node name="Car4" parent="Slots" unique_id=1940378595 instance=ExtResource("r2")]
+position = Vector2(100, 547)
+pool = SubResource("PoolHeavy")
+entry_offsets = Array[ExtResource("r5")]([SubResource("OffsetBtrHeavy"), SubResource("OffsetTruckHeavy")])
+
+[node name="TentNato1" parent="Slots" unique_id=1252646463 instance=ExtResource("r2")]
+position = Vector2(759, 166)
+pool = ExtResource("r9")
+
+[node name="TentNato2" parent="Slots" unique_id=607995392 instance=ExtResource("r2")]
+position = Vector2(918, 168)
+pool = ExtResource("r9")
+
+[node name="TentNato3" parent="Slots" unique_id=1450516886 instance=ExtResource("r2")]
+position = Vector2(920, 272)
+pool = ExtResource("r9")
+
+[node name="TentNato4" parent="Slots" unique_id=698287341 instance=ExtResource("r2")]
+position = Vector2(921, 382)
+pool = ExtResource("r9")
+
+[node name="Tree1" parent="Slots" unique_id=2081150552 instance=ExtResource("r2")]
+position = Vector2(114, 153)
+pool = ExtResource("r10")
+entry_offsets = Array[ExtResource("r5")]([SubResource("Offsettree_leaves_1WildTrees"), SubResource("Offsettree_leaves_2WildTrees"), SubResource("Offsettree_leaves_3WildTrees"), SubResource("Offsettree_leaves_4WildTrees"), SubResource("Offsettree_pine_1WildTrees"), SubResource("Offsettree_pine_2WildTrees"), SubResource("Offsettree_cluster_aWildTrees"), SubResource("Offsettree_cluster_bWildTrees"), SubResource("Offsettree_cluster_cWildTrees"), SubResource("Offsettree_cluster_dWildTrees")])
+
+[node name="Tree2" parent="Slots" unique_id=1558240736 instance=ExtResource("r2")]
+position = Vector2(312, 111)
+pool = ExtResource("r10")
+entry_offsets = Array[ExtResource("r5")]([SubResource("Offsettree_leaves_1WildTrees"), SubResource("Offsettree_leaves_2WildTrees"), SubResource("Offsettree_leaves_3WildTrees"), SubResource("Offsettree_leaves_4WildTrees"), SubResource("Offsettree_pine_1WildTrees"), SubResource("Offsettree_pine_2WildTrees"), SubResource("Offsettree_cluster_aWildTrees"), SubResource("Offsettree_cluster_bWildTrees"), SubResource("Offsettree_cluster_cWildTrees"), SubResource("Offsettree_cluster_dWildTrees")])
+
+[node name="Tree3" parent="Slots" unique_id=1124755724 instance=ExtResource("r2")]
+position = Vector2(148, 899)
+pool = ExtResource("r10")
+entry_offsets = Array[ExtResource("r5")]([SubResource("Offsettree_leaves_1WildTrees"), SubResource("Offsettree_leaves_2WildTrees"), SubResource("Offsettree_leaves_3WildTrees"), SubResource("Offsettree_leaves_4WildTrees"), SubResource("Offsettree_pine_1WildTrees"), SubResource("Offsettree_pine_2WildTrees"), SubResource("Offsettree_cluster_aWildTrees"), SubResource("Offsettree_cluster_bWildTrees"), SubResource("Offsettree_cluster_cWildTrees"), SubResource("Offsettree_cluster_dWildTrees")])
+
+[node name="Tree4" parent="Slots" unique_id=92284183 instance=ExtResource("r2")]
+position = Vector2(936, 907)
+pool = ExtResource("r10")
+entry_offsets = Array[ExtResource("r5")]([SubResource("Offsettree_leaves_1WildTrees"), SubResource("Offsettree_leaves_2WildTrees"), SubResource("Offsettree_leaves_3WildTrees"), SubResource("Offsettree_leaves_4WildTrees"), SubResource("Offsettree_pine_1WildTrees"), SubResource("Offsettree_pine_2WildTrees"), SubResource("Offsettree_cluster_aWildTrees"), SubResource("Offsettree_cluster_bWildTrees"), SubResource("Offsettree_cluster_cWildTrees"), SubResource("Offsettree_cluster_dWildTrees")])
+
+[node name="Lamp1" parent="Slots" unique_id=418587884 instance=ExtResource("r2")]
+position = Vector2(333, 737)
+pool = ExtResource("r21")
+
+[node name="SandblockH1" parent="Slots" unique_id=1804656841 instance=ExtResource("r3")]
+position = Vector2(752, 50)
+count = 3
+spacing = Vector2(57.5, -0.5)
+pool = SubResource("PoolSandblockH")
+
+[node name="SandblockH2" parent="Slots" unique_id=800987566 instance=ExtResource("r3")]
+position = Vector2(317, 343)
+spacing = Vector2(61, -1)
+pool = SubResource("PoolSandblockH")
+
+[node name="SandblockH3" parent="Slots" unique_id=432275066 instance=ExtResource("r3")]
+position = Vector2(790, 432)
+count = 3
+spacing = Vector2(57.5, -0.5)
+pool = SubResource("PoolSandblockH")
+
+[node name="SandblockH4" parent="Slots" unique_id=77073196 instance=ExtResource("r3")]
+position = Vector2(330, 825)
+spacing = Vector2(61, -1)
+pool = SubResource("PoolSandblockH")
+
+[node name="SandblockH5" parent="Slots" unique_id=1591467936 instance=ExtResource("r3")]
+position = Vector2(686, 818)
+spacing = Vector2(61, -1)
+pool = SubResource("PoolSandblockH")
+
+[node name="SandblockV1" parent="Slots" unique_id=245066128 instance=ExtResource("r3")]
+position = Vector2(658, 187)
+spacing = Vector2(1, 37)
+pool = SubResource("PoolSandblockV")
+
+[node name="SandblockV2" parent="Slots" unique_id=707851862 instance=ExtResource("r3")]
+position = Vector2(238, 380)
+spacing = Vector2(0, 37)
+pool = SubResource("PoolSandblockV")
+
+[node name="SandblockV3" parent="Slots" unique_id=1068833936 instance=ExtResource("r3")]
+position = Vector2(245, 704)
+spacing = Vector2(0, 37)
+pool = SubResource("PoolSandblockV")
+
+[node name="SandblockV4" parent="Slots" unique_id=826876443 instance=ExtResource("r3")]
+position = Vector2(808, 696)
+spacing = Vector2(0, 37)
+pool = SubResource("PoolSandblockV")
+
+[node name="Markers" type="Node2D" parent="." unique_id=1065956354]
+y_sort_enabled = true
+
+[node name="ZombieSpawn" parent="Markers" unique_id=2042051456 instance=ExtResource("r24")]
+editor_description = "僵尸刷新点对象（t207）的僵尸类型尚未确认帧（1）。"
+position = Vector2(500, 500)
+frame_candidates = Array[int]([1])

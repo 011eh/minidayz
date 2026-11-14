@@ -1,24 +1,18 @@
 extends Node2D
 
 
-var size = 224
-@onready
-var ground := $Ground
+@onready var ground: Ground = $Ground
+@onready var terrain: TileMapLayer = $Ground/GroundLayer
 @onready
 var player := $Player
-@onready
-var terrain := ground.terrain as TileMap
-  
-func _ready():
-	PlayerStatus.speed = 5000
-	
-	pass
 
-func _process(delta):
-	var v := terrain.local_to_map(player.global_position)
+func _process(_delta: float) -> void:
 	queue_redraw()
 
-func _draw():
-	var p := player.global_position / 16 / 60 as Vector2i
-	print(p)
-	draw_rect(Rect2(p.x,p.y, 60 * 17, 60 * 17),Color.RED)
+func _draw() -> void:
+	var cell := terrain.local_to_map(terrain.to_local(player.global_position))
+	var block := Vector2i(floori(float(cell.x) / WorldGrid.BLOCK_SIZE_IN_TILE),
+		floori(float(cell.y) / WorldGrid.BLOCK_SIZE_IN_TILE))
+	if ground.grid != null and ground.grid.is_in_grid(block):
+		var origin := to_local(ground.to_global(WorldGrid.block_origin_px(block)))
+		draw_rect(Rect2(origin, Vector2.ONE * WorldGrid.BLOCK_PX), Color.RED, false)

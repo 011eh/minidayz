@@ -6,9 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://8jm6np07bgv7" path="res://environment/building/military_barrack_2.tscn" id="4_military_barrack_2"]
 [ext_resource type="PackedScene" uid="uid://bvgy0awef5yt0" path="res://environment/building/militay_tent_east.tscn" id="5_militay_tent_east"]
 [ext_resource type="PackedScene" uid="uid://dpiltwr00obs0" path="res://environment/objects/tower.tscn" id="6_tower"]
-[ext_resource type="Resource" path="res://environment/location_template/pool/trees_town.tres" id="7_trees"]
+[ext_resource type="Resource" uid="uid://brqio6ah3n0og" path="res://environment/location_template/pool/trees_town.tres" id="7_trees"]
 [ext_resource type="PackedScene" uid="uid://dfenceh0obs00" path="res://environment/objects/fence_h.tscn" id="8_fence_h"]
 [ext_resource type="PackedScene" uid="uid://dfencev0obs00" path="res://environment/objects/fence_v.tscn" id="9_fence_v"]
+[ext_resource type="Resource" uid="uid://bgrmmk0svus32" path="res://environment/location_template/pool/car_btr.tres" id="template_car_btr"]
+[ext_resource type="Resource" uid="uid://cw8klpyedmsy1" path="res://environment/location_template/pool/car_truck.tres" id="template_car_truck"]
+[ext_resource type="PackedScene" uid="uid://baj60ujdvcgi3" path="res://environment/markers/zombie_spawn_point.tscn" id="template_marker"]
 
 [sub_resource type="Resource" id="Pool_military_barrack_2"]
 script = ExtResource("3_pool")
@@ -31,7 +34,6 @@ script = ExtResource("3_pool")
 entries = Array[PackedScene]([ExtResource("9_fence_v")])
 
 [node name="Military22" unique_id=1736340443 instance=ExtResource("1_base")]
-category = 2
 
 [node name="Footprint" parent="." index="0" unique_id=71017451]
 tile_map_data = PackedByteArray("AAAPAAkAAAAEAAEAAAAPAAgAAAAAAAEAAAAPAAcAAAAEAAAAAAAOAAkAAAABAAAAAAAOAAgAAAAAAAMAAAAOAAcAAAABAAIAAAANAAkAAAABAAAAAAANAAgAAAAAAAMAAAANAAcAAAABAAIAAAAMAAkAAAABAAAAAAAMAAgAAAAAAAMAAAAMAAcAAAABAAIAAAALAAkAAAABAAAAAAALAAgAAAAAAAMAAAALAAcAAAABAAIAAAAKAA8AAAAEAAEAAAAKAA4AAAAAAAEAAAAKAA0AAAAAAAEAAAAKAAwAAAAAAAEAAAAKAAsAAAAAAAEAAAAKAAoAAAAAAAEAAAAKAAkAAAAAAAAAAAAKAAgAAAAAAAMAAAAKAAcAAAAAAAIAAAAKAAYAAAAAAAEAAAAKAAUAAAAAAAEAAAAKAAQAAAAAAAEAAAAKAAMAAAAAAAEAAAAKAAIAAAAAAAEAAAAKAAEAAAAEAAAAAAAJAA8AAAABAAAAAAAJAA4AAAAAAAMAAAAJAA0AAAAAAAMAAAAJAAwAAAAAAAMAAAAJAAsAAAAAAAMAAAAJAAoAAAABAAMAAAAJAAkAAAAAAAMAAAAJAAgAAAAAAAMAAAAJAAcAAAAAAAMAAAAJAAYAAAAAAAMAAAAJAAUAAAAAAAMAAAAJAAQAAAAAAAMAAAAJAAMAAAAAAAMAAAAJAAIAAAAAAAMAAAAJAAEAAAABAAIAAAAIAA8AAAADAAEAAAAIAA4AAAACAAEAAAAIAA0AAAACAAEAAAAIAAwAAAACAAEAAAAIAAsAAAACAAEAAAAIAAoAAAACAAEAAAAIAAkAAAACAAAAAAAIAAgAAAAAAAMAAAAIAAcAAAACAAIAAAAIAAYAAAACAAEAAAAIAAUAAAACAAEAAAAIAAQAAAACAAEAAAAIAAMAAAACAAEAAAAIAAIAAAACAAEAAAAIAAEAAAADAAAAAAAHAAkAAAABAAAAAAAHAAgAAAAAAAMAAAAHAAcAAAABAAIAAAAGAAkAAAABAAAAAAAGAAgAAAAAAAMAAAAGAAcAAAABAAIAAAAFAAkAAAABAAAAAAAFAAgAAAAAAAMAAAAFAAcAAAABAAIAAAAEAAkAAAABAAAAAAAEAAgAAAAAAAMAAAAEAAcAAAABAAIAAAADAAkAAAABAAAAAAADAAgAAAAAAAMAAAADAAcAAAABAAIAAAACAAkAAAABAAAAAAACAAgAAAAAAAMAAAACAAcAAAABAAIAAAABAAkAAAADAAEAAAABAAgAAAACAAEAAAABAAcAAAADAAAAAAA=")
@@ -65,16 +67,20 @@ position = Vector2(636, 430)
 pool = SubResource("Pool_tower")
 
 [node name="Btr1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="7" unique_id=490679287 instance=ExtResource("2_slot")]
-position = Vector2(229, 137)
+position = Vector2(229, 165)
+pool = ExtResource("template_car_btr")
 
 [node name="Btr2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="8" unique_id=957354414 instance=ExtResource("2_slot")]
-position = Vector2(317, 879)
+position = Vector2(317, 907)
+pool = ExtResource("template_car_btr")
 
 [node name="Truck1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="9" unique_id=1633883792 instance=ExtResource("2_slot")]
-position = Vector2(674, 602)
+position = Vector2(820, 540)
+pool = ExtResource("template_car_truck")
 
 [node name="Truck2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="10" unique_id=2146314524 instance=ExtResource("2_slot")]
-position = Vector2(317, 787)
+position = Vector2(317, 814)
+pool = ExtResource("template_car_truck")
 
 [node name="Tree1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="11" unique_id=5592712 instance=ExtResource("2_slot")]
 position = Vector2(111, 774)
@@ -175,3 +181,8 @@ pool = SubResource("Pool_fence_v")
 [node name="FenceV10" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="35" unique_id=1601212378 instance=ExtResource("2_slot")]
 position = Vector2(1010, 361)
 pool = SubResource("Pool_fence_v")
+
+[node name="CenterSpawn" parent="Markers" parent_id_path=PackedInt32Array(726341224) index="0" unique_id=1580239274 instance=ExtResource("template_marker")]
+position = Vector2(500, 500)
+frame_candidates = Array[int]([1])
+subtype = 1

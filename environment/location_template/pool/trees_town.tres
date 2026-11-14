@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SlotPool" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="SlotPool" format=3 uid="uid://brqio6ah3n0og"]
 
 [ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://bn3lv1l5leaf1" path="res://environment/objects/tree_leaves_1.tscn" id="2_leaf1"]

@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://d1m371q55fvk8"]
+
+[ext_resource type="Script" uid="uid://dpn4ili41pnrl" path="res://environment/location_template/location_template.gd" id="r1"]
+[ext_resource type="PackedScene" uid="uid://blnha8a5y5ygn" path="res://environment/location_template/template_slot.tscn" id="r2"]
+[ext_resource type="PackedScene" uid="uid://6q33axd0uf6q" path="res://environment/location_template/repeat_line.tscn" id="r3"]
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="r4"]
+[ext_resource type="Script" uid="uid://b0h3wvlkurxgc" path="res://environment/location_template/slot_entry_offset.gd" id="r5"]
+[ext_resource type="Resource" uid="uid://ciqntl7swm32" path="res://environment/location_template/pool/cars_vert.tres" id="r6"]
+[ext_resource type="Resource" uid="uid://4qq3rfgcuf1n" path="res://environment/location_template/pool/cars_with_hatch.tres" id="r7"]
+[ext_resource type="PackedScene" uid="uid://biog6rwnxxess" path="res://environment/objects/car_truck.tscn" id="r8"]
+[ext_resource type="Resource" uid="uid://brqio6ah3n0og" path="res://environment/location_template/pool/trees_town.tres" id="r9"]
+[ext_resource type="PackedScene" uid="uid://bn3lv1l5leaf1" path="res://environment/objects/tree_leaves_1.tscn" id="r10"]
+[ext_resource type="PackedScene" uid="uid://cn4mw2l6leaf2" path="res://environment/objects/tree_leaves_2.tscn" id="r11"]
+[ext_resource type="PackedScene" uid="uid://dp5nx3l7leaf3" path="res://environment/objects/tree_leaves_3.tscn" id="r12"]
+[ext_resource type="PackedScene" uid="uid://vrse2oy06eod" path="res://environment/objects/tree_leaves_4.tscn" id="r13"]
+[ext_resource type="PackedScene" uid="uid://b25whorq8cii0" path="res://environment/objects/tree_pine_1.tscn" id="r14"]
+[ext_resource type="PackedScene" uid="uid://dn2pq7l4tree2" path="res://environment/objects/tree_pine_2.tscn" id="r15"]
+[ext_resource type="Resource" uid="uid://bjolrqymu20ws" path="res://environment/location_template/pool/garages.tres" id="r16"]
+[ext_resource type="PackedScene" uid="uid://2bilwk8qtm1n" path="res://environment/building/garage_blue.tscn" id="r17"]
+[ext_resource type="PackedScene" uid="uid://d3gsxmnxq3ppa" path="res://environment/building/garage_brown.tscn" id="r18"]
+[ext_resource type="PackedScene" uid="uid://cn4uroa1ysqr6" path="res://environment/building/garage_green.tscn" id="r19"]
+[ext_resource type="Resource" uid="uid://bhjie07g16mh7" path="res://environment/location_template/pool/road_militay_tent_nato.tres" id="r20"]
+[ext_resource type="Resource" uid="uid://dqgwjtcw7yt03" path="res://environment/location_template/pool/road_trash_container_h.tres" id="r21"]
+[ext_resource type="Resource" uid="uid://cn3uanldn3jc2" path="res://environment/location_template/pool/road_trash_container_v.tres" id="r22"]
+[ext_resource type="Resource" uid="uid://cv607vbeqqnv2" path="res://environment/location_template/pool/road_block_v.tres" id="r23"]
+[ext_resource type="PackedScene" uid="uid://dfenceh0obs00" path="res://environment/objects/fence_h.tscn" id="r24"]
+[ext_resource type="PackedScene" uid="uid://dfencev0obs00" path="res://environment/objects/fence_v.tscn" id="r25"]
+
+[sub_resource type="Resource" id="PoolTruck"]
+script = ExtResource("r4")
+entries = Array[PackedScene]([ExtResource("r8")])
+
+[sub_resource type="Resource" id="Offsettree_leaves_1Trees"]
+script = ExtResource("r5")
+scene = ExtResource("r10")
+offset = Vector2(-5.0, 41.5)
+
+[sub_resource type="Resource" id="Offsettree_leaves_2Trees"]
+script = ExtResource("r5")
+scene = ExtResource("r11")
+offset = Vector2(-13.5, 45.0)
+
+[sub_resource type="Resource" id="Offsettree_leaves_3Trees"]
+script = ExtResource("r5")
+scene = ExtResource("r12")
+offset = Vector2(-24.0, 59.5)
+
+[sub_resource type="Resource" id="Offsettree_leaves_4Trees"]
+script = ExtResource("r5")
+scene = ExtResource("r13")
+offset = Vector2(-26.5, 58.0)
+
+[sub_resource type="Resource" id="Offsettree_pine_1Trees"]
+script = ExtResource("r5")
+scene = ExtResource("r14")
+offset = Vector2(-15.0, 48.0)
+
+[sub_resource type="Resource" id="Offsettree_pine_2Trees"]
+script = ExtResource("r5")
+scene = ExtResource("r15")
+offset = Vector2(-31.5, 59.0)
+
+[sub_resource type="Resource" id="OffsetGarageBlueGarages"]
+script = ExtResource("r5")
+scene = ExtResource("r17")
+offset = Vector2(-14, 55)
+
+[sub_resource type="Resource" id="OffsetGarageBrownGarages"]
+script = ExtResource("r5")
+scene = ExtResource("r18")
+offset = Vector2(-14, 55)
+
+[sub_resource type="Resource" id="OffsetGarageGreenGarages"]
+script = ExtResource("r5")
+scene = ExtResource("r19")
+offset = Vector2(-14, 55)
+
+[sub_resource type="Resource" id="PoolFenceH"]
+script = ExtResource("r4")
+entries = Array[PackedScene]([ExtResource("r24")])
+
+[sub_resource type="Resource" id="PoolFenceV"]
+script = ExtResource("r4")
+entries = Array[PackedScene]([ExtResource("r25")])
+
+[node name="RoadHCheckpoint" type="Node2D" unique_id=1761239601]
+editor_description = "水平路检查站模板（12），护栏围成的路旁检查站。"
+y_sort_enabled = true
+script = ExtResource("r1")
+requires_footprint = false
+
+[node name="Slots" type="Node2D" parent="." unique_id=1899918977]
+y_sort_enabled = true
+
+[node name="Car1" parent="Slots" unique_id=1715536181 instance=ExtResource("r2")]
+position = Vector2(173, 535)
+pool = ExtResource("r6")
+
+[node name="Car2" parent="Slots" unique_id=2058446483 instance=ExtResource("r2")]
+position = Vector2(901, 535)
+pool = ExtResource("r6")
+
+[node name="Car3" parent="Slots" unique_id=1465273540 instance=ExtResource("r2")]
+position = Vector2(444, 642)
+pool = ExtResource("r7")
+
+[node name="Car4" parent="Slots" unique_id=947556828 instance=ExtResource("r2")]
+position = Vector2(646, 638)
+pool = ExtResource("r7")
+
+[node name="Car5" parent="Slots" unique_id=1041707089 instance=ExtResource("r2")]
+position = Vector2(322, 426)
+pool = SubResource("PoolTruck")
+
+[node name="Tree1" parent="Slots" unique_id=2076478045 instance=ExtResource("r2")]
+position = Vector2(420, 48)
+pool = ExtResource("r9")
+position_jitter = Vector2(400, 0)
+entry_offsets = Array[ExtResource("r5")]([SubResource("Offsettree_leaves_1Trees"), SubResource("Offsettree_leaves_2Trees"), SubResource("Offsettree_leaves_3Trees"), SubResource("Offsettree_leaves_4Trees"), SubResource("Offsettree_pine_1Trees"), SubResource("Offsettree_pine_2Trees")])
+
+[node name="Tree2" parent="Slots" unique_id=849896202 instance=ExtResource("r2")]
+position = Vector2(420, 891)
+pool = ExtResource("r9")
+position_jitter = Vector2(400, 0)
+entry_offsets = Array[ExtResource("r5")]([SubResource("Offsettree_leaves_1Trees"), SubResource("Offsettree_leaves_2Trees"), SubResource("Offsettree_leaves_3Trees"), SubResource("Offsettree_leaves_4Trees"), SubResource("Offsettree_pine_1Trees"), SubResource("Offsettree_pine_2Trees")])
+
+[node name="Garages1" parent="Slots" unique_id=1274246721 instance=ExtResource("r2")]
+position = Vector2(724, 381)
+pool = ExtResource("r16")
+entry_offsets = Array[ExtResource("r5")]([SubResource("OffsetGarageBlueGarages"), SubResource("OffsetGarageBrownGarages"), SubResource("OffsetGarageGreenGarages")])
+
+[node name="TentNato1" parent="Slots" unique_id=2036125875 instance=ExtResource("r2")]
+position = Vector2(297, 689)
+pool = ExtResource("r20")
+
+[node name="TrashH1" parent="Slots" unique_id=1493807425 instance=ExtResource("r2")]
+position = Vector2(806, 366)
+pool = ExtResource("r21")
+
+[node name="TrashV1" parent="Slots" unique_id=1081864515 instance=ExtResource("r2")]
+position = Vector2(866, 380)
+pool = ExtResource("r22")
+
+[node name="BlockV1" parent="Slots" unique_id=238640697 instance=ExtResource("r2")]
+position = Vector2(35, 509)
+pool = ExtResource("r23")
+
+[node name="BlockV2" parent="Slots" unique_id=121252373 instance=ExtResource("r2")]
+position = Vector2(39, 578)
+pool = ExtResource("r23")
+
+[node name="BlockV3" parent="Slots" unique_id=1198890739 instance=ExtResource("r2")]
+position = Vector2(982, 509)
+pool = ExtResource("r23")
+
+[node name="BlockV4" parent="Slots" unique_id=979371998 instance=ExtResource("r2")]
+position = Vector2(986, 578)
+pool = ExtResource("r23")
+
+[node name="FenceH1" parent="Slots" unique_id=603580862 instance=ExtResource("r3")]
+position = Vector2(196, 317)
+count = 11
+spacing = Vector2(67.2, 0)
+pool = SubResource("PoolFenceH")
+
+[node name="FenceV1" parent="Slots" unique_id=1725310367 instance=ExtResource("r2")]
+position = Vector2(164, 355)
+pool = SubResource("PoolFenceV")
+
+[node name="FenceV2" parent="Slots" unique_id=421619191 instance=ExtResource("r2")]
+position = Vector2(898, 355)
+pool = SubResource("PoolFenceV")
+
+[node name="FenceV3" parent="Slots" unique_id=1934548710 instance=ExtResource("r2")]
+position = Vector2(164, 421)
+pool = SubResource("PoolFenceV")
+
+[node name="FenceV4" parent="Slots" unique_id=304228 instance=ExtResource("r2")]
+position = Vector2(898, 419)
+pool = SubResource("PoolFenceV")
+
+[node name="FenceV5" parent="Slots" unique_id=994888475 instance=ExtResource("r2")]
+position = Vector2(160, 680)
+pool = SubResource("PoolFenceV")
+
+[node name="FenceV6" parent="Slots" unique_id=1488673426 instance=ExtResource("r2")]
+position = Vector2(894, 680)
+pool = SubResource("PoolFenceV")
+
+[node name="FenceV7" parent="Slots" unique_id=127221978 instance=ExtResource("r2")]
+position = Vector2(160, 746)
+pool = SubResource("PoolFenceV")
+
+[node name="FenceV8" parent="Slots" unique_id=2040649621 instance=ExtResource("r2")]
+position = Vector2(894, 745)
+pool = SubResource("PoolFenceV")
+
+[node name="FenceH2" parent="Slots" unique_id=1903599866 instance=ExtResource("r3")]
+position = Vector2(196, 776)
+count = 11
+spacing = Vector2(67.2, 0)
+pool = SubResource("PoolFenceH")
+
+[node name="Markers" type="Node2D" parent="." unique_id=622185504]
+y_sort_enabled = true

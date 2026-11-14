@@ -7,6 +7,7 @@
 [sub_resource type="AnimationNodeStateMachinePlayback" id="AnimationNodeStateMachinePlayback_0glrp"]
 
 [node name="Test" type="Node2D"]
+editor_description = "Minimal world sandbox for inspecting tile geometry, player movement, and building occlusion without gameplay UI."
 y_sort_enabled = true
 script = ExtResource("1_60unu")
 

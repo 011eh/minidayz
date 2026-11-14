@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://285m6npcsdp1"]
+
+[ext_resource type="PackedScene" uid="uid://dq7w3kx1n6yor" path="res://environment/objects/obstacle.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://ij7xv5momj27" path="res://asset/images/environment/easter_gg/ee_car_destroyed-sheet0.png" id="2_texture"]
+
+[sub_resource type="AtlasTexture" id="Atlas"]
+atlas = ExtResource("2_texture")
+region = Rect2(0, 0, 99, 52)
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(88, 26)
+
+[node name="EeCarDestroyed" unique_id=714563413 instance=ExtResource("1_base")]
+editor_description = "彩蛋废车（对象 t692），仅静态外观。"
+y_sort_enabled = true
+
+[node name="Sprite" parent="." index="0" unique_id=606723850]
+texture = SubResource("Atlas")
+offset = Vector2(-50, -46)
+
+[node name="Shape" parent="." index="1" unique_id=833586808]
+position = Vector2(0, -13)
+shape = SubResource("Body")

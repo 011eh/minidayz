@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dswanf1tio0eu"]
+
+[ext_resource type="PackedScene" uid="uid://dki55m34v67wp" path="res://environment/ground.tscn" id="1_ground"]
+[ext_resource type="PackedScene" uid="uid://byae3ru25o6xr" path="res://dev_res/dev_camera.tscn" id="2_camera"]
+[ext_resource type="Script" uid="uid://ch1xyjbbgjcir" path="res://dev_res/world_inspector.gd" id="3_inspector"]
+[ext_resource type="PackedScene" uid="uid://cx7a1h8h5l52o" path="res://dev_res/ground_decoration_debugger.tscn" id="4_debugger"]
+
+[node name="GroundDev" unique_id=702994259 instance=ExtResource("1_ground")]
+editor_description = "Standalone ground, camera, inspector, and decoration-debugger scene."
+
+[node name="DevCamera" parent="." unique_id=337657938 instance=ExtResource("2_camera")]
+
+[node name="WorldInspector" type="Node2D" parent="." unique_id=1093422615]
+script = ExtResource("3_inspector")
+
+[node name="GroundDecorationDebugger" parent="." unique_id=889146240 instance=ExtResource("4_debugger")]

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://casyppq00cfdk"]
+
+[ext_resource type="PackedScene" uid="uid://dq7w3kx1n6yor" path="res://environment/objects/obstacle.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://i1ehhfupteet" path="res://asset/images/environment/easter_gg/ee_fallcar-sheet0.png" id="2_texture"]
+
+[sub_resource type="AtlasTexture" id="Atlas"]
+atlas = ExtResource("2_texture")
+region = Rect2(0, 0, 112, 61)
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(98, 29)
+
+[node name="EeFallcar" unique_id=1762234484 instance=ExtResource("1_base")]
+editor_description = "彩蛋坠落废车（对象 t702），仅静态外观。"
+y_sort_enabled = true
+
+[node name="Sprite" parent="." index="0" unique_id=606723850]
+texture = SubResource("Atlas")
+offset = Vector2(-57, -54)
+
+[node name="Shape" parent="." index="1" unique_id=833586808]
+position = Vector2(0, -14.5)
+shape = SubResource("Body")

@@ -26,7 +26,7 @@ const SOURCE_COLORS := {
 	5: Color(0.20, 0.65, 1.00, 1.0),
 }
 
-var ground: Node
+var ground: Ground
 var decoration_layer: TileMapLayer
 var _font: Font
 var _hud_layer: CanvasLayer
@@ -34,6 +34,7 @@ var _hud_label: Label
 var _grid_label: Label
 
 var _pick_by_source := {}
+var _rng: RandomNumberGenerator
 var _bands: Array[Dictionary] = []
 var _generated_cells: Array[Dictionary] = []
 var _written_cells := {}
@@ -50,7 +51,7 @@ var _ready_ok := false
 func _ready() -> void:
 	z_index = 1000
 	_font = ThemeDB.fallback_font
-	ground = get_parent() if ground_path.is_empty() else get_node_or_null(ground_path)
+	ground = (get_parent() if ground_path.is_empty() else get_node_or_null(ground_path)) as Ground
 	_create_hud()
 	call_deferred("_after_ground_ready")
 
@@ -224,79 +225,27 @@ func _rebuild_bands_for_block(block: Vector2i) -> void:
 	var type := _block_type(block)
 	if type == -1:
 		return
-	if ground.is_road(type):
+	_rng = WorldGrid.rng_for(ground.world_seed, WorldGrid.RandomStream.DECORATION, block)
+	var scatterer := ground.decoration_scatterer
+	if WorldGrid.is_road(type):
 		_add_road_block_bands(type)
-	elif ground.is_location(type):
-		var source_id: int = ground._location_deco_source(type)
-		var scattering: float = ground._location_deco_scattering(type)
-		_add_band("location %s" % _block_type_name(type), source_id, scattering, 0, _deco_block_size(), 0, _deco_block_size())
-	elif ground.is_water(type):
-		_add_band("water edge %s" % _block_type_name(type), int(ground.DECO_SRC_WATER_EDGE), ground.water_edge_scattering, 0, _deco_block_size(), 0, _deco_block_size())
 	else:
-		_add_band("grass / secret %s" % _block_type_name(type), int(ground.DECO_SRC_GRASS), ground.grass_scattering, 0, _deco_block_size(), 0, _deco_block_size())
+		var label := "location" if WorldGrid.is_location(type) else "water edge" if type == WorldGrid.BlockType.WATER else "grass / secret"
+		_add_band("%s %s" % [label, _block_type_name(type)], scatterer.source_for(type),
+			scatterer.scattering_for(type), 0, _deco_block_size(), 0, _deco_block_size())
 
-func _add_road_block_bands(type: int) -> void:
-	var size := _deco_block_size()
-	var road_start := int(ground.DECO_ROAD_START)
-	var road_end := int(ground.DECO_ROAD_END)
-	var side_scattering: float = ground.grass_scattering
-	var connections: Dictionary = ground._road_connections_for_type(type)
-
-	if type in [
-		int(ground.BlockType["ROAD_V"]),
-		int(ground.BlockType["ROAD_V_LEFT"]),
-		int(ground.BlockType["ROAD_V_RIGHT"]),
-	]:
-		if connections["left"]:
-			_add_band("road side grass left/up", int(ground.DECO_SRC_GRASS), side_scattering, 0, road_start, 0, road_start)
-			_add_band("road side grass left/down", int(ground.DECO_SRC_GRASS), side_scattering, 0, road_start, road_end, size)
-		else:
-			_add_band("road side grass left", int(ground.DECO_SRC_GRASS), side_scattering, 0, road_start, 0, size)
-		if connections["right"]:
-			_add_band("road side grass right/up", int(ground.DECO_SRC_GRASS), side_scattering, road_end, size, 0, road_start)
-			_add_band("road side grass right/down", int(ground.DECO_SRC_GRASS), side_scattering, road_end, size, road_end, size)
-		else:
-			_add_band("road side grass right", int(ground.DECO_SRC_GRASS), side_scattering, road_end, size, 0, size)
-	elif type in [
-		int(ground.BlockType["ROAD_H"]),
-		int(ground.BlockType["ROAD_H_UP"]),
-		int(ground.BlockType["ROAD_H_DOWN"]),
-		int(ground.BlockType["ROAD_CROSS"]),
-	]:
-		if connections["up"]:
-			_add_band("road side grass up/left", int(ground.DECO_SRC_GRASS), side_scattering, 0, road_start, 0, road_start)
-			_add_band("road side grass up/right", int(ground.DECO_SRC_GRASS), side_scattering, road_end, size, 0, road_start)
-		else:
-			_add_band("road side grass up", int(ground.DECO_SRC_GRASS), side_scattering, 0, size, 0, road_start)
-		if connections["down"]:
-			_add_band("road side grass down/left", int(ground.DECO_SRC_GRASS), side_scattering, 0, road_start, road_end, size)
-			_add_band("road side grass down/right", int(ground.DECO_SRC_GRASS), side_scattering, road_end, size, road_end, size)
-		else:
-			_add_band("road side grass down", int(ground.DECO_SRC_GRASS), side_scattering, 0, size, road_end, size)
-
-	_add_road_debris_bands(connections)
-
-func _add_road_debris_bands(connections: Dictionary) -> void:
-	var size := _deco_block_size()
-	var road_start := int(ground.DECO_ROAD_START)
-	var road_end := int(ground.DECO_ROAD_END)
-	var debris_scattering: float = ground.road_debris_scattering
-
-	if connections["left"] and connections["right"]:
-		_add_band("road debris horizontal", int(ground.DECO_SRC_ROAD), debris_scattering, 0, size, road_start, road_end)
-	else:
-		if connections["left"]:
-			_add_band("road debris left", int(ground.DECO_SRC_ROAD), debris_scattering, 0, road_end, road_start, road_end)
-		if connections["right"]:
-			_add_band("road debris right", int(ground.DECO_SRC_ROAD), debris_scattering, road_start, size, road_start, road_end)
-
-	if connections["up"] and connections["down"]:
-		_add_band("road debris vertical", int(ground.DECO_SRC_ROAD), debris_scattering, road_start, road_end, 0, size)
-	else:
-		if connections["up"]:
-			_add_band("road debris up", int(ground.DECO_SRC_ROAD), debris_scattering, road_start, road_end, 0, road_end)
-		if connections["down"]:
-			_add_band("road debris down", int(ground.DECO_SRC_ROAD), debris_scattering, road_start, road_end, road_start, size)
+func _add_road_block_bands(type: WorldGrid.BlockType) -> void:
+	var scatterer := ground.decoration_scatterer
+	var index := 0
+	for band in scatterer.road_grass_bands(type):
+		_add_band("road side grass %d" % index, scatterer.source_for(type),
+			scatterer.grass_scattering, band.position.x, band.end.x, band.position.y, band.end.y)
+		index += 1
+	index = 0
+	for band in scatterer.road_debris_bands(type):
+		_add_band("road debris %d" % index, scatterer.profiles.road_debris.atlas_source_id,
+			scatterer.road_debris_scattering, band.position.x, band.end.x, band.position.y, band.end.y)
+		index += 1
 
 func _add_band(label: String, source_id: int, scattering: float, x0: int, x1: int, y0: int, y1: int) -> void:
 	if x1 <= x0 or y1 <= y0:
@@ -306,7 +255,7 @@ func _add_band(label: String, source_id: int, scattering: float, x0: int, x1: in
 		return
 	var cell_count := (x1 - x0) * (y1 - y0)
 	var normalized_scattering := scattering_density * 100.0
-	var scattering_factor: float = ground._scattering_density_to_factor(scattering_density)
+	var scattering_factor: float = DecorationScatterer.density_to_factor(scattering_density)
 	_bands.append({
 		"label": label,
 		"source_id": source_id,
@@ -327,8 +276,9 @@ func _rebuild_picks() -> void:
 func _pick_for_source(source_id: int, scattering_factor: float) -> Callable:
 	var key := "%d:%.6f" % [source_id, scattering_factor]
 	if not _pick_by_source.has(key):
-		_pick_by_source[key] = ground.create_pick_random_tile_callable(decoration_layer, -1, scattering_factor, source_id)
-	return _pick_by_source[key]
+		_pick_by_source[key] = WeightedTilePicker.new(decoration_layer.tile_set, source_id, -1, scattering_factor)
+	var picker: WeightedTilePicker = _pick_by_source[key]
+	return func() -> Vector2i: return picker.pick(_rng)
 
 func _clear_decoration_block(block: Vector2i) -> void:
 	var org := block * _deco_block_size()
@@ -356,30 +306,30 @@ func _deco_cell_to_block(cell: Vector2i) -> Vector2i:
 	return Vector2i(floori(float(cell.x) / float(size)), floori(float(cell.y) / float(size)))
 
 func _is_valid_block(block: Vector2i) -> bool:
-	return block.x >= 0 and block.y >= 0 and block.x < int(ground.MAP_SIZE_IN_BLOCKS) and block.y < int(ground.MAP_SIZE_IN_BLOCKS)
+	return ground != null and ground.grid != null and ground.grid.is_in_grid(block)
 
 func _is_valid_deco_cell(cell: Vector2i) -> bool:
 	if cell == INVALID_CELL:
 		return false
-	var total := int(ground.MAP_SIZE_IN_BLOCKS) * _deco_block_size()
+	var total := int(WorldGrid.SIZE_IN_BLOCKS) * _deco_block_size()
 	return cell.x >= 0 and cell.y >= 0 and cell.x < total and cell.y < total
 
 func _block_type(block: Vector2i) -> int:
 	if not _is_valid_block(block):
 		return -1
-	return int(ground.get_block(block.x, block.y))
+	return int(ground.grid.get_block(block))
 
 func _block_type_name(type: int) -> String:
-	var names: Array = ground.BlockType.keys()
+	var names: Array = WorldGrid.BlockType.keys()
 	if type >= 0 and type < names.size():
 		return names[type]
 	return "UNKNOWN_%d" % type
 
 func _deco_block_size() -> int:
-	return int(ground.DECO_BLOCK_SIZE)
+	return int(DecorationScatterer.DECO_BLOCK_SIZE)
 
 func _deco_tile_px() -> int:
-	return int(ground.DECO_TILE_PX)
+	return int(DecorationScatterer.DECO_TILE_PX)
 
 func _source_color(source_id: int, alpha: float = 1.0) -> Color:
 	var c: Color = SOURCE_COLORS.get(source_id, Color.WHITE)
@@ -409,10 +359,10 @@ func _draw_block_rect(block: Vector2i, color: Color, filled: bool, width: float)
 		draw_rect(rect, color, false, width)
 
 func _draw_water_block_rects() -> void:
-	var source_id := int(ground.DECO_SRC_WATER_EDGE)
-	for y in range(int(ground.MAP_SIZE_IN_BLOCKS)):
-		for x in range(int(ground.MAP_SIZE_IN_BLOCKS)):
-			if ground.is_water(int(ground.get_block(x, y))):
+	var source_id := ground.decoration_scatterer.source_for(WorldGrid.BlockType.WATER)
+	for y in range(int(WorldGrid.SIZE_IN_BLOCKS)):
+		for x in range(int(WorldGrid.SIZE_IN_BLOCKS)):
+			if ground.grid.get_block(Vector2i(x, y)) == WorldGrid.BlockType.WATER:
 				var block := Vector2i(x, y)
 				_draw_block_rect(block, _source_color(source_id, 0.16), true, 1.0)
 				_draw_block_rect(block, _source_color(source_id, 0.85), false, 4.0)
@@ -522,7 +472,7 @@ func _format_debug_hud() -> String:
 func _format_grid_info() -> String:
 	if ground == null:
 		return "Grid: ground not found"
-	var size := int(ground.MAP_SIZE_IN_BLOCKS)
+	var size := int(WorldGrid.SIZE_IN_BLOCKS)
 	var lines: Array[String] = []
 	lines.append("Grid data: grid[y][x]  %dx%d" % [size, size])
 
@@ -534,11 +484,12 @@ func _format_grid_info() -> String:
 	for y in range(size):
 		var row := "%02d  " % y
 		for x in range(size):
-			row += "%s " % _grid_code_for_type(int(ground.get_block(x, y)))
+			row += "%s " % _grid_code_for_type(int(ground.grid.get_block(Vector2i(x, y))))
 		lines.append(row)
 
-	lines.append("Legend: __ EMPTY  VI VILLAGE  CI CITY  MI MILITARY")
-	lines.append("        HO HOSPITAL  FI FIRESTATION  SE SECRET  WA WATER")
+	lines.append("Legend: __ EMPTY  VI VILLAGE  CI CITY  MI MILITARY  MU MILITARY_UPGRADED")
+	lines.append("        HO HOSPITAL  FI FIRESTATION  SE SECRET  WA WATER  SR SHOOTING_RANGE")
+	lines.append("        GH GAS_STATION_H  GV GAS_STATION_V")
 	lines.append("Roads:  RH ROAD_H  RV ROAD_V  RC CROSS")
 	lines.append("        HU H_UP  HD H_DOWN  VL V_LEFT  VR V_RIGHT")
 	lines.append("Counts: %s" % _format_block_type_counts())
@@ -550,6 +501,7 @@ func _grid_code_for_type(type: int) -> String:
 		"VILLAGE": return "VI"
 		"CITY": return "CI"
 		"MILITARY": return "MI"
+		"MILITARY_UPGRADED": return "MU"
 		"HOSPITAL": return "HO"
 		"FIRESTATION": return "FI"
 		"ROAD_H": return "RH"
@@ -561,20 +513,23 @@ func _grid_code_for_type(type: int) -> String:
 		"ROAD_V_RIGHT": return "VR"
 		"SECRET": return "SE"
 		"WATER": return "WA"
+		"SHOOTING_RANGE": return "SR"
+		"GAS_STATION_H": return "GH"
+		"GAS_STATION_V": return "GV"
 		_: return "??"
 
 func _format_block_type_counts() -> String:
 	if ground == null:
 		return ""
 	var counts := {}
-	var size := int(ground.MAP_SIZE_IN_BLOCKS)
+	var size := int(WorldGrid.SIZE_IN_BLOCKS)
 	for y in range(size):
 		for x in range(size):
-			var type := int(ground.get_block(x, y))
+			var type := int(ground.grid.get_block(Vector2i(x, y)))
 			counts[type] = int(counts.get(type, 0)) + 1
 
 	var parts: Array[String] = []
-	var names: Array = ground.BlockType.keys()
+	var names: Array = WorldGrid.BlockType.keys()
 	for type in range(names.size()):
 		var count := int(counts.get(type, 0))
 		if count > 0:

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SlotPool" format=3 uid="uid://biuf8j3xqs6gk"]
+
+[ext_resource type="PackedScene" uid="uid://bn3lv1l5leaf1" path="res://environment/objects/tree_leaves_1.tscn" id="entry0"]
+[ext_resource type="PackedScene" uid="uid://cn4mw2l6leaf2" path="res://environment/objects/tree_leaves_2.tscn" id="entry1"]
+[ext_resource type="PackedScene" uid="uid://dp5nx3l7leaf3" path="res://environment/objects/tree_leaves_3.tscn" id="entry2"]
+[ext_resource type="PackedScene" uid="uid://vrse2oy06eod" path="res://environment/objects/tree_leaves_4.tscn" id="entry3"]
+[ext_resource type="PackedScene" uid="uid://b25whorq8cii0" path="res://environment/objects/tree_pine_1.tscn" id="entry4"]
+[ext_resource type="PackedScene" uid="uid://dn2pq7l4tree2" path="res://environment/objects/tree_pine_2.tscn" id="entry5"]
+[ext_resource type="PackedScene" uid="uid://e65m3yyfo6ep" path="res://environment/objects/tree_cluster_a.tscn" id="entry6"]
+[ext_resource type="PackedScene" uid="uid://cr4m6x5pj4peb" path="res://environment/objects/tree_cluster_b.tscn" id="entry7"]
+[ext_resource type="PackedScene" uid="uid://dadogqk2ths7b" path="res://environment/objects/tree_cluster_c.tscn" id="entry8"]
+[ext_resource type="PackedScene" uid="uid://pvxrw1iahglw" path="res://environment/objects/tree_cluster_d.tscn" id="entry9"]
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="script"]
+
+[resource]
+script = ExtResource("script")
+entries = Array[PackedScene]([ExtResource("entry0"), ExtResource("entry1"), ExtResource("entry2"), ExtResource("entry3"), ExtResource("entry4"), ExtResource("entry5"), ExtResource("entry6"), ExtResource("entry7"), ExtResource("entry8"), ExtResource("entry9")])

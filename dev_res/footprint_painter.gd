@@ -1,40 +1,22 @@
 @tool
 extends EditorScript
-## 开发期一次性重绘当前打开的地块模板的 Footprint 路面。
-##
-## 矩形不在这里登记：脚本直接去 map_generation.decoded.txt 里读原版 create_map_location
-## 对该地点类型执行的 SetTileRange 序列，所以任何地点类型都能用，加新模板不用改本文件。
-## 地点类型取自场景文件名末尾的数字（village_17.tscn → 地点类型 17）。
-##
-## 用法：打开目标模板场景 → File > Run（Ctrl+Shift+X）→ Ctrl+S 存盘。
 
 enum Op { PAVE, ERASE }
 
 const DECODED_PATH := "res://origin/others/文档/datajs_export/map_generation.decoded.txt"
 
-## 原版地面 tile 编号：路面 15、草地 6。Footprint 只存路面 cell，
-## 所以原版"往已铺好的路面里写回草地"那一步在这里是擦除，而不是画一层草。
 const TILE_PAVEMENT := 15
 const TILE_GRASS := 6
 
 ## 只在邻格是水平路（12）/垂直路（13）/路口（14）时才铺的那几条 SetTileRange 是道路接口臂，
-## 依赖邻居、属于地图生成期的事，已由 ground.gd 的接口臂逻辑处理，这里跳过。
+## 依赖邻居、属于地图生成期的事，已由 PavementBuilder 的接口臂逻辑处理，这里跳过。
 const ROAD_NEIGHBOR_TYPES: Array[int] = [12, 13, 14]
 
 const TERRAIN_SET := 0
 const PATH_TERRAIN := 1
 const BLOCK_RECT := Rect2i(
-	Vector2i.ZERO, Vector2i.ONE * LocationTemplate.BLOCK_SIZE_IN_TILE)
+	Vector2i.ZERO, Vector2i.ONE * WorldGrid.BLOCK_SIZE_IN_TILE)
 
-## 原版和 Godot 角匹配对"边界在哪"的约定差一格，读出来的矩形要按这个量校正。
-##
-## 原版：SetTileRange 写进去的格子是纯路面 tile，过渡 tile 由 Repeat(289) 后处理写在矩形
-## *外面*那圈草地格上，所以渲染出来的路面比矩形大约一格。
-## Godot：set_cells_terrain_connect 把过渡画在*被涂的格子自己*身上，边界落在它们的外沿顶点，
-## 渲染出来的路面比涂的格子小约半格。
-##
-## 两边相差一格：路面矩形外扩 1、草地矩形内缩 1，范围才对得上。道路是同一回事——
-## 原版 2 格宽的横路在 ground.gd 里写成 ROAD_WIDTH = 4，校正后 17 号村落的环路同样是 4 格宽。
 const CONVENTION_GROW := 1
 
 const TYPE_PATTERN := r"^(\s*)- IF t507\.Sprite:cnd\.CompareInstanceVar\(iv\[0\], =, (\d+)\)\s*$"
@@ -55,11 +37,11 @@ func _run() -> void:
 		return
 	var location_type := location_type_of(root.scene_file_path)
 	if location_type < 0:
-		push_error("[footprint_painter] 场景名末尾没有地点类型编号，无法确定读哪段原版数据。")
+		push_error("[footprint_painter] 场景名末尾没有地点类型编号，无法确定读哪段数据。")
 		return
 	var steps := read_steps(location_type)
 	if steps.is_empty():
-		push_error("[footprint_painter] 原版没有给地点类型 %d 铺任何路面。" % location_type)
+		push_error("[footprint_painter] 数据中没有给地点类型 %d 铺任何路面。" % location_type)
 		return
 	var count := paint(layer, steps)
 	print("[footprint_painter] 地点类型 %d：%s → %d 个路面 cell，记得存盘。" % [
@@ -67,13 +49,11 @@ func _run() -> void:
 	EditorInterface.mark_scene_as_unsaved()
 
 
-## 场景文件名末尾的数字就是原版的地点类型（iv[0]）。
 static func location_type_of(scene_path: String) -> int:
 	var m := RegEx.create_from_string(SCENE_TYPE_PATTERN).search(scene_path.get_file().get_basename())
 	return m.get_string(1).to_int() if m != null else -1
 
 
-## 取原版该地点类型那段事件里的 SetTileRange 序列，转成 [Op, Rect2i] 列表。
 static func read_steps(location_type: int) -> Array:
 	var text := FileAccess.get_file_as_string(DECODED_PATH)
 	if text.is_empty():
@@ -222,8 +202,6 @@ static func resolve_cells(steps: Array) -> Array[Vector2i]:
 	return cells
 
 
-## 读出来的是原版 SetTileRange 的原始参数，这里统一做约定校正并裁到地块范围内
-## （原版靠 17×17 tilemap 自己裁，越界的写入直接丢掉）。
 static func convert_rect(rect: Rect2i, op: Op) -> Rect2i:
 	var grown := rect.grow(CONVENTION_GROW if op == Op.PAVE else -CONVENTION_GROW)
 	return grown.intersection(BLOCK_RECT)

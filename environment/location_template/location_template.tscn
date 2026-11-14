@@ -4,9 +4,14 @@
 [ext_resource type="TileSet" uid="uid://rhlox203ltec" path="res://environment/ground_terrain.tres" id="2_awbi1"]
 
 [node name="LocationTemplate" type="Node2D" unique_id=1657578176]
+y_sort_enabled = true
 script = ExtResource("1_btpl")
 
 [node name="Footprint" type="TileMapLayer" parent="." unique_id=71017451]
 tile_set = ExtResource("2_awbi1")
 
 [node name="Slots" type="Node2D" parent="." unique_id=1720410780]
+y_sort_enabled = true
+
+[node name="Markers" type="Node2D" parent="." unique_id=726341224]
+y_sort_enabled = true

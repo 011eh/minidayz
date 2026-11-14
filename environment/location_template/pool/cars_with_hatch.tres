@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SlotPool" format=3 uid="uid://4qq3rfgcuf1n"]
+
+[ext_resource type="PackedScene" uid="uid://c22ydh8boc44h" path="res://environment/objects/car_regular.tscn" id="1_l4okm"]
+[ext_resource type="PackedScene" uid="uid://c2228peqfk4l0" path="res://environment/objects/car_van.tscn" id="2_nqj03"]
+[ext_resource type="PackedScene" uid="uid://c22n8uo7fk44h" path="res://environment/objects/car_hatch.tscn" id="3_dge2p"]
+[ext_resource type="Script" uid="uid://34mxjlsnauxh" path="res://environment/location_template/slot_pool.gd" id="4_jl1qt"]
+
+[resource]
+script = ExtResource("4_jl1qt")
+entries = Array[PackedScene]([ExtResource("1_l4okm"), ExtResource("1_l4okm"), ExtResource("1_l4okm"), ExtResource("1_l4okm"), ExtResource("2_nqj03"), ExtResource("2_nqj03"), ExtResource("2_nqj03"), ExtResource("3_dge2p"), ExtResource("3_dge2p"), ExtResource("3_dge2p")])

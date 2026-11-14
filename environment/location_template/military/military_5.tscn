@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://bnihd1we1x2ir"]
+[gd_scene format=3 uid="uid://bnihd1we1x2ir"]
 
 [ext_resource type="PackedScene" uid="uid://barn6ej68ry5i" path="res://environment/location_template/location_template.tscn" id="1_base"]
 [ext_resource type="PackedScene" uid="uid://blnha8a5y5ygn" path="res://environment/location_template/template_slot.tscn" id="2_slot"]
@@ -10,6 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://dhescov0obs00" path="res://environment/objects/hesco_v.tscn" id="8_hesco_v"]
 [ext_resource type="PackedScene" uid="uid://csndblkh0aa00" path="res://environment/objects/sandblock_h.tscn" id="9_sandblock_h"]
 [ext_resource type="PackedScene" uid="uid://csndblkv0bb00" path="res://environment/objects/sandblock_v.tscn" id="10_sandblock_v"]
+[ext_resource type="Resource" uid="uid://c7blyd8kq3ro5" path="res://environment/location_template/pool/heavy_vehicles.tres" id="template_heavy"]
+[ext_resource type="PackedScene" uid="uid://baj60ujdvcgi3" path="res://environment/markers/zombie_spawn_point.tscn" id="template_marker"]
+[ext_resource type="Script" uid="uid://b0h3wvlkurxgc" path="res://environment/location_template/slot_entry_offset.gd" id="template_offset"]
+[ext_resource type="PackedScene" uid="uid://biog6rwnxxess" path="res://environment/objects/car_truck.tscn" id="template_truck_offset"]
 
 [sub_resource type="Resource" id="Pool_military_barrack_1"]
 script = ExtResource("3_pool")
@@ -22,6 +26,11 @@ entries = Array[PackedScene]([ExtResource("5_militay_tent_nato")])
 [sub_resource type="Resource" id="Pool_tower"]
 script = ExtResource("3_pool")
 entries = Array[PackedScene]([ExtResource("6_tower")])
+
+[sub_resource type="Resource" id="template_truck_anchor"]
+script = ExtResource("template_offset")
+scene = ExtResource("template_truck_offset")
+offset = Vector2(0, -1)
 
 [sub_resource type="Resource" id="Pool_hesco_h"]
 script = ExtResource("3_pool")
@@ -40,7 +49,7 @@ script = ExtResource("3_pool")
 entries = Array[PackedScene]([ExtResource("10_sandblock_v")])
 
 [node name="Military5" unique_id=17601435 instance=ExtResource("1_base")]
-category = 2
+crossroad_camp_neighbor = true
 
 [node name="Barrack1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="0" unique_id=1627575918 instance=ExtResource("2_slot")]
 position = Vector2(221, 243)
@@ -79,10 +88,14 @@ position = Vector2(689, 705)
 pool = SubResource("Pool_tower")
 
 [node name="HeavyVehicle1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="9" unique_id=1227104505 instance=ExtResource("2_slot")]
-position = Vector2(851, 274)
+position = Vector2(851, 302)
+pool = ExtResource("template_heavy")
+entry_offsets = Array[ExtResource("template_offset")]([SubResource("template_truck_anchor")])
 
 [node name="HeavyVehicle2" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="10" unique_id=1448195616 instance=ExtResource("2_slot")]
-position = Vector2(853, 370)
+position = Vector2(853, 398)
+pool = ExtResource("template_heavy")
+entry_offsets = Array[ExtResource("template_offset")]([SubResource("template_truck_anchor")])
 
 [node name="HescoH1" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="11" unique_id=1248762870 instance=ExtResource("2_slot")]
 position = Vector2(71, 85)
@@ -215,3 +228,8 @@ pool = SubResource("Pool_sandblock_v")
 [node name="SandblockV4" parent="Slots" parent_id_path=PackedInt32Array(1720410780) index="43" unique_id=102379516 instance=ExtResource("2_slot")]
 position = Vector2(974, 519)
 pool = SubResource("Pool_sandblock_v")
+
+[node name="CenterSpawn" parent="Markers" parent_id_path=PackedInt32Array(726341224) index="0" unique_id=2133825702 instance=ExtResource("template_marker")]
+position = Vector2(500, 500)
+frame_candidates = Array[int]([1])
+subtype = 1
