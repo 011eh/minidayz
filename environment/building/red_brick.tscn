@@ -1,23 +1,39 @@
-[gd_scene load_steps=9 format=3 uid="uid://r2m1ce0rfees"]
+[gd_scene format=3 uid="uid://r2m1ce0rfees"]
 
-[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/buliding.tscn" id="1_gjgls"]
+[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/building.tscn" id="1_gjgls"]
+
 [ext_resource type="Texture2D" uid="uid://bmvieuh7bmkh8" path="res://asset/images/building/b_red_brick_int-sheet0.png" id="2_sn2x4"]
+
 [ext_resource type="Texture2D" uid="uid://bi05g8j8o20kr" path="res://asset/images/building/b_red_brick-sheet0.png" id="3_e0u7v"]
+
 [ext_resource type="PackedScene" uid="uid://csmgm1i7qal0u" path="res://environment/building/door.tscn" id="4_6vkpy"]
+
 [ext_resource type="Texture2D" uid="uid://x5830pt2w0vm" path="res://asset/images/building/door.png" id="5_j1ljv"]
+
+[ext_resource type="PackedScene" uid="uid://dqh7mg2vpj5s5" path="res://loot/loot_point.tscn" id="loot_point"]
+
+[ext_resource type="Resource" uid="uid://dh52j2uqiqdu2" path="res://loot/pools/clothing.tres" id="loot_pool_clothing"]
+
+[ext_resource type="Resource" uid="uid://ibvpsgx6otf1" path="res://loot/pools/general.tres" id="loot_pool_general"]
+
+[ext_resource type="Resource" uid="uid://7xrkt27fhnji" path="res://loot/pools/food.tres" id="loot_pool_food"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_vcsir"]
 a = Vector2(5, -11)
 b = Vector2(5, 9)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ohpbq"]
-size = Vector2(242, 84)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_ny8rw"]
 atlas = ExtResource("5_j1ljv")
 region = Rect2(4, 182, 40, 45)
 
-[node name="Buliding" instance=ExtResource("1_gjgls")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interior_1"]
+size = Vector2(243, 83)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_roof"]
+size = Vector2(334, 149)
+
+[node name="Building" instance=ExtResource("1_gjgls")]
+indoor_heat = 5.0
 
 [node name="Inside" parent="." index="0"]
 position = Vector2(-163, -93)
@@ -31,30 +47,62 @@ polygon = PackedVector2Array(38, -6, 288, -6, 288, 28, 325, 28, 325, 89, 173, 89
 position = Vector2(136, 13)
 shape = SubResource("SegmentShape2D_vcsir")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Inside/InteriorArea" index="0"]
-position = Vector2(163, 44)
-shape = SubResource("RectangleShape2D_ohpbq")
-
 [node name="Outside" parent="." index="1"]
 position = Vector2(-168, -5)
 texture = ExtResource("3_e0u7v")
 offset = Vector2(0, -229)
-
-[node name="VisibleNotifier" parent="." index="2"]
-visible = false
-position = Vector2(-167, -212)
-scale = Vector2(16.7, 7.45)
 
 [node name="Door" parent="." index="3" instance=ExtResource("4_6vkpy")]
 position = Vector2(-9, -7)
 texture = SubResource("AtlasTexture_ny8rw")
 offset = Vector2(-2, -32)
 
-[node name="StaticBody2D" parent="Door" index="0"]
-visible = true
+leaf_length = 19
+leaf_rise = 0
+leaf_offset = Vector2(0, 0)
+interaction_offset = Vector2(9, 0)
+interaction_radius = 3
+interaction_length = 16
+interaction_rotation = 1.5707999467849731
 
-[node name="InteractionArea" parent="Door" index="1"]
-visible = true
-position = Vector2(9, 0)
+[node name="LootAnchors" type="Node2D" parent="." unique_id=577136445]
 
-[editable path="Door"]
+[node name="LootPoint1" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=678560918 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(-85, -78)
+pool = ExtResource("loot_pool_clothing")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="LootPoint2" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=800805653 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(-84, -32)
+pool = ExtResource("loot_pool_general")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="LootPoint3" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=1754405618 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(73, -82)
+pool = ExtResource("loot_pool_food")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="LootPoint4" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=1200141518 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(95, -25)
+pool = ExtResource("loot_pool_general")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="Shape1" type="CollisionShape2D" parent="InteriorZone" unique_id=1845229561]
+position = Vector2(0.5, -57.5)
+shape = SubResource("RectangleShape2D_interior_1")
+
+[node name="Shape1" type="CollisionShape2D" parent="HeatSource" unique_id=198783959]
+position = Vector2(0.5, -57.5)
+shape = SubResource("RectangleShape2D_interior_1")
+
+[node name="Shape" type="CollisionShape2D" parent="RoofZone" unique_id=1618200516]
+position = Vector2(0, -137.5)
+shape = SubResource("RectangleShape2D_roof")

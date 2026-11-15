@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://c8cjokc6bhr8r"]
+[gd_scene format=3 uid="uid://c8cjokc6bhr8r"]
 
 [ext_resource type="Texture2D" uid="uid://x5830pt2w0vm" path="res://asset/images/building/door.png" id="1_62x0c"]
 [ext_resource type="Script" uid="uid://4nr4skc5vweq" path="res://environment/building/door.gd" id="1_fcq6s"]
@@ -8,39 +8,24 @@
 atlas = ExtResource("1_62x0c")
 region = Rect2(0, 0, 1, 1)
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_db555"]
-b = Vector2(14, 0)
-
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_f7ar5"]
-b = Vector2(-14, 0)
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rqiyc"]
-radius = 5.0
-height = 24.0
-
 [node name="Door" type="Sprite2D"]
 texture = SubResource("AtlasTexture_62bgn")
 centered = false
 hframes = 2
 script = ExtResource("1_fcq6s")
+double_leaf = true
+leaf_length = 14.0
+leaf_offset = Vector2(-27, 0)
+second_leaf_offset = Vector2(27, 0)
+interaction_offset = Vector2(0, 0)
+interaction_radius = 5.0
+interaction_length = 24.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 unique_name_in_owner = true
 visible = false
-
-[node name="Door1" type="CollisionShape2D" parent="StaticBody2D"]
-unique_name_in_owner = true
-position = Vector2(-27, 0)
-shape = SubResource("SegmentShape2D_db555")
-
-[node name="Door2" type="CollisionShape2D" parent="StaticBody2D"]
-unique_name_in_owner = true
-position = Vector2(27, 0)
-shape = SubResource("SegmentShape2D_f7ar5")
+collision_layer = 2
+collision_mask = 0
 
 [node name="InteractionArea" parent="." instance=ExtResource("2_fcrry")]
 visible = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
-rotation = 1.5708
-shape = SubResource("CapsuleShape2D_rqiyc")

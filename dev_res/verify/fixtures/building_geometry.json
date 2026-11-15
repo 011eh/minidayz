@@ -1,0 +1,1574 @@
+{
+	"bus.tscn": {
+		"doors": [],
+		"footprint": [
+			-102.0,
+			-94.0,
+			204.0,
+			94.0
+		],
+		"heat": 2.0,
+		"interior": [
+			[
+				-89.0,
+				-56.0,
+				186.0,
+				41.0
+			]
+		],
+		"roof": [
+			-102.0,
+			-94.0,
+			205.0,
+			46.0
+		]
+	},
+	"castle.tscn": {
+		"doors": [],
+		"footprint": [
+			-193.0,
+			-210.0,
+			385.0,
+			210.0
+		],
+		"heat": 3.0,
+		"interior": [
+			[
+				-130.0,
+				-119.0,
+				260.0,
+				96.0
+			]
+		],
+		"roof": [
+			-195.0,
+			-285.0,
+			389.0,
+			177.0
+		]
+	},
+	"church.tscn": {
+		"doors": [
+			{
+				"interaction_length": 24.0,
+				"interaction_offset": [
+					0.0,
+					0.0
+				],
+				"interaction_radius": 5.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							25.0,
+							0.0
+						],
+						"position": [
+							-25.0,
+							0.0
+						]
+					},
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							-27.0,
+							0.0
+						],
+						"position": [
+							27.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-146.0,
+			-281.0,
+			292.0,
+			281.0
+		],
+		"heat": 5.0,
+		"interior": [
+			[
+				-136.0,
+				-214.0,
+				271.0,
+				108.0
+			],
+			[
+				-85.0,
+				-112.0,
+				171.0,
+				79.0
+			]
+		],
+		"roof": [
+			-147.0,
+			-532.0,
+			293.0,
+			333.0
+		]
+	},
+	"city_house_1.tscn": {
+		"doors": [
+			{
+				"interaction_length": 24.0,
+				"interaction_offset": [
+					0.0,
+					0.0
+				],
+				"interaction_radius": 5.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							14.0,
+							0.0
+						],
+						"position": [
+							-13.0,
+							0.0
+						]
+					},
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							-14.0,
+							0.0
+						],
+						"position": [
+							14.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-114.0,
+			-174.0,
+			227.0,
+			174.0
+		],
+		"heat": 5.0,
+		"interior": [
+			[
+				-105.0,
+				-110.0,
+				207.0,
+				98.0
+			]
+		],
+		"roof": [
+			-114.0,
+			-290.0,
+			227.0,
+			185.0
+		]
+	},
+	"city_house_2.tscn": {
+		"doors": [
+			{
+				"interaction_length": 24.0,
+				"interaction_offset": [
+					0.0,
+					0.0
+				],
+				"interaction_radius": 5.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							14.0,
+							0.0
+						],
+						"position": [
+							-13.0,
+							0.0
+						]
+					},
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							-14.0,
+							0.0
+						],
+						"position": [
+							14.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-114.0,
+			-174.0,
+			227.0,
+			174.0
+		],
+		"heat": 5.0,
+		"interior": [
+			[
+				-106.0,
+				-110.0,
+				212.0,
+				97.0
+			]
+		],
+		"roof": [
+			-114.0,
+			-290.0,
+			227.0,
+			185.0
+		]
+	},
+	"city_house_3.tscn": {
+		"doors": [
+			{
+				"interaction_length": 16.0,
+				"interaction_offset": [
+					12.0,
+					0.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							23.0,
+							0.0
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-152.0,
+			-174.0,
+			304.0,
+			174.0
+		],
+		"heat": 5.0,
+		"interior": [
+			[
+				-145.0,
+				-108.0,
+				291.0,
+				94.0
+			]
+		],
+		"roof": [
+			-151.0,
+			-289.0,
+			302.0,
+			182.0
+		]
+	},
+	"city_house_4.tscn": {
+		"doors": [
+			{
+				"interaction_length": 24.0,
+				"interaction_offset": [
+					0.0,
+					0.0
+				],
+				"interaction_radius": 5.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							14.0,
+							0.0
+						],
+						"position": [
+							-27.0,
+							0.0
+						]
+					},
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							-14.0,
+							0.0
+						],
+						"position": [
+							27.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-114.0,
+			-171.0,
+			228.0,
+			171.0
+		],
+		"heat": 5.0,
+		"interior": [
+			[
+				-108.0,
+				-113.0,
+				216.0,
+				102.0
+			]
+		],
+		"roof": [
+			-113.0,
+			-289.0,
+			227.0,
+			180.0
+		]
+	},
+	"dot.tscn": {
+		"doors": [],
+		"footprint": [
+			0.0,
+			0.0,
+			87.0,
+			111.0
+		],
+		"heat": 3.0,
+		"interior": [
+			[
+				5.0,
+				21.0,
+				72.0,
+				56.0
+			]
+		],
+		"roof": [
+			0.0,
+			0.0,
+			81.0,
+			28.0
+		]
+	},
+	"fire_station.tscn": {
+		"doors": [
+			{
+				"interaction_length": 14.0,
+				"interaction_offset": [
+					0.0,
+					0.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							17.0,
+							0.0
+						],
+						"position": [
+							-18.0,
+							0.0
+						]
+					},
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							-17.0,
+							0.0
+						],
+						"position": [
+							18.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			},
+			{
+				"interaction_length": 26.000099182128906,
+				"interaction_offset": [
+					0.0,
+					0.0
+				],
+				"interaction_radius": 5.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							30.0,
+							0.0
+						],
+						"position": [
+							-30.0,
+							0.0
+						]
+					},
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							-30.0,
+							0.0
+						],
+						"position": [
+							31.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door2"
+			},
+			{
+				"interaction_length": 26.000099182128906,
+				"interaction_offset": [
+					0.0,
+					0.0
+				],
+				"interaction_radius": 5.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							30.0,
+							0.0
+						],
+						"position": [
+							-27.0,
+							0.0
+						]
+					},
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							-30.0,
+							0.0
+						],
+						"position": [
+							27.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door3"
+			},
+			{
+				"interaction_length": 26.000099182128906,
+				"interaction_offset": [
+					0.0,
+					0.0
+				],
+				"interaction_radius": 5.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							30.0,
+							0.0
+						],
+						"position": [
+							-27.0,
+							0.0
+						]
+					},
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							-30.0,
+							0.0
+						],
+						"position": [
+							27.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door4"
+			}
+		],
+		"footprint": [
+			-269.0,
+			-159.0,
+			538.0,
+			159.0
+		],
+		"heat": 5.0,
+		"interior": [
+			[
+				-91.0,
+				-88.0,
+				303.0,
+				76.0
+			],
+			[
+				-263.0,
+				-98.0,
+				187.0,
+				80.0
+			]
+		],
+		"roof": [
+			-275.0,
+			-286.0,
+			543.0,
+			209.0
+		]
+	},
+	"garage_blue.tscn": {
+		"doors": [
+			{
+				"interaction_length": 12.0,
+				"interaction_offset": [
+					7.0,
+					-1.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							15.0,
+							0.0
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-61.0,
+			-109.0,
+			121.0,
+			109.0
+		],
+		"heat": 2.0,
+		"interior": [
+			[
+				-53.0,
+				-57.0,
+				103.0,
+				45.0
+			]
+		],
+		"roof": [
+			-61.0,
+			-109.0,
+			121.0,
+			57.0
+		]
+	},
+	"garage_brown.tscn": {
+		"doors": [
+			{
+				"interaction_length": 16.0,
+				"interaction_offset": [
+					7.0,
+					-1.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							15.0,
+							0.0
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-61.0,
+			-109.0,
+			121.0,
+			109.0
+		],
+		"heat": 2.0,
+		"interior": [
+			[
+				-53.0,
+				-58.0,
+				104.0,
+				48.0
+			]
+		],
+		"roof": [
+			-61.0,
+			-109.0,
+			121.0,
+			57.0
+		]
+	},
+	"garage_green.tscn": {
+		"doors": [],
+		"footprint": [
+			-61.0,
+			-109.0,
+			121.0,
+			109.0
+		],
+		"heat": 2.0,
+		"interior": [
+			[
+				-54.0,
+				-59.0,
+				106.0,
+				48.0
+			]
+		],
+		"roof": [
+			-61.0,
+			-109.0,
+			120.0,
+			57.0
+		]
+	},
+	"gas_fuelling_island.tscn": {
+		"doors": [],
+		"footprint": [
+			-153.0,
+			-179.0,
+			306.0,
+			179.0
+		],
+		"heat": 0.0,
+		"interior": [],
+		"roof": [
+			-153.0,
+			-179.0,
+			283.0,
+			149.0
+		]
+	},
+	"gas_station.tscn": {
+		"doors": [],
+		"footprint": [
+			-41.0,
+			-107.0,
+			107.0,
+			107.0
+		],
+		"heat": 2.0,
+		"interior": [
+			[
+				-36.0,
+				-57.0,
+				71.0,
+				47.0
+			]
+		],
+		"roof": [
+			-41.0,
+			-107.0,
+			81.0,
+			53.0
+		]
+	},
+	"gunshop.tscn": {
+		"doors": [],
+		"footprint": [
+			-106.0,
+			-127.0,
+			243.0,
+			127.0
+		],
+		"heat": 2.0,
+		"interior": [
+			[
+				-100.0,
+				-92.0,
+				195.0,
+				78.0
+			]
+		],
+		"roof": [
+			-106.0,
+			-127.0,
+			207.0,
+			44.0
+		]
+	},
+	"hospital.tscn": {
+		"doors": [],
+		"footprint": [
+			-256.0,
+			-210.0,
+			511.0,
+			210.0
+		],
+		"heat": 3.0,
+		"interior": [
+			[
+				-247.0,
+				-110.0,
+				506.0,
+				99.0
+			]
+		],
+		"roof": [
+			-256.0,
+			-385.0,
+			511.0,
+			281.0
+		]
+	},
+	"hostel.tscn": {
+		"doors": [
+			{
+				"interaction_length": 16.0,
+				"interaction_offset": [
+					9.0,
+					0.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							19.0,
+							0.0
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-81.0,
+			-105.0,
+			162.0,
+			105.0
+		],
+		"heat": 4.0,
+		"interior": [
+			[
+				-74.0,
+				-59.0,
+				148.0,
+				47.0
+			]
+		],
+		"roof": [
+			-84.0,
+			-154.0,
+			168.0,
+			101.0
+		]
+	},
+	"hunter_shelter.tscn": {
+		"doors": [],
+		"footprint": [
+			-31.0,
+			-62.0,
+			61.0,
+			62.0
+		],
+		"heat": 3.0,
+		"interior": [
+			[
+				-27.0,
+				-36.0,
+				53.0,
+				28.0
+			]
+		],
+		"roof": [
+			-31.0,
+			-64.0,
+			65.0,
+			35.0
+		]
+	},
+	"military_barrack_1.tscn": {
+		"doors": [],
+		"footprint": [
+			-137.0,
+			-142.0,
+			307.0,
+			142.0
+		],
+		"heat": 4.0,
+		"interior": [
+			[
+				-133.0,
+				-94.0,
+				262.0,
+				84.0
+			]
+		],
+		"roof": [
+			-143.0,
+			-142.0,
+			280.0,
+			55.0
+		]
+	},
+	"military_barrack_2.tscn": {
+		"doors": [
+			{
+				"interaction_length": 18.0,
+				"interaction_offset": [
+					8.0,
+					0.0
+				],
+				"interaction_radius": 5.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							17.0,
+							0.0
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-67.0,
+			-164.0,
+			134.0,
+			164.0
+		],
+		"heat": 5.0,
+		"interior": [
+			[
+				-64.0,
+				-119.0,
+				128.0,
+				108.0
+			]
+		],
+		"roof": [
+			-72.0,
+			-165.0,
+			144.0,
+			54.0
+		]
+	},
+	"military_shtab.tscn": {
+		"doors": [],
+		"footprint": [
+			-176.0,
+			-154.0,
+			351.0,
+			154.0
+		],
+		"heat": 5.0,
+		"interior": [
+			[
+				-169.0,
+				-94.0,
+				338.0,
+				78.0
+			]
+		],
+		"roof": [
+			-176.0,
+			-193.0,
+			351.0,
+			99.0
+		]
+	},
+	"militay_tent_east.tscn": {
+		"doors": [],
+		"footprint": [
+			-60.0,
+			-78.0,
+			119.0,
+			78.0
+		],
+		"heat": 1.0,
+		"interior": [
+			[
+				-56.0,
+				-39.0,
+				129.0,
+				33.0
+			]
+		],
+		"roof": [
+			-60.0,
+			-94.0,
+			117.0,
+			51.0
+		]
+	},
+	"militay_tent_nato.tscn": {
+		"doors": [],
+		"footprint": [
+			-59.0,
+			-78.0,
+			118.0,
+			78.0
+		],
+		"heat": 1.0,
+		"interior": [
+			[
+				-56.0,
+				-40.0,
+				112.0,
+				33.0
+			]
+		],
+		"roof": [
+			-59.0,
+			-78.0,
+			117.0,
+			35.0
+		]
+	},
+	"piano_house.tscn": {
+		"doors": [
+			{
+				"interaction_length": 16.0,
+				"interaction_offset": [
+					10.0,
+					0.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							19.0,
+							0.0
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-118.0,
+			-195.0,
+			235.0,
+			195.0
+		],
+		"heat": 5.0,
+		"interior": [
+			[
+				-110.0,
+				-129.0,
+				220.0,
+				108.0
+			]
+		],
+		"roof": [
+			-124.0,
+			-240.0,
+			246.0,
+			117.0
+		]
+	},
+	"police_station.tscn": {
+		"doors": [
+			{
+				"interaction_length": 16.0,
+				"interaction_offset": [
+					0.0,
+					0.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							20.0,
+							0.0
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-104.0,
+			-160.0,
+			232.0,
+			160.0
+		],
+		"heat": 5.0,
+		"interior": [
+			[
+				-96.0,
+				-113.0,
+				192.0,
+				90.0
+			]
+		],
+		"roof": [
+			-104.0,
+			-236.0,
+			225.0,
+			151.0
+		]
+	},
+	"red_brick.tscn": {
+		"doors": [
+			{
+				"interaction_length": 16.0,
+				"interaction_offset": [
+					9.0,
+					0.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							19.0,
+							0.0
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-163.0,
+			-142.0,
+			326.0,
+			142.0
+		],
+		"heat": 5.0,
+		"interior": [
+			[
+				-121.0,
+				-99.0,
+				243.0,
+				83.0
+			]
+		],
+		"roof": [
+			-167.0,
+			-212.0,
+			334.0,
+			149.0
+		]
+	},
+	"school.tscn": {
+		"doors": [],
+		"footprint": [
+			-288.0,
+			-178.0,
+			576.0,
+			178.0
+		],
+		"heat": 4.0,
+		"interior": [
+			[
+				-285.0,
+				-131.0,
+				567.0,
+				115.0
+			]
+		],
+		"roof": [
+			-287.0,
+			-329.0,
+			574.0,
+			223.0
+		]
+	},
+	"shed.tscn": {
+		"doors": [],
+		"footprint": [
+			-120.0,
+			-128.0,
+			239.0,
+			128.0
+		],
+		"heat": 3.0,
+		"interior": [
+			[
+				-115.0,
+				-81.0,
+				230.0,
+				70.0
+			]
+		],
+		"roof": [
+			-123.0,
+			-132.0,
+			245.0,
+			56.0
+		]
+	},
+	"small_shed.tscn": {
+		"doors": [],
+		"footprint": [
+			-49.0,
+			-164.0,
+			127.0,
+			164.0
+		],
+		"heat": 3.0,
+		"interior": [
+			[
+				-43.0,
+				-109.0,
+				83.0,
+				97.0
+			]
+		],
+		"roof": [
+			-51.000003814697266,
+			-185.00001525878906,
+			97.0,
+			80.0
+		]
+	},
+	"supermarket.tscn": {
+		"doors": [],
+		"footprint": [
+			-120.0,
+			-161.0,
+			239.0,
+			161.0
+		],
+		"heat": 3.0,
+		"interior": [
+			[
+				-113.0,
+				-108.0,
+				227.0,
+				99.0
+			]
+		],
+		"roof": [
+			-120.0,
+			-161.0,
+			274.0,
+			119.0
+		]
+	},
+	"village_brown.tscn": {
+		"doors": [
+			{
+				"interaction_length": 16.0,
+				"interaction_offset": [
+					1.0,
+					-1.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							18.0,
+							0.0
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-81.0,
+			-118.0,
+			162.0,
+			118.0
+		],
+		"heat": 4.0,
+		"interior": [
+			[
+				-74.0,
+				-75.0,
+				150.0,
+				67.0
+			]
+		],
+		"roof": [
+			-86.0,
+			-154.0,
+			170.0,
+			82.0
+		]
+	},
+	"village_green.tscn": {
+		"doors": [
+			{
+				"interaction_length": 16.0,
+				"interaction_offset": [
+					9.0,
+					-1.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							18.0,
+							0.0
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-64.0,
+			-130.0,
+			127.0,
+			130.0
+		],
+		"heat": 4.0,
+		"interior": [
+			[
+				-58.0,
+				-84.0,
+				116.0,
+				65.0
+			]
+		],
+		"roof": [
+			-68.0,
+			-133.0,
+			137.0,
+			56.0
+		]
+	},
+	"village_red.tscn": {
+		"doors": [
+			{
+				"interaction_length": 16.0,
+				"interaction_offset": [
+					9.0,
+					0.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							18.0,
+							0.0
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-73.0,
+			-117.0,
+			145.0,
+			117.0
+		],
+		"heat": 4.0,
+		"interior": [
+			[
+				-69.0,
+				-71.0,
+				137.0,
+				55.0
+			]
+		],
+		"roof": [
+			-74.0,
+			-154.0,
+			173.0,
+			144.0
+		]
+	},
+	"village_red_2.tscn": {
+		"doors": [
+			{
+				"interaction_length": 14.0,
+				"interaction_offset": [
+					14.0,
+					-3.8000099658966064
+				],
+				"interaction_radius": 2.8499999046325684,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							17.0,
+							-0.20000100135803223
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-111.0,
+			-119.0,
+			221.0,
+			119.0
+		],
+		"heat": 4.0,
+		"interior": [
+			[
+				-104.0,
+				-70.0,
+				188.0,
+				52.0
+			]
+		],
+		"roof": [
+			-113.0,
+			-183.0,
+			226.0,
+			142.0
+		]
+	},
+	"village_yard.tscn": {
+		"doors": [
+			{
+				"interaction_length": 14.0,
+				"interaction_offset": [
+					7.0,
+					0.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							14.0,
+							0.0
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-101.0,
+			-124.0,
+			201.0,
+			124.0
+		],
+		"heat": 4.0,
+		"interior": [
+			[
+				-93.0,
+				-83.0,
+				185.0,
+				72.0
+			]
+		],
+		"roof": [
+			-106.0,
+			-136.0,
+			212.0,
+			56.0
+		]
+	},
+	"village_yellow.tscn": {
+		"doors": [
+			{
+				"interaction_length": 16.0,
+				"interaction_offset": [
+					8.0,
+					0.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5707999467849731,
+				"leaves": [
+					{
+						"a": [
+							0.0,
+							0.0
+						],
+						"b": [
+							15.0,
+							0.0
+						],
+						"position": [
+							0.0,
+							0.0
+						]
+					}
+				],
+				"name": "Door"
+			}
+		],
+		"footprint": [
+			-88.0,
+			-116.0,
+			176.0,
+			116.0
+		],
+		"heat": 4.0,
+		"interior": [
+			[
+				-81.0,
+				-71.0,
+				162.0,
+				60.0
+			]
+		],
+		"roof": [
+			-93.0,
+			-119.0,
+			185.0,
+			52.0
+		]
+	}
+}

@@ -37,7 +37,52 @@
 [ext_resource type="PackedScene" uid="uid://dp5nx3l7leaf3" path="res://environment/objects/tree_leaves_3.tscn" id="36_tree_leaves_3"]
 [ext_resource type="PackedScene" uid="uid://vrse2oy06eod" path="res://environment/objects/tree_leaves_4.tscn" id="37_tree_leaves_4"]
 
+[ext_resource type="PackedScene" uid="uid://duygeayf55mom" path="res://environment/objects/berry_bush_blue.tscn" id="41_ood5u"]
+[ext_resource type="PackedScene" uid="uid://bdnurp5y1v0q1" path="res://environment/objects/berry_bush_blue_empty.tscn" id="42_k2xom"]
+[ext_resource type="PackedScene" uid="uid://bom2po1h34ak7" path="res://environment/objects/berry_bush_red.tscn" id="43_s3gs5"]
+[ext_resource type="PackedScene" uid="uid://hmxvfct2mqyp" path="res://environment/objects/berry_bush_red_empty.tscn" id="44_5m4jy"]
+[ext_resource type="PackedScene" uid="uid://cbnqfjyyir2sc" path="res://environment/objects/berry_bush_yellow.tscn" id="45_kxvum"]
+[ext_resource type="PackedScene" uid="uid://c8axhh1dm1hnt" path="res://environment/objects/berry_bush_yellow_empty.tscn" id="46_xv5mj"]
+[ext_resource type="PackedScene" uid="uid://bov62rqv2f8xn" path="res://environment/objects/car_btr.tscn" id="47_rkvyh"]
+[ext_resource type="PackedScene" uid="uid://biog6rwnxxess" path="res://environment/objects/car_truck.tscn" id="48_yb0ey"]
+[ext_resource type="PackedScene" uid="uid://03xjt32ok3di" path="res://environment/objects/easter_egg/ee_bi_car.tscn" id="49_52jop"]
+[ext_resource type="PackedScene" uid="uid://fre1nt7hbklj" path="res://environment/objects/easter_egg/ee_bpla.tscn" id="50_1kitj"]
+[ext_resource type="PackedScene" uid="uid://285m6npcsdp1" path="res://environment/objects/easter_egg/ee_car_destroyed.tscn" id="51_4g48a"]
+[ext_resource type="PackedScene" uid="uid://2iuej815sjxp" path="res://environment/objects/easter_egg/ee_castle_tower.tscn" id="52_cd2qw"]
+[ext_resource type="PackedScene" uid="uid://casyppq00cfdk" path="res://environment/objects/easter_egg/ee_fallcar.tscn" id="53_ck1tm"]
+[ext_resource type="PackedScene" uid="uid://c2axqoivwgvw6" path="res://environment/objects/easter_egg/ee_kv2.tscn" id="54_302i4"]
+[ext_resource type="PackedScene" uid="uid://cspwhnshgg7ff" path="res://environment/objects/easter_egg/ee_piles.tscn" id="55_77q8r"]
+[ext_resource type="PackedScene" uid="uid://bg72bx7jspwo7" path="res://environment/objects/easter_egg/ee_piles_h.tscn" id="56_gp83s"]
+[ext_resource type="PackedScene" uid="uid://cipf7bpff72kl" path="res://environment/objects/easter_egg/ee_pubg_drop.tscn" id="57_e0l6o"]
+[ext_resource type="PackedScene" uid="uid://dtweo3sov41dh" path="res://environment/objects/easter_egg/ee_radar.tscn" id="58_ty4eb"]
+[ext_resource type="PackedScene" uid="uid://cg7265hwfy81s" path="res://environment/objects/easter_egg/ee_radiotower.tscn" id="59_8eomo"]
+[ext_resource type="PackedScene" uid="uid://dd4hgdho77yt5" path="res://environment/objects/easter_egg/ee_radiotower_part2.tscn" id="60_gm5c7"]
+[ext_resource type="PackedScene" uid="uid://byybwp0v0mjcb" path="res://environment/objects/easter_egg/ee_ruins.tscn" id="61_vr4ty"]
+[ext_resource type="PackedScene" uid="uid://clvn0k8tbecyw" path="res://environment/objects/easter_egg/ee_stalker_cross.tscn" id="62_gbq3y"]
+[ext_resource type="PackedScene" uid="uid://d3qvunwe203dh" path="res://environment/objects/easter_egg/ee_stalker_fireplace.tscn" id="63_1wysk"]
+[ext_resource type="PackedScene" uid="uid://cujjtacjee2v7" path="res://environment/objects/easter_egg/ee_stalker_radio.tscn" id="64_3bl21"]
+[ext_resource type="PackedScene" uid="uid://csfhsmgvbwm7k" path="res://environment/objects/easter_egg/ee_stones.tscn" id="65_w3djq"]
+[ext_resource type="PackedScene" uid="uid://dxcirna4u3nn5" path="res://environment/objects/easter_egg/ee_stones_curve.tscn" id="66_enwei"]
+[ext_resource type="PackedScene" uid="uid://gpo2ht5b1pn1" path="res://environment/objects/easter_egg/ee_stones_long.tscn" id="67_d2ikd"]
+[ext_resource type="PackedScene" uid="uid://b2gdumfyg07hx" path="res://environment/objects/easter_egg/ee_stones_tall.tscn" id="68_7s7nu"]
+[ext_resource type="PackedScene" uid="uid://ch2wiwb4ubbiv" path="res://environment/objects/easter_egg/ee_stones_wide.tscn" id="69_uoj6f"]
+[ext_resource type="PackedScene" uid="uid://bt3y5mvki05l0" path="res://environment/objects/easter_egg/ee_strange_tree.tscn" id="70_f632n"]
+[ext_resource type="PackedScene" uid="uid://c25sqgorjtc0c" path="res://environment/objects/easter_egg/ee_tent.tscn" id="71_um3s3"]
+[ext_resource type="PackedScene" uid="uid://mrjp5l53pyp" path="res://environment/objects/easter_egg/ee_tent_blue.tscn" id="72_cdybx"]
+[ext_resource type="PackedScene" uid="uid://6c5yhcxnyfp6" path="res://environment/objects/easter_egg/ee_tent_folded.tscn" id="73_7h8mi"]
+[ext_resource type="PackedScene" uid="uid://b3av7hcblkpba" path="res://environment/objects/easter_egg/ee_typhoon.tscn" id="74_g7waj"]
+[ext_resource type="PackedScene" uid="uid://dcbcqdxje2bac" path="res://environment/objects/obst_fence_h.tscn" id="75_scpy5"]
+[ext_resource type="PackedScene" uid="uid://dvd45sn17gh3d" path="res://environment/objects/obst_fence_v.tscn" id="76_gk7aa"]
+[ext_resource type="PackedScene" uid="uid://bn6sm4jx4eypl" path="res://environment/objects/pillar_lamp.tscn" id="77_6tsdy"]
+[ext_resource type="PackedScene" uid="uid://5wu6omk7jqmv" path="res://environment/objects/shooting_range_panel.tscn" id="78_x1pyq"]
+[ext_resource type="PackedScene" uid="uid://c2kmcm3x236rm" path="res://environment/objects/shooting_target_base.tscn" id="79_1vir5"]
+[ext_resource type="PackedScene" uid="uid://e65m3yyfo6ep" path="res://environment/objects/tree_cluster_a.tscn" id="80_akkbj"]
+[ext_resource type="PackedScene" uid="uid://cr4m6x5pj4peb" path="res://environment/objects/tree_cluster_b.tscn" id="81_u16v8"]
+[ext_resource type="PackedScene" uid="uid://dadogqk2ths7b" path="res://environment/objects/tree_cluster_c.tscn" id="82_2c5gm"]
+[ext_resource type="PackedScene" uid="uid://pvxrw1iahglw" path="res://environment/objects/tree_cluster_d.tscn" id="83_fb8v8"]
+
 [node name="ObstacleTest" type="Node2D" unique_id=430894018]
+editor_description = "Visual and collision catalogue of environment obstacles and interactive world objects."
 y_sort_enabled = true
 
 [node name="BarricadeH" parent="." unique_id=1352695496 instance=ExtResource("1_barricade_h")]
@@ -148,3 +193,132 @@ position = Vector2(22, 666)
 
 [node name="SignBlue" parent="." unique_id=1467597479 instance=ExtResource("36_nndrh")]
 position = Vector2(347, 51)
+
+[node name="BerryBushBlue" parent="." unique_id=358740227 instance=ExtResource("41_ood5u")]
+position = Vector2(1200, -350)
+
+[node name="BerryBushBlueEmpty" parent="." unique_id=24589636 instance=ExtResource("42_k2xom")]
+position = Vector2(1800, -350)
+
+[node name="BerryBushRed" parent="." unique_id=452560434 instance=ExtResource("43_s3gs5")]
+position = Vector2(2400, -350)
+
+[node name="BerryBushRedEmpty" parent="." unique_id=314413475 instance=ExtResource("44_5m4jy")]
+position = Vector2(3000, -350)
+
+[node name="BerryBushYellow" parent="." unique_id=194431694 instance=ExtResource("45_kxvum")]
+position = Vector2(1200, 350)
+
+[node name="BerryBushYellowEmpty" parent="." unique_id=1452481278 instance=ExtResource("46_xv5mj")]
+position = Vector2(1800, 350)
+
+[node name="CarBtr" parent="." unique_id=528756389 instance=ExtResource("47_rkvyh")]
+position = Vector2(2400, 350)
+
+[node name="CarTruck" parent="." unique_id=2038639120 instance=ExtResource("48_yb0ey")]
+position = Vector2(3000, 350)
+
+[node name="EeBiCar" parent="." unique_id=1692146514 instance=ExtResource("49_52jop")]
+position = Vector2(1200, 1050)
+
+[node name="EeBpla" parent="." unique_id=1957093345 instance=ExtResource("50_1kitj")]
+position = Vector2(1800, 1050)
+
+[node name="EeCarDestroyed" parent="." unique_id=714563413 instance=ExtResource("51_4g48a")]
+position = Vector2(2400, 1050)
+
+[node name="EeCastleTower" parent="." unique_id=1400384185 instance=ExtResource("52_cd2qw")]
+position = Vector2(3000, 1050)
+
+[node name="EeFallcar" parent="." unique_id=1762234484 instance=ExtResource("53_ck1tm")]
+position = Vector2(1200, 1750)
+
+[node name="EeKv2" parent="." unique_id=1352651445 instance=ExtResource("54_302i4")]
+position = Vector2(1800, 1750)
+
+[node name="EePiles" parent="." unique_id=1364502134 instance=ExtResource("55_77q8r")]
+position = Vector2(2400, 1750)
+
+[node name="EePilesH" parent="." unique_id=1723638887 instance=ExtResource("56_gp83s")]
+position = Vector2(3000, 1750)
+
+[node name="EePubgDrop" parent="." unique_id=334136852 instance=ExtResource("57_e0l6o")]
+position = Vector2(1200, 2450)
+
+[node name="EeRadar" parent="." unique_id=1653360932 instance=ExtResource("58_ty4eb")]
+position = Vector2(1800, 2450)
+
+[node name="EeRadiotower" parent="." unique_id=785778184 instance=ExtResource("59_8eomo")]
+position = Vector2(2400, 2450)
+
+[node name="EeRadiotowerPart2" parent="." unique_id=470005287 instance=ExtResource("60_gm5c7")]
+position = Vector2(3000, 2450)
+
+[node name="EeRuins" parent="." unique_id=218688340 instance=ExtResource("61_vr4ty")]
+position = Vector2(1200, 3150)
+
+[node name="EeStalkerCross" parent="." unique_id=1482561549 instance=ExtResource("62_gbq3y")]
+position = Vector2(1800, 3150)
+
+[node name="EeStalkerFireplace" parent="." unique_id=1836354370 instance=ExtResource("63_1wysk")]
+position = Vector2(2400, 3150)
+
+[node name="EeStalkerRadio" parent="." unique_id=560291077 instance=ExtResource("64_3bl21")]
+position = Vector2(3000, 3150)
+
+[node name="EeStones" parent="." unique_id=966540627 instance=ExtResource("65_w3djq")]
+position = Vector2(1200, 3850)
+
+[node name="EeStonesCurve" parent="." unique_id=51663734 instance=ExtResource("66_enwei")]
+position = Vector2(1800, 3850)
+
+[node name="EeStonesLong" parent="." unique_id=714542056 instance=ExtResource("67_d2ikd")]
+position = Vector2(2400, 3850)
+
+[node name="EeStonesTall" parent="." unique_id=570484054 instance=ExtResource("68_7s7nu")]
+position = Vector2(3000, 3850)
+
+[node name="EeStonesWide" parent="." unique_id=880660161 instance=ExtResource("69_uoj6f")]
+position = Vector2(1200, 4550)
+
+[node name="EeStrangeTree" parent="." unique_id=1250861400 instance=ExtResource("70_f632n")]
+position = Vector2(1800, 4550)
+
+[node name="EeTent" parent="." unique_id=243577032 instance=ExtResource("71_um3s3")]
+position = Vector2(2400, 4550)
+
+[node name="EeTentBlue" parent="." unique_id=1955047358 instance=ExtResource("72_cdybx")]
+position = Vector2(3000, 4550)
+
+[node name="EeTentFolded" parent="." unique_id=1697137937 instance=ExtResource("73_7h8mi")]
+position = Vector2(1200, 5250)
+
+[node name="EeTyphoon" parent="." unique_id=739001972 instance=ExtResource("74_g7waj")]
+position = Vector2(1800, 5250)
+
+[node name="ObstFenceH" parent="." unique_id=1959944860 instance=ExtResource("75_scpy5")]
+position = Vector2(2400, 5250)
+
+[node name="ObstFenceV" parent="." unique_id=1640913591 instance=ExtResource("76_gk7aa")]
+position = Vector2(3000, 5250)
+
+[node name="PillarLamp" parent="." unique_id=738341632 instance=ExtResource("77_6tsdy")]
+position = Vector2(1200, 5950)
+
+[node name="ShootingRangePanel" parent="." unique_id=940777116 instance=ExtResource("78_x1pyq")]
+position = Vector2(1800, 5950)
+
+[node name="ShootingTargetBase" parent="." unique_id=1902694840 instance=ExtResource("79_1vir5")]
+position = Vector2(2400, 5950)
+
+[node name="TreeClusterA" parent="." unique_id=365956867 instance=ExtResource("80_akkbj")]
+position = Vector2(3000, 5950)
+
+[node name="TreeClusterB" parent="." unique_id=1302309980 instance=ExtResource("81_u16v8")]
+position = Vector2(1200, 6650)
+
+[node name="TreeClusterC" parent="." unique_id=798356506 instance=ExtResource("82_2c5gm")]
+position = Vector2(1800, 6650)
+
+[node name="TreeClusterD" parent="." unique_id=754236841 instance=ExtResource("83_fb8v8")]
+position = Vector2(2400, 6650)

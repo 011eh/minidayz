@@ -1,13 +1,29 @@
-[gd_scene load_steps=6 format=3 uid="uid://bmarqqnh4wmtf"]
+[gd_scene format=3 uid="uid://bmarqqnh4wmtf"]
 
-[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/buliding.tscn" id="1_3c3xa"]
+[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/building.tscn" id="1_3c3xa"]
+
 [ext_resource type="Texture2D" uid="uid://dxgud8abnggn2" path="res://asset/images/building/b_military_shtab_int-sheet0.png" id="2_qf3yc"]
+
 [ext_resource type="Texture2D" uid="uid://ba2fxaodsb056" path="res://asset/images/building/b_military_shtab-sheet0.png" id="3_453yt"]
+
 [ext_resource type="Texture2D" uid="uid://c88p5wh3o47yk" path="res://asset/images/building/b_military_shtab_table_1.png" id="4_h5e1v"]
+
 [ext_resource type="Texture2D" uid="uid://nnverfmqgv2r" path="res://asset/images/building/b_military_shtab_table_2.png" id="5_gsjqa"]
 
-[node name="Buliding" instance=ExtResource("1_3c3xa")]
-building_sprites = Array[NodePath]([NodePath("Inside"), NodePath("Outside"), NodePath("Inside/Table1"), NodePath("Inside/Table2")])
+[ext_resource type="PackedScene" uid="uid://dqh7mg2vpj5s5" path="res://loot/loot_point.tscn" id="loot_point"]
+
+[ext_resource type="Resource" uid="uid://c2031685u07eo" path="res://loot/pools/advanced_military.tres" id="loot_pool_advanced_military"]
+
+[ext_resource type="Resource" uid="uid://d3dgwi4f14h3q" path="res://loot/pools/police_ammo.tres" id="loot_pool_police_ammo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interior_1"]
+size = Vector2(338, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_roof"]
+size = Vector2(351, 99)
+
+[node name="Building" instance=ExtResource("1_3c3xa")]
+indoor_heat = 5.0
 
 [node name="Inside" parent="." index="0"]
 position = Vector2(-176, -94)
@@ -17,9 +33,6 @@ offset = Vector2(0, -60)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Inside/StaticBody2D" index="0"]
 position = Vector2(164, 41)
 polygon = PackedVector2Array(-163, -47, 186, -47, 186, 52, 10, 52, 10, 46, -3, 46, -3, 41, 9, 41, 9, 32, 15, 32, 15, 47, 65, 47, 65, 27, 75, 27, 75, 1, 9, 1, 9, -5, 159, -5, 159, 1, 81, 1, 81, 47, 181, 47, 169, 47, 169, 29, 181, 29.0688, 181, -39, -39, -39, -39, 47, -27, 47, -27, 41, -22, 41, -21.9653, 52, -44, 52, -44, 43, -61, 43, -61, 30, -56, 30, -56, 38, -45, 38, -45, -30, -121, -30, -121, -26, -158, -26, -158, 38, -86, 38, -86, 30, -81, 30, -81, 43, -163, 43)
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Inside/InteriorArea" index="0"]
-polygon = PackedVector2Array(6, 2, 345, 2, 345, 88, 179, 88, 161, 84, 142, 84, 137, 88, 125, 88, 120, 84, 108, 79, 102, 75, 83, 75, 83, 79, 6, 79)
 
 [node name="Table1" type="Sprite2D" parent="Inside" index="2"]
 position = Vector2(229, 83)
@@ -38,6 +51,37 @@ position = Vector2(-177, -10)
 texture = ExtResource("3_453yt")
 offset = Vector2(0, -184)
 
-[node name="VisibleNotifier" parent="." index="2"]
-position = Vector2(-176, -193)
-scale = Vector2(17.55, 4.95)
+[node name="LootAnchors" type="Node2D" parent="." unique_id=1565467851]
+
+[node name="LootPoint1" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=1223270257 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(-142, -75)
+pool = ExtResource("loot_pool_advanced_military")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="LootPoint2" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=2131416490 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(30, -35)
+pool = ExtResource("loot_pool_police_ammo")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="LootPoint3" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=2135433406 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(114, -38)
+pool = ExtResource("loot_pool_police_ammo")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="Shape1" type="CollisionShape2D" parent="InteriorZone" unique_id=1148936203]
+position = Vector2(0, -55)
+shape = SubResource("RectangleShape2D_interior_1")
+
+[node name="Shape1" type="CollisionShape2D" parent="HeatSource" unique_id=557678529]
+position = Vector2(0, -55)
+shape = SubResource("RectangleShape2D_interior_1")
+
+[node name="Shape" type="CollisionShape2D" parent="RoofZone" unique_id=1553520544]
+position = Vector2(-0.5, -143.5)
+shape = SubResource("RectangleShape2D_roof")

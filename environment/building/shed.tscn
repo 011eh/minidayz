@@ -1,13 +1,23 @@
-[gd_scene load_steps=5 format=3 uid="uid://cfkstqk3d25hn"]
+[gd_scene format=3 uid="uid://cfkstqk3d25hn"]
 
-[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/buliding.tscn" id="1_iwhn1"]
+[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/building.tscn" id="1_iwhn1"]
+
 [ext_resource type="Texture2D" uid="uid://2dm13v5c7yq5" path="res://asset/images/building/b_shed_int-sheet0.png" id="2_8bybv"]
+
 [ext_resource type="Texture2D" uid="uid://b4xjnest5d8tn" path="res://asset/images/building/b_shed-sheet0.png" id="3_p42jw"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mhx70"]
-size = Vector2(233, 71)
+[ext_resource type="PackedScene" uid="uid://dqh7mg2vpj5s5" path="res://loot/loot_point.tscn" id="loot_point"]
 
-[node name="Buliding" instance=ExtResource("1_iwhn1")]
+[ext_resource type="Resource" uid="uid://dlh30ctkg3rgl" path="res://loot/pools/farm.tres" id="loot_pool_farm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interior_1"]
+size = Vector2(230, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_roof"]
+size = Vector2(245, 56)
+
+[node name="Building" instance=ExtResource("1_iwhn1")]
+indoor_heat = 3.0
 
 [node name="Inside" parent="." index="0"]
 position = Vector2(-119, -76)
@@ -17,15 +27,35 @@ offset = Vector2(-1, -52)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Inside/StaticBody2D" index="0"]
 polygon = PackedVector2Array(0, 75, 237, 75, 237, -5, 0, -5, 0, 19, 4, 19, 4, -2, 38, -2, 38, 19, 201, 19, 201, -2, 233, -2, 233, 71, 201, 71, 201, 48, 38, 49, 38, 71, 4, 71, 4, 49, 0, 48.9843)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Inside/InteriorArea" index="0"]
-position = Vector2(116.5, 35.5)
-shape = SubResource("RectangleShape2D_mhx70")
-
 [node name="Outside" parent="." index="1"]
 position = Vector2(-124, 0)
 texture = ExtResource("3_p42jw")
 offset = Vector2(0, -133)
 
-[node name="VisibleNotifier" parent="." index="2"]
-position = Vector2(-123, -132)
-scale = Vector2(12.25, 2.8)
+[node name="LootAnchors" type="Node2D" parent="." unique_id=323087843]
+
+[node name="LootPoint1" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=1714023708 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(99, -65)
+pool = ExtResource("loot_pool_farm")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="LootPoint2" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=1216679832 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(-30, -49)
+pool = ExtResource("loot_pool_farm")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="Shape1" type="CollisionShape2D" parent="InteriorZone" unique_id=1766711998]
+position = Vector2(0, -46)
+shape = SubResource("RectangleShape2D_interior_1")
+
+[node name="Shape1" type="CollisionShape2D" parent="HeatSource" unique_id=1185987721]
+position = Vector2(0, -46)
+shape = SubResource("RectangleShape2D_interior_1")
+
+[node name="Shape" type="CollisionShape2D" parent="RoofZone" unique_id=1554157319]
+position = Vector2(-0.5, -104)
+shape = SubResource("RectangleShape2D_roof")

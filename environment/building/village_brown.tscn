@@ -1,26 +1,31 @@
-[gd_scene load_steps=10 format=3 uid="uid://bklp5pavejub"]
+[gd_scene format=3 uid="uid://bklp5pavejub"]
 
-[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/buliding.tscn" id="1_38fcs"]
+[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/building.tscn" id="1_38fcs"]
+
 [ext_resource type="Texture2D" uid="uid://cromd7c6npuu8" path="res://asset/images/building/b_village_brown_int-sheet0.png" id="2_a5vxi"]
+
 [ext_resource type="Texture2D" uid="uid://bm6igkfiuc2y" path="res://asset/images/building/b_village_brown-sheet0.png" id="3_ie820"]
+
 [ext_resource type="PackedScene" uid="uid://csmgm1i7qal0u" path="res://environment/building/door.tscn" id="4_h6gdl"]
+
 [ext_resource type="Texture2D" uid="uid://x5830pt2w0vm" path="res://asset/images/building/door.png" id="5_qqa8f"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7pun8"]
-size = Vector2(150, 66)
+[ext_resource type="PackedScene" uid="uid://dqh7mg2vpj5s5" path="res://loot/loot_point.tscn" id="loot_point"]
+
+[ext_resource type="Resource" uid="uid://7xrkt27fhnji" path="res://loot/pools/food.tres" id="loot_pool_food"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ni6o2"]
 atlas = ExtResource("5_qqa8f")
 region = Rect2(62, 130, 42, 49)
 
-[sub_resource type="SegmentShape2D" id="SegmentShape2D_a73p5"]
-b = Vector2(18, 0)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interior_1"]
+size = Vector2(150, 67)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xyoxo"]
-radius = 3.0
-height = 16.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_roof"]
+size = Vector2(170, 82)
 
-[node name="Buliding" instance=ExtResource("1_38fcs")]
+[node name="Building" instance=ExtResource("1_38fcs")]
+indoor_heat = 4.0
 
 [node name="Inside" parent="." index="0"]
 position = Vector2(-81, -72)
@@ -33,36 +38,41 @@ polygon = PackedVector2Array(1, -6, 161, -6, 161, 71, 153, 71, 153, 66, 156, 66,
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Inside/StaticBody2D" index="1"]
 polygon = PackedVector2Array(73, 25, 33, 25, 33, 41, 28, 41, 28, 47, 73, 47)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Inside/InteriorArea" index="0"]
-position = Vector2(81, 35)
-shape = SubResource("RectangleShape2D_7pun8")
-
 [node name="Outside" parent="." index="1"]
 position = Vector2(-87, -1)
 texture = ExtResource("3_ie820")
 offset = Vector2(0, -154)
-
-[node name="VisibleNotifier" parent="." index="2"]
-position = Vector2(-86, -154)
-scale = Vector2(8.5, 4.1)
 
 [node name="Door" parent="." index="3" instance=ExtResource("4_h6gdl")]
 position = Vector2(61, -2)
 texture = SubResource("AtlasTexture_ni6o2")
 offset = Vector2(-10, -31)
 
-[node name="StaticBody2D" parent="Door" index="0"]
-visible = true
-position = Vector2(-9, -1)
+leaf_length = 18
+leaf_rise = 0
+leaf_offset = Vector2(0, 0)
+interaction_offset = Vector2(1, -1)
+interaction_radius = 3
+interaction_length = 16
+interaction_rotation = 1.5707999467849731
 
-[node name="Door1" parent="Door/StaticBody2D" index="0"]
-shape = SubResource("SegmentShape2D_a73p5")
+[node name="LootAnchors" type="Node2D" parent="." unique_id=1167638243]
 
-[node name="InteractionArea" parent="Door" index="1"]
-visible = true
-position = Vector2(1, -1)
+[node name="LootPoint1" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=2012749594 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(-60, -56)
+pool = ExtResource("loot_pool_food")
+spawn_radius = 0.0
+requires_search = false
 
-[node name="CollisionShape2D" parent="Door/InteractionArea" index="0"]
-shape = SubResource("CapsuleShape2D_xyoxo")
+[node name="Shape1" type="CollisionShape2D" parent="InteriorZone" unique_id=680672329]
+position = Vector2(1, -41.5)
+shape = SubResource("RectangleShape2D_interior_1")
 
-[editable path="Door"]
+[node name="Shape1" type="CollisionShape2D" parent="HeatSource" unique_id=1302124957]
+position = Vector2(1, -41.5)
+shape = SubResource("RectangleShape2D_interior_1")
+
+[node name="Shape" type="CollisionShape2D" parent="RoofZone" unique_id=1378508341]
+position = Vector2(-1, -113)
+shape = SubResource("RectangleShape2D_roof")

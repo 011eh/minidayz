@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://uxjobfrdh14c"]
+
+[ext_resource type="Script" uid="uid://bs4vo2bfkvabx" path="res://environment/building/building.gd" id="1_8uotd"]
+
+[ext_resource type="Script" uid="uid://c0n8c0t6kkv31" path="res://environment/components/player_region.gd" id="decoration_region"]
+[ext_resource type="Script" uid="uid://bqolegbhqrulv" path="res://world_systems/heat_source.gd" id="heat_source"]
+
+[ext_resource type="Script" uid="uid://vkvojlcawjlp" path="res://environment/components/origin_region.gd" id="roof_region"]
+
+[node name="Building" type="Node2D" unique_id=265607423]
+y_sort_enabled = true
+script = ExtResource("1_8uotd")
+
+[node name="Inside" type="Sprite2D" parent="." unique_id=383514004]
+unique_name_in_owner = true
+y_sort_enabled = true
+centered = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Inside" unique_id=266796708]
+collision_layer = 2
+collision_mask = 0
+
+
+[node name="Outside" type="Sprite2D" parent="." unique_id=1822794747]
+unique_name_in_owner = true
+centered = false
+
+[node name="InteriorZone" type="Area2D" parent="." unique_id=1786865532]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+script = ExtResource("decoration_region")
+
+[node name="HeatSource" type="Area2D" parent="." unique_id=540554186]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("heat_source")
+is_eave = true
+
+[node name="RoofZone" type="Area2D" parent="." unique_id=1619714956]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+script = ExtResource("roof_region")

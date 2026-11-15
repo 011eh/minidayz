@@ -1,9 +1,16 @@
-[gd_scene load_steps=12 format=3 uid="uid://c52ibhcojmefm"]
+[gd_scene format=3 uid="uid://c52ibhcojmefm"]
 
-[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/buliding.tscn" id="1_g1mhh"]
+[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/building.tscn" id="1_g1mhh"]
+
 [ext_resource type="Texture2D" uid="uid://bt56pcd4axdgb" path="res://asset/images/building/b_gas_station_fueling_int-sheet0.png" id="2_3k5jl"]
+
 [ext_resource type="Texture2D" uid="uid://bn1yrrc54lvfx" path="res://asset/images/building/b_gas_station_fueling-sheet0.png" id="3_kocsp"]
+
 [ext_resource type="Texture2D" uid="uid://qhboay2cwa0y" path="res://asset/images/building/b_gas_station_fueling_column.png" id="4_fa5vd"]
+
+[ext_resource type="PackedScene" uid="uid://dqh7mg2vpj5s5" path="res://loot/loot_point.tscn" id="loot_point"]
+
+[ext_resource type="Resource" uid="uid://dit5d7ej6y801" path="res://loot/pools/small_misc.tres" id="loot_pool_small_misc"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ta883"]
 radius = 5.0
@@ -32,8 +39,10 @@ region = Rect2(15, 0, 14, 76)
 atlas = ExtResource("4_fa5vd")
 region = Rect2(30, 0, 14, 76)
 
-[node name="Buliding" instance=ExtResource("1_g1mhh")]
-building_sprites = Array[NodePath]([NodePath("Inside"), NodePath("Outside"), NodePath("Column"), NodePath("Column2"), NodePath("Column3")])
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_roof"]
+size = Vector2(283, 149)
+
+[node name="Building" instance=ExtResource("1_g1mhh")]
 
 [node name="Inside" parent="." index="0"]
 position = Vector2(-153, -112)
@@ -106,6 +115,15 @@ position = Vector2(102, -6)
 texture = SubResource("AtlasTexture_fac8f")
 offset = Vector2(0, -38)
 
-[node name="VisibleNotifier" parent="." index="5"]
-position = Vector2(-153, -179)
-scale = Vector2(14.15, 7.45)
+[node name="LootAnchors" type="Node2D" parent="." unique_id=214101835]
+
+[node name="LootPoint1" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=2060493111 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(41, -85)
+pool = ExtResource("loot_pool_small_misc")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="Shape" type="CollisionShape2D" parent="RoofZone" unique_id=414923630]
+position = Vector2(-11.5, -104.5)
+shape = SubResource("RectangleShape2D_roof")

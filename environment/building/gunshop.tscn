@@ -1,13 +1,25 @@
 [gd_scene format=3 uid="uid://qi00hijp8nw1"]
 
-[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/buliding.tscn" id="1_5a3fv"]
+[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/building.tscn" id="1_5a3fv"]
+
 [ext_resource type="Texture2D" uid="uid://bnsr5h7xnvhon" path="res://asset/images/building/b_gunshop_int-sheet0.png" id="2_naslf"]
+
 [ext_resource type="Texture2D" uid="uid://dy7w22vpykmq5" path="res://asset/images/building/b_gunshop-sheet0.png" id="3_6x6eg"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0b42r"]
-size = Vector2(199, 76)
+[ext_resource type="PackedScene" uid="uid://dqh7mg2vpj5s5" path="res://loot/loot_point.tscn" id="loot_point"]
 
-[node name="Buliding" unique_id=141153687 instance=ExtResource("1_5a3fv")]
+[ext_resource type="Resource" uid="uid://c2031685u07eo" path="res://loot/pools/advanced_military.tres" id="loot_pool_advanced_military"]
+
+[ext_resource type="Resource" uid="uid://drloaru8mqll7" path="res://loot/pools/gun_rack.tres" id="loot_pool_gun_rack"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interior_1"]
+size = Vector2(195, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_roof"]
+size = Vector2(207, 44)
+
+[node name="Building" unique_id=141153687 instance=ExtResource("1_5a3fv")]
+indoor_heat = 2.0
 
 [node name="Inside" parent="." index="0"]
 position = Vector2(-106, -83)
@@ -17,15 +29,42 @@ offset = Vector2(0, -44)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Inside/StaticBody2D" index="0" unique_id=1415454467]
 polygon = PackedVector2Array(0, -7, 207, -7, 207, 78, 112, 78, 112, 74, 203, 74, 203, 9, 179, 9, 179, 1, 162, 1, 162, 13, 151, 24, 44, 24, 44, 1, 4, 1, 4, 74, 87, 74, 87.205, 78, 0, 78)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Inside/InteriorArea" index="0" unique_id=1347349130]
-position = Vector2(103.5, 39)
-shape = SubResource("RectangleShape2D_0b42r")
-
 [node name="Outside" parent="." index="1"]
 position = Vector2(-106, 0)
 texture = ExtResource("3_6x6eg")
 offset = Vector2(0, -127)
 
-[node name="VisibleNotifier" parent="." index="2"]
-position = Vector2(-106, -127)
-scale = Vector2(10.35, 2.2)
+[node name="LootAnchors" type="Node2D" parent="." unique_id=1518239840]
+
+[node name="LootPoint1" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=1153204066 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(67, -48)
+pool = ExtResource("loot_pool_advanced_military")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="LootPoint2" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=1613231311 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(-66, -39)
+pool = ExtResource("loot_pool_gun_rack")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="LootPoint3" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=1548510504 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(20, -45)
+pool = ExtResource("loot_pool_advanced_military")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="Shape1" type="CollisionShape2D" parent="InteriorZone" unique_id=1347349130]
+position = Vector2(-2.5, -53)
+shape = SubResource("RectangleShape2D_interior_1")
+
+[node name="Shape1" type="CollisionShape2D" parent="HeatSource" unique_id=924505088]
+position = Vector2(-2.5, -53)
+shape = SubResource("RectangleShape2D_interior_1")
+
+[node name="Shape" type="CollisionShape2D" parent="RoofZone" unique_id=1193876126]
+position = Vector2(-2.5, -105)
+shape = SubResource("RectangleShape2D_roof")

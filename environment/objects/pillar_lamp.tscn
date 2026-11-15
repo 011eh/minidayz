@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bn6sm4jx4eypl"]
+
+[ext_resource type="PackedScene" uid="uid://dq7w3kx1n6yor" path="res://environment/objects/obstacle.tscn" id="base"]
+[ext_resource type="Texture2D" uid="uid://dwcax34lwyles" path="res://asset/images/environment/pillar-sheet0.png" id="texture"]
+
+[sub_resource type="AtlasTexture" id="LampTexture"]
+atlas = ExtResource("texture")
+region = Rect2(1, 1, 93, 179)
+
+[sub_resource type="RectangleShape2D" id="LampBody"]
+size = Vector2(8, 8)
+
+[node name="PillarLamp" unique_id=738341632 instance=ExtResource("base")]
+editor_description = "柱类对象（t432）的三灯路灯帧（12）；仅静态外观和脚底碰撞，夜间灯光留给时间天气系统。"
+y_sort_enabled = true
+
+[node name="Sprite" parent="." index="0" unique_id=606723850]
+texture = SubResource("LampTexture")
+offset = Vector2(-23, -179)
+
+[node name="Shape" parent="." index="1" unique_id=833586808]
+position = Vector2(0, -4)
+shape = SubResource("LampBody")

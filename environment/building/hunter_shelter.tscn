@@ -1,13 +1,27 @@
-[gd_scene load_steps=5 format=3 uid="uid://bxk0gy2qf7xo2"]
+[gd_scene format=3 uid="uid://bxk0gy2qf7xo2"]
 
-[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/buliding.tscn" id="1_587xp"]
+[ext_resource type="PackedScene" uid="uid://uxjobfrdh14c" path="res://environment/building/building.tscn" id="1_587xp"]
+
 [ext_resource type="Texture2D" uid="uid://dulwvspfcxkhn" path="res://asset/images/building/b_hunter_shelter_int-sheet0.png" id="2_0lakt"]
+
 [ext_resource type="Texture2D" uid="uid://b8up7kyf2162a" path="res://asset/images/building/b_hunter_shelter-sheet0.png" id="3_ilq20"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ieq4x"]
-size = Vector2(41, 29)
+[ext_resource type="PackedScene" uid="uid://dqh7mg2vpj5s5" path="res://loot/loot_point.tscn" id="loot_point"]
 
-[node name="Buliding" instance=ExtResource("1_587xp")]
+[ext_resource type="Resource" uid="uid://cxuaullsssj8n" path="res://loot/pools/hunter_weapons.tres" id="loot_pool_hunter_weapons"]
+
+[ext_resource type="Resource" uid="uid://2ad5k31g3v58" path="res://loot/pools/hunter_supplies.tres" id="loot_pool_hunter_supplies"]
+
+[ext_resource type="Resource" uid="uid://qs36n1gwm4hj" path="res://loot/pools/hunter_meat.tres" id="loot_pool_hunter_meat"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interior_1"]
+size = Vector2(53, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_roof"]
+size = Vector2(65, 35)
+
+[node name="Building" instance=ExtResource("1_587xp")]
+indoor_heat = 3.0
 
 [node name="Inside" parent="." index="0"]
 position = Vector2(-31, -29)
@@ -17,15 +31,45 @@ offset = Vector2(0, -33)
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Inside/StaticBody2D" index="0"]
 polygon = PackedVector2Array(1, 28, 1, -6, 60, -6, 60, 28, 22, 28, 22, 25, 45, 25, 45, -1, 22, -1, 22, 6, 4, 6, 4, 25, 10, 25, 9.99005, 28)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Inside/InteriorArea" index="0"]
-position = Vector2(24.5, 13.5)
-shape = SubResource("RectangleShape2D_ieq4x")
-
 [node name="Outside" parent="." index="1"]
 position = Vector2(-30, -1)
 texture = ExtResource("3_ilq20")
 offset = Vector2(-1, -67)
 
-[node name="VisibleNotifier" parent="." index="2"]
-position = Vector2(-31, -64)
-scale = Vector2(3.25, 1.75)
+[node name="LootAnchors" type="Node2D" parent="." unique_id=320656899]
+
+[node name="LootPoint1" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=341834525 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+periodic_respawn = false
+position = Vector2(2, -23)
+pool = ExtResource("loot_pool_hunter_weapons")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="LootPoint2" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=2052347516 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+periodic_respawn = false
+position = Vector2(-8, -14)
+pool = ExtResource("loot_pool_hunter_supplies")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="LootPoint3" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=1570283710 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+periodic_respawn = false
+position = Vector2(5, -16)
+pool = ExtResource("loot_pool_hunter_meat")
+spawn_radius = 0.0
+requires_search = false
+
+[node name="Shape1" type="CollisionShape2D" parent="InteriorZone" unique_id=155188556]
+position = Vector2(-0.5, -22)
+shape = SubResource("RectangleShape2D_interior_1")
+
+[node name="Shape1" type="CollisionShape2D" parent="HeatSource" unique_id=1241889115]
+position = Vector2(-0.5, -22)
+shape = SubResource("RectangleShape2D_interior_1")
+
+[node name="Shape" type="CollisionShape2D" parent="RoofZone" unique_id=1872531799]
+position = Vector2(1.5, -46.5)
+shape = SubResource("RectangleShape2D_roof")

@@ -2,12 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://dq7w3kx1n6yor" path="res://environment/objects/obstacle.tscn" id="1_base"]
 [ext_resource type="Texture2D" uid="uid://8wpwj4y800w3" path="res://asset/images/environment/b_deer_stand-sheet0.png" id="2_tex"]
+[ext_resource type="PackedScene" uid="uid://dqh7mg2vpj5s5" path="res://loot/loot_point.tscn" id="loot_point"]
+
+[ext_resource type="Resource" uid="uid://dgumyabc45juo" path="res://loot/pools/household.tres" id="loot_pool_household"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
 size = Vector2(41, 21)
 
 [node name="DeerStand" unique_id=1151899278 instance=ExtResource("1_base")]
 y_sort_enabled = true
+metadata/scatter_building_rect = Rect2(-26, -25, 41, 21)
 
 [node name="Sprite" parent="." index="0"]
 texture = ExtResource("2_tex")
@@ -16,3 +20,12 @@ offset = Vector2(-30, -80)
 [node name="Shape" parent="." index="1"]
 position = Vector2(-5.5, -14.5)
 shape = SubResource("RectangleShape2D_base")
+
+[node name="LootAnchors" type="Node2D" parent="." unique_id=2120078964]
+
+[node name="LootPoint1" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=258702551 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(1, 19)
+pool = ExtResource("loot_pool_household")
+spawn_radius = 4.0
+requires_search = false
