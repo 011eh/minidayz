@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bw7cej2r6d7c7"]
+
+[ext_resource type="Script" uid="uid://b446skr0j2csr" path="res://gui/floating_log.gd" id="log"]
+
+[node name="FloatingLog" type="Node"]
+script = ExtResource("log")
+
+[node name="Canvas" type="CanvasLayer" parent="."]
+layer = 3

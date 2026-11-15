@@ -7,6 +7,7 @@
 
 [node name="Tree" type="Node2D" unique_id=1900498121]
 script = ExtResource("1_tree")
+fall_sound = ExtResource("4_fall")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=646019758]
 hframes = 2
@@ -21,6 +22,3 @@ collision_mask = 0
 script = ExtResource("3_chop")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=588505740]
-
-[node name="FallSound" type="AudioStreamPlayer2D" parent="." unique_id=289649468]
-stream = ExtResource("4_fall")

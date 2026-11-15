@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BerryVariety" format=3 uid="uid://c7p54yieh7ygv"]
+
+[ext_resource type="Script" uid="uid://b22nndbiihxki" path="res://environment/objects/berry_variety.gd" id="1_kind"]
+[ext_resource type="Resource" uid="uid://eagpqxbanhal" path="res://item/res/status_item/cloudberry.tres" id="2_item"]
+
+[resource]
+script = ExtResource("1_kind")
+item = ExtResource("2_item")
+full_region = Rect2(60, 30, 30, 30)
+empty_region = Rect2(30, 30, 30, 30)

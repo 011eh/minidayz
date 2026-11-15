@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://hmxvfct2mqyp"]
+
+[ext_resource type="Texture2D" uid="uid://drvfdx7lucp1w" path="res://asset/images/environment/berry_bush.png" id="texture"]
+
+[ext_resource type="Script" uid="uid://k2ultww656dn" path="res://environment/objects/berry_bush.gd" id="3_state"]
+[ext_resource type="Resource" uid="uid://vyn4t3sekss8" path="res://environment/objects/berry_variety_red.tres" id="4_kind"]
+[ext_resource type="PackedScene" uid="uid://d0g2x7l1jodnh" path="res://mechanics/interaction_area.tscn" id="5_area"]
+[ext_resource type="Script" uid="uid://dsyhicsqwwtgh" path="res://environment/objects/harvest_interaction.gd" id="6_harvest"]
+
+[sub_resource type="CircleShape2D" id="HarvestReach"]
+radius = 14.0
+
+[sub_resource type="AtlasTexture" id="Atlas"]
+atlas = ExtResource("texture")
+region = Rect2(0, 0, 30, 30)
+
+[node name="BerryBushRedEmpty" type="Node2D" unique_id=314413475]
+editor_description = "可采集的浆果灌木，按战利品周期刷新果实。"
+y_sort_enabled = true
+script = ExtResource("3_state")
+berry_type = ExtResource("4_kind")
+has_berries = false
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=755735187]
+texture = SubResource("Atlas")
+centered = false
+offset = Vector2(-14, -27)
+
+[node name="InteractionArea" parent="." instance=ExtResource("5_area")]
+script = ExtResource("6_harvest")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("HarvestReach")

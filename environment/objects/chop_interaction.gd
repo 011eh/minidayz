@@ -2,7 +2,7 @@ class_name ChopInteraction
 extends InteractionArea
 
 
-func _on_interact() -> void:
+func _on_interact(_actor: Node) -> void:
 	var tree := owner as ChoppableTree
 	if not tree:
 		return

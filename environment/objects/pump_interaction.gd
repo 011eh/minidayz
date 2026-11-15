@@ -2,6 +2,11 @@ class_name PumpInteraction
 extends InteractionArea
 
 
-func _on_interact() -> void:
-	# TODO(P1): 恢复玩家口渴度（原版一次最多 +25），并消耗泵的储水量
-	print("[pump] drink water")
+func can_interact() -> bool:
+	var pump := get_parent() as WaterPump
+	return super.can_interact() and pump != null and pump.available()
+
+func _on_interact(actor: Node) -> void:
+	var pump := get_parent() as WaterPump
+	if pump != null:
+		pump.drink(actor)

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b026e0pniwm85" path="res://asset/images/environment/waterpump-sheet0.png" id="2_tex"]
 [ext_resource type="PackedScene" uid="uid://d0g2x7l1jodnh" path="res://mechanics/interaction_area.tscn" id="3_ia"]
 [ext_resource type="Script" uid="uid://dunsfxe0vf2eh" path="res://environment/objects/pump_interaction.gd" id="4_pump"]
+[ext_resource type="Script" uid="uid://bl78navc8xp7x" path="res://environment/objects/water_pump.gd" id="5_state"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vs47a"]
 radius = 4.0
@@ -15,6 +16,7 @@ height = 20.0
 
 [node name="WaterPump" unique_id=1670290453 instance=ExtResource("1_base")]
 y_sort_enabled = true
+script = ExtResource("5_state")
 
 [node name="Sprite" parent="." index="0" unique_id=606723850]
 position = Vector2(0, 7)

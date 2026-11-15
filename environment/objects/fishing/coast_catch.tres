@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FishCatchTable" format=3 uid="uid://37cfuxkqvj5f"]
+
+[ext_resource type="Script" uid="uid://cp3np0x6bl1oy" path="res://environment/objects/fishing/fish_catch_table.gd" id="script"]
+[ext_resource type="Resource" uid="uid://btbuvsydmprnr" path="res://item/res/status_item/herring.tres" id="common"]
+[ext_resource type="Resource" uid="uid://dqh8k3c16o704" path="res://item/res/status_item/salmon.tres" id="rare"]
+
+[resource]
+script = ExtResource("script")
+fish = Array[Resource]([ExtResource("common"), ExtResource("rare")])
+weights = PackedFloat32Array(4, 1)

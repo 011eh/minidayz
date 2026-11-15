@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dudxhxhy84dhe"]
+
+[ext_resource type="Script" uid="uid://ceyi4o7ano4bt" path="res://environment/objects/fishing/fish_nest.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://dofv5rcbytqps" path="res://asset/images/others/fish_nest-sheet0.png" id="marker"]
+[ext_resource type="Texture2D" uid="uid://dskcml2i2ebtw" path="res://asset/images/environment/fish_sprite.png" id="ripple"]
+[ext_resource type="Resource" uid="uid://bldac2hf2hdw3" path="res://environment/objects/fishing/pond_catch.tres" id="catch"]
+
+[sub_resource type="RectangleShape2D" id="overlap"]
+size = Vector2(100, 100)
+
+[node name="FishNest" type="Area2D"]
+script = ExtResource("script")
+catch_table = ExtResource("catch")
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Marker" type="Sprite2D" parent="."]
+texture = ExtResource("marker")
+
+[node name="Ripple" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("ripple")
+hframes = 3
+
+[node name="Overlap" type="CollisionShape2D" parent="."]
+shape = SubResource("overlap")

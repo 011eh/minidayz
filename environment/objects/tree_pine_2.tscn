@@ -3,22 +3,33 @@
 [ext_resource type="PackedScene" uid="uid://c5t8h0wq2nx6m" path="res://environment/objects/tree.tscn" id="1_base"]
 [ext_resource type="Texture2D" uid="uid://ch4vb18jiwjfs" path="res://asset/images/environment/tree_pine_2.png" id="2_tex"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_trunk"]
-radius = 8.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_trunk_trunk_shape"]
+radius = 4.0
+height = 13.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ia"]
-size = Vector2(100, 114)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_interaction_area_collision_shape_2d"]
+radius = 7.0
+height = 21.0
 
-[node name="TreePine2" instance=ExtResource("1_base")]
+[node name="TreePine2" unique_id=1089509297 instance=ExtResource("1_base")]
+wood_piles = 2
+wood_stick_stacks = 0
 
-[node name="Sprite" parent="." index="0"]
-position = Vector2(0, -60)
+[node name="Sprite" parent="." index="0" unique_id=646019758]
+position = Vector2(0, 2)
 texture = ExtResource("2_tex")
+offset = Vector2(-32, -56)
 
-[node name="TrunkShape" parent="Trunk" index="0"]
-position = Vector2(0, -4)
-shape = SubResource("CircleShape2D_trunk")
+[node name="Trunk" parent="." index="1" unique_id=1004181516]
+position = Vector2(0, -1)
 
-[node name="CollisionShape2D" parent="InteractionArea" index="0"]
-position = Vector2(0, -58)
-shape = SubResource("RectangleShape2D_ia")
+[node name="TrunkShape" parent="Trunk" index="0" unique_id=524145976]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_trunk_trunk_shape")
+
+[node name="InteractionArea" parent="." index="2" unique_id=129995800]
+position = Vector2(0, -2)
+
+[node name="CollisionShape2D" parent="InteractionArea" index="0" unique_id=588505740]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_interaction_area_collision_shape_2d")

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://pvxrw1iahglw"]
+
+[ext_resource type="PackedScene" uid="uid://dq7w3kx1n6yor" path="res://environment/objects/obstacle.tscn" id="base"]
+[ext_resource type="Texture2D" uid="uid://gua2qmacl6ck" path="res://asset/images/environment/tree_block.png" id="texture"]
+
+[sub_resource type="AtlasTexture" id="Atlas"]
+atlas = ExtResource("texture")
+region = Rect2(486, 0, 162, 177)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_shape"]
+points = PackedVector2Array(-49.5, -19.0, -20.5, -32.5, 10.0, -32.5, 53.5, -20.0, 53.5, -18.0, 43.5, -13.5, -27.0, -12.5, -49.5, -16.5)
+
+[node name="TreeClusterD" unique_id=754236841 instance=ExtResource("base")]
+editor_description = "野外树簇 D，对应树簇对象（t201）的树簇变体 D 帧（3）；静态占地碰撞，无采集。"
+y_sort_enabled = true
+
+[node name="Sprite" parent="." index="0" unique_id=606723850]
+texture = SubResource("Atlas")
+offset = Vector2(-81, -177)
+
+[node name="Shape" parent="." index="1" unique_id=833586808]
+position = Vector2(0, 0)
+shape = SubResource("ConvexPolygonShape2D_shape")
+rotation = 0.0
