@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dh2esulxijuqo"]
+
+[ext_resource type="Script" uid="uid://fnehbvbpu0ra" path="res://vehicle/drivable_vehicle.gd" id="1_vehicle"]
+[ext_resource type="Resource" uid="uid://b5sy6eiivo5um" path="res://vehicle/res/uaz.tres" id="2_type"]
+[ext_resource type="Script" uid="uid://djj2y88dmi826" path="res://vehicle/vehicle_interaction.gd" id="3_interaction"]
+[ext_resource type="Script" uid="uid://cyeg4sqv6jadf" path="res://deploy/structure_health.gd" id="4_health"]
+[ext_resource type="Script" uid="uid://bqolegbhqrulv" path="res://world_systems/heat_source.gd" id="5_heat"]
+[ext_resource type="Script" uid="uid://mmvkfw5p016o" path="res://vehicle/vehicle_presentation.gd" id="6_presentation"]
+
+[sub_resource type="RectangleShape2D" id="Rectangle_body"]
+size = Vector2(66, 31)
+
+[sub_resource type="CircleShape2D" id="Circle_entry"]
+radius = 30.0
+
+[sub_resource type="RectangleShape2D" id="Rectangle_cabin"]
+size = Vector2(8, 8)
+
+[node name="DrivableVehicle" type="CharacterBody2D" groups=["structure", "drivable_vehicle"]]
+collision_layer = 2
+collision_mask = 10
+motion_mode = 1
+script = ExtResource("1_vehicle")
+resource = ExtResource("2_type")
+
+[node name="Body" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2.90625)
+shape = SubResource("Rectangle_body")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+
+[node name="Interaction" type="Area2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_interaction")
+
+[node name="Shape" type="CollisionShape2D" parent="Interaction"]
+shape = SubResource("Circle_entry")
+
+[node name="StructureHealth" type="Node" parent="."]
+script = ExtResource("4_health")
+max_health = 800.0
+
+[node name="CabinHeat" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_heat")
+kind = 3
+active = false
+
+[node name="Shape" type="CollisionShape2D" parent="CabinHeat"]
+shape = SubResource("Rectangle_cabin")
+
+[node name="Engine" type="AudioStreamPlayer2D" parent="."]
+volume_db = -10.0
+
+[node name="EngineTransition" type="AudioStreamPlayer2D" parent="."]
+
+[node name="Presentation" type="Node2D" parent="."]
+script = ExtResource("6_presentation")

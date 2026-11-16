@@ -2,13 +2,26 @@
 
 [ext_resource type="PackedScene" uid="uid://bv4r8m2krawtn" path="res://environment/objects/vehicle.tscn" id="1_base"]
 [ext_resource type="Texture2D" uid="uid://ujpq5ybhcing" path="res://asset/images/environment/car/car_police_vert.png" id="2_tex"]
+[ext_resource type="Resource" uid="uid://cjb5c3oyhuckx" path="res://loot/pools/vehicle_police.tres" id="loot_pool_vehicle_police"]
+[ext_resource type="Script" uid="uid://bfklifclflf0n" path="res://environment/objects/vehicle_variant.gd" id="vehicle_variant"]
+
+[sub_resource type="Resource" id="vehicle_variant_0"]
+script = ExtResource("vehicle_variant")
+display_name = "car_police_vert variant 1"
+loot_position = Vector2(0.5, -50)
+search_offset = Vector2(0, -5)
+loot_pool = ExtResource("loot_pool_vehicle_police")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(38, 64)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_interaction_area_collision_shape_2d"]
+height = 43.0
+
 [node name="CarPoliceVert" unique_id=956313090 instance=ExtResource("1_base")]
 y_sort_enabled = true
 has_open_state = true
+variants = Array[ExtResource("vehicle_variant")]([SubResource("vehicle_variant_0")])
 
 [node name="Sprite" parent="." index="0"]
 position = Vector2(0, -25)
@@ -20,3 +33,13 @@ hframes = 2
 [node name="Shape" parent="." index="1"]
 position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_body")
+
+[node name="LootPoint" parent="LootAnchors" index="0" unique_id=1524010904]
+position = Vector2(1, -48)
+
+[node name="InteractionArea" parent="." index="3" unique_id=409011945]
+position = Vector2(1, -48)
+
+[node name="CollisionShape2D" parent="InteractionArea" index="0" unique_id=1560439251]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_interaction_area_collision_shape_2d")

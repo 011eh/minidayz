@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://biog6rwnxxess"]
+
+[ext_resource type="PackedScene" uid="uid://bv4r8m2krawtn" path="res://environment/objects/vehicle.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://cqns7jddg1hyj" path="res://asset/images/environment/car/car_truck-sheet0.png" id="2_texture"]
+
+[sub_resource type="AtlasTexture" id="Atlas"]
+atlas = ExtResource("2_texture")
+region = Rect2(0, 0, 139, 68)
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(125, 36)
+
+[node name="CarTruck" unique_id=2038639120 instance=ExtResource("1_base")]
+editor_description = "卡车：纯障碍，不含搜刮交互。"
+y_sort_enabled = true
+
+[node name="Sprite" parent="." index="0"]
+texture = SubResource("Atlas")
+offset = Vector2(-71, -61)
+
+[node name="Shape" parent="." index="1"]
+position = Vector2(-3, -18)
+shape = SubResource("Body")
+
+[node name="LootPoint" parent="LootAnchors" unique_id=1556402726 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+auto_register = false
+
+[node name="InteractionArea" parent="." unique_id=853689078]
+enabled = false

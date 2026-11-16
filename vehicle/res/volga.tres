@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="VehicleResource" format=3 uid="uid://cmw88b7gbguji"]
+
+[ext_resource type="Script" uid="uid://16dqfnlm5o1c" path="res://vehicle/vehicle_resource.gd" id="1_type"]
+[ext_resource type="Script" uid="uid://chdp6p4bgomfk" path="res://vehicle/drive_profile.gd" id="2_profile"]
+[ext_resource type="Texture2D" uid="uid://2de6x2gpse5q" path="res://asset/images/car/car_volga_anims.png" id="3_texture"]
+[ext_resource type="AudioStream" uid="uid://flfx6eqd4w70" path="res://asset/media/car/car_engine_start_volga.ogg" id="4_start"]
+[ext_resource type="AudioStream" uid="uid://di1bkpolkptw4" path="res://asset/media/car/car_engine_idle_volga.ogg" id="5_idle"]
+[ext_resource type="AudioStream" uid="uid://pmuxnb11dieh" path="res://asset/media/car/car_engine_stop_volga.ogg" id="6_stop"]
+
+[sub_resource type="Resource" id="DriveProfile_forward"]
+script = ExtResource("2_profile")
+max_speed = 275.0
+acceleration = 250.0
+deceleration = 1000.0
+drift_recover_degrees = 125.0
+steer_degrees = 125.0
+
+[sub_resource type="Resource" id="DriveProfile_reverse"]
+script = ExtResource("2_profile")
+max_speed = 150.0
+deceleration = 250.0
+drift_recover_degrees = 150.0
+steer_degrees = 150.0
+
+[sub_resource type="Resource" id="DriveProfile_stalled"]
+script = ExtResource("2_profile")
+max_speed = 275.0
+deceleration = 2000.0
+drift_recover_degrees = 75.0
+steer_degrees = 200.0
+
+[resource]
+script = ExtResource("1_type")
+key = &"volga"
+display_name = &"Volga"
+max_health = 550.0
+max_fuel = 100.0
+spawn_fuel_choices = Array[float]([0.0, 25.0])
+spawn_damage_choices = Array[float]([0.0, 100.0, 200.0])
+forward = SubResource("DriveProfile_forward")
+reverse = SubResource("DriveProfile_reverse")
+stalled = SubResource("DriveProfile_stalled")
+fuel_per_second_forward = 0.7
+fuel_per_second_reverse = 0.5
+wreck_fraction = 0.25
+respawn_seconds = 600.0
+direction_texture = ExtResource("3_texture")
+direction_columns = 4
+direction_rows = 3
+direction_first_degrees = -90.0
+body_size = Vector2(79, 35)
+body_offset = Vector2(-0.44382011890411377, 3.4999997913837433)
+engine_start = ExtResource("4_start")
+engine_idle = ExtResource("5_idle")
+engine_stop = ExtResource("6_stop")

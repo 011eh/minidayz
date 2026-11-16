@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://bv4r8m2krawtn"]
 
-[ext_resource type="Script" path="res://environment/objects/vehicle.gd" id="1_veh"]
+[ext_resource type="Script" uid="uid://cqqga3nyh553" path="res://environment/objects/vehicle.gd" id="1_veh"]
+[ext_resource type="PackedScene" uid="uid://dqh7mg2vpj5s5" path="res://loot/loot_point.tscn" id="loot_point"]
+[ext_resource type="Script" uid="uid://c82j47oxfyq43" path="res://environment/objects/searchable_interaction.gd" id="loot_search"]
+
+[ext_resource type="Resource" uid="uid://cn73ri4v7v70c" path="res://loot/pools/vehicle_civilian.tres" id="loot_pool_vehicle_civilian"]
+
+[sub_resource type="CircleShape2D" id="loot_search_shape"]
+radius = 20.0
 
 [node name="Vehicle" type="StaticBody2D"]
 collision_layer = 2
@@ -13,3 +20,17 @@ centered = false
 [node name="Shape" type="CollisionShape2D" parent="."]
 
 [node name="LootAnchors" type="Node2D" parent="."]
+
+[node name="LootPoint" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=1899408843 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+requires_search = true
+spawn_radius = 4.0
+pool = ExtResource("loot_pool_vehicle_civilian")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1310222107]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("loot_search")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1560439251]
+shape = SubResource("loot_search_shape")

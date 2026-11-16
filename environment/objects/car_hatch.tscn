@@ -2,14 +2,43 @@
 
 [ext_resource type="PackedScene" uid="uid://bv4r8m2krawtn" path="res://environment/objects/vehicle.tscn" id="1_base"]
 [ext_resource type="Texture2D" uid="uid://bhme5xanl342p" path="res://asset/images/environment/car/car_hatch.png" id="2_tex"]
+[ext_resource type="Resource" uid="uid://cn73ri4v7v70c" path="res://loot/pools/vehicle_civilian.tres" id="loot_pool_vehicle_civilian"]
+[ext_resource type="Script" uid="uid://bfklifclflf0n" path="res://environment/objects/vehicle_variant.gd" id="vehicle_variant"]
+
+[sub_resource type="Resource" id="vehicle_variant_0"]
+script = ExtResource("vehicle_variant")
+display_name = "car_hatch variant 1"
+loot_position = Vector2(-54.5, -2.5)
+search_offset = Vector2(0, 0)
+loot_pool = ExtResource("loot_pool_vehicle_civilian")
+
+[sub_resource type="Resource" id="vehicle_variant_1"]
+script = ExtResource("vehicle_variant")
+display_name = "car_hatch variant 2"
+sprite_row = 1
+loot_position = Vector2(-54.5, -2.5)
+search_offset = Vector2(0, 0)
+loot_pool = ExtResource("loot_pool_vehicle_civilian")
+
+[sub_resource type="Resource" id="vehicle_variant_2"]
+script = ExtResource("vehicle_variant")
+display_name = "car_hatch variant 3"
+sprite_row = 2
+loot_position = Vector2(-54.5, -2.5)
+search_offset = Vector2(0, 0)
+loot_pool = ExtResource("loot_pool_vehicle_civilian")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(71, 27)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nilfj"]
+radius = 7.0
 
 [node name="CarHatch" unique_id=1054574416 instance=ExtResource("1_base")]
 y_sort_enabled = true
 color_count = 3
 has_open_state = true
+variants = Array[ExtResource("vehicle_variant")]([SubResource("vehicle_variant_0"), SubResource("vehicle_variant_1"), SubResource("vehicle_variant_2")])
 
 [node name="Sprite" parent="." index="0"]
 position = Vector2(2, -12)
@@ -24,3 +53,12 @@ shape = SubResource("RectangleShape2D_body")
 
 [node name="LootAnchors" parent="." index="2"]
 position = Vector2(0, -8)
+
+[node name="LootPoint" parent="LootAnchors" index="0" unique_id=1687885123]
+position = Vector2(-43, 8)
+
+[node name="InteractionArea" parent="." index="3" unique_id=1921861692]
+position = Vector2(-43, 0)
+
+[node name="CollisionShape2D" parent="InteractionArea" index="0" unique_id=1560439251]
+shape = SubResource("CapsuleShape2D_nilfj")

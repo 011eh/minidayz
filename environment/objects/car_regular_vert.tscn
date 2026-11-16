@@ -3,10 +3,51 @@
 [ext_resource type="PackedScene" uid="uid://bv4r8m2krawtn" path="res://environment/objects/vehicle.tscn" id="1_base"]
 [ext_resource type="Texture2D" uid="uid://y84hidmuwpof" path="res://asset/images/environment/car/car_regular_vert.png" id="2_tex"]
 
+[ext_resource type="Script" uid="uid://bfklifclflf0n" path="res://environment/objects/vehicle_variant.gd" id="vehicle_variant"]
+
+[ext_resource type="Resource" uid="uid://cn73ri4v7v70c" path="res://loot/pools/vehicle_civilian.tres" id="loot_pool_vehicle_civilian"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(41, 66)
 
+[sub_resource type="Resource" id="vehicle_variant_0"]
+script = ExtResource("vehicle_variant")
+display_name = "car_regular_vert variant 1"
+sprite_row = 0
+loot_position = Vector2(-2.5, -48.5)
+search_offset = Vector2(0, -5)
+loot_pool = ExtResource("loot_pool_vehicle_civilian")
+
+[sub_resource type="Resource" id="vehicle_variant_1"]
+script = ExtResource("vehicle_variant")
+display_name = "car_regular_vert variant 2"
+sprite_row = 1
+loot_position = Vector2(-2.5, -48.5)
+search_offset = Vector2(0, -5)
+loot_pool = ExtResource("loot_pool_vehicle_civilian")
+
+[sub_resource type="Resource" id="vehicle_variant_2"]
+script = ExtResource("vehicle_variant")
+display_name = "car_regular_vert variant 3"
+sprite_row = 2
+loot_position = Vector2(-2.5, -48.5)
+search_offset = Vector2(0, -5)
+loot_pool = ExtResource("loot_pool_vehicle_civilian")
+
+[sub_resource type="Resource" id="vehicle_variant_3"]
+script = ExtResource("vehicle_variant")
+display_name = "car_regular_vert variant 4"
+sprite_row = 3
+loot_position = Vector2(-2.5, -48.5)
+search_offset = Vector2(0, -5)
+loot_pool = ExtResource("loot_pool_vehicle_civilian")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_interaction_area_collision_shape_2d"]
+radius = 5.5
+height = 57.0
+
 [node name="CarRegularVert" unique_id=3863017 instance=ExtResource("1_base")]
+variants = Array[ExtResource("vehicle_variant")]([SubResource("vehicle_variant_0"), SubResource("vehicle_variant_1"), SubResource("vehicle_variant_2"), SubResource("vehicle_variant_3")])
 y_sort_enabled = true
 color_count = 4
 has_open_state = true
@@ -22,3 +63,14 @@ vframes = 4
 [node name="Shape" parent="." index="1"]
 position = Vector2(-5.5, 2)
 shape = SubResource("RectangleShape2D_body")
+
+[node name="LootPoint" parent="LootAnchors" unique_id=1721632729 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(-2.5, -48.5)
+
+[node name="InteractionArea" parent="." unique_id=149600159]
+position = Vector2(-2.5, -48.5)
+
+[node name="CollisionShape2D" parent="InteractionArea"]
+position = Vector2(0, 0)
+shape = SubResource("CapsuleShape2D_interaction_area_collision_shape_2d")

@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://dy8nxkdfh4cu2"]
+
+[ext_resource type="Script" uid="uid://cxy7n8fmtirp" path="res://gui/vehicle_hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="Panel_background"]
+bg_color = Color(0.035, 0.045, 0.035, 0.85)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.48, 0.4, 1)
+
+[sub_resource type="StyleBoxFlat" id="Bar_background"]
+bg_color = Color(0.16, 0.18, 0.15, 1)
+
+[sub_resource type="StyleBoxFlat" id="Fuel_fill"]
+bg_color = Color(0.8, 0.67, 0.22, 1)
+
+[sub_resource type="StyleBoxFlat" id="Health_fill"]
+bg_color = Color(0.38, 0.67, 0.28, 1)
+
+[node name="VehicleHUD" type="Control"]
+visible = false
+layout_mode = 3
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -232.0
+offset_top = 100.0
+offset_right = -20.0
+offset_bottom = 234.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Panel_background")
+
+[node name="Title" type="Label" parent="Panel"]
+offset_left = 12.0
+offset_top = 6.0
+offset_right = 200.0
+offset_bottom = 27.0
+theme_override_font_sizes/font_size = 15
+mouse_filter = 2
+
+[node name="Fuel" type="Label" parent="Panel"]
+offset_left = 12.0
+offset_top = 30.0
+offset_right = 200.0
+offset_bottom = 46.0
+theme_override_font_sizes/font_size = 12
+mouse_filter = 2
+
+[node name="FuelBar" type="ProgressBar" parent="Panel"]
+offset_left = 12.0
+offset_top = 49.0
+offset_right = 200.0
+offset_bottom = 58.0
+step = 0.0
+show_percentage = false
+mouse_filter = 2
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Fuel_fill")
+
+[node name="Health" type="Label" parent="Panel"]
+offset_left = 12.0
+offset_top = 66.0
+offset_right = 200.0
+offset_bottom = 82.0
+theme_override_font_sizes/font_size = 12
+mouse_filter = 2
+
+[node name="HealthBar" type="ProgressBar" parent="Panel"]
+offset_left = 12.0
+offset_top = 85.0
+offset_right = 200.0
+offset_bottom = 94.0
+step = 0.0
+show_percentage = false
+mouse_filter = 2
+theme_override_styles/background = SubResource("Bar_background")
+theme_override_styles/fill = SubResource("Health_fill")
+
+[node name="Warnings" type="Label" parent="Panel"]
+offset_left = 12.0
+offset_top = 103.0
+offset_right = 200.0
+offset_bottom = 123.0
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.5, 0.25, 1)
+mouse_filter = 2
