@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://dq7w3kx1n6yor" path="res://environment/objects/obstacle.tscn" id="1_base"]
 [ext_resource type="Texture2D" uid="uid://bibmrxqfspkbv" path="res://asset/images/environment/obst_barricade-sheet0.png" id="2_tex"]
+[ext_resource type="Script" uid="uid://m4qra0x55xj8" path="res://deploy/destructible_structure.gd" id="3_structure"]
+[ext_resource type="Script" uid="uid://cyeg4sqv6jadf" path="res://deploy/structure_health.gd" id="4_health"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v"]
 atlas = ExtResource("2_tex")
@@ -11,8 +13,11 @@ region = Rect2(1, 1, 60, 67)
 radius = 8.0
 height = 44.0
 
-[node name="BarricadeV" unique_id=841913114 instance=ExtResource("1_base")]
+[node name="BarricadeV" unique_id=841913114 node_paths=PackedStringArray("structure_health") instance=ExtResource("1_base")]
 y_sort_enabled = true
+script = ExtResource("3_structure")
+structure_health = NodePath("StructureHealth")
+destroyed_by_charge = true
 
 [node name="Sprite" parent="." index="0"]
 position = Vector2(0, -14)
@@ -23,3 +28,8 @@ hframes = 2
 [node name="Shape" parent="." index="1"]
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_tvojf")
+
+[node name="StructureHealth" type="Node" parent="."]
+script = ExtResource("4_health")
+bullet_multiplier = 0.5
+trap_multiplier = 0.5

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bfebllpcel7da"]
+
+[ext_resource type="Script" uid="uid://ruqrkyl2ye3m" path="res://deploy/barbed_wire.gd" id="wire"]
+[ext_resource type="Script" uid="uid://cyeg4sqv6jadf" path="res://deploy/structure_health.gd" id="health"]
+[ext_resource type="Texture2D" uid="uid://ccpn7lbxk28w8" path="res://deploy/textures/barbed_wire.png" id="texture"]
+
+[sub_resource type="AtlasTexture" id="frame"]
+atlas = ExtResource("texture")
+region = Rect2(1, 1, 14, 57)
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(14, 57)
+
+[node name="BarbedWire" type="Area2D"]
+collision_layer = 0
+collision_mask = 12
+monitorable = false
+script = ExtResource("wire")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = SubResource("frame")
+centered = false
+offset = Vector2(-7, -31)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2.5)
+shape = SubResource("shape")
+
+[node name="StructureHealth" type="Node" parent="."]
+script = ExtResource("health")
+max_health = 50.0

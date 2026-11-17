@@ -1,0 +1,258 @@
+[gd_resource type="Resource" script_class="DeployableCatalog" format=3 uid="uid://dti75iyo3x2r5"]
+
+[ext_resource type="Resource" uid="uid://hn1vgnqwbhmj" path="res://item/res/number_item/bear_trap.tres" id="bear_item"]
+[ext_resource type="PackedScene" uid="uid://bvmewsdvrwk8p" path="res://deploy/bear_trap.tscn" id="bear_scene"]
+[ext_resource type="Texture2D" uid="uid://bjlbc2yrcy3ud" path="res://asset/images/item/bear_trap_deployed.png" id="bear_texture"]
+[ext_resource type="Resource" uid="uid://ce8i0p8ypbjnu" path="res://item/res/number_item/campfire_kit.tres" id="campfire_kit"]
+[ext_resource type="PackedScene" uid="uid://b5dilbowwtct7" path="res://deploy/campfire.tscn" id="campfire_scene"]
+[ext_resource type="Texture2D" uid="uid://b5emhxm7uaosl" path="res://deploy/textures/fireplace-sheet0.png" id="campfire_texture"]
+[ext_resource type="Script" uid="uid://dimpt6axpm1dm" path="res://deploy/deployable_catalog.gd" id="catalog"]
+[ext_resource type="Resource" uid="uid://pliuw7u5bvng" path="res://item/res/number_item/claymore.tres" id="claymore_item"]
+[ext_resource type="PackedScene" uid="uid://chv42153aqgnj" path="res://deploy/claymore.tscn" id="claymore_scene"]
+[ext_resource type="Script" uid="uid://bdullwu5itdws" path="res://deploy/deployable_resource.gd" id="entry"]
+[ext_resource type="PackedScene" uid="uid://j1bdtlhhtqun" path="res://deploy/fence_h.tscn" id="fence_h"]
+[ext_resource type="PackedScene" uid="uid://c7kvgn18tanu1" path="res://deploy/fence_v.tscn" id="fence_v"]
+[ext_resource type="Texture2D" uid="uid://dma41tyahbih8" path="res://deploy/textures/build_ghost-sheet0.png" id="ghost_texture"]
+[ext_resource type="Script" uid="uid://f3aelksk0xl6" path="res://item/recipe_ingredient.gd" id="ingredient"]
+[ext_resource type="Resource" uid="uid://cg0atmqna7tdm" path="res://item/res/number_item/landmine.tres" id="mine_item"]
+[ext_resource type="PackedScene" uid="uid://xhsi2d7io67e" path="res://deploy/landmine.tscn" id="mine_scene"]
+[ext_resource type="Resource" uid="uid://b3q70lndlc5nc" path="res://item/res/number_item/wood_piles.tres" id="piles"]
+[ext_resource type="Resource" uid="uid://c3lxpyymjh6wg" path="res://item/res/number_item/wood_sticks.tres" id="sticks"]
+[ext_resource type="Resource" uid="uid://blckofeltlksd" path="res://item/res/gear/civilian_tent.tres" id="tent_item"]
+[ext_resource type="PackedScene" uid="uid://blyls74yea6vr" path="res://deploy/tent.tscn" id="tent_scene"]
+[ext_resource type="Texture2D" uid="uid://bibmrxqfspkbv" path="res://asset/images/environment/obst_barricade-sheet0.png" id="texture"]
+[ext_resource type="Script" uid="uid://c5njp7p20vot1" path="res://deploy/deployable_variant.gd" id="variant"]
+[ext_resource type="Resource" uid="uid://ymeqht24b720" path="res://item/res/number_item/barbed_wire.tres" id="wire_item"]
+[ext_resource type="PackedScene" uid="uid://crfxs3dxyu51l" path="res://deploy/barbed_wire_h.tscn" id="wire_h"]
+[ext_resource type="PackedScene" uid="uid://bfebllpcel7da" path="res://deploy/barbed_wire_v.tscn" id="wire_v"]
+[ext_resource type="AudioStream" uid="uid://1ub5swafb7w7" path="res://asset/media/action/tentpack.ogg" id="tent_sound"]
+
+[sub_resource type="Resource" id="sticks_cost"]
+script = ExtResource("ingredient")
+item = ExtResource("sticks")
+quantity = 5
+
+[sub_resource type="Resource" id="piles_cost"]
+script = ExtResource("ingredient")
+item = ExtResource("piles")
+
+[sub_resource type="RectangleShape2D" id="shape_h"]
+size = Vector2(50, 10)
+
+[sub_resource type="AtlasTexture" id="texture_h"]
+atlas = ExtResource("ghost_texture")
+region = Rect2(1, 70, 56, 25)
+
+[sub_resource type="Resource" id="horizontal"]
+script = ExtResource("variant")
+scene = ExtResource("fence_h")
+ghost_texture = SubResource("texture_h")
+ghost_centered = false
+ghost_offset = Vector2(-28, -13)
+footprint = SubResource("shape_h")
+footprint_transform = Transform2D(1, 0, 0, 1, 1, 5)
+
+[sub_resource type="RectangleShape2D" id="shape_v"]
+size = Vector2(11, 51)
+
+[sub_resource type="AtlasTexture" id="texture_v"]
+atlas = ExtResource("ghost_texture")
+region = Rect2(52, 1, 29, 67)
+
+[sub_resource type="Resource" id="vertical"]
+script = ExtResource("variant")
+scene = ExtResource("fence_v")
+ghost_texture = SubResource("texture_v")
+ghost_centered = false
+ghost_offset = Vector2(-15, -35)
+footprint = SubResource("shape_v")
+footprint_transform = Transform2D(1, 0, 0, 1, -3.5, 5.5)
+
+[sub_resource type="Resource" id="fence"]
+script = ExtResource("entry")
+key = &"fence"
+title = &"Build fence"
+components = Array[ExtResource("ingredient")]([SubResource("sticks_cost"), SubResource("piles_cost")])
+variants = Array[ExtResource("variant")]([SubResource("horizontal"), SubResource("vertical")])
+
+[sub_resource type="Resource" id="campfire_cost"]
+script = ExtResource("ingredient")
+item = ExtResource("campfire_kit")
+
+[sub_resource type="RectangleShape2D" id="campfire_shape"]
+size = Vector2(22, 26)
+
+[sub_resource type="AtlasTexture" id="campfire_ghost"]
+atlas = ExtResource("campfire_texture")
+region = Rect2(1, 29, 22, 26)
+
+[sub_resource type="Resource" id="campfire_variant"]
+script = ExtResource("variant")
+scene = ExtResource("campfire_scene")
+ghost_texture = SubResource("campfire_ghost")
+ghost_centered = false
+ghost_offset = Vector2(-10, -20)
+footprint = SubResource("campfire_shape")
+footprint_transform = Transform2D(1, 0, 0, 1, 1, -7)
+
+[sub_resource type="Resource" id="campfire_entry"]
+script = ExtResource("entry")
+key = &"campfire"
+components = Array[ExtResource("ingredient")]([SubResource("campfire_cost")])
+placement = 1
+placement_offset = Vector2(0, 10)
+variants = Array[ExtResource("variant")]([SubResource("campfire_variant")])
+
+[sub_resource type="Resource" id="tent_cost"]
+script = ExtResource("ingredient")
+item = ExtResource("tent_item")
+
+[sub_resource type="RectangleShape2D" id="tent_shape"]
+size = Vector2(34, 41)
+
+[sub_resource type="AtlasTexture" id="tent_ghost"]
+atlas = ExtResource("ghost_texture")
+region = Rect2(1, 1, 49, 65)
+
+[sub_resource type="Resource" id="tent_variant"]
+script = ExtResource("variant")
+scene = ExtResource("tent_scene")
+ghost_texture = SubResource("tent_ghost")
+ghost_centered = false
+ghost_offset = Vector2(-25, -34)
+footprint = SubResource("tent_shape")
+footprint_transform = Transform2D(1, 0, 0, 1, -8, 10.5)
+
+[sub_resource type="Resource" id="tent_entry"]
+script = ExtResource("entry")
+key = &"tent"
+components = Array[ExtResource("ingredient")]([SubResource("tent_cost")])
+build_seconds = 5.0
+variants = Array[ExtResource("variant")]([SubResource("tent_variant")])
+requires_equipped = true
+build_sound = ExtResource("tent_sound")
+
+[sub_resource type="Resource" id="bear_cost"]
+script = ExtResource("ingredient")
+item = ExtResource("bear_item")
+
+[sub_resource type="RectangleShape2D" id="bear_footprint"]
+size = Vector2(11, 7)
+
+[sub_resource type="Resource" id="bear_variant"]
+script = ExtResource("variant")
+scene = ExtResource("bear_scene")
+ghost_texture = ExtResource("bear_texture")
+ghost_centered = false
+ghost_offset = Vector2(-6, -4)
+footprint = SubResource("bear_footprint")
+footprint_transform = Transform2D(1, 0, 0, 1, -0.5, -0.5)
+
+[sub_resource type="Resource" id="bear_entry"]
+script = ExtResource("entry")
+key = &"bear_trap"
+components = Array[ExtResource("ingredient")]([SubResource("bear_cost")])
+placement = 1
+build_seconds = 1.0
+variants = Array[ExtResource("variant")]([SubResource("bear_variant")])
+
+[sub_resource type="Resource" id="mine_cost"]
+script = ExtResource("ingredient")
+item = ExtResource("mine_item")
+
+[sub_resource type="RectangleShape2D" id="mine_footprint"]
+size = Vector2(20, 10)
+
+[sub_resource type="AtlasTexture" id="mine_ghost"]
+atlas = ExtResource("ghost_texture")
+region = Rect2(99, 52, 20, 20)
+
+[sub_resource type="Resource" id="mine_variant"]
+script = ExtResource("variant")
+scene = ExtResource("mine_scene")
+ghost_texture = SubResource("mine_ghost")
+ghost_centered = false
+ghost_offset = Vector2(-10, -10)
+footprint = SubResource("mine_footprint")
+footprint_transform = Transform2D(1, 0, 0, 1, 0, 5)
+
+[sub_resource type="Resource" id="mine_entry"]
+script = ExtResource("entry")
+key = &"landmine"
+components = Array[ExtResource("ingredient")]([SubResource("mine_cost")])
+build_seconds = 0.5
+variants = Array[ExtResource("variant")]([SubResource("mine_variant")])
+
+[sub_resource type="Resource" id="claymore_cost"]
+script = ExtResource("ingredient")
+item = ExtResource("claymore_item")
+
+[sub_resource type="RectangleShape2D" id="claymore_footprint"]
+size = Vector2(37, 48)
+
+[sub_resource type="AtlasTexture" id="claymore_ghost"]
+atlas = ExtResource("ghost_texture")
+region = Rect2(83, 1, 31, 49)
+
+[sub_resource type="Resource" id="claymore_variant"]
+script = ExtResource("variant")
+scene = ExtResource("claymore_scene")
+ghost_texture = SubResource("claymore_ghost")
+ghost_centered = false
+ghost_offset = Vector2(-6, -25)
+footprint = SubResource("claymore_footprint")
+footprint_transform = Transform2D(1, 0, 0, 1, 10.5, -1)
+
+[sub_resource type="Resource" id="claymore_entry"]
+script = ExtResource("entry")
+key = &"claymore"
+components = Array[ExtResource("ingredient")]([SubResource("claymore_cost")])
+build_seconds = 0.5
+variants = Array[ExtResource("variant")]([SubResource("claymore_variant")])
+rotation_step = -1.5707963267949
+
+[sub_resource type="Resource" id="wire_cost"]
+script = ExtResource("ingredient")
+item = ExtResource("wire_item")
+
+[sub_resource type="RectangleShape2D" id="wire_shape_h"]
+size = Vector2(65, 11)
+
+[sub_resource type="AtlasTexture" id="wire_ghost_h"]
+atlas = ExtResource("ghost_texture")
+region = Rect2(1, 97, 65, 11)
+
+[sub_resource type="Resource" id="wire_horizontal"]
+script = ExtResource("variant")
+scene = ExtResource("wire_h")
+ghost_texture = SubResource("wire_ghost_h")
+ghost_centered = false
+ghost_offset = Vector2(-34, -6)
+footprint = SubResource("wire_shape_h")
+footprint_transform = Transform2D(1, 0, 0, 1, -1.5, -0.5)
+
+[sub_resource type="RectangleShape2D" id="wire_shape_v"]
+size = Vector2(14, 57)
+
+[sub_resource type="AtlasTexture" id="wire_ghost_v"]
+atlas = ExtResource("ghost_texture")
+region = Rect2(83, 52, 14, 57)
+
+[sub_resource type="Resource" id="wire_vertical"]
+script = ExtResource("variant")
+scene = ExtResource("wire_v")
+ghost_texture = SubResource("wire_ghost_v")
+ghost_centered = false
+ghost_offset = Vector2(-7, -30)
+footprint = SubResource("wire_shape_v")
+footprint_transform = Transform2D(1, 0, 0, 1, 0, -1.5)
+
+[sub_resource type="Resource" id="wire_entry"]
+script = ExtResource("entry")
+key = &"barbed_wire"
+components = Array[ExtResource("ingredient")]([SubResource("wire_cost")])
+variants = Array[ExtResource("variant")]([SubResource("wire_horizontal"), SubResource("wire_vertical")])
+
+[resource]
+script = ExtResource("catalog")
+entries = Array[ExtResource("entry")]([SubResource("fence"), SubResource("campfire_entry"), SubResource("tent_entry"), SubResource("bear_entry"), SubResource("mine_entry"), SubResource("claymore_entry"), SubResource("wire_entry")])

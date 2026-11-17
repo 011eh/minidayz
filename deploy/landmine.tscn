@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://xhsi2d7io67e"]
+
+[ext_resource type="Texture2D" uid="uid://dpbirk2dguke6" path="res://asset/images/item/landmine_deployed.png" id="texture"]
+[ext_resource type="Script" uid="uid://btda48nba7uvf" path="res://deploy/trap.gd" id="trap"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(6, 6)
+
+[node name="Landmine" type="Area2D"]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("trap")
+kind = 1
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("texture")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")

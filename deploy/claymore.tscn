@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://chv42153aqgnj"]
+
+[ext_resource type="Texture2D" uid="uid://bcd87wxjnepum" path="res://asset/images/item/claymore_deployed.png" id="texture"]
+[ext_resource type="Script" uid="uid://btda48nba7uvf" path="res://deploy/trap.gd" id="trap"]
+
+[sub_resource type="ConvexPolygonShape2D" id="shape"]
+points = PackedVector2Array(6.75, -5.25, 25, -23, 25, 23, 6.125, 4.25)
+
+[node name="Claymore" type="Area2D"]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("trap")
+kind = 2
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("texture")
+centered = false
+offset = Vector2(0, -23)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("shape")

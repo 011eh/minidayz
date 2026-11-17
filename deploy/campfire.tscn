@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://b5dilbowwtct7"]
+
+[ext_resource type="Script" uid="uid://cee1edhxbobid" path="res://deploy/campfire.gd" id="campfire"]
+[ext_resource type="Script" uid="uid://bqolegbhqrulv" path="res://world_systems/heat_source.gd" id="heat"]
+[ext_resource type="Texture2D" uid="uid://b5emhxm7uaosl" path="res://deploy/textures/fireplace-sheet0.png" id="sheet0"]
+[ext_resource type="Texture2D" uid="uid://fyrxwpyo4a55" path="res://deploy/textures/fireplace-sheet1.png" id="sheet1"]
+[ext_resource type="AudioStream" uid="uid://8131i1l0o1mw" path="res://asset/media/environment/fireplace_loop.ogg" id="burn_sound"]
+
+[sub_resource type="AtlasTexture" id="off"]
+atlas = ExtResource("sheet0")
+region = Rect2(1, 29, 22, 26)
+
+[sub_resource type="AtlasTexture" id="on_first"]
+atlas = ExtResource("sheet0")
+region = Rect2(25, 29, 22, 25)
+margin = Rect2(0, 1, 0, 1)
+
+[sub_resource type="AtlasTexture" id="on_second"]
+atlas = ExtResource("sheet1")
+region = Rect2(0, 0, 22, 23)
+margin = Rect2(0, 3, 0, 3)
+
+[sub_resource type="AtlasTexture" id="on_third"]
+atlas = ExtResource("sheet0")
+region = Rect2(1, 1, 22, 26)
+
+[sub_resource type="AtlasTexture" id="on_fourth"]
+atlas = ExtResource("sheet0")
+region = Rect2(25, 1, 22, 26)
+
+[sub_resource type="SpriteFrames" id="flames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("off")}],
+"loop": false,
+"name": &"off",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("on_first")}, {"duration": 1.0, "texture": SubResource("on_second")}, {"duration": 1.0, "texture": SubResource("on_third")}, {"duration": 1.0, "texture": SubResource("on_fourth")}],
+"loop": true,
+"name": &"on",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="warmth"]
+size = Vector2(100, 100)
+
+[sub_resource type="RectangleShape2D" id="interaction"]
+size = Vector2(22, 26)
+
+[sub_resource type="Gradient" id="light_gradient"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="light_texture"]
+gradient = SubResource("light_gradient")
+width = 250
+height = 250
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Campfire" type="Node2D"]
+script = ExtResource("campfire")
+
+[node name="Flame" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("flames")
+animation = &"off"
+centered = false
+offset = Vector2(-10, -20)
+
+[node name="InteractionArea" type="Area2D" parent="." groups=["campfire_interaction"]]
+position = Vector2(1, -7)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("interaction")
+
+[node name="HeatSource" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("heat")
+kind = 1
+heat_value = 15.0
+active = false
+provides_light = true
+
+[node name="Shape" type="CollisionShape2D" parent="HeatSource"]
+shape = SubResource("warmth")
+
+[node name="Light" type="PointLight2D" parent="."]
+enabled = false
+color = Color(1, 0.65, 0.3, 1)
+texture = SubResource("light_texture")
+
+[node name="BurnSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("burn_sound")
+volume_db = -5.0
+max_distance = 360.0

@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://blyls74yea6vr"]
+
+[ext_resource type="Script" uid="uid://dyfo2ud0rwy6h" path="res://deploy/tent.gd" id="tent"]
+[ext_resource type="Script" uid="uid://cyeg4sqv6jadf" path="res://deploy/structure_health.gd" id="health"]
+[ext_resource type="Script" uid="uid://bqolegbhqrulv" path="res://world_systems/heat_source.gd" id="heat"]
+[ext_resource type="Texture2D" uid="uid://dhmoydhsqcin0" path="res://deploy/textures/civilian_tent_deploy_down-sheet0.png" id="base"]
+[ext_resource type="Texture2D" uid="uid://bby6dc3c1g05o" path="res://deploy/textures/civilian_tent_deploy_up-sheet0.png" id="roof"]
+[ext_resource type="Texture2D" uid="uid://bv5s88p0tegpd" path="res://deploy/textures/civilian_tent_deploy_ruines-sheet0.png" id="ruins"]
+
+[sub_resource type="AtlasTexture" id="roof_frames"]
+atlas = ExtResource("roof")
+region = Rect2(1, 1, 102, 65)
+
+[sub_resource type="RectangleShape2D" id="indoor"]
+size = Vector2(26, 40)
+
+[sub_resource type="RectangleShape2D" id="roof_area"]
+size = Vector2(37, 65)
+
+[node name="Tent" type="StaticBody2D" node_paths=PackedStringArray("structure_health")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("tent")
+structure_health = NodePath("StructureHealth")
+
+[node name="Base" type="Sprite2D" parent="."]
+texture = ExtResource("base")
+centered = false
+offset = Vector2(-25, -33)
+
+[node name="Walls" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-25, -18, 9, -18, 9, 28, 5, 28, 5, -12, -21, -12, -21, 28, -25, 28)
+
+[node name="Roof" type="Sprite2D" parent="."]
+z_index = 1
+texture = SubResource("roof_frames")
+hframes = 2
+centered = false
+offset = Vector2(-25, -33)
+
+[node name="Ruins" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("ruins")
+centered = false
+offset = Vector2(-27, -22)
+
+[node name="StructureHealth" type="Node" parent="."]
+script = ExtResource("health")
+max_health = 300.0
+
+[node name="HeatSource" type="Area2D" parent="."]
+position = Vector2(-8, 7)
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("heat")
+kind = 2
+heat_value = 4.0
+is_eave = true
+is_warm_zone = true
+
+[node name="Shape" type="CollisionShape2D" parent="HeatSource"]
+shape = SubResource("indoor")
+
+[node name="LootShelter" type="Area2D" parent="." groups=["loot_cull_shelter"]]
+position = Vector2(-6.5, -0.5)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="LootShelter"]
+shape = SubResource("roof_area")
+
+[node name="RoofArea" type="Area2D" parent="."]
+position = Vector2(-6.5, -0.5)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="RoofArea"]
+shape = SubResource("roof_area")

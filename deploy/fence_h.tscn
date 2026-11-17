@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://j1bdtlhhtqun"]
+
+[ext_resource type="PackedScene" uid="uid://dbarh1cade0aa" path="res://environment/objects/barricade_h.tscn" id="1_base"]
+
+[node name="FenceH" instance=ExtResource("1_base")]

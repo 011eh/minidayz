@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cmxrfkj3tuo71"]
+
+[ext_resource type="Script" uid="uid://dsppxme8klv1y" path="res://environment/objects/crop.gd" id="1_crop"]
+[ext_resource type="Resource" uid="uid://cdx2pkx6yqbgp" path="res://environment/objects/crop_kind_pepper.tres" id="2_kind"]
+[ext_resource type="PackedScene" uid="uid://d0g2x7l1jodnh" path="res://mechanics/interaction_area.tscn" id="3_area"]
+[ext_resource type="Script" uid="uid://dsyhicsqwwtgh" path="res://environment/objects/harvest_interaction.gd" id="4_harvest"]
+
+[sub_resource type="CircleShape2D" id="HarvestReach"]
+radius = 14.0
+
+[node name="Crop" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_crop")
+crop_kind = ExtResource("2_kind")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+centered = false
+
+[node name="InteractionArea" parent="." instance=ExtResource("3_area")]
+script = ExtResource("4_harvest")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("HarvestReach")

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CropKind" format=3 uid="uid://cdx2pkx6yqbgp"]
+
+[ext_resource type="Script" uid="uid://bva178d5di5iu" path="res://environment/objects/crop_kind.gd" id="1_kind"]
+[ext_resource type="Resource" uid="uid://bidn1abap6uc4" path="res://item/res/status_item/bell_pepper.tres" id="2_item"]
+[ext_resource type="Texture2D" uid="uid://f5d5tc3ht1oy" path="res://asset/images/environment/plant_pepper.png" id="3_texture"]
+
+[sub_resource type="AtlasTexture" id="Stage0"]
+atlas = ExtResource("3_texture")
+region = Rect2(0, 0, 26, 26)
+
+[sub_resource type="AtlasTexture" id="Stage1"]
+atlas = ExtResource("3_texture")
+region = Rect2(26, 0, 26, 26)
+
+[sub_resource type="AtlasTexture" id="Stage2"]
+atlas = ExtResource("3_texture")
+region = Rect2(52, 0, 26, 26)
+
+[sub_resource type="AtlasTexture" id="Stage3"]
+atlas = ExtResource("3_texture")
+region = Rect2(78, 0, 26, 26)
+
+[sub_resource type="AtlasTexture" id="Stage4"]
+atlas = ExtResource("3_texture")
+region = Rect2(0, 26, 26, 26)
+
+[sub_resource type="AtlasTexture" id="Stage5"]
+atlas = ExtResource("3_texture")
+region = Rect2(26, 26, 26, 26)
+
+[sub_resource type="AtlasTexture" id="Stage6"]
+atlas = ExtResource("3_texture")
+region = Rect2(52, 26, 26, 26)
+
+[sub_resource type="AtlasTexture" id="Stage7"]
+atlas = ExtResource("3_texture")
+region = Rect2(78, 26, 26, 26)
+
+[resource]
+script = ExtResource("1_kind")
+item = ExtResource("2_item")
+sprite_offset = Vector2(-13, -18)
+frames = Array[Texture2D]([SubResource("Stage0"), SubResource("Stage1"), SubResource("Stage2"), SubResource("Stage3"), SubResource("Stage4"), SubResource("Stage5"), SubResource("Stage6"), SubResource("Stage7")])

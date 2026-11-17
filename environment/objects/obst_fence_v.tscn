@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dvd45sn17gh3d"]
+
+[ext_resource type="PackedScene" uid="uid://dq7w3kx1n6yor" path="res://environment/objects/obstacle.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://b0dgpow0hodgb" path="res://asset/images/environment/obst_fence-sheet1.png" id="2_texture"]
+
+[sub_resource type="AtlasTexture" id="Atlas"]
+atlas = ExtResource("2_texture")
+region = Rect2(24, 1, 7, 62)
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(5, 48)
+
+[node name="ObstFenceV" unique_id=1640913591 instance=ExtResource("1_base")]
+editor_description = "金属网围栏对象（t310）的纵向帧（1）。"
+y_sort_enabled = true
+
+[node name="Sprite" parent="." index="0" unique_id=606723850]
+texture = SubResource("Atlas")
+offset = Vector2(-3, -59)
+
+[node name="Shape" parent="." index="1" unique_id=833586808]
+position = Vector2(0, -24)
+shape = SubResource("Body")
