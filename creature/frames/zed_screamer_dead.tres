@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bw5dh741jya8e"]
+
+[ext_resource type="Texture2D" uid="uid://rwr5ar0wxwjg" path="res://asset/images/creature/zed_screamer_skin_dead-sheet0.png" id="1_cq0r3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42j0f"]
+atlas = ExtResource("1_cq0r3")
+region = Rect2(1, 1, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v4rm3"]
+atlas = ExtResource("1_cq0r3")
+region = Rect2(33, 1, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1cpw"]
+atlas = ExtResource("1_cq0r3")
+region = Rect2(1, 33, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iyrdw"]
+atlas = ExtResource("1_cq0r3")
+region = Rect2(33, 33, 30, 30)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42j0f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v4rm3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1cpw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iyrdw")
+}],
+"loop": 0,
+"name": &"die1",
+"speed": 8.0
+}]

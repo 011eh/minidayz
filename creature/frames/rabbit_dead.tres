@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bkduhvxhf838g"]
+
+[ext_resource type="Texture2D" uid="uid://c110i3uc6o3p" path="res://asset/images/creature/rabbit_dead-sheet0.png" id="1_r7qge"]
+[ext_resource type="Texture2D" uid="uid://ksdfkf6ge30q" path="res://asset/images/creature/rabbit_dead-sheet1.png" id="2_3hf6h"]
+[ext_resource type="Texture2D" uid="uid://djyn1f6fl2ain" path="res://asset/images/creature/rabbit_dead-sheet2.png" id="3_8cv6a"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmfy4"]
+atlas = ExtResource("1_r7qge")
+region = Rect2(0, 0, 19, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnyed"]
+atlas = ExtResource("2_3hf6h")
+region = Rect2(0, 0, 18, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x32st"]
+atlas = ExtResource("3_8cv6a")
+region = Rect2(0, 0, 18, 18)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmfy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cnyed")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x32st")
+}],
+"loop": 0,
+"name": &"die1",
+"speed": 8.0
+}]

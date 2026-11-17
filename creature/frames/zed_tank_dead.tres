@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://qugwjf8j7ri6"]
+
+[ext_resource type="Texture2D" uid="uid://63rwu54w01h2" path="res://asset/images/creature/zed_tank_skin_dead-sheet0.png" id="1_mbqdh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrhpc"]
+atlas = ExtResource("1_mbqdh")
+region = Rect2(46, 1, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2g2g"]
+atlas = ExtResource("1_mbqdh")
+region = Rect2(1, 43, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgiin"]
+atlas = ExtResource("1_mbqdh")
+region = Rect2(43, 43, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4x2u3"]
+atlas = ExtResource("1_mbqdh")
+region = Rect2(1, 1, 43, 40)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mrhpc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2g2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgiin")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4x2u3")
+}],
+"loop": 0,
+"name": &"Default",
+"speed": 5.0
+}]

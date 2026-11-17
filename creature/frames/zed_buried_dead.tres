@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bexw2ofw00lp3"]
+
+[ext_resource type="Texture2D" uid="uid://bqrthfnvlrsdt" path="res://asset/images/creature/zed_buried_skin_dead-sheet1.png" id="1_ecq7q"]
+[ext_resource type="Texture2D" uid="uid://di8g6tq1cuky7" path="res://asset/images/creature/zed_buried_skin_dead-sheet0.png" id="2_tq5of"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gj3ae"]
+atlas = ExtResource("1_ecq7q")
+region = Rect2(1, 33, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcm4s"]
+atlas = ExtResource("1_ecq7q")
+region = Rect2(33, 33, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lh0t"]
+atlas = ExtResource("2_tq5of")
+region = Rect2(1, 1, 40, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ao8k6"]
+atlas = ExtResource("2_tq5of")
+region = Rect2(1, 33, 40, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bm3ad"]
+atlas = ExtResource("1_ecq7q")
+region = Rect2(1, 1, 40, 30)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gj3ae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcm4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lh0t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ao8k6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bm3ad")
+}],
+"loop": 0,
+"name": &"die1",
+"speed": 8.0
+}]

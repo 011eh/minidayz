@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ggut3rp276px"]
+
+[ext_resource type="PackedScene" uid="uid://qwng5vipr5la" path="res://creature/creature.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://du7lqevysrklr" path="res://creature/state/prey_idle_state.gd" id="2_state"]
+[ext_resource type="Script" uid="uid://brgoam4jtjwjq" path="res://creature/state/flee_state.gd" id="3_state"]
+
+[node name="Prey" unique_id=804809387 instance=ExtResource("1_base")]
+
+[node name="Idle" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="1" unique_id=1225406456]
+script = ExtResource("2_state")
+
+[node name="Flee" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="2" unique_id=1571872024]
+script = ExtResource("3_state")

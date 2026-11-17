@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="ShooterResource" format=3 uid="uid://dia31xtq8435p"]
+
+[ext_resource type="Script" uid="uid://b4ptr6u21y65w" path="res://creature/shooter_resource.gd" id="1_f1trd"]
+[ext_resource type="Script" uid="uid://smqjc6328e5y" path="res://creature/creature_skin.gd" id="2_d6qm6"]
+[ext_resource type="SpriteFrames" uid="uid://1qmdjfcjtrvw" path="res://creature/frames/zed_shooter_dead_puncher.tres" id="3_bnd1q"]
+[ext_resource type="SpriteFrames" uid="uid://c48tg55b80018" path="res://creature/frames/zed_shooter_skin_puncher.tres" id="4_8ij1y"]
+[ext_resource type="Script" uid="uid://b2syu3fhgrk4f" path="res://creature/shooter_weapon.gd" id="5_kr5ac"]
+[ext_resource type="PackedScene" uid="uid://bxb5lu4ndpi3y" path="res://creature/shooter.tscn" id="family_scene"]
+
+[ext_resource type="AudioStream" uid="uid://cnwptaaqncd" path="res://creature/audio/zombie_spotted.tres" id="voice_spotted"]
+
+[sub_resource type="Resource" id="Resource_d6qm6"]
+script = ExtResource("5_kr5ac")
+weapon_item_id = 197
+interval = 1.2
+mag_drop_max = 8
+bonus_ammo_item_id = 5
+
+[sub_resource type="Resource" id="Resource_bnd1q"]
+script = ExtResource("2_d6qm6")
+frames = ExtResource("4_8ij1y")
+corpse_frames = ExtResource("3_bnd1q")
+max_health = 100
+weapons = Array[ExtResource("5_kr5ac")]([SubResource("Resource_d6qm6")])
+
+[resource]
+script = ExtResource("1_f1trd")
+id = &"zed_shooter_puncher"
+bear_trap_damage = 200.0
+behavior = 1
+scene = ExtResource("family_scene")
+max_health = 125
+chase_speed = Vector2(20, 30)
+walk_timer_choices = PackedFloat32Array(4, 7, 9)
+alert_speed = Vector2(20, 30)
+detection_radius = 350.0
+spotted_sound = ExtResource("voice_spotted")
+damage_key = &""
+skins = Array[ExtResource("2_d6qm6")]([SubResource("Resource_bnd1q")])
+drop_max_distance = inf

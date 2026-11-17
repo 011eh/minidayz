@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="CreatureResource" format=3 uid="uid://bnygc3vphfkyh"]
+
+[ext_resource type="Script" uid="uid://dy6mn2rx0bq3f" path="res://creature/creature_resource.gd" id="1_kdhx6"]
+[ext_resource type="Script" uid="uid://smqjc6328e5y" path="res://creature/creature_skin.gd" id="2_28lbd"]
+[ext_resource type="SpriteFrames" uid="uid://1eaubcgiwb58" path="res://creature/frames/zed_fast_dead_1.tres" id="3_eirjo"]
+[ext_resource type="SpriteFrames" uid="uid://c03myoox54bwo" path="res://creature/frames/zed_fast_skin_1.tres" id="4_py17t"]
+[ext_resource type="Script" uid="uid://b2syu3fhgrk4f" path="res://creature/shooter_weapon.gd" id="5_rcisp"]
+[ext_resource type="SpriteFrames" uid="uid://balwqitdenyc0" path="res://creature/frames/zed_fast_dead_2.tres" id="6_3mard"]
+[ext_resource type="SpriteFrames" uid="uid://cgkrq6nqbyil6" path="res://creature/frames/zed_fast_skin_2.tres" id="7_bwhw3"]
+[ext_resource type="SpriteFrames" uid="uid://1drhapxn3cyo" path="res://creature/frames/zed_fast_dead_3.tres" id="8_v4uvl"]
+[ext_resource type="SpriteFrames" uid="uid://btc6yunnypqlc" path="res://creature/frames/zed_fast_skin_3.tres" id="9_vhesy"]
+[ext_resource type="SpriteFrames" uid="uid://d3lkytkn3ht61" path="res://creature/frames/zed_fast_dead_acid.tres" id="10_g5au6"]
+[ext_resource type="SpriteFrames" uid="uid://cf2yvo2tjuva7" path="res://creature/frames/zed_fast_skin_acid.tres" id="11_q1a6b"]
+[ext_resource type="PackedScene" uid="uid://bgn5h47dbc3xw" path="res://creature/zombie.tscn" id="family_scene"]
+
+[ext_resource type="AudioStream" uid="uid://cnwptaaqncd" path="res://creature/audio/zombie_spotted.tres" id="voice_spotted"]
+[ext_resource type="AudioStream" uid="uid://dvoc0trohjrhh" path="res://creature/audio/zombie_attack.tres" id="voice_attack"]
+
+[sub_resource type="Resource" id="Resource_28lbd"]
+script = ExtResource("2_28lbd")
+frames = ExtResource("4_py17t")
+corpse_frames = ExtResource("3_eirjo")
+weight = 0.3333333333333333
+
+[sub_resource type="Resource" id="Resource_eirjo"]
+script = ExtResource("2_28lbd")
+frames = ExtResource("7_bwhw3")
+corpse_frames = ExtResource("6_3mard")
+weight = 0.3333333333333333
+
+[sub_resource type="Resource" id="Resource_py17t"]
+script = ExtResource("2_28lbd")
+frames = ExtResource("9_vhesy")
+corpse_frames = ExtResource("8_v4uvl")
+weight = 0.2222222222222222
+
+[sub_resource type="Resource" id="Resource_rcisp"]
+script = ExtResource("2_28lbd")
+frames = ExtResource("11_q1a6b")
+corpse_frames = ExtResource("10_g5au6")
+weight = 0.1111111111111111
+max_health = 120
+death_acid_puddles = 3
+death_acid_delay = 0.2
+acid_trail_interval = 0.5
+
+[resource]
+script = ExtResource("1_kdhx6")
+id = &"zed_fast"
+bear_trap_damage = 200.0
+barbed_wire_slow_seconds = 2.0
+structure_damage = 2.0
+scene = ExtResource("family_scene")
+max_health = 80
+chase_speed = Vector2(120, 140)
+walk_timer_choices = PackedFloat32Array(4, 7, 9)
+alert_speed = Vector2(100, 110)
+spotted_sound = ExtResource("voice_spotted")
+attack_sound = ExtResource("voice_attack")
+damage_key = &"zed_fast_dmg"
+damage_creature = 2
+skins = Array[ExtResource("2_28lbd")]([SubResource("Resource_28lbd"), SubResource("Resource_eirjo"), SubResource("Resource_py17t"), SubResource("Resource_rcisp")])
+drop_items = PackedInt32Array(55, 58, 60, 51, 52, 49, 22, 27, 55, 58, 60, 51, 52, 49, 23, 27, 2, 8, 10, 7)
+drop_chance = 0.2857142857142857

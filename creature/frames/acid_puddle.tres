@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bwiojwtoykb8m"]
+
+[ext_resource type="Texture2D" uid="uid://hhm7xmiyokkq" path="res://asset/images/creature/zed_bio_splash-sheet0.png" id="1_6a45i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u84f8"]
+atlas = ExtResource("1_6a45i")
+region = Rect2(0, 0, 70, 35)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u84f8")
+}],
+"loop": 0,
+"name": &"Default",
+"speed": 5.0
+}]

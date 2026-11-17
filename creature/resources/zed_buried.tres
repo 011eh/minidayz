@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CreatureResource" format=3 uid="uid://bl24dv46fsxrp"]
+
+[ext_resource type="SpriteFrames" uid="uid://cbconeytouuko" path="res://creature/frames/zed_buried_hidden.tres" id="1_v843e"]
+[ext_resource type="Script" uid="uid://dy6mn2rx0bq3f" path="res://creature/creature_resource.gd" id="2_qexps"]
+[ext_resource type="Script" uid="uid://smqjc6328e5y" path="res://creature/creature_skin.gd" id="3_pt1fx"]
+[ext_resource type="SpriteFrames" uid="uid://bexw2ofw00lp3" path="res://creature/frames/zed_buried_dead.tres" id="4_6aj0n"]
+[ext_resource type="SpriteFrames" uid="uid://cab5h5puu6j2c" path="res://creature/frames/zed_buried_skin.tres" id="5_8xwth"]
+[ext_resource type="Script" uid="uid://b2syu3fhgrk4f" path="res://creature/shooter_weapon.gd" id="6_u8l2n"]
+[ext_resource type="PackedScene" uid="uid://bee8c775vpvhm" path="res://creature/buried.tscn" id="family_scene"]
+
+[ext_resource type="AudioStream" uid="uid://cnwptaaqncd" path="res://creature/audio/zombie_spotted.tres" id="voice_spotted"]
+[ext_resource type="AudioStream" uid="uid://dvoc0trohjrhh" path="res://creature/audio/zombie_attack.tres" id="voice_attack"]
+
+[sub_resource type="Resource" id="Resource_qexps"]
+script = ExtResource("3_pt1fx")
+frames = ExtResource("5_8xwth")
+corpse_frames = ExtResource("4_6aj0n")
+
+[resource]
+script = ExtResource("2_qexps")
+id = &"zed_buried"
+bear_trap_damage = 200.0
+scene = ExtResource("family_scene")
+chase_speed = Vector2(90, 110)
+walk_timer_choices = PackedFloat32Array(4, 7, 9)
+alert_speed = Vector2(90, 110)
+spotted_sound = ExtResource("voice_spotted")
+attack_sound = ExtResource("voice_attack")
+starts_hidden = true
+hidden_frames = ExtResource("1_v843e")
+skins = Array[ExtResource("3_pt1fx")]([SubResource("Resource_qexps")])
+drop_items = PackedInt32Array(55, 58, 60, 51, 52, 49, 23, 27, 55, 58, 60, 51, 52, 49, 22, 27, 2, 8, 10, 7)
+drop_chance = 0.2857142857142857

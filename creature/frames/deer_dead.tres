@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dubfa1k3dtwet"]
+
+[ext_resource type="Texture2D" uid="uid://bmuxw451ql0cx" path="res://asset/images/creature/deer_dead-sheet0.png" id="1_c13ep"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jr0pb"]
+atlas = ExtResource("1_c13ep")
+region = Rect2(1, 1, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6di2"]
+atlas = ExtResource("1_c13ep")
+region = Rect2(41, 1, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfi0b"]
+atlas = ExtResource("1_c13ep")
+region = Rect2(81, 1, 38, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hnpfl"]
+atlas = ExtResource("1_c13ep")
+region = Rect2(1, 41, 38, 38)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jr0pb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6di2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfi0b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hnpfl")
+}],
+"loop": 0,
+"name": &"die1",
+"speed": 8.0
+}]

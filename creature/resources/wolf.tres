@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="CreatureResource" format=3 uid="uid://q4urn8r6qd3q"]
+
+[ext_resource type="Script" uid="uid://dy6mn2rx0bq3f" path="res://creature/creature_resource.gd" id="1_c0d8j"]
+[ext_resource type="Script" uid="uid://smqjc6328e5y" path="res://creature/creature_skin.gd" id="2_rq63g"]
+[ext_resource type="SpriteFrames" uid="uid://bu812uvy81s18" path="res://creature/frames/wolf_dead.tres" id="3_sppaf"]
+[ext_resource type="SpriteFrames" uid="uid://c5lrd5nafcoih" path="res://creature/frames/wolf_skin.tres" id="4_xntbn"]
+[ext_resource type="Script" uid="uid://b2syu3fhgrk4f" path="res://creature/shooter_weapon.gd" id="5_1grs3"]
+[ext_resource type="PackedScene" uid="uid://cynhqdu5hupha" path="res://creature/wolf.tscn" id="family_scene"]
+
+[ext_resource type="AudioStream" uid="uid://b0x5dgrfej7uo" path="res://creature/audio/wolf_spotted.tres" id="voice_spotted"]
+[ext_resource type="AudioStream" uid="uid://bnmh0gswgi7b7" path="res://creature/audio/wolf_attack.tres" id="voice_attack"]
+
+[sub_resource type="Resource" id="Resource_rq63g"]
+script = ExtResource("2_rq63g")
+frames = ExtResource("4_xntbn")
+corpse_frames = ExtResource("3_sppaf")
+
+[resource]
+script = ExtResource("1_c0d8j")
+id = &"wolf"
+bear_trap_damage = 100.0
+structure_damage = 2.0
+faction = 1
+behavior = 4
+scene = ExtResource("family_scene")
+max_health = 50
+chase_speed = Vector2(90, 110)
+walk_timer_choices = PackedFloat32Array()
+alert_jitter = 100.0
+spot_noise_radius = 0.0
+spotted_sound = ExtResource("voice_spotted")
+attack_sound = ExtResource("voice_attack")
+damage_key = &"wolf_dmg"
+damage_creature = 4
+attack_interval = 1.5
+takes_headshots = false
+skins = Array[ExtResource("2_rq63g")]([SubResource("Resource_rq63g")])
+counts_as_zombie_kill = false

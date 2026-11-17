@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="ShooterResource" format=3 uid="uid://cw5n66s47cni1"]
+
+[ext_resource type="Script" uid="uid://b4ptr6u21y65w" path="res://creature/shooter_resource.gd" id="1_1oh3v"]
+[ext_resource type="Script" uid="uid://smqjc6328e5y" path="res://creature/creature_skin.gd" id="2_kkf3n"]
+[ext_resource type="SpriteFrames" uid="uid://ckiv723e6v1e2" path="res://creature/frames/zed_shooter_dead_pistol.tres" id="3_egk50"]
+[ext_resource type="SpriteFrames" uid="uid://4eilyywytfbr" path="res://creature/frames/zed_shooter_skin_pistol.tres" id="4_vv00v"]
+[ext_resource type="Script" uid="uid://b2syu3fhgrk4f" path="res://creature/shooter_weapon.gd" id="5_mnrrg"]
+[ext_resource type="SpriteFrames" uid="uid://mbb4072hdsi1" path="res://creature/frames/zed_shooter_dead_rifle.tres" id="6_pyrot"]
+[ext_resource type="SpriteFrames" uid="uid://cjwfgi4lwq8k1" path="res://creature/frames/zed_shooter_skin_rifle.tres" id="7_vg6fl"]
+[ext_resource type="PackedScene" uid="uid://bxb5lu4ndpi3y" path="res://creature/shooter.tscn" id="family_scene"]
+
+[ext_resource type="AudioStream" uid="uid://cnwptaaqncd" path="res://creature/audio/zombie_spotted.tres" id="voice_spotted"]
+
+[sub_resource type="Resource" id="Resource_kkf3n"]
+script = ExtResource("5_mnrrg")
+weapon_item_id = 192
+interval = 1.2
+mag_drop_max = 7
+bonus_ammo_item_id = 9
+
+[sub_resource type="Resource" id="Resource_egk50"]
+script = ExtResource("5_mnrrg")
+weapon_item_id = 191
+interval = 1.2
+mag_drop_max = 3
+bonus_ammo_item_id = 9
+
+[sub_resource type="Resource" id="Resource_vv00v"]
+script = ExtResource("5_mnrrg")
+weapon_item_id = 193
+interval = 1.2
+mag_drop_max = 9
+bonus_ammo_item_id = 4
+
+[sub_resource type="Resource" id="Resource_mnrrg"]
+script = ExtResource("2_kkf3n")
+frames = ExtResource("4_vv00v")
+corpse_frames = ExtResource("3_egk50")
+weight = 3.0
+max_health = 125
+weapons = Array[ExtResource("5_mnrrg")]([SubResource("Resource_kkf3n"), SubResource("Resource_egk50"), SubResource("Resource_vv00v")])
+
+[sub_resource type="Resource" id="Resource_pyrot"]
+script = ExtResource("5_mnrrg")
+weapon_item_id = 167
+burst = 3
+burst_gap = 0.1
+bullet_damage = 20.0
+spread_degrees = 30.0
+mag_drop_max = 15
+bonus_ammo_item_id = 0
+
+[sub_resource type="Resource" id="Resource_vg6fl"]
+script = ExtResource("5_mnrrg")
+weapon_item_id = 169
+burst = 3
+burst_gap = 0.1
+bullet_damage = 22.0
+spread_degrees = 30.0
+mag_drop_max = 15
+bonus_ammo_item_id = 0
+
+[sub_resource type="Resource" id="Resource_jj7dn"]
+script = ExtResource("5_mnrrg")
+weapon_item_id = 168
+interval = 2.5
+burst = 3
+burst_gap = 0.12
+bullet_damage = 22.0
+spread_degrees = 30.0
+mag_drop_max = 15
+bonus_ammo_item_id = 3
+
+[sub_resource type="Resource" id="Resource_3xmok"]
+script = ExtResource("5_mnrrg")
+weapon_item_id = 176
+burst = 3
+burst_gap = 0.12
+bullet_damage = 22.0
+spread_degrees = 30.0
+mag_drop_max = 15
+bonus_ammo_item_id = 1
+
+[sub_resource type="Resource" id="Resource_th6ah"]
+script = ExtResource("5_mnrrg")
+weapon_item_id = 179
+burst = 3
+burst_gap = 0.09
+spread_degrees = 30.0
+mag_drop_max = 15
+bonus_ammo_item_id = 4
+
+[sub_resource type="Resource" id="Resource_0th4h"]
+script = ExtResource("5_mnrrg")
+weapon_item_id = 188
+burst = 3
+burst_gap = 0.1
+spread_degrees = 30.0
+mag_drop_max = 15
+bonus_ammo_item_id = 9
+
+[sub_resource type="Resource" id="Resource_h4ynn"]
+script = ExtResource("5_mnrrg")
+weapon_item_id = 180
+pellets = 5
+spread_degrees = 30.0
+mag_drop_max = 3
+bonus_ammo_item_id = 7
+
+[sub_resource type="Resource" id="Resource_xqj0h"]
+script = ExtResource("2_kkf3n")
+frames = ExtResource("7_vg6fl")
+corpse_frames = ExtResource("6_pyrot")
+max_health = 175
+weapons = Array[ExtResource("5_mnrrg")]([SubResource("Resource_pyrot"), SubResource("Resource_vg6fl"), SubResource("Resource_jj7dn"), SubResource("Resource_3xmok"), SubResource("Resource_th6ah"), SubResource("Resource_0th4h"), SubResource("Resource_h4ynn")])
+
+[resource]
+script = ExtResource("1_1oh3v")
+id = &"zed_shooter"
+bear_trap_damage = 200.0
+behavior = 1
+scene = ExtResource("family_scene")
+max_health = 125
+chase_speed = Vector2(20, 30)
+walk_timer_choices = PackedFloat32Array(4, 7, 9)
+alert_speed = Vector2(20, 30)
+detection_radius = 350.0
+spotted_sound = ExtResource("voice_spotted")
+damage_key = &""
+skins = Array[ExtResource("2_kkf3n")]([SubResource("Resource_mnrrg"), SubResource("Resource_xqj0h")])
+drop_max_distance = inf

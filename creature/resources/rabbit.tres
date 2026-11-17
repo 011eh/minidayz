@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CreatureResource" format=3 uid="uid://cweji7ife0etw"]
+
+[ext_resource type="Script" uid="uid://dy6mn2rx0bq3f" path="res://creature/creature_resource.gd" id="1_boda2"]
+[ext_resource type="Script" uid="uid://smqjc6328e5y" path="res://creature/creature_skin.gd" id="2_wsnnf"]
+[ext_resource type="SpriteFrames" uid="uid://bkduhvxhf838g" path="res://creature/frames/rabbit_dead.tres" id="3_5dkal"]
+[ext_resource type="SpriteFrames" uid="uid://bvjtu3qvlwo2b" path="res://creature/frames/rabbit_skin.tres" id="4_fn4ll"]
+[ext_resource type="Script" uid="uid://b2syu3fhgrk4f" path="res://creature/shooter_weapon.gd" id="5_jrom3"]
+[ext_resource type="PackedScene" uid="uid://ggut3rp276px" path="res://creature/prey.tscn" id="family_scene"]
+
+[sub_resource type="Resource" id="Resource_wsnnf"]
+script = ExtResource("2_wsnnf")
+frames = ExtResource("4_fn4ll")
+corpse_frames = ExtResource("3_5dkal")
+
+[resource]
+script = ExtResource("1_boda2")
+id = &"rabbit"
+faction = 1
+behavior = 5
+scene = ExtResource("family_scene")
+max_health = 15
+chase_speed = Vector2(180, 200)
+walk_timer_choices = PackedFloat32Array()
+detection_radius = 250.0
+spot_noise_radius = 0.0
+damage_key = &""
+takes_headshots = false
+skins = Array[ExtResource("2_wsnnf")]([SubResource("Resource_wsnnf")])
+counts_as_zombie_kill = false

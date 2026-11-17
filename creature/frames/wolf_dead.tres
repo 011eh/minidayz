@@ -1,0 +1,34 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bu812uvy81s18"]
+
+[ext_resource type="Texture2D" uid="uid://b2p704vfkb218" path="res://asset/images/creature/wolf_dead-sheet0.png" id="1_drejc"]
+[ext_resource type="Texture2D" uid="uid://s2xf6pltrkah" path="res://asset/images/creature/wolf_dead-sheet1.png" id="2_svq14"]
+[ext_resource type="Texture2D" uid="uid://dau2vrk0w2syd" path="res://asset/images/creature/wolf_dead-sheet2.png" id="3_l0wkh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uotv8"]
+atlas = ExtResource("1_drejc")
+region = Rect2(0, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5b58p"]
+atlas = ExtResource("2_svq14")
+region = Rect2(0, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdcir"]
+atlas = ExtResource("3_l0wkh")
+region = Rect2(0, 0, 30, 30)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uotv8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5b58p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdcir")
+}],
+"loop": 0,
+"name": &"die1",
+"speed": 8.0
+}]

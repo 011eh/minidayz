@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://1qmdjfcjtrvw"]
+
+[ext_resource type="Texture2D" uid="uid://cdcjtly40s8km" path="res://asset/images/creature/zed_shooter_skin_dead3-sheet0.png" id="1_n6haa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulpqj"]
+atlas = ExtResource("1_n6haa")
+region = Rect2(1, 1, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd0dl"]
+atlas = ExtResource("1_n6haa")
+region = Rect2(33, 1, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqpkw"]
+atlas = ExtResource("1_n6haa")
+region = Rect2(1, 33, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3652e"]
+atlas = ExtResource("1_n6haa")
+region = Rect2(33, 33, 30, 30)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulpqj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd0dl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqpkw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3652e")
+}],
+"loop": 0,
+"name": &"die1",
+"speed": 8.0
+}]

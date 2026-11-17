@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bikp2tbsj6asq"]
+
+[ext_resource type="PackedScene" uid="uid://qwng5vipr5la" path="res://creature/creature.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://kdlsyv2rfkf0" path="res://creature/state/perch_state.gd" id="2_state"]
+[ext_resource type="Script" uid="uid://1njyt6jsnmie" path="res://creature/state/fly_state.gd" id="3_state"]
+
+[node name="Crow" unique_id=1305978954 instance=ExtResource("1_base")]
+collision_layer = 0
+
+[node name="StateMachine" parent="." index="3" unique_id=1727796261]
+initial_state = &"Perch"
+
+[node name="Perch" type="Node" parent="StateMachine" index="1" unique_id=918963461]
+script = ExtResource("2_state")
+
+[node name="Fly" type="Node" parent="StateMachine" index="2" unique_id=1690808380]
+script = ExtResource("3_state")

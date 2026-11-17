@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://djrmpv2murymu"]
+
+[ext_resource type="PackedScene" uid="uid://qwng5vipr5la" path="res://creature/creature.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://cjt4la8ud8ysw" path="res://creature/state/tank_idle_state.gd" id="2_state"]
+[ext_resource type="Script" uid="uid://bdd7inj1rhfwj" path="res://creature/state/tank_chase_state.gd" id="3_state"]
+[ext_resource type="Script" uid="uid://bm2vr1w48gwyu" path="res://creature/state/tank_attack_state.gd" id="4_state"]
+[ext_resource type="Script" uid="uid://cl61hfg2su6xb" path="res://creature/state/windup_state.gd" id="5_state"]
+[ext_resource type="Script" uid="uid://crn8tg7vcvd5q" path="res://creature/state/charge_state.gd" id="6_state"]
+[ext_resource type="Script" uid="uid://c4gogo43l6702" path="res://creature/state/stun_state.gd" id="7_state"]
+
+[node name="Tank" unique_id=840546040 instance=ExtResource("1_base")]
+
+[node name="Idle" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="1" unique_id=616232915]
+script = ExtResource("2_state")
+
+[node name="Chase" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="2" unique_id=688095099]
+script = ExtResource("3_state")
+
+[node name="Attack" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="3" unique_id=148836636]
+script = ExtResource("4_state")
+
+[node name="Windup" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="4" unique_id=335761707]
+script = ExtResource("5_state")
+
+[node name="Charge" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="5" unique_id=333621232]
+script = ExtResource("6_state")
+
+[node name="Stun" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="6" unique_id=1277824633]
+script = ExtResource("7_state")

@@ -1,0 +1,21 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cnwptaaqncd"]
+
+[ext_resource type="AudioStream" uid="uid://jkdbqvc44l1r" path="res://asset/media/zed/spotted_0.ogg" id="clip_0"]
+[ext_resource type="AudioStream" uid="uid://c2fl7crvwdcfv" path="res://asset/media/zed/spotted_1.ogg" id="clip_1"]
+[ext_resource type="AudioStream" uid="uid://cgm5qf62428ix" path="res://asset/media/zed/spotted_2.ogg" id="clip_2"]
+[ext_resource type="AudioStream" uid="uid://dwo840k8qb1d5" path="res://asset/media/zed/spotted_3.ogg" id="clip_3"]
+[ext_resource type="AudioStream" uid="uid://daogt1yvn0ufe" path="res://asset/media/zed/spotted_4.ogg" id="clip_4"]
+[ext_resource type="AudioStream" uid="uid://c1mysk0xyfbu0" path="res://asset/media/zed/spotted_5.ogg" id="clip_5"]
+[ext_resource type="AudioStream" uid="uid://cdgs117k0layk" path="res://asset/media/zed/spotted_6.ogg" id="clip_6"]
+
+[resource]
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+streams_count = 7
+stream_0/stream = ExtResource("clip_0")
+stream_1/stream = ExtResource("clip_1")
+stream_2/stream = ExtResource("clip_2")
+stream_3/stream = ExtResource("clip_3")
+stream_4/stream = ExtResource("clip_4")
+stream_5/stream = ExtResource("clip_5")
+stream_6/stream = ExtResource("clip_6")

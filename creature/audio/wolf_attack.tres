@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://bnmh0gswgi7b7"]
+
+[ext_resource type="AudioStream" uid="uid://d4haoch3kkwrb" path="res://asset/media/environment/wolf_attack_1.ogg" id="clip_0"]
+[ext_resource type="AudioStream" uid="uid://qoeuo1hrx5y0" path="res://asset/media/environment/wolf_attack_2.ogg" id="clip_1"]
+[ext_resource type="AudioStream" uid="uid://bhklu2x4bqnrc" path="res://asset/media/environment/wolf_attack_3.ogg" id="clip_2"]
+
+[resource]
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+streams_count = 3
+stream_0/stream = ExtResource("clip_0")
+stream_1/stream = ExtResource("clip_1")
+stream_2/stream = ExtResource("clip_2")

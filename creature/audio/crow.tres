@@ -1,0 +1,17 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://67ydyv1se7sk"]
+
+[ext_resource type="AudioStream" uid="uid://d05wglms2emo6" path="res://asset/media/environment/crow_1.ogg" id="clip_0"]
+[ext_resource type="AudioStream" uid="uid://erri5biy141f" path="res://asset/media/environment/crow_2.ogg" id="clip_1"]
+[ext_resource type="AudioStream" uid="uid://bnxka3swna7u7" path="res://asset/media/environment/crow_3.ogg" id="clip_2"]
+[ext_resource type="AudioStream" uid="uid://dmr5dka07gj2j" path="res://asset/media/environment/crow_4.ogg" id="clip_3"]
+[ext_resource type="AudioStream" uid="uid://pqyfb08agnqd" path="res://asset/media/environment/crow_5.ogg" id="clip_4"]
+
+[resource]
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("clip_0")
+stream_1/stream = ExtResource("clip_1")
+stream_2/stream = ExtResource("clip_2")
+stream_3/stream = ExtResource("clip_3")
+stream_4/stream = ExtResource("clip_4")

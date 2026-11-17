@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="CreatureResource" format=3 uid="uid://dox0mijbgpq1y"]
+
+[ext_resource type="Script" uid="uid://dy6mn2rx0bq3f" path="res://creature/creature_resource.gd" id="1_1fpn3"]
+[ext_resource type="Script" uid="uid://smqjc6328e5y" path="res://creature/creature_skin.gd" id="2_1r5m5"]
+[ext_resource type="SpriteFrames" uid="uid://qugwjf8j7ri6" path="res://creature/frames/zed_tank_dead.tres" id="3_0xaw8"]
+[ext_resource type="SpriteFrames" uid="uid://cs8v8etifffw4" path="res://creature/frames/zed_tank_skin.tres" id="4_108vo"]
+[ext_resource type="Script" uid="uid://b2syu3fhgrk4f" path="res://creature/shooter_weapon.gd" id="5_h11bq"]
+[ext_resource type="PackedScene" uid="uid://djrmpv2murymu" path="res://creature/tank.tscn" id="family_scene"]
+
+[ext_resource type="AudioStream" uid="uid://dvoc0trohjrhh" path="res://creature/audio/zombie_attack.tres" id="voice_attack"]
+[ext_resource type="AudioStream" uid="uid://ckydaf1s8kysb" path="res://creature/audio/tank.tres" id="voice_contact"]
+
+[sub_resource type="Resource" id="Resource_1r5m5"]
+script = ExtResource("2_1r5m5")
+frames = ExtResource("4_108vo")
+corpse_frames = ExtResource("3_0xaw8")
+
+[resource]
+script = ExtResource("1_1fpn3")
+id = &"zed_tank"
+bear_trap_damage = 200.0
+barbed_wire_slow_seconds = 2.0
+structure_damage = 10.0
+behavior = 3
+scene = ExtResource("family_scene")
+distance_recyclable = false
+max_health = 1000
+chase_speed = Vector2(110, 110)
+walk_timer_choices = PackedFloat32Array()
+detection_radius = 400.0
+spot_noise_radius = 0.0
+attack_sound = ExtResource("voice_attack")
+contact_hit_sound = ExtResource("voice_contact")
+death_sound = ExtResource("voice_contact")
+damage_multiplier = 2.0
+charge_speed = 200.0
+charge_chance = 0.1
+skins = Array[ExtResource("2_1r5m5")]([SubResource("Resource_1r5m5")])
+drop_items = PackedInt32Array(1, 3, 0, 6)
+drop_chance = 1.0
+drop_max_distance = inf
+counts_as_zombie_kill = false

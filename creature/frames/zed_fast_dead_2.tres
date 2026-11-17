@@ -1,0 +1,73 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://balwqitdenyc0"]
+
+[ext_resource type="Texture2D" uid="uid://c4batiiom2u1g" path="res://asset/images/creature/zed_fast_skin2_dead-sheet0.png" id="1_tfklb"]
+[ext_resource type="Texture2D" uid="uid://b26i5l5mhp4r3" path="res://asset/images/creature/zed_fast_skin2_dead-sheet1.png" id="2_heu7x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gnrj"]
+atlas = ExtResource("1_tfklb")
+region = Rect2(1, 1, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_feoq7"]
+atlas = ExtResource("1_tfklb")
+region = Rect2(33, 1, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7i1qj"]
+atlas = ExtResource("1_tfklb")
+region = Rect2(1, 33, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmgl0"]
+atlas = ExtResource("1_tfklb")
+region = Rect2(33, 33, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r2sm"]
+atlas = ExtResource("2_heu7x")
+region = Rect2(1, 1, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jb2eh"]
+atlas = ExtResource("2_heu7x")
+region = Rect2(33, 1, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5j3op"]
+atlas = ExtResource("2_heu7x")
+region = Rect2(1, 33, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8pee"]
+atlas = ExtResource("2_heu7x")
+region = Rect2(33, 33, 30, 30)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gnrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_feoq7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7i1qj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmgl0")
+}],
+"loop": 0,
+"name": &"die1",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r2sm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jb2eh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5j3op")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8pee")
+}],
+"loop": 0,
+"name": &"die2",
+"speed": 8.0
+}]

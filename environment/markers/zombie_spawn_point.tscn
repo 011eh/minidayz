@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://baj60ujdvcgi3"]
+
+[ext_resource type="Script" uid="uid://dnppjmkag084r" path="res://environment/markers/zombie_spawn_point.gd" id="1_script"]
+
+[node name="ZombieSpawnPoint" type="Marker2D" unique_id=1394413173]
+editor_description = "僵尸刷新点（`t207`）：位置、出现概率、动画帧候选与军队点子类（实例变量 iv[2]）。刷什么由 creature/spawn_tables.tres 按帧决定，调度在 CreatureSpawner。"
+y_sort_enabled = true
+gizmo_extents = 16.0
+script = ExtResource("1_script")

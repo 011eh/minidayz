@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CreatureVoiceProfile" format=3 uid="uid://b86hrpjmj47b8"]
+
+[ext_resource type="AudioStream" uid="uid://dvoc0trohjrhh" path="res://creature/audio/zombie_attack.tres" id="attack"]
+[ext_resource type="Script" uid="uid://c3yp8sfxdw6e4" path="res://creature/creature_voice_profile.gd" id="profile"]
+[ext_resource type="AudioStream" uid="uid://cnwptaaqncd" path="res://creature/audio/zombie_spotted.tres" id="spotted"]
+
+[resource]
+script = ExtResource("profile")
+hear_radius = 1000.0
+tier_thresholds = PackedInt32Array(1, 3, 6)
+pool_size = 12
+voice_caps = PackedInt32Array(12, 3, 2)
+group_cooldowns = PackedFloat32Array(0.15, 0.3, 0.3)
+volume_offsets_db = PackedFloat32Array(0, -2, -4)
+crowd_groups = Array[AudioStreamRandomizer]([ExtResource("spotted"), ExtResource("attack")])
+crowd_polyphony = 8
+crowd_volume_db = -6.0
+crowd_silent_db = -60.0
+crowd_clip_volume_db = -14.0
+crowd_pitch = Vector2(0.94, 1.06)
+crowd_fade_seconds = 0.5
+crowd_interval = Vector2(0.16, 0.5)
+crowd_density_step = 0.035

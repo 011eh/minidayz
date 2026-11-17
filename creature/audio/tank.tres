@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://ckydaf1s8kysb"]
+
+[ext_resource type="AudioStream" uid="uid://b4xvnavcb1o0n" path="res://asset/media/zed/zed_tank_1.ogg" id="clip_0"]
+[ext_resource type="AudioStream" uid="uid://ceyp4jj058bgg" path="res://asset/media/zed/zed_tank_2.ogg" id="clip_1"]
+[ext_resource type="AudioStream" uid="uid://c385qu1el0cex" path="res://asset/media/zed/zed_tank_3.ogg" id="clip_2"]
+
+[resource]
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+streams_count = 3
+stream_0/stream = ExtResource("clip_0")
+stream_1/stream = ExtResource("clip_1")
+stream_2/stream = ExtResource("clip_2")

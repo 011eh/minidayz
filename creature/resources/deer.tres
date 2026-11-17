@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CreatureResource" format=3 uid="uid://bthhud8hsy0qg"]
+
+[ext_resource type="Script" uid="uid://dy6mn2rx0bq3f" path="res://creature/creature_resource.gd" id="1_r0hfu"]
+[ext_resource type="Script" uid="uid://smqjc6328e5y" path="res://creature/creature_skin.gd" id="2_lgdsv"]
+[ext_resource type="SpriteFrames" uid="uid://dubfa1k3dtwet" path="res://creature/frames/deer_dead.tres" id="3_jrln4"]
+[ext_resource type="SpriteFrames" uid="uid://bbwbiygrfa5qo" path="res://creature/frames/deer_skin.tres" id="4_15mw2"]
+[ext_resource type="Script" uid="uid://b2syu3fhgrk4f" path="res://creature/shooter_weapon.gd" id="5_vehqm"]
+[ext_resource type="PackedScene" uid="uid://ggut3rp276px" path="res://creature/prey.tscn" id="family_scene"]
+
+[sub_resource type="Resource" id="Resource_lgdsv"]
+script = ExtResource("2_lgdsv")
+frames = ExtResource("4_15mw2")
+corpse_frames = ExtResource("3_jrln4")
+
+[resource]
+script = ExtResource("1_r0hfu")
+id = &"deer"
+faction = 1
+behavior = 5
+scene = ExtResource("family_scene")
+max_health = 75
+chase_speed = Vector2(110, 130)
+walk_timer_choices = PackedFloat32Array()
+detection_radius = 300.0
+spot_noise_radius = 0.0
+damage_key = &""
+takes_headshots = false
+skins = Array[ExtResource("2_lgdsv")]([SubResource("Resource_lgdsv")])
+counts_as_zombie_kill = false

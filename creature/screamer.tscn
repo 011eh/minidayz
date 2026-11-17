@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cs8kyhl3mvbhe"]
+
+[ext_resource type="PackedScene" uid="uid://qwng5vipr5la" path="res://creature/creature.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://cp2evry2h1tju" path="res://creature/state/screamer_idle_state.gd" id="2_state"]
+[ext_resource type="Script" uid="uid://dph2clxch75a0" path="res://creature/state/screamer_wander_state.gd" id="3_state"]
+[ext_resource type="Script" uid="uid://bs562nvi8qe6n" path="res://creature/state/scream_state.gd" id="4_state"]
+
+[node name="Screamer" unique_id=2631464 instance=ExtResource("1_base")]
+
+[node name="Idle" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="1" unique_id=1194756543]
+script = ExtResource("2_state")
+
+[node name="Wander" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="2" unique_id=716254133]
+script = ExtResource("3_state")
+
+[node name="Scream" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="3" unique_id=732578598]
+script = ExtResource("4_state")

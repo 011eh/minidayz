@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://qwng5vipr5la"]
+
+[ext_resource type="Script" uid="uid://dals0b5v2ey64" path="res://creature/creature.gd" id="1_0bre5"]
+[ext_resource type="Script" uid="uid://c8wledysn0kip" path="res://status/character_status.gd" id="2_386ev"]
+[ext_resource type="SpriteFrames" uid="uid://bi1kao5g0dxuw" path="res://creature/frames/zed_normal_skin_1.tres" id="3_keoie"]
+[ext_resource type="Script" uid="uid://wquho3elw6jl" path="res://creature/state/creature_state_machine.gd" id="4_135qd"]
+[ext_resource type="Script" uid="uid://d28dya60n130o" path="res://creature/state/dead_state.gd" id="18_r801m"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a2wpw"]
+radius = 7.0
+
+[node name="Creature" type="CharacterBody2D" unique_id=646299957]
+y_sort_enabled = true
+collision_layer = 8
+collision_mask = 2
+motion_mode = 1
+script = ExtResource("1_0bre5")
+
+[node name="Status" type="Node" parent="." unique_id=752538101]
+script = ExtResource("2_386ev")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=34605157]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_a2wpw")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=133040650]
+position = Vector2(0, -12)
+sprite_frames = ExtResource("3_keoie")
+animation = &"idle_down"
+
+[node name="StateMachine" type="Node" parent="." unique_id=1727796261]
+script = ExtResource("4_135qd")
+
+[node name="Dead" type="Node" parent="StateMachine" unique_id=1777291302]
+script = ExtResource("18_r801m")

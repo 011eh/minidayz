@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://4lkwurhuvvte"]
+
+[ext_resource type="Script" uid="uid://uaio1nn4j07m" path="res://creature/creature_corpse.gd" id="1_ta6qs"]
+
+[node name="CreatureCorpse" type="Node2D" unique_id=613858518]
+script = ExtResource("1_ta6qs")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=230127026]

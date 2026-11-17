@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="CreatureResource" format=3 uid="uid://difgbdi3gm5vb"]
+
+[ext_resource type="Script" uid="uid://dy6mn2rx0bq3f" path="res://creature/creature_resource.gd" id="1_47md6"]
+[ext_resource type="Script" uid="uid://smqjc6328e5y" path="res://creature/creature_skin.gd" id="2_6qpki"]
+[ext_resource type="SpriteFrames" uid="uid://ddgbwjd6pnx2e" path="res://creature/frames/zed_normal_dead_6.tres" id="3_aapvj"]
+[ext_resource type="SpriteFrames" uid="uid://cqpsweby4hfyj" path="res://creature/frames/zed_normal_skin_6.tres" id="4_h4bke"]
+[ext_resource type="Script" uid="uid://b2syu3fhgrk4f" path="res://creature/shooter_weapon.gd" id="5_oq7gs"]
+[ext_resource type="SpriteFrames" uid="uid://dsapsufm8d1nq" path="res://creature/frames/zed_normal_dead_1.tres" id="6_luck8"]
+[ext_resource type="SpriteFrames" uid="uid://bi1kao5g0dxuw" path="res://creature/frames/zed_normal_skin_1.tres" id="7_wyqve"]
+[ext_resource type="SpriteFrames" uid="uid://l7dh4141wnbf" path="res://creature/frames/zed_normal_dead_2.tres" id="8_1gy70"]
+[ext_resource type="SpriteFrames" uid="uid://bmdvvc1wqqrt8" path="res://creature/frames/zed_normal_skin_2.tres" id="9_ownu2"]
+[ext_resource type="SpriteFrames" uid="uid://c2b3vcc1lh75w" path="res://creature/frames/zed_normal_dead_3.tres" id="10_nqd33"]
+[ext_resource type="SpriteFrames" uid="uid://dllx8ico6vf8q" path="res://creature/frames/zed_normal_skin_3.tres" id="11_7lkvn"]
+[ext_resource type="SpriteFrames" uid="uid://b71yrfhvkpuh4" path="res://creature/frames/zed_normal_dead_4.tres" id="12_b3els"]
+[ext_resource type="SpriteFrames" uid="uid://bbnvpt14f2kki" path="res://creature/frames/zed_normal_skin_4.tres" id="13_7v35f"]
+[ext_resource type="SpriteFrames" uid="uid://dq8phgg5o3oqi" path="res://creature/frames/zed_normal_dead_5.tres" id="14_3xfaa"]
+[ext_resource type="SpriteFrames" uid="uid://dll0i3pynsyfk" path="res://creature/frames/zed_normal_skin_5.tres" id="15_84yr8"]
+[ext_resource type="SpriteFrames" uid="uid://rwfw1wo13spe" path="res://creature/frames/zed_normal_dead_acid.tres" id="16_1040o"]
+[ext_resource type="SpriteFrames" uid="uid://cwn2j5vfyr7ai" path="res://creature/frames/zed_normal_skin_acid.tres" id="17_jc2y4"]
+[ext_resource type="PackedScene" uid="uid://bgn5h47dbc3xw" path="res://creature/zombie.tscn" id="family_scene"]
+
+[ext_resource type="AudioStream" uid="uid://cnwptaaqncd" path="res://creature/audio/zombie_spotted.tres" id="voice_spotted"]
+[ext_resource type="AudioStream" uid="uid://dvoc0trohjrhh" path="res://creature/audio/zombie_attack.tres" id="voice_attack"]
+
+[sub_resource type="Resource" id="Resource_6qpki"]
+script = ExtResource("2_6qpki")
+frames = ExtResource("4_h4bke")
+corpse_frames = ExtResource("3_aapvj")
+
+[sub_resource type="Resource" id="Resource_aapvj"]
+script = ExtResource("2_6qpki")
+frames = ExtResource("7_wyqve")
+corpse_frames = ExtResource("6_luck8")
+
+[sub_resource type="Resource" id="Resource_h4bke"]
+script = ExtResource("2_6qpki")
+frames = ExtResource("9_ownu2")
+corpse_frames = ExtResource("8_1gy70")
+
+[sub_resource type="Resource" id="Resource_oq7gs"]
+script = ExtResource("2_6qpki")
+frames = ExtResource("11_7lkvn")
+corpse_frames = ExtResource("10_nqd33")
+
+[sub_resource type="Resource" id="Resource_luck8"]
+script = ExtResource("2_6qpki")
+frames = ExtResource("13_7v35f")
+corpse_frames = ExtResource("12_b3els")
+
+[sub_resource type="Resource" id="Resource_wyqve"]
+script = ExtResource("2_6qpki")
+frames = ExtResource("15_84yr8")
+corpse_frames = ExtResource("14_3xfaa")
+
+[sub_resource type="Resource" id="Resource_1gy70"]
+script = ExtResource("2_6qpki")
+frames = ExtResource("17_jc2y4")
+corpse_frames = ExtResource("16_1040o")
+max_health = 80
+death_acid_puddles = 1
+death_acid_delay = 1.0
+
+[resource]
+script = ExtResource("1_47md6")
+id = &"zed_normal"
+bear_trap_damage = 200.0
+barbed_wire_slow_seconds = 2.0
+structure_damage = 2.0
+scene = ExtResource("family_scene")
+walk_timer_choices = PackedFloat32Array(4, 7, 9)
+spotted_sound = ExtResource("voice_spotted")
+attack_sound = ExtResource("voice_attack")
+skins = Array[ExtResource("2_6qpki")]([SubResource("Resource_6qpki"), SubResource("Resource_aapvj"), SubResource("Resource_h4bke"), SubResource("Resource_oq7gs"), SubResource("Resource_luck8"), SubResource("Resource_wyqve"), SubResource("Resource_1gy70")])
+drop_items = PackedInt32Array(55, 58, 60, 51, 52, 49, 23, 27, 55, 58, 60, 51, 52, 49, 22, 27, 2, 8, 10, 7)
+drop_chance = 0.2857142857142857

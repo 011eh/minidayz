@@ -1,0 +1,19 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://dvoc0trohjrhh"]
+
+[ext_resource type="AudioStream" uid="uid://b5tvxbcyb3a7h" path="res://asset/media/zed/attack_0.ogg" id="clip_0"]
+[ext_resource type="AudioStream" uid="uid://csumvrxe47aji" path="res://asset/media/zed/attack_1.ogg" id="clip_1"]
+[ext_resource type="AudioStream" uid="uid://bp8cchcdrwdcf" path="res://asset/media/zed/attack_4.ogg" id="clip_2"]
+[ext_resource type="AudioStream" uid="uid://bfgejy5upal8b" path="res://asset/media/zed/attack_5.ogg" id="clip_3"]
+[ext_resource type="AudioStream" uid="uid://brrt4xkpbe5tn" path="res://asset/media/zed/attack_6.ogg" id="clip_4"]
+[ext_resource type="AudioStream" uid="uid://dojd1cio2bcic" path="res://asset/media/zed/attack_7.ogg" id="clip_5"]
+
+[resource]
+random_pitch = 1.04
+random_volume_offset_db = 1.0
+streams_count = 6
+stream_0/stream = ExtResource("clip_0")
+stream_1/stream = ExtResource("clip_1")
+stream_2/stream = ExtResource("clip_2")
+stream_3/stream = ExtResource("clip_3")
+stream_4/stream = ExtResource("clip_4")
+stream_5/stream = ExtResource("clip_5")

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bxb5lu4ndpi3y"]
+
+[ext_resource type="PackedScene" uid="uid://qwng5vipr5la" path="res://creature/creature.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://cqqud8bmrcuic" path="res://creature/state/idle_state.gd" id="2_idle"]
+[ext_resource type="Script" uid="uid://71hm7cy2ucqk" path="res://creature/state/wander_state.gd" id="3_wander"]
+[ext_resource type="Script" uid="uid://bsferyl7bmjl" path="res://creature/state/investigate_state.gd" id="4_investigate"]
+[ext_resource type="Script" uid="uid://c1bgtiewtk802" path="res://creature/state/chase_state.gd" id="5_chase"]
+
+[node name="Shooter" unique_id=584684064 instance=ExtResource("1_base")]
+
+[node name="Idle" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="1" unique_id=1345829393]
+script = ExtResource("2_idle")
+
+[node name="Wander" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="2" unique_id=1598584154]
+script = ExtResource("3_wander")
+
+[node name="Investigate" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="3" unique_id=253324094]
+script = ExtResource("4_investigate")
+
+[node name="Chase" type="Node" parent="StateMachine" parent_id_path=PackedInt32Array(1727796261) index="4" unique_id=1677640886]
+script = ExtResource("5_chase")
