@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cipf7bpff72kl"]
+
+[ext_resource type="PackedScene" uid="uid://dq7w3kx1n6yor" path="res://environment/objects/obstacle.tscn" id="1_base"]
+[ext_resource type="Texture2D" uid="uid://pq0sgny55xuy" path="res://asset/images/environment/easter_gg/ee_pubg_drop-sheet0.png" id="2_texture"]
+
+[sub_resource type="AtlasTexture" id="Atlas"]
+atlas = ExtResource("2_texture")
+region = Rect2(0, 0, 46, 44)
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(32, 25)
+
+[node name="EePubgDrop" unique_id=334136852 instance=ExtResource("1_base")]
+editor_description = "彩蛋空投箱（对象 t797），仅静态外观。"
+y_sort_enabled = true
+
+[node name="Sprite" parent="." index="0" unique_id=606723850]
+texture = SubResource("Atlas")
+offset = Vector2(-20, -39)
+
+[node name="Shape" parent="." index="1" unique_id=833586808]
+position = Vector2(0, -12.5)
+shape = SubResource("Body")

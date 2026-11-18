@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://5wu6omk7jqmv"]
+
+[ext_resource type="Texture2D" uid="uid://bdc5mlg4fonu4" path="res://asset/images/environment/panel_button-sheet0.png" id="texture"]
+[ext_resource type="Script" uid="uid://bxf5wkqqhsvlj" path="res://environment/objects/shooting_range_panel.gd" id="panel"]
+[ext_resource type="Script" uid="uid://cqabm7efy0ptw" path="res://environment/objects/shooting_range_button.gd" id="button"]
+
+[sub_resource type="RectangleShape2D" id="ButtonShape"]
+size = Vector2(14, 18)
+
+[node name="ShootingRangePanel" type="Node2D" unique_id=940777116]
+editor_description = "射击场面板：交互切换同一地点的靶座，切换后等待一秒。"
+y_sort_enabled = true
+script = ExtResource("panel")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1523521711]
+texture = ExtResource("texture")
+centered = false
+offset = Vector2(-7, -25)
+
+[node name="Interaction" type="Area2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+script = ExtResource("button")
+
+[node name="Shape" type="CollisionShape2D" parent="Interaction"]
+position = Vector2(0, -4)
+shape = SubResource("ButtonShape")

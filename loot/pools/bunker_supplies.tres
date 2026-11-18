@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://bu1pt2a7pnfgh"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_gk7ww"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_q1ud1"]
+
+[sub_resource type="Resource" id="Resource_bas6u"]
+script = ExtResource("1_gk7ww")
+source_description = "地堡补给组合的物品投影的套装选择分支 1"
+project_item_ids = PackedInt32Array(9, 10, 4, 5) ; 本项目物品 id 9（.45 ACP Ammo）、本项目物品 id 10（.357 Ammo）、本项目物品 id 4（9mm Ammo）、本项目物品 id 5（9x18 Ammo）
+
+[sub_resource type="Resource" id="Resource_1qm3i"]
+script = ExtResource("1_gk7ww")
+source_description = "地堡补给组合的物品投影的套装选择分支 2"
+project_item_ids = PackedInt32Array(3, 0, 1, 2, 2, 3) ; 本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 0（5.45x39 Ammo）、本项目物品 id 1（5.56x45 Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 3（7.62x39 Ammo）
+
+[sub_resource type="Resource" id="Resource_ig68j"]
+script = ExtResource("1_gk7ww")
+source_description = "地堡补给组合的物品投影的套装选择分支 3"
+project_item_ids = PackedInt32Array(2, 2, 3, 3, 0, 0) ; 本项目物品 id 2（7.62 Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 0（5.45x39 Ammo）、本项目物品 id 0（5.45x39 Ammo）
+
+[sub_resource type="Resource" id="Resource_dpdyh"]
+script = ExtResource("1_gk7ww")
+source_description = "地堡补给组合的物品投影的套装选择分支 4"
+project_item_ids = PackedInt32Array(24, 23) ; 本项目物品 id 24（Vitamins）、本项目物品 id 23（Bandage）
+
+[sub_resource type="Resource" id="Resource_o5bx1"]
+script = ExtResource("1_gk7ww")
+source_description = "地堡补给组合的物品投影的套装选择分支 5"
+project_item_ids = PackedInt32Array(30, 30, 91) ; 本项目物品 id 30（Duct Tape）、本项目物品 id 30（Duct Tape）、本项目物品 id 91（Cleaning Kit）
+
+[sub_resource type="Resource" id="Resource_lcfmv"]
+script = ExtResource("1_gk7ww")
+source_description = "地堡补给组合的物品投影的套装选择分支 6"
+project_item_ids = PackedInt32Array(92, 30) ; 本项目物品 id 92（Sewing Kit）、本项目物品 id 30（Duct Tape）
+
+[sub_resource type="Resource" id="Resource_4g4ic"]
+script = ExtResource("1_gk7ww")
+source_description = "地堡补给组合的物品投影的套装选择分支 7"
+project_item_ids = PackedInt32Array(45, 28, 45) ; 本项目物品 id 45（Landmine）、本项目物品 id 28（F1 Grenade）、本项目物品 id 45（Landmine）
+
+[sub_resource type="Resource" id="Resource_olc1a"]
+script = ExtResource("1_gk7ww")
+source_description = "地堡补给组合的物品投影的套装选择分支 8"
+project_item_ids = PackedInt32Array(83, 27) ; 本项目物品 id 83（Canteen）、本项目物品 id 27（Flare）
+
+[sub_resource type="Resource" id="Resource_untjs"]
+script = ExtResource("1_gk7ww")
+source_description = "地堡补给组合的物品投影的套装选择分支 9"
+project_item_ids = PackedInt32Array(127, 57) ; 本项目物品 id 127（Gorka Helmet）、本项目物品 id 57（Tactical Bacon）
+
+[sub_resource type="Resource" id="Resource_hd6ht"]
+script = ExtResource("1_gk7ww")
+source_description = "地堡补给组合的物品投影的套装选择分支 10"
+project_item_ids = PackedInt32Array(119, 57) ; 本项目物品 id 119（Army Helmet）、本项目物品 id 57（Tactical Bacon）
+
+[sub_resource type="Resource" id="Resource_b51oa"]
+script = ExtResource("1_gk7ww")
+source_description = "地堡补给组合的物品投影的套装选择分支 11"
+project_item_ids = PackedInt32Array(84, 20, 53) ; 本项目物品 id 84（Heat Pack）、本项目物品 id 20（Matches）、本项目物品 id 53（Whiskey）
+
+[sub_resource type="Resource" id="Resource_2ikpq"]
+script = ExtResource("1_gk7ww")
+source_description = "地堡补给组合的物品投影的套装选择分支 12"
+project_item_ids = PackedInt32Array(138) ; 本项目物品 id 138（Bulletproof Vest）
+
+[sub_resource type="Resource" id="Resource_6moke"]
+script = ExtResource("1_gk7ww")
+source_description = "地堡补给组合的物品投影的套装选择分支 13"
+project_item_ids = PackedInt32Array(141) ; 本项目物品 id 141（Press Vest）
+
+[resource]
+script = ExtResource("2_q1ud1")
+key = &"bunker_supplies"
+display_name = "地堡补给组合的物品投影"
+source_description = "地堡补给组合的物品投影（导入池号 51）"
+weighted_item_ids = PackedInt32Array(9, 10, 4, 5, 3, 0, 1, 2, 2, 3, 2, 2, 3, 3, 0, 0, 24, 23, 30, 30, 91, 92, 30, 45, 28, 45, 83, 27, 127, 57, 119, 57, 84, 20, 53, 138, 141) ; 本项目物品 id 9（.45 ACP Ammo）、本项目物品 id 10（.357 Ammo）、本项目物品 id 4（9mm Ammo）、本项目物品 id 5（9x18 Ammo）、本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 0（5.45x39 Ammo）、本项目物品 id 1（5.56x45 Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 0（5.45x39 Ammo）、本项目物品 id 0（5.45x39 Ammo）、本项目物品 id 24（Vitamins）、本项目物品 id 23（Bandage）、本项目物品 id 30（Duct Tape）、本项目物品 id 30（Duct Tape）、本项目物品 id 91（Cleaning Kit）、本项目物品 id 92（Sewing Kit）、本项目物品 id 30（Duct Tape）、本项目物品 id 45（Landmine）、本项目物品 id 28（F1 Grenade）、本项目物品 id 45（Landmine）、本项目物品 id 83（Canteen）、本项目物品 id 27（Flare）、本项目物品 id 127（Gorka Helmet）、本项目物品 id 57（Tactical Bacon）、本项目物品 id 119（Army Helmet）、本项目物品 id 57（Tactical Bacon）、本项目物品 id 84（Heat Pack）、本项目物品 id 20（Matches）、本项目物品 id 53（Whiskey）、本项目物品 id 138（Bulletproof Vest）、本项目物品 id 141（Press Vest）
+bundles = Array[ExtResource("1_gk7ww")]([SubResource("Resource_bas6u"), SubResource("Resource_1qm3i"), SubResource("Resource_ig68j"), SubResource("Resource_dpdyh"), SubResource("Resource_o5bx1"), SubResource("Resource_lcfmv"), SubResource("Resource_4g4ic"), SubResource("Resource_olc1a"), SubResource("Resource_untjs"), SubResource("Resource_hd6ht"), SubResource("Resource_b51oa"), SubResource("Resource_2ikpq"), SubResource("Resource_6moke")])
+bundle_choices = Array[ExtResource("1_gk7ww")]([SubResource("Resource_bas6u"), SubResource("Resource_1qm3i"), SubResource("Resource_ig68j"), SubResource("Resource_dpdyh"), SubResource("Resource_o5bx1"), SubResource("Resource_lcfmv"), SubResource("Resource_4g4ic"), SubResource("Resource_olc1a"), SubResource("Resource_untjs"), SubResource("Resource_hd6ht"), SubResource("Resource_b51oa"), SubResource("Resource_2ikpq"), SubResource("Resource_6moke")])

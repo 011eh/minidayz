@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://q1am4f36o2uc" path="res://asset/images/environment/heli_crash-sheet0.png" id="2_tex"]
 [ext_resource type="Script" uid="uid://bbhndfdr1cmp0" path="res://environment/components/behind_fader.gd" id="3_bfdr"]
+[ext_resource type="PackedScene" uid="uid://dqh7mg2vpj5s5" path="res://loot/loot_point.tscn" id="loot_point"]
+
+[ext_resource type="Resource" uid="uid://cqhfqw0ndn8g1" path="res://loot/pools/rare_military.tres" id="loot_pool_rare_military"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nndrh"]
 atlas = ExtResource("2_tex")
@@ -29,7 +32,30 @@ position = Vector2(-101, 34)
 texture = SubResource("AtlasTexture_5qgby")
 offset = Vector2(38, -54)
 
-[node name="BehindFader" type="VisibleOnScreenNotifier2D" parent="." unique_id=1264432957]
+[node name="BehindFader" type="Area2D" parent="." unique_id=1264432957]
 position = Vector2(3, 10)
 script = ExtResource("3_bfdr")
 targets = Array[NodePath]([NodePath("../Sprite"), NodePath("../Sprite2D")])
+
+[node name="LootAnchors" type="Node2D" parent="." unique_id=1540400019]
+
+[node name="LootPoint1" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=888201599 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(19, 60)
+pool = ExtResource("loot_pool_rare_military")
+spawn_radius = 4.0
+requires_search = false
+
+[node name="LootPoint2" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=1419159885 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(85, 46)
+pool = ExtResource("loot_pool_rare_military")
+spawn_radius = 4.0
+requires_search = false
+
+[node name="LootPoint3" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=1710898663 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(134, 11)
+pool = ExtResource("loot_pool_rare_military")
+spawn_radius = 4.0
+requires_search = false

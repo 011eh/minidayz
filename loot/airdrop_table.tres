@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="AirdropTable" format=3 uid="uid://c46mtofrlrcq3"]
+
+[ext_resource type="Script" uid="uid://b5wndffd7n4ta" path="res://loot/airdrop_table.gd" id="1_table"]
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_th2il"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_pool"]
+
+[sub_resource type="Resource" id="Pool_equipment"]
+script = ExtResource("2_pool")
+key = &"airdrop_equipment"
+display_name = "Airdrop equipment"
+source_description = "Project item id 25: Tetracycline; Project item id 83: Canteen; Project item id 28: F1 Grenade; Project item id 24: Vitamins; Project item id 192: FNX-45; Project item id 191: Kolt 1911; Project item id 195: Magnum; Project item id 190: Amphibia; Project item id 193: Glock; Project item id 157: Pipe Wrench; Project item id 152: Baseball bat; Project item id 153: Crowbar; Project item id 130: Moto Helmet; Project item id 131: Moto Helmet Red; Project item id 135: Warm Hat; Project item id 121: Bandana; Project item id 96: Down Jacket; Project item id 99: Hoodie Gray; Project item id 100: Hoodie Red; Project item id 106: Raincoat Blue; Project item id 104: Paramedic Jacket; Project item id 103: Orel Jacket"
+weighted_item_ids = PackedInt32Array(25, 83, 28, 24, 192, 191, 195, 190, 193, 157, 152, 153, 130, 131, 135, 121, 96, 99, 100, 106, 104, 103)
+
+[sub_resource type="Resource" id="Pool_food"]
+script = ExtResource("2_pool")
+key = &"airdrop_food"
+display_name = "Airdrop food"
+source_description = "Project item id 54: Canned Bean; Project item id 55: Canned Tuna; Project item id 57: Tactical Bacon; Project item id 51: Pipsi; Project item id 52: Spite; Project item id 49: Nota Cola; Project item id 62: Zucchini; Project item id 61: Bell Pepper; Project item id 60: Orange"
+weighted_item_ids = PackedInt32Array(54, 55, 57, 51, 52, 49, 62, 61, 60)
+
+[sub_resource type="Resource" id="Pool_rare_equipment"]
+script = ExtResource("2_pool")
+key = &"airdrop_rare_equipment"
+display_name = "Airdrop rare equipment"
+source_description = "Project item id 149: Taloon Backpack; Project item id 145: Hunter Backpack; Project item id 148: School Backpack; Project item id 168: AKM; Project item id 167: AK-74; Project item id 169: AKS74U; Project item id 172: IZH-43; Project item id 166: Crossbow; Project item id 175: L85; Project item id 187: SVD; Project item id 178: Mosin; Project item id 179: MP5K; Project item id 180: Remington 870; Project item id 181: Repeater; Project item id 184: SKS; Project item id 185: Sporter 22; Project item id 187: SVD; Project item id 112: Gorka Pants; Project item id 98: Gorka Jacket; Project item id 127: Gorka Helmet; Project item id 132: NVG; Project item id 43: Barbed Wire; Project item id 81: Blood Bag; Project item id 154: Fire axe; Project item id 151: Hatchet; Project item id 138: Bulletproof Vest; Project item id 141: Press Vest; Project item id 137: Assault Vest; Project item id 139: High Capacity Vest"
+weighted_item_ids = PackedInt32Array(149, 145, 148, 168, 167, 169, 172, 166, 175, 187, 178, 179, 180, 181, 184, 185, 187, 112, 98, 127, 132, 43, 81, 154, 151, 138, 141, 137, 139)
+
+[sub_resource type="Resource" id="Pool_supplies"]
+script = ExtResource("2_pool")
+key = &"airdrop_supplies"
+display_name = "Airdrop supplies"
+source_description = "Project item id 23: Bandage; Project item id 27: Flare; Project item id 20: Matches; Project item id 53: Whiskey; Project item id 84: Heat Pack; Project item id 91: Cleaning Kit; Project item id 30: Duct Tape; Project item id 164: Hunter Knife; Project item id 162: Army Knife; Project item id 163: Butcher Knife; Project item id 56: Rice; Project item id 48: Kvas; Project item id 1: 5.56x45 Ammo; Project item id 9: .45 ACP Ammo; Project item id 2: 7.62 Ammo; Project item id 3: 7.62x39 Ammo; Project item id 0: 5.45x39 Ammo; Project item id 10: .357 Ammo; Project item id 7: 12cal Ammo; Project item id 82: Water Bottle"
+weighted_item_ids = PackedInt32Array(23, 27, 20, 53, 84, 91, 30, 164, 162, 163, 56, 48, 1, 9, 2, 3, 0, 10, 7, 82)
+
+[resource]
+script = ExtResource("1_table")
+food = SubResource("Pool_food")
+supplies = SubResource("Pool_supplies")
+equipment = SubResource("Pool_equipment")
+rare_equipment = SubResource("Pool_rare_equipment")
+supplies_thresholds = PackedInt32Array(40, 39, 38)
+equipment_thresholds = PackedInt32Array(10, 9, 8)

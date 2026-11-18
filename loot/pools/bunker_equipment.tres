@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://qmjt8op7vmva"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_kgkyh"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_kuy4i"]
+
+[sub_resource type="Resource" id="Resource_v043y"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 1"
+project_item_ids = PackedInt32Array(25, 80) ; 本项目物品 id 25（Tetracycline）、本项目物品 id 80（Saline Bag）
+
+[sub_resource type="Resource" id="Resource_auody"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 2"
+project_item_ids = PackedInt32Array(24, 81) ; 本项目物品 id 24（Vitamins）、本项目物品 id 81（Blood Bag）
+
+[sub_resource type="Resource" id="Resource_sllw8"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 3"
+project_item_ids = PackedInt32Array(91, 30, 92) ; 本项目物品 id 91（Cleaning Kit）、本项目物品 id 30（Duct Tape）、本项目物品 id 92（Sewing Kit）
+
+[sub_resource type="Resource" id="Resource_ar8k7"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 4"
+project_item_ids = PackedInt32Array(83, 83, 162) ; 本项目物品 id 83（Canteen）、本项目物品 id 83（Canteen）、本项目物品 id 162（Army Knife）
+
+[sub_resource type="Resource" id="Resource_5efbl"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 5"
+project_item_ids = PackedInt32Array(40) ; 本项目物品 id 40（RDS Scope）
+
+[sub_resource type="Resource" id="Resource_71bpf"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 6"
+project_item_ids = PackedInt32Array(39) ; 本项目物品 id 39（PU Scope）
+
+[sub_resource type="Resource" id="Resource_e8mf8"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 7"
+project_item_ids = PackedInt32Array(38) ; 本项目物品 id 38（PSO-1 Scope）
+
+[sub_resource type="Resource" id="Resource_f4ulv"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 8"
+project_item_ids = PackedInt32Array(7, 33, 7) ; 本项目物品 id 7（12cal Ammo）、本项目物品 id 33（Bandolier）、本项目物品 id 7（12cal Ammo）
+
+[sub_resource type="Resource" id="Resource_jicr4"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 9"
+project_item_ids = PackedInt32Array(187, 2, 2) ; 本项目物品 id 187（SVD）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 2（7.62 Ammo）
+
+[sub_resource type="Resource" id="Resource_1chn8"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 10"
+project_item_ids = PackedInt32Array(119, 137) ; 本项目物品 id 119（Army Helmet）、本项目物品 id 137（Assault Vest）
+
+[sub_resource type="Resource" id="Resource_dg8n5"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 11"
+project_item_ids = PackedInt32Array(139) ; 本项目物品 id 139（High Capacity Vest）
+
+[sub_resource type="Resource" id="Resource_3pbs5"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 12"
+project_item_ids = PackedInt32Array(138, 119) ; 本项目物品 id 138（Bulletproof Vest）、本项目物品 id 119（Army Helmet）
+
+[sub_resource type="Resource" id="Resource_88eew"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 13"
+project_item_ids = PackedInt32Array(145) ; 本项目物品 id 145（Hunter Backpack）
+
+[sub_resource type="Resource" id="Resource_rpsvq"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 14"
+project_item_ids = PackedInt32Array(150) ; 本项目物品 id 150（Tortilla Backpack）
+
+[sub_resource type="Resource" id="Resource_3e0q3"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 15"
+project_item_ids = PackedInt32Array(170, 1, 1) ; 本项目物品 id 170（AUG）、本项目物品 id 1（5.56x45 Ammo）、本项目物品 id 1（5.56x45 Ammo）
+
+[sub_resource type="Resource" id="Resource_2ojqv"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 16"
+project_item_ids = PackedInt32Array(183, 7, 7) ; 本项目物品 id 183（Saiga-12）、本项目物品 id 7（12cal Ammo）、本项目物品 id 7（12cal Ammo）
+
+[sub_resource type="Resource" id="Resource_237il"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 17"
+project_item_ids = PackedInt32Array(194, 4, 4) ; 本项目物品 id 194（MAC-10）、本项目物品 id 4（9mm Ammo）、本项目物品 id 4（9mm Ammo）
+
+[sub_resource type="Resource" id="Resource_55t4p"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 18"
+project_item_ids = PackedInt32Array(189, 6, 6) ; 本项目物品 id 189（VSS）、本项目物品 id 6（9x39 Ammo）、本项目物品 id 6（9x39 Ammo）
+
+[sub_resource type="Resource" id="Resource_kpdnm"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 19"
+project_item_ids = PackedInt32Array(186, 2, 2) ; 本项目物品 id 186（SV-98）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 2（7.62 Ammo）
+
+[sub_resource type="Resource" id="Resource_dp8qj"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 20"
+project_item_ids = PackedInt32Array(78) ; 本项目物品 id 78（MRE Ration 1）
+
+[sub_resource type="Resource" id="Resource_naiar"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 21"
+project_item_ids = PackedInt32Array(46, 46) ; 本项目物品 id 46（Claymore）、本项目物品 id 46（Claymore）
+
+[sub_resource type="Resource" id="Resource_ng6ku"]
+script = ExtResource("1_kgkyh")
+source_description = "地堡装备组合的物品投影的套装选择分支 22"
+project_item_ids = PackedInt32Array(174, 6, 6) ; 本项目物品 id 174（Groza）、本项目物品 id 6（9x39 Ammo）、本项目物品 id 6（9x39 Ammo）
+
+[resource]
+script = ExtResource("2_kuy4i")
+key = &"bunker_equipment"
+display_name = "地堡装备组合的物品投影"
+source_description = "地堡装备组合的物品投影（导入池号 52）"
+weighted_item_ids = PackedInt32Array(25, 80, 24, 81, 91, 30, 92, 83, 83, 162, 40, 39, 38, 7, 33, 7, 187, 2, 2, 119, 137, 139, 138, 119, 145, 150, 170, 1, 1, 183, 7, 7, 194, 4, 4, 189, 6, 6, 186, 2, 2, 78, 46, 46) ; 本项目物品 id 25（Tetracycline）、本项目物品 id 80（Saline Bag）、本项目物品 id 24（Vitamins）、本项目物品 id 81（Blood Bag）、本项目物品 id 91（Cleaning Kit）、本项目物品 id 30（Duct Tape）、本项目物品 id 92（Sewing Kit）、本项目物品 id 83（Canteen）、本项目物品 id 83（Canteen）、本项目物品 id 162（Army Knife）、本项目物品 id 40（RDS Scope）、本项目物品 id 39（PU Scope）、本项目物品 id 38（PSO-1 Scope）、本项目物品 id 7（12cal Ammo）、本项目物品 id 33（Bandolier）、本项目物品 id 7（12cal Ammo）、本项目物品 id 187（SVD）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 119（Army Helmet）、本项目物品 id 137（Assault Vest）、本项目物品 id 139（High Capacity Vest）、本项目物品 id 138（Bulletproof Vest）、本项目物品 id 119（Army Helmet）、本项目物品 id 145（Hunter Backpack）、本项目物品 id 150（Tortilla Backpack）、本项目物品 id 170（AUG）、本项目物品 id 1（5.56x45 Ammo）、本项目物品 id 1（5.56x45 Ammo）、本项目物品 id 183（Saiga-12）、本项目物品 id 7（12cal Ammo）、本项目物品 id 7（12cal Ammo）、本项目物品 id 194（MAC-10）、本项目物品 id 4（9mm Ammo）、本项目物品 id 4（9mm Ammo）、本项目物品 id 189（VSS）、本项目物品 id 6（9x39 Ammo）、本项目物品 id 6（9x39 Ammo）、本项目物品 id 186（SV-98）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 78（MRE Ration 1）、本项目物品 id 46（Claymore）、本项目物品 id 46（Claymore）
+bundles = Array[ExtResource("1_kgkyh")]([SubResource("Resource_v043y"), SubResource("Resource_auody"), SubResource("Resource_sllw8"), SubResource("Resource_ar8k7"), SubResource("Resource_5efbl"), SubResource("Resource_71bpf"), SubResource("Resource_e8mf8"), SubResource("Resource_f4ulv"), SubResource("Resource_jicr4"), SubResource("Resource_1chn8"), SubResource("Resource_dg8n5"), SubResource("Resource_3pbs5"), SubResource("Resource_88eew"), SubResource("Resource_rpsvq"), SubResource("Resource_3e0q3"), SubResource("Resource_2ojqv"), SubResource("Resource_237il"), SubResource("Resource_55t4p"), SubResource("Resource_kpdnm"), SubResource("Resource_dp8qj"), SubResource("Resource_naiar"), SubResource("Resource_ng6ku")])
+bundle_choices = Array[ExtResource("1_kgkyh")]([SubResource("Resource_v043y"), SubResource("Resource_auody"), SubResource("Resource_sllw8"), SubResource("Resource_ar8k7"), SubResource("Resource_5efbl"), SubResource("Resource_71bpf"), SubResource("Resource_e8mf8"), SubResource("Resource_f4ulv"), SubResource("Resource_jicr4"), SubResource("Resource_1chn8"), SubResource("Resource_dg8n5"), SubResource("Resource_3pbs5"), SubResource("Resource_88eew"), SubResource("Resource_rpsvq"), SubResource("Resource_3e0q3"), SubResource("Resource_2ojqv"), SubResource("Resource_237il"), SubResource("Resource_55t4p"), SubResource("Resource_kpdnm"), SubResource("Resource_dp8qj"), SubResource("Resource_naiar")])

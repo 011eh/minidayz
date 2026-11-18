@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://d105pvjx4jrrw"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_2f3nf"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_0jvfa"]
+
+[sub_resource type="Resource" id="Resource_ollc7"]
+script = ExtResource("1_2f3nf")
+source_description = "地堡特殊装备组合的物品投影的套装选择分支 1"
+project_item_ids = PackedInt32Array(41, 0) ; 本项目物品 id 41（Silencer 5.45）、本项目物品 id 0（5.45x39 Ammo）
+drop_offsets = PackedVector2Array(0, 5, 10, 5)
+
+[sub_resource type="Resource" id="Resource_ir75j"]
+script = ExtResource("1_2f3nf")
+source_description = "地堡特殊装备组合的物品投影的套装选择分支 2"
+project_item_ids = PackedInt32Array(42, 1) ; 本项目物品 id 42（Silencer 5.56）、本项目物品 id 1（5.56x45 Ammo）
+drop_offsets = PackedVector2Array(0, 5, 10, 5)
+
+[sub_resource type="Resource" id="Resource_mh4e5"]
+script = ExtResource("1_2f3nf")
+source_description = "地堡特殊装备组合的物品投影的套装选择分支 3"
+project_item_ids = PackedInt32Array(89) ; 本项目物品 id 89（Radio）
+drop_offsets = PackedVector2Array(0, 5)
+
+[sub_resource type="Resource" id="Resource_srij1"]
+script = ExtResource("1_2f3nf")
+source_description = "地堡特殊装备组合的物品投影的套装选择分支 4"
+project_item_ids = PackedInt32Array(37) ; 本项目物品 id 37（Long Range Scope）
+drop_offsets = PackedVector2Array(0, 5)
+
+[sub_resource type="Resource" id="Resource_ph42v"]
+script = ExtResource("1_2f3nf")
+source_description = "地堡特殊装备组合的物品投影的套装选择分支 5"
+project_item_ids = PackedInt32Array(140) ; 本项目物品 id 140（Kevlar Vest）
+drop_offsets = PackedVector2Array(0, 5)
+
+[sub_resource type="Resource" id="Resource_eitb7"]
+script = ExtResource("1_2f3nf")
+source_description = "地堡特殊装备组合的物品投影的套装选择分支 6"
+project_item_ids = PackedInt32Array(147) ; 本项目物品 id 147（Mountain Backpack）
+drop_offsets = PackedVector2Array(0, 5)
+
+[sub_resource type="Resource" id="Resource_sh5al"]
+script = ExtResource("1_2f3nf")
+source_description = "地堡特殊装备组合的物品投影的套装选择分支 7"
+project_item_ids = PackedInt32Array(112, 98) ; 本项目物品 id 112（Gorka Pants）、本项目物品 id 98（Gorka Jacket）
+drop_offsets = PackedVector2Array(10, 5, -10, 5)
+
+[sub_resource type="Resource" id="Resource_y7qa6"]
+script = ExtResource("1_2f3nf")
+source_description = "地堡特殊装备组合的物品投影的套装选择分支 8"
+project_item_ids = PackedInt32Array(173, 1, 1) ; 本项目物品 id 173（FN CAL）、本项目物品 id 1（5.56x45 Ammo）、本项目物品 id 1（5.56x45 Ammo）
+drop_offsets = PackedVector2Array(10, 5, -10, 5, -10, 5)
+
+[sub_resource type="Resource" id="Resource_mtw7e"]
+script = ExtResource("1_2f3nf")
+source_description = "地堡特殊装备组合的物品投影的套装选择分支 9"
+project_item_ids = PackedInt32Array(182, 3, 3) ; 本项目物品 id 182（RPK）、本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 3（7.62x39 Ammo）
+drop_offsets = PackedVector2Array(10, 5, -10, 5, -10, 5)
+
+[sub_resource type="Resource" id="Resource_7mqnw"]
+script = ExtResource("1_2f3nf")
+source_description = "地堡特殊装备组合的物品投影的套装选择分支 11"
+project_item_ids = PackedInt32Array(34) ; 本项目物品 id 34（Magpul）
+drop_offsets = PackedVector2Array(0, 5)
+
+[sub_resource type="Resource" id="Resource_kuecv"]
+script = ExtResource("1_2f3nf")
+source_description = "地堡特殊装备组合的物品投影的套装选择分支 12"
+project_item_ids = PackedInt32Array(35) ; 本项目物品 id 35（Choke）
+drop_offsets = PackedVector2Array(0, 5)
+
+[sub_resource type="Resource" id="Resource_fm7f6"]
+script = ExtResource("1_2f3nf")
+source_description = "地堡特殊装备组合的物品投影的套装选择分支 13"
+project_item_ids = PackedInt32Array(78, 78, 78) ; 本项目物品 id 78（MRE Ration 1）、本项目物品 id 78（MRE Ration 1）、本项目物品 id 78（MRE Ration 1）
+drop_offsets = PackedVector2Array(0, 5, 0, -5, 0, -5)
+
+[resource]
+script = ExtResource("2_0jvfa")
+key = &"bunker_special"
+display_name = "地堡特殊装备组合的物品投影"
+source_description = "地堡特殊装备组合的物品投影（导入池号 53）"
+weighted_item_ids = PackedInt32Array(41, 0, 42, 1, 89, 37, 140, 147, 112, 98, 173, 1, 1, 182, 3, 3, 34, 35, 78, 78, 78) ; 本项目物品 id 41（Silencer 5.45）、本项目物品 id 0（5.45x39 Ammo）、本项目物品 id 42（Silencer 5.56）、本项目物品 id 1（5.56x45 Ammo）、本项目物品 id 89（Radio）、本项目物品 id 37（Long Range Scope）、本项目物品 id 140（Kevlar Vest）、本项目物品 id 147（Mountain Backpack）、本项目物品 id 112（Gorka Pants）、本项目物品 id 98（Gorka Jacket）、本项目物品 id 173（FN CAL）、本项目物品 id 1（5.56x45 Ammo）、本项目物品 id 1（5.56x45 Ammo）、本项目物品 id 182（RPK）、本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 34（Magpul）、本项目物品 id 35（Choke）、本项目物品 id 78（MRE Ration 1）、本项目物品 id 78（MRE Ration 1）、本项目物品 id 78（MRE Ration 1）
+bundles = Array[ExtResource("1_2f3nf")]([SubResource("Resource_ollc7"), SubResource("Resource_ir75j"), SubResource("Resource_mh4e5"), SubResource("Resource_srij1"), SubResource("Resource_ph42v"), SubResource("Resource_eitb7"), SubResource("Resource_sh5al"), SubResource("Resource_y7qa6"), SubResource("Resource_mtw7e"), SubResource("Resource_7mqnw"), SubResource("Resource_kuecv"), SubResource("Resource_fm7f6")])
+bundle_choices = Array[ExtResource("1_2f3nf")]([SubResource("Resource_ollc7"), SubResource("Resource_ir75j"), SubResource("Resource_mh4e5"), SubResource("Resource_srij1"), SubResource("Resource_ph42v"), SubResource("Resource_eitb7"), SubResource("Resource_sh5al"), SubResource("Resource_y7qa6"), SubResource("Resource_mtw7e"), SubResource("Resource_7mqnw"), SubResource("Resource_kuecv"), SubResource("Resource_fm7f6")])

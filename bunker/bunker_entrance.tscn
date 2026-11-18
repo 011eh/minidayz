@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bh6kja68mf7yf"]
+
+[ext_resource type="Script" uid="uid://cppwo2yt7hama" path="res://bunker/bunker_entrance.gd" id="entrance"]
+[ext_resource type="Script" uid="uid://b21e323wnw8mv" path="res://bunker/bunker_entrance_interaction.gd" id="interaction"]
+[ext_resource type="Texture2D" uid="uid://lqquxufvde0m" path="res://asset/images/environment/bunker/bunker_entrance-sheet0.png" id="texture"]
+
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 36.0
+
+[sub_resource type="CircleShape2D" id="Discovery"]
+radius = 48.0
+
+[node name="BunkerEntrance" type="Node2D"]
+script = ExtResource("entrance")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("texture")
+
+[node name="Interaction" type="Area2D" parent="."]
+collision_layer = 1
+script = ExtResource("interaction")
+
+[node name="Shape" type="CollisionShape2D" parent="Interaction"]
+shape = SubResource("Reach")
+
+[node name="Discovery" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Discovery"]
+shape = SubResource("Discovery")

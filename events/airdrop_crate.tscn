@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cjxyi05ocu47d"]
+
+[ext_resource type="Script" uid="uid://w2yshuk5pjii" path="res://events/airdrop_crate.gd" id="1_crate"]
+[ext_resource type="Texture2D" uid="uid://07wxd3rqdgsk" path="res://asset/images/environment/airdrop_box.png" id="2_box"]
+[ext_resource type="Texture2D" uid="uid://caycycdqevys4" path="res://asset/images/environment/airdrop.png" id="3_parachute"]
+
+[sub_resource type="RectangleShape2D" id="Shape_contact"]
+size = Vector2(27, 18)
+
+[node name="AirdropCrate" type="Area2D"]
+script = ExtResource("1_crate")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_box")
+hframes = 3
+
+[node name="Parachute" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("3_parachute")
+hframes = 5
+
+[node name="ContactShape" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_contact")

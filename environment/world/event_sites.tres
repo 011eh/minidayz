@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EventSiteProfile" format=3 uid="uid://tblixxocj6fj"]
+
+[ext_resource type="Script" uid="uid://bw5nuncxekodu" path="res://environment/world/event_site_profile.gd" id="profile"]
+[ext_resource type="Script" uid="uid://cbgr8p6bsrumg" path="res://environment/world/event_site_rule.gd" id="rule"]
+
+[sub_resource type="Resource" id="HelicopterWreck"]
+script = ExtResource("rule")
+feature = 1
+display_name = "Helicopter wreck"
+block_types = Array[int]([0])
+count_by_level = PackedInt32Array(0, 2, 3, 4)
+offset = Vector2(500, 500)
+
+[sub_resource type="Resource" id="ArmoredWreck"]
+script = ExtResource("rule")
+feature = 2
+display_name = "Armored wreck"
+block_types = Array[int]([15, 5, 7, 11, 12])
+count_by_level = PackedInt32Array(1, 3, 5, 6)
+offset = Vector2(500, 600)
+
+[sub_resource type="Resource" id="BunkerEntrance"]
+script = ExtResource("rule")
+feature = 3
+display_name = "Bunker entrance"
+block_types = Array[int]([0])
+count_by_level = PackedInt32Array(0, 1, 1, 1)
+offset = Vector2(500, 500)
+
+[resource]
+script = ExtResource("profile")
+rules = Array[ExtResource("rule")]([SubResource("HelicopterWreck"), SubResource("ArmoredWreck"), SubResource("BunkerEntrance")])

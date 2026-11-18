@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://dq7w3kx1n6yor" path="res://environment/objects/obstacle.tscn" id="1_base"]
 [ext_resource type="Texture2D" uid="uid://cout7f7wev5gt" path="res://asset/images/environment/hammer_crash-sheet0.png" id="2_tex"]
+[ext_resource type="PackedScene" uid="uid://dqh7mg2vpj5s5" path="res://loot/loot_point.tscn" id="loot_point"]
+
+[ext_resource type="Resource" uid="uid://birfc5exbufn7" path="res://loot/pools/armory.tres" id="loot_pool_armory"]
+[ext_resource type="Script" uid="uid://bbhndfdr1cmp0" path="res://environment/components/behind_fader.gd" id="fader"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v"]
 atlas = ExtResource("2_tex")
@@ -38,3 +42,30 @@ offset = Vector2(5, -17)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." index="3" unique_id=580694395]
 position = Vector2(40, 10)
 shape = SubResource("SegmentShape2D_7o0f4")
+
+[node name="LootAnchors" type="Node2D" parent="." unique_id=791010527]
+
+[node name="BehindFader" type="Area2D" parent="."]
+script = ExtResource("fader")
+targets = Array[NodePath]([NodePath("../Sprite"), NodePath("../Sprite2D")])
+
+[node name="LootPoint1" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=347237659 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(-42, 0)
+pool = ExtResource("loot_pool_armory")
+spawn_radius = 4.0
+requires_search = false
+
+[node name="LootPoint2" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=324392467 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(47, -17)
+pool = ExtResource("loot_pool_armory")
+spawn_radius = 4.0
+requires_search = false
+
+[node name="LootPoint3" parent="LootAnchors" instance=ExtResource("loot_point") unique_id=1945640520 node_paths=PackedStringArray("container")]
+container = NodePath("../..")
+position = Vector2(52, 30)
+pool = ExtResource("loot_pool_armory")
+spawn_radius = 4.0
+requires_search = false

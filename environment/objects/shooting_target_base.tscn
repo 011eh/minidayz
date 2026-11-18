@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c2kmcm3x236rm"]
+
+[ext_resource type="Texture2D" uid="uid://d3736os6x7d8r" path="res://asset/images/environment/polygon_target.png" id="texture"]
+[ext_resource type="Script" uid="uid://cvt7tomfxrbf4" path="res://environment/objects/shooting_target.gd" id="target"]
+[ext_resource type="AudioStream" uid="uid://st7evohu7jnv" path="res://asset/media/action/open.ogg" id="sound"]
+
+[sub_resource type="AtlasTexture" id="Atlas"]
+atlas = ExtResource("texture")
+region = Rect2(0, 14, 15, 14)
+
+[sub_resource type="AtlasTexture" id="RaisedAtlas"]
+atlas = ExtResource("texture")
+region = Rect2(15, 0, 15, 28)
+
+[sub_resource type="RectangleShape2D" id="TargetShape"]
+size = Vector2(15, 16)
+
+[node name="ShootingTargetBase" type="Node2D" unique_id=1902694840]
+editor_description = "射击场靶座：弹出的靶身阻挡投射物，收回后只显示底座。"
+y_sort_enabled = true
+script = ExtResource("target")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2084215048]
+texture = SubResource("Atlas")
+centered = false
+offset = Vector2(-7, -11)
+
+[node name="TargetBody" type="StaticBody2D" parent="."]
+collision_layer = 12
+collision_mask = 0
+
+[node name="Sprite" type="Sprite2D" parent="TargetBody"]
+visible = false
+texture = SubResource("RaisedAtlas")
+centered = false
+offset = Vector2(-7, -25)
+
+[node name="Shape" type="CollisionShape2D" parent="TargetBody"]
+position = Vector2(0, -15)
+shape = SubResource("TargetShape")
+disabled = true
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("sound")
+max_distance = 360.0

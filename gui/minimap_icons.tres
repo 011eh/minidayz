@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="MinimapIconSet" format=3 uid="uid://b2rqojitil0oy"]
+
+[ext_resource type="Texture2D" uid="uid://b6i8c6qhnmv63" path="res://asset/images/minimap/minimap_hint-sheet0.png" id="hints"]
+[ext_resource type="Texture2D" uid="uid://nje22aw502an" path="res://asset/images/minimap/minimap_hint-sheet1.png" id="hints_extra"]
+[ext_resource type="Texture2D" uid="uid://ddauf57kf8u7c" path="res://asset/images/minimap/minimap_mark-sheet0.png" id="marks"]
+[ext_resource type="Texture2D" uid="uid://dih2f4kwcrwf" path="res://asset/images/minimap/minimap_player-sheet0.png" id="player"]
+[ext_resource type="Script" uid="uid://cn6euxx4aajq6" path="res://gui/minimap_icon_set.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://dehnys3kl6xv0" path="res://asset/images/minimap/minimap_tile.png" id="tiles"]
+
+[sub_resource type="AtlasTexture" id="bunker"]
+atlas = ExtResource("hints")
+region = Rect2(1, 1, 13, 16)
+
+[sub_resource type="AtlasTexture" id="storage"]
+atlas = ExtResource("hints")
+region = Rect2(1, 19, 10, 11)
+
+[sub_resource type="AtlasTexture" id="tent"]
+atlas = ExtResource("hints_extra")
+region = Rect2(1, 1, 11, 16)
+
+[sub_resource type="AtlasTexture" id="airdrop"]
+atlas = ExtResource("hints_extra")
+region = Rect2(14, 1, 10, 11)
+
+[sub_resource type="AtlasTexture" id="helicopter"]
+atlas = ExtResource("marks")
+region = Rect2(28, 28, 20, 20)
+
+[sub_resource type="AtlasTexture" id="armored"]
+atlas = ExtResource("marks")
+region = Rect2(55, 21, 7, 7)
+
+[resource]
+script = ExtResource("script")
+atlas = ExtResource("tiles")
+cells = Dictionary[StringName, Vector2i]({
+&"CITY": Vector2i(3, 0),
+&"CROSSROAD": Vector2i(3, 3),
+&"FIRESTATION": Vector2i(0, 1),
+&"FOREST": Vector2i(0, 0),
+&"GAS_STATION_H": Vector2i(0, 2),
+&"GAS_STATION_V": Vector2i(1, 2),
+&"HOSPITAL": Vector2i(4, 0),
+&"MILITARY": Vector2i(1, 1),
+&"MILITARY_UPGRADED": Vector2i(2, 1),
+&"ROAD_H": Vector2i(2, 2),
+&"ROAD_H_DOWN": Vector2i(4, 2),
+&"ROAD_H_UP": Vector2i(3, 2),
+&"ROAD_V": Vector2i(0, 3),
+&"ROAD_V_LEFT": Vector2i(1, 3),
+&"ROAD_V_RIGHT": Vector2i(2, 3),
+&"SHELTER": Vector2i(0, 0),
+&"SHOOTING_RANGE": Vector2i(3, 1),
+&"VILLAGE": Vector2i(2, 0),
+&"WATER": Vector2i(1, 0)
+})
+default_frames = PackedStringArray("FOREST", "VILLAGE", "CITY", "MILITARY", "HOSPITAL", "FIRESTATION", "ROAD_H", "ROAD_V", "CROSSROAD", "ROAD_H_UP", "ROAD_H_DOWN", "ROAD_V_LEFT", "ROAD_V_RIGHT", "FOREST", "WATER", "MILITARY_UPGRADED", "SHOOTING_RANGE", "GAS_STATION_H", "GAS_STATION_V")
+marker_textures = Dictionary[StringName, Texture2D]({
+&"AIRDROP": SubResource("airdrop"),
+&"BUNKER": SubResource("bunker"),
+&"HAMMER_WRECK": SubResource("armored"),
+&"HELI_WRECK": SubResource("helicopter"),
+&"HIDDEN_STORAGE": SubResource("storage"),
+&"PLAYER": ExtResource("player"),
+&"TENT": SubResource("tent")
+})
+marker_hotspots = Dictionary[StringName, Vector2]({
+&"AIRDROP": Vector2(5, 5),
+&"BUNKER": Vector2(6, 8),
+&"HAMMER_WRECK": Vector2(3, 3),
+&"HELI_WRECK": Vector2(10, 10),
+&"HIDDEN_STORAGE": Vector2(5, 5),
+&"PLAYER": Vector2(10, 10),
+&"TENT": Vector2(6, 8)
+})

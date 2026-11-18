@@ -1,0 +1,861 @@
+[gd_scene format=3 uid="uid://b7jbdp83hnrxe"]
+
+[ext_resource type="Script" uid="uid://yqg4h1m3eocr" path="res://bunker/bunker_world.gd" id="1_s1r7w"]
+[ext_resource type="PackedScene" uid="uid://ckf7ol4qjeb5d" path="res://bunker/bunker_shell.tscn" id="2_enxjx"]
+[ext_resource type="Script" uid="uid://caffo6q2ggdt4" path="res://bunker/bunker_door.gd" id="3_fweda"]
+[ext_resource type="Texture2D" uid="uid://cmm54cf3f62hc" path="res://asset/images/environment/bunker/bunker_door-sheet0.png" id="4_uf24s"]
+[ext_resource type="AudioStream" uid="uid://bmguuilsp0wrn" path="res://asset/media/environment/bunker_door.ogg" id="5_uad3m"]
+[ext_resource type="Texture2D" uid="uid://2j71tat8w3bd" path="res://asset/images/environment/bunker/bunker_crates-sheet0.png" id="6_x73ye"]
+[ext_resource type="Script" uid="uid://vpdnfne1frr4" path="res://bunker/bunker_lootbox.gd" id="7_q2evd"]
+[ext_resource type="Texture2D" uid="uid://ddhek278pcsgp" path="res://asset/images/environment/bunker/bunker_lootbox.png" id="8_he3uw"]
+[ext_resource type="Script" uid="uid://loxklt5jwfjr" path="res://loot/loot_system.gd" id="9_7uglg"]
+[ext_resource type="Script" uid="uid://d0x7kofivon7h" path="res://creature/creature_spawner.gd" id="10_t0qg1"]
+[ext_resource type="Texture2D" uid="uid://b3dlabx6y7epl" path="res://asset/images/environment/bunker/bunker_exit-sheet0.png" id="11_8sfqp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1r7w"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(193, 1, 35, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enxjx"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(193, 1, 35, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fweda"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(193, 1, 35, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uf24s"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(193, 1, 35, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uad3m"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(1, 1, 94, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7uglg"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(1, 1, 94, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0qg1"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(1, 1, 94, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sfqp"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(1, 1, 94, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bddxr"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(1, 1, 94, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6m72"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(193, 1, 35, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnyh4"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(193, 1, 35, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x73ye"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(193, 1, 35, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghnbb"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(193, 1, 35, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k21na"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(1, 1, 94, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3x02k"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(1, 1, 94, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_causx"]
+atlas = ExtResource("4_uf24s")
+region = Rect2(1, 1, 94, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqi3q"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(75, 1, 34, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yavwp"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(1, 1, 72, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2evd"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(75, 1, 34, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ffl7x"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(75, 1, 34, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjyiu"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(1, 1, 72, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlyp7"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(75, 1, 34, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1j3w"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(75, 1, 34, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7eemc"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(1, 1, 72, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fk7ct"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(75, 1, 34, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tu1m4"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(75, 1, 34, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jb2el"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(1, 1, 72, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_deefu"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(75, 1, 34, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7a8o"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(75, 1, 34, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4csjx"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(1, 1, 72, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_he3uw"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(75, 1, 34, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wl6cr"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(75, 1, 34, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnphl"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(1, 1, 72, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ar5d"]
+atlas = ExtResource("6_x73ye")
+region = Rect2(75, 1, 34, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_honxh"]
+atlas = ExtResource("8_he3uw")
+region = Rect2(1, 1, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvisv"]
+atlas = ExtResource("8_he3uw")
+region = Rect2(27, 1, 24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_om8mv"]
+size = Vector2(24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ieysx"]
+atlas = ExtResource("8_he3uw")
+region = Rect2(1, 1, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rk14"]
+atlas = ExtResource("8_he3uw")
+region = Rect2(27, 1, 24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gljig"]
+size = Vector2(24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6h7g"]
+atlas = ExtResource("8_he3uw")
+region = Rect2(1, 1, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7coow"]
+atlas = ExtResource("8_he3uw")
+region = Rect2(27, 1, 24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m6dja"]
+size = Vector2(24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8u6c"]
+atlas = ExtResource("8_he3uw")
+region = Rect2(1, 1, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lm6ap"]
+atlas = ExtResource("8_he3uw")
+region = Rect2(27, 1, 24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7r5y7"]
+size = Vector2(24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxlp2"]
+atlas = ExtResource("8_he3uw")
+region = Rect2(1, 1, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md5ne"]
+atlas = ExtResource("8_he3uw")
+region = Rect2(27, 1, 24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ykxut"]
+size = Vector2(24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lgm7"]
+atlas = ExtResource("8_he3uw")
+region = Rect2(1, 1, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4en3q"]
+atlas = ExtResource("8_he3uw")
+region = Rect2(27, 1, 24, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_50qat"]
+size = Vector2(24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukwbi"]
+atlas = ExtResource("11_8sfqp")
+region = Rect2(0, 0, 92, 69)
+
+[node name="BunkerWorld" type="Node2D" unique_id=1898934337]
+y_sort_enabled = true
+script = ExtResource("1_s1r7w")
+
+[node name="Shell" type="Node2D" parent="." unique_id=1510999421 instance=ExtResource("2_enxjx")]
+
+[node name="Entities" type="Node2D" parent="." unique_id=1114126919 groups=["entities_root"]]
+y_sort_enabled = true
+
+[node name="Doors" type="Node2D" parent="." unique_id=919930589]
+y_sort_enabled = true
+
+[node name="Door0" type="StaticBody2D" parent="Doors" unique_id=1023104937]
+position = Vector2(2688, 548)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door0" unique_id=1608460078]
+position = Vector2(-4, -6)
+texture = SubResource("AtlasTexture_s1r7w")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door0" unique_id=1398404212]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Contact" type="Area2D" parent="Doors/Door0" unique_id=1917994627]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door0/Contact" unique_id=1175757918]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door0" unique_id=58007954]
+stream = ExtResource("5_uad3m")
+
+[node name="Door1" type="StaticBody2D" parent="Doors" unique_id=909986717]
+position = Vector2(2688, 1508)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door1" unique_id=1334671365]
+position = Vector2(-4, -6)
+texture = SubResource("AtlasTexture_enxjx")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door1" unique_id=1426719060]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Contact" type="Area2D" parent="Doors/Door1" unique_id=1261177995]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door1/Contact" unique_id=330176231]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door1" unique_id=781042370]
+stream = ExtResource("5_uad3m")
+
+[node name="Door2" type="StaticBody2D" parent="Doors" unique_id=1202925269]
+position = Vector2(3856, 548)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door2" unique_id=505924705]
+position = Vector2(-4, -6)
+texture = SubResource("AtlasTexture_fweda")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door2" unique_id=1906580593]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Contact" type="Area2D" parent="Doors/Door2" unique_id=339449004]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door2/Contact" unique_id=1431594256]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door2" unique_id=242740546]
+stream = ExtResource("5_uad3m")
+
+[node name="Door3" type="StaticBody2D" parent="Doors" unique_id=1145239977]
+position = Vector2(4309, 548)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+locked = true
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door3" unique_id=1555807052]
+position = Vector2(-4, -6)
+texture = SubResource("AtlasTexture_uf24s")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door3" unique_id=708822568]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Contact" type="Area2D" parent="Doors/Door3" unique_id=477949570]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door3/Contact" unique_id=1814121798]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door3" unique_id=2133728531]
+stream = ExtResource("5_uad3m")
+
+[node name="Door4" type="StaticBody2D" parent="Doors" unique_id=1591677653]
+position = Vector2(1934, 833)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door4" unique_id=1826126679]
+position = Vector2(-0.99999994, -9)
+texture = SubResource("AtlasTexture_uad3m")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door4" unique_id=20539497]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Contact" type="Area2D" parent="Doors/Door4" unique_id=1691330107]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door4/Contact" unique_id=1916610985]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door4" unique_id=288427049]
+stream = ExtResource("5_uad3m")
+
+[node name="Door5" type="StaticBody2D" parent="Doors" unique_id=1192014610]
+position = Vector2(1304, 1263)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door5" unique_id=154209841]
+position = Vector2(-0.99999994, -9)
+texture = SubResource("AtlasTexture_7uglg")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door5" unique_id=336149502]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Contact" type="Area2D" parent="Doors/Door5" unique_id=172303269]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door5/Contact" unique_id=470452319]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door5" unique_id=41372101]
+stream = ExtResource("5_uad3m")
+
+[node name="Door6" type="StaticBody2D" parent="Doors" unique_id=703311222]
+position = Vector2(3764, 1271)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door6" unique_id=816547856]
+position = Vector2(-0.99999994, -9)
+texture = SubResource("AtlasTexture_t0qg1")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door6" unique_id=1400820371]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Contact" type="Area2D" parent="Doors/Door6" unique_id=580737912]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door6/Contact" unique_id=308502308]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door6" unique_id=904304680]
+stream = ExtResource("5_uad3m")
+
+[node name="Door7" type="StaticBody2D" parent="Doors" unique_id=1363311893]
+position = Vector2(4454, 1271)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door7" unique_id=1129943360]
+position = Vector2(-0.99999994, -9)
+texture = SubResource("AtlasTexture_8sfqp")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door7" unique_id=1487447137]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Contact" type="Area2D" parent="Doors/Door7" unique_id=2053336979]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door7/Contact" unique_id=393357215]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door7" unique_id=2043462722]
+stream = ExtResource("5_uad3m")
+
+[node name="Door8" type="StaticBody2D" parent="Doors" unique_id=1653120216]
+position = Vector2(5414, 1271)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door8" unique_id=930834755]
+position = Vector2(-0.99999994, -9)
+texture = SubResource("AtlasTexture_bddxr")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door8" unique_id=1554183572]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Contact" type="Area2D" parent="Doors/Door8" unique_id=665246055]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door8/Contact" unique_id=1605064171]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door8" unique_id=1797670729]
+stream = ExtResource("5_uad3m")
+
+[node name="Door9" type="StaticBody2D" parent="Doors" unique_id=1807937723]
+position = Vector2(7698, 908)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+locked = true
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door9" unique_id=459110993]
+position = Vector2(-4, -6)
+texture = SubResource("AtlasTexture_h6m72")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door9" unique_id=1860145876]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Contact" type="Area2D" parent="Doors/Door9" unique_id=1696591342]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door9/Contact" unique_id=851807128]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door9" unique_id=1942415477]
+stream = ExtResource("5_uad3m")
+
+[node name="Door10" type="StaticBody2D" parent="Doors" unique_id=1406993298]
+position = Vector2(8627, 1388)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door10" unique_id=1182351203]
+position = Vector2(-4, -6)
+texture = SubResource("AtlasTexture_cnyh4")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door10" unique_id=52355834]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Contact" type="Area2D" parent="Doors/Door10" unique_id=1912366405]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door10/Contact" unique_id=202791953]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door10" unique_id=831805724]
+stream = ExtResource("5_uad3m")
+
+[node name="Door11" type="StaticBody2D" parent="Doors" unique_id=99863596]
+position = Vector2(9496, 518)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door11" unique_id=1525834351]
+position = Vector2(-4, -6)
+texture = SubResource("AtlasTexture_x73ye")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door11" unique_id=756384658]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Contact" type="Area2D" parent="Doors/Door11" unique_id=195708890]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door11/Contact" unique_id=2021769310]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door11" unique_id=56230380]
+stream = ExtResource("5_uad3m")
+
+[node name="Door12" type="StaticBody2D" parent="Doors" unique_id=400429619]
+position = Vector2(10982, 698)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door12" unique_id=597101242]
+position = Vector2(-4, -6)
+texture = SubResource("AtlasTexture_ghnbb")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door12" unique_id=996908044]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Contact" type="Area2D" parent="Doors/Door12" unique_id=503113462]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door12/Contact" unique_id=1560440190]
+polygon = PackedVector2Array(-4, 0, 31, 0, 31, 138, -4, 138)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door12" unique_id=263711649]
+stream = ExtResource("5_uad3m")
+
+[node name="Door13" type="StaticBody2D" parent="Doors" unique_id=559027781]
+position = Vector2(7364, 1253)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door13" unique_id=498822490]
+position = Vector2(-0.99999994, -9)
+texture = SubResource("AtlasTexture_k21na")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door13" unique_id=1019861374]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Contact" type="Area2D" parent="Doors/Door13" unique_id=1122793120]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door13/Contact" unique_id=1891782413]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door13" unique_id=1719146531]
+stream = ExtResource("5_uad3m")
+
+[node name="Door14" type="StaticBody2D" parent="Doors" unique_id=1323919751]
+position = Vector2(10214, 1253)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door14" unique_id=1139814753]
+position = Vector2(-0.99999994, -9)
+texture = SubResource("AtlasTexture_3x02k")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door14" unique_id=1062137204]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Contact" type="Area2D" parent="Doors/Door14" unique_id=833399881]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door14/Contact" unique_id=892148545]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door14" unique_id=893844717]
+stream = ExtResource("5_uad3m")
+
+[node name="Door15" type="StaticBody2D" parent="Doors" unique_id=183239155]
+position = Vector2(11294, 1253)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_fweda")
+
+[node name="Sprite" type="Sprite2D" parent="Doors/Door15" unique_id=1692621621]
+position = Vector2(-0.99999994, -9)
+texture = SubResource("AtlasTexture_causx")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door15" unique_id=207789399]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Contact" type="Area2D" parent="Doors/Door15" unique_id=304065992]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Doors/Door15/Contact" unique_id=1974858522]
+polygon = PackedVector2Array(-0.99999994, -9, 93, -9, 93, 77, -0.99999994, 77)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Doors/Door15" unique_id=834546222]
+stream = ExtResource("5_uad3m")
+
+[node name="Crates" type="Node2D" parent="." unique_id=1670071514]
+y_sort_enabled = true
+
+[node name="Crate0" type="StaticBody2D" parent="Crates" unique_id=1171063603]
+position = Vector2(4603, 606)
+collision_layer = 2
+collision_mask = 0
+metadata/frames = Array[Texture2D]([SubResource("AtlasTexture_cqi3q"), SubResource("AtlasTexture_yavwp")])
+metadata/offsets = Array[Vector2]([Vector2(-17, -20), Vector2(-36, -11)])
+metadata/polygons = Array[PackedVector2Array]([PackedVector2Array(-8.5, -18.75, 5.0000067, -19.000002, 7.999995, -11, -2.7499886, 17.999979, -15.999999, 13.49998), PackedVector2Array(-35.75, -10.432433, 25.75001, -11, 25.75001, 11, -36, 9.310819)])
+
+[node name="Sprite" type="Sprite2D" parent="Crates/Crate0" unique_id=1896413535]
+position = Vector2(-17, -20)
+texture = SubResource("AtlasTexture_q2evd")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Crates/Crate0" unique_id=741148587]
+polygon = PackedVector2Array(-8.5, -18.75, 5.0000067, -19.000002, 7.999995, -11, -2.7499886, 17.999979, -15.999999, 13.49998)
+
+[node name="Crate1" type="StaticBody2D" parent="Crates" unique_id=2050521745]
+position = Vector2(5315, 569)
+collision_layer = 2
+collision_mask = 0
+metadata/frames = Array[Texture2D]([SubResource("AtlasTexture_ffl7x"), SubResource("AtlasTexture_vjyiu")])
+metadata/offsets = Array[Vector2]([Vector2(-17, -20), Vector2(-36, -11)])
+metadata/polygons = Array[PackedVector2Array]([PackedVector2Array(-8.5, -18.75, 5.0000067, -19.000002, 7.999995, -11, -2.7499886, 17.999979, -15.999999, 13.49998), PackedVector2Array(-35.75, -10.432433, 25.75001, -11, 25.75001, 11, -36, 9.310819)])
+
+[node name="Sprite" type="Sprite2D" parent="Crates/Crate1" unique_id=428823899]
+position = Vector2(-17, -20)
+texture = SubResource("AtlasTexture_nlyp7")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Crates/Crate1" unique_id=1813944752]
+polygon = PackedVector2Array(-8.5, -18.75, 5.0000067, -19.000002, 7.999995, -11, -2.7499886, 17.999979, -15.999999, 13.49998)
+
+[node name="Crate2" type="StaticBody2D" parent="Crates" unique_id=164036705]
+position = Vector2(5075, 1643)
+collision_layer = 2
+collision_mask = 0
+metadata/frames = Array[Texture2D]([SubResource("AtlasTexture_i1j3w"), SubResource("AtlasTexture_7eemc")])
+metadata/offsets = Array[Vector2]([Vector2(-17, -20), Vector2(-36, -11)])
+metadata/polygons = Array[PackedVector2Array]([PackedVector2Array(-8.5, -18.75, 5.0000067, -19.000002, 7.999995, -11, -2.7499886, 17.999979, -15.999999, 13.49998), PackedVector2Array(-35.75, -10.432433, 25.75001, -11, 25.75001, 11, -36, 9.310819)])
+
+[node name="Sprite" type="Sprite2D" parent="Crates/Crate2" unique_id=1984914585]
+position = Vector2(-17, -20)
+texture = SubResource("AtlasTexture_fk7ct")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Crates/Crate2" unique_id=404092783]
+polygon = PackedVector2Array(-8.5, -18.75, 5.0000067, -19.000002, 7.999995, -11, -2.7499886, 17.999979, -15.999999, 13.49998)
+
+[node name="Crate3" type="StaticBody2D" parent="Crates" unique_id=363927758]
+position = Vector2(5798, 1101)
+collision_layer = 2
+collision_mask = 0
+metadata/frames = Array[Texture2D]([SubResource("AtlasTexture_tu1m4"), SubResource("AtlasTexture_jb2el")])
+metadata/offsets = Array[Vector2]([Vector2(-17, -20), Vector2(-36, -11)])
+metadata/polygons = Array[PackedVector2Array]([PackedVector2Array(-8.5, -18.75, 5.0000067, -19.000002, 7.999995, -11, -2.7499886, 17.999979, -15.999999, 13.49998), PackedVector2Array(-35.75, -10.432433, 25.75001, -11, 25.75001, 11, -36, 9.310819)])
+
+[node name="Sprite" type="Sprite2D" parent="Crates/Crate3" unique_id=1128383348]
+position = Vector2(-17, -20)
+texture = SubResource("AtlasTexture_deefu")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Crates/Crate3" unique_id=2130703015]
+polygon = PackedVector2Array(-8.5, -18.75, 5.0000067, -19.000002, 7.999995, -11, -2.7499886, 17.999979, -15.999999, 13.49998)
+
+[node name="Crate4" type="StaticBody2D" parent="Crates" unique_id=470501754]
+position = Vector2(6618, 1043)
+collision_layer = 2
+collision_mask = 0
+metadata/frames = Array[Texture2D]([SubResource("AtlasTexture_g7a8o"), SubResource("AtlasTexture_4csjx")])
+metadata/offsets = Array[Vector2]([Vector2(-17, -20), Vector2(-36, -11)])
+metadata/polygons = Array[PackedVector2Array]([PackedVector2Array(-8.5, -18.75, 5.0000067, -19.000002, 7.999995, -11, -2.7499886, 17.999979, -15.999999, 13.49998), PackedVector2Array(-35.75, -10.432433, 25.75001, -11, 25.75001, 11, -36, 9.310819)])
+
+[node name="Sprite" type="Sprite2D" parent="Crates/Crate4" unique_id=245827816]
+position = Vector2(-17, -20)
+texture = SubResource("AtlasTexture_he3uw")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Crates/Crate4" unique_id=1911962712]
+polygon = PackedVector2Array(-8.5, -18.75, 5.0000067, -19.000002, 7.999995, -11, -2.7499886, 17.999979, -15.999999, 13.49998)
+
+[node name="Crate5" type="StaticBody2D" parent="Crates" unique_id=137567450]
+position = Vector2(7157, 608)
+collision_layer = 2
+collision_mask = 0
+metadata/frames = Array[Texture2D]([SubResource("AtlasTexture_wl6cr"), SubResource("AtlasTexture_pnphl")])
+metadata/offsets = Array[Vector2]([Vector2(-17, -20), Vector2(-36, -11)])
+metadata/polygons = Array[PackedVector2Array]([PackedVector2Array(-8.5, -18.75, 5.0000067, -19.000002, 7.999995, -11, -2.7499886, 17.999979, -15.999999, 13.49998), PackedVector2Array(-35.75, -10.432433, 25.75001, -11, 25.75001, 11, -36, 9.310819)])
+
+[node name="Sprite" type="Sprite2D" parent="Crates/Crate5" unique_id=127458286]
+position = Vector2(-17, -20)
+texture = SubResource("AtlasTexture_3ar5d")
+centered = false
+
+[node name="Shape" type="CollisionPolygon2D" parent="Crates/Crate5" unique_id=236615562]
+polygon = PackedVector2Array(-8.5, -18.75, 5.0000067, -19.000002, 7.999995, -11, -2.7499886, 17.999979, -15.999999, 13.49998)
+
+[node name="Boxes" type="Node2D" parent="." unique_id=390082436]
+y_sort_enabled = true
+
+[node name="Box0" type="Area2D" parent="Boxes" unique_id=17843787]
+position = Vector2(4444, 499)
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+script = ExtResource("7_q2evd")
+closed_texture = SubResource("AtlasTexture_honxh")
+opened_texture = SubResource("AtlasTexture_lvisv")
+
+[node name="Sprite" type="Sprite2D" parent="Boxes/Box0" unique_id=1083152837]
+texture = SubResource("AtlasTexture_honxh")
+
+[node name="Shape" type="CollisionShape2D" parent="Boxes/Box0" unique_id=1976197306]
+shape = SubResource("RectangleShape2D_om8mv")
+
+[node name="Box1" type="Area2D" parent="Boxes" unique_id=1999786686]
+position = Vector2(4458, 1670)
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+script = ExtResource("7_q2evd")
+closed_texture = SubResource("AtlasTexture_ieysx")
+opened_texture = SubResource("AtlasTexture_6rk14")
+
+[node name="Sprite" type="Sprite2D" parent="Boxes/Box1" unique_id=1272060669]
+texture = SubResource("AtlasTexture_ieysx")
+
+[node name="Shape" type="CollisionShape2D" parent="Boxes/Box1" unique_id=22332372]
+shape = SubResource("RectangleShape2D_gljig")
+
+[node name="Box2" type="Area2D" parent="Boxes" unique_id=449193647]
+position = Vector2(7563, 1161)
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+script = ExtResource("7_q2evd")
+closed_texture = SubResource("AtlasTexture_g6h7g")
+opened_texture = SubResource("AtlasTexture_7coow")
+
+[node name="Sprite" type="Sprite2D" parent="Boxes/Box2" unique_id=873691373]
+texture = SubResource("AtlasTexture_g6h7g")
+
+[node name="Shape" type="CollisionShape2D" parent="Boxes/Box2" unique_id=811172340]
+shape = SubResource("RectangleShape2D_m6dja")
+
+[node name="Box3" type="Area2D" parent="Boxes" unique_id=306157259]
+position = Vector2(6831, 1517)
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+script = ExtResource("7_q2evd")
+closed_texture = SubResource("AtlasTexture_l8u6c")
+opened_texture = SubResource("AtlasTexture_lm6ap")
+
+[node name="Sprite" type="Sprite2D" parent="Boxes/Box3" unique_id=15323075]
+texture = SubResource("AtlasTexture_l8u6c")
+
+[node name="Shape" type="CollisionShape2D" parent="Boxes/Box3" unique_id=1199702648]
+shape = SubResource("RectangleShape2D_7r5y7")
+
+[node name="Box4" type="Area2D" parent="Boxes" unique_id=190729792]
+position = Vector2(6901, 1616)
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+script = ExtResource("7_q2evd")
+pool_key = &"bunker_equipment"
+closed_texture = SubResource("AtlasTexture_mxlp2")
+opened_texture = SubResource("AtlasTexture_md5ne")
+
+[node name="Sprite" type="Sprite2D" parent="Boxes/Box4" unique_id=769433535]
+texture = SubResource("AtlasTexture_mxlp2")
+
+[node name="Shape" type="CollisionShape2D" parent="Boxes/Box4" unique_id=420104593]
+shape = SubResource("RectangleShape2D_ykxut")
+
+[node name="Box5" type="Area2D" parent="Boxes" unique_id=1481871334]
+position = Vector2(5019, 1055)
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+script = ExtResource("7_q2evd")
+pool_key = &"bunker_equipment"
+closed_texture = SubResource("AtlasTexture_1lgm7")
+opened_texture = SubResource("AtlasTexture_4en3q")
+
+[node name="Sprite" type="Sprite2D" parent="Boxes/Box5" unique_id=215136200]
+texture = SubResource("AtlasTexture_1lgm7")
+
+[node name="Shape" type="CollisionShape2D" parent="Boxes/Box5" unique_id=1615005316]
+shape = SubResource("RectangleShape2D_50qat")
+
+[node name="ZedPoints" type="Node2D" parent="." unique_id=1365986979]
+
+[node name="Point0" type="Marker2D" parent="ZedPoints" unique_id=851302758]
+position = Vector2(4649, 1535)
+
+[node name="Point1" type="Marker2D" parent="ZedPoints" unique_id=814772312]
+position = Vector2(4635, 555)
+
+[node name="Point2" type="Marker2D" parent="ZedPoints" unique_id=1528895487]
+position = Vector2(7373, 912)
+
+[node name="Point3" type="Marker2D" parent="ZedPoints" unique_id=159090777]
+position = Vector2(7175, 1519)
+
+[node name="Point4" type="Marker2D" parent="ZedPoints" unique_id=819853948]
+position = Vector2(4711, 1031)
+
+[node name="LootSystem" type="Node" parent="." unique_id=95904099]
+script = ExtResource("9_7uglg")
+
+[node name="CreatureSpawner" type="Node" parent="." unique_id=974644752]
+script = ExtResource("10_t0qg1")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1107647691]
+position = Vector2(6119, 986)
+
+[node name="Exit" type="Node2D" parent="." unique_id=547726055]
+position = Vector2(6135, 897)
+
+[node name="Sprite" type="Sprite2D" parent="Exit" unique_id=1483408122]
+position = Vector2(-48, -39)
+texture = SubResource("AtlasTexture_ukwbi")
+centered = false
