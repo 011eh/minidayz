@@ -3,4 +3,5 @@
 [ext_resource type="Script" uid="uid://cncxitmwi86xy" path="res://dev_res/dev_camera.gd" id="1_0h1i6"]
 
 [node name="DevCamera" type="Camera2D" unique_id=1234440884]
+editor_description = "Free-pan and zoom camera for standalone world-inspection scenes."
 script = ExtResource("1_0h1i6")

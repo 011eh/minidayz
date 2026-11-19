@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bnaea4mcvi50g"]
+
+[ext_resource type="Script" uid="uid://dpfv17sbqiamp" path="res://test/astar_grid_test_2.gd" id="1_4n45i"]
+
+[node name="Node2D" type="Node2D"]
+editor_description = "A* region-path experiment retained for navigation diagnostics."
+script = ExtResource("1_4n45i")

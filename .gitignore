@@ -2,3 +2,7 @@
 .godot/
 /.specstory
 /.cursorindexingignore
+dev_res/verify/out/*
+!dev_res/verify/out/.gdignore
+dev_res/tools/out/*
+!dev_res/tools/out/.gdignore

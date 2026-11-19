@@ -52,7 +52,7 @@ func setup_grids():
 	
 	for heuristic_name in heuristics:
 		var grid = AStarGrid2D.new()
-		grid.size = grid_size
+		grid.region = Rect2i(Vector2i.ZERO, grid_size)
 		
 		# 设置不同的启发式函数
 		var heuristic_value = heuristics[heuristic_name]
