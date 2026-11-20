@@ -10,14 +10,19 @@ config_version=5
 
 [application]
 
-config/name="miniday"
+config/name="minidayz"
+run/main_scene="res://gui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
-PlayerStatus="*uid://bpminso8td3ev"
-ItemActionTable="*uid://3dyxqxf23328"
+GameConfig="*res://game/game_config.gd"
+TimeSystem="*res://world_systems/time_system.gd"
+WeatherSystem="*res://world_systems/weather_system.gd"
+SaveSystem="*res://save/save_system.gd"
+Stats="*res://game/run_stats.gd"
+CharacterRoster="*res://game/character_unlocks.gd"
 
 [debug]
 
@@ -34,8 +39,16 @@ gdscript/warnings/confusable_local_declaration=0
 
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=672
 window/size/mode=2
-window/stretch/scale=1.5
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/stretch/scale_mode="fractional"
+
+[gui]
+
+theme/custom="res://gui/theme/interface.tres"
 
 [input]
 
@@ -47,6 +60,11 @@ aim={
 attack={
 "deadzone": 0.2,
 "events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":1,"canceled":false,"pressed":false,"double_click":false,"script":null)
+]
+}
+reload={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":82,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 with_rifle={
@@ -89,15 +107,14 @@ toggle_inventory={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194306,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
-pickup={
+toggle_map={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":70,"key_label":0,"unicode":102,"location":0,"echo":false,"script":null)
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":77,"key_label":0,"unicode":109,"location":0,"echo":false,"script":null)
 ]
 }
-toggle_item_menu={
+toggle_perks={
 "deadzone": 0.2,
-"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(175, 21),"global_position":Vector2(179, 63),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":false,"script":null)
-, Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":2,"position":Vector2(143, 23),"global_position":Vector2(147, 65),"factor":1.0,"button_index":2,"canceled":false,"pressed":true,"double_click":false,"script":null)
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":80,"key_label":0,"unicode":112,"location":0,"echo":false,"script":null)
 ]
 }
 interact={
@@ -109,7 +126,11 @@ interact={
 [layer_names]
 
 2d_physics/layer_1="交互检测"
-2d_physics/layer_2="玩家交互"
+2d_physics/layer_2="世界实体"
+2d_physics/layer_3="玩家身体"
+2d_physics/layer_4="敌人身体"
+2d_physics/layer_5="环境区域"
+2d_physics/layer_6="玩家位置探测"
 
 [physics]
 

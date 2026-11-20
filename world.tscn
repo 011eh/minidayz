@@ -1,4 +1,61 @@
 [gd_scene format=3 uid="uid://b3rbvu3iaughq"]
 
-[node name="World" type="Node2D"]
+[ext_resource type="Script" uid="uid://dbjx3hf4ik7d7" path="res://world.gd" id="1_world"]
+[ext_resource type="PackedScene" uid="uid://dki55m34v67wp" path="res://environment/ground.tscn" id="2_ground"]
+[ext_resource type="PackedScene" uid="uid://bc0vqye7xndin" path="res://character/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://iwyei4l0bm53" path="res://gui/status/status_ui.tscn" id="4_status_ui"]
+[ext_resource type="PackedScene" uid="uid://dai086rmd3g3s" path="res://gui/inventory_ui.tscn" id="5_inventory_ui"]
+[ext_resource type="Script" uid="uid://d1r6mjhq55ydj" path="res://combat/noise_bus.gd" id="6_noise_bus"]
+[ext_resource type="PackedScene" uid="uid://jwq16g5gwbxu" path="res://gui/combat/weapon_hud.tscn" id="7_weapon_hud"]
+[ext_resource type="Script" uid="uid://loxklt5jwfjr" path="res://loot/loot_system.gd" id="8_loot"]
+[ext_resource type="Script" uid="uid://btwknbcsp3mef" path="res://world_systems/world_atmosphere.gd" id="atmosphere"]
+[ext_resource type="Script" uid="uid://byoyo3g16278c" path="res://gui/status/time_ui.gd" id="time_ui"]
+[ext_resource type="PackedScene" uid="uid://j020l0mnwh16" path="res://gui/perks/experience_hud.tscn" id="experience_hud"]
+[ext_resource type="PackedScene" uid="uid://cnrb3o46i5kpu" path="res://gui/perks/perk_panel.tscn" id="perks"]
+[ext_resource type="PackedScene" uid="uid://bj7x4se2mstxs" path="res://gui/run_menu.tscn" id="run_menu"]
+
+[node name="World" type="Node2D" unique_id=1366941172]
 y_sort_enabled = true
+script = ExtResource("1_world")
+
+[node name="DayNightModulate" type="CanvasModulate" parent="." unique_id=942409016]
+
+[node name="Atmosphere" type="Node2D" parent="." node_paths=PackedStringArray("tint") unique_id=1270554095]
+script = ExtResource("atmosphere")
+tint = NodePath("../DayNightModulate")
+
+[node name="NoiseBus" type="Node" parent="." unique_id=1642295869]
+script = ExtResource("6_noise_bus")
+
+[node name="LootSystem" type="Node" parent="." unique_id=1560924207]
+script = ExtResource("8_loot")
+
+[node name="Entities" type="Node2D" parent="." unique_id=567028478 groups=["entities_root"]]
+y_sort_enabled = true
+
+[node name="Player" parent="Entities" unique_id=1955407933 instance=ExtResource("3_player")]
+
+[node name="Ground" parent="." unique_id=873143318 instance=ExtResource("2_ground")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=54494962]
+layer = 2
+
+[node name="StatusUI" parent="UI" unique_id=1231991524 instance=ExtResource("4_status_ui")]
+
+[node name="InventoryUI" parent="UI" unique_id=1107395504 instance=ExtResource("5_inventory_ui")]
+visible = false
+
+[node name="WeaponHUD" parent="UI" unique_id=1975077929 instance=ExtResource("7_weapon_hud")]
+
+[node name="TimeUI" type="VBoxContainer" parent="UI" unique_id=493734135]
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 160.0
+offset_bottom = 152.0
+script = ExtResource("time_ui")
+
+[node name="ExperienceHUD" parent="UI" instance=ExtResource("experience_hud") unique_id=1136324874]
+
+[node name="PerkPanel" parent="UI" instance=ExtResource("perks") unique_id=426781016]
+
+[node name="RunMenu" parent="UI" instance=ExtResource("run_menu")]

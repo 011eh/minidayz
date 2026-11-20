@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DifficultyProfile" format=3 uid="uid://dddag7vpgn6jx"]
+
+[ext_resource type="Script" uid="uid://ci5j7o0ikeejf" path="res://game/difficulty_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+zed_dmg = 10
+zed_army_dmg = 15
+zed_fast_dmg = 6
+wolf_dmg = 10
+dmg_reducer = 3
+starving_5s = 1.4
+thirsty_5s = 1.4
+regen_5s = 1.5
+night_cold = 3
+rain_cold = 3
+day_cold = 8
+zed_per_base_start = 5
+zed_per_base_mid = 5
+zed_per_base_late = 6
