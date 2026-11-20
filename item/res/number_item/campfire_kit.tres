@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_q0d7j"]
 [ext_resource type="Texture2D" uid="uid://crrvtbto2extr" path="res://asset/images/item/campfire_kit.png" id="2_e74y3"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_h2pok"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="2_uksux"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_h2pok")
+region = Rect2(32, 96, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_h2pok")
+region = Rect2(32, 96, 32, 32)
 
 [resource]
 script = ExtResource("1_q0d7j")
@@ -9,3 +19,8 @@ stack_limit = 1
 id = 16
 item_name = &"Campfire Kit"
 texture = ExtResource("2_e74y3")
+instance_script = ExtResource("2_uksux")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/number_item/campfire_kit.tres"

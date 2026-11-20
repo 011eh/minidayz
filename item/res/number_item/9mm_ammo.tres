@@ -2,10 +2,30 @@
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_6vtuu"]
 [ext_resource type="Texture2D" uid="uid://cm7cb1bxd2o2b" path="res://asset/images/item/9mm_ammo.png" id="2_er50b"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_cqvf0"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_0uhjf"]
+[ext_resource type="Script" uid="uid://cobtlipalt8hi" path="res://item/res/script/ammo_data.gd" id="1_5d0tq"]
+
+[sub_resource type="Resource" id="ammo"]
+script = ExtResource("1_5d0tq")
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_cqvf0")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_cqvf0")
+region = Rect2(128, 0, 32, 32)
 
 [resource]
 script = ExtResource("1_6vtuu")
 stack_limit = 60
+ammo = SubResource("ammo")
 id = 4
 item_name = &"9mm Ammo"
 texture = ExtResource("2_er50b")
+instance_script = ExtResource("3_0uhjf")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/number_item/9mm_ammo.tres"

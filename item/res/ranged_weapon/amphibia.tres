@@ -2,21 +2,46 @@
 
 [ext_resource type="Script" uid="uid://b31hdybrcyk4k" path="res://item/res/script/ranged_weapon_resource.gd" id="1_1ehrr"]
 [ext_resource type="Texture2D" uid="uid://b8u05jxxetl32" path="res://asset/images/equipment/weapon/pistol/amphibia.png" id="2_jufsm"]
+[ext_resource type="Texture2D" uid="uid://3amhjsr2gevu" path="res://asset/images/equipment/weapon/pistol/gui_pistol.png" id="3_lwrjh"]
+[ext_resource type="Script" uid="uid://dmfyxgm0r4cbq" path="res://item/ranged_weapon.gd" id="4_qw647"]
+[ext_resource type="Resource" uid="uid://bmg81qqxcwgpu" path="res://item/res/number_item/.22lr_ammo.tres" id="2_741g6"]
+[ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_sev73"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("3_lwrjh")
+region = Rect2(0, 0, 82, 82)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("3_lwrjh")
+region = Rect2(0, 0, 82, 82)
 
 [resource]
 script = ExtResource("1_1ehrr")
-basic_spread = 8
-min_spread = 5
-max_spread = 62
-spread_per_shot = 18
+basic_spread = 4.0
+min_spread = 5.6
+max_spread = 20.0
+spread_per_shot = 9.0
+spread_recovery = 4.0
 mag_size = 10
-ammo_type = PackedInt32Array(8)
+ammo_types = Array[ExtResource("1_sev73")]([ExtResource("2_741g6")])
 aim_speed = 8.0
 reload_time = 2.0
+fire_mode = 1
 min_damage = 11
 max_damage = 19
-attack_rate = 450.0
-wear_per_use = 0.8
-id = 25
+run_penalty = 3.0
+wear_per_use = 1.0
+id = 190
 item_name = &"Amphibia"
 texture = ExtResource("2_jufsm")
+instance_script = ExtResource("4_qw647")
+category = &"pistol"
+equip_slot = 7
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 7
+world_frame = 24
+metadata/source_path = "res://item/res/ranged_weapon/amphibia.tres"
+metadata/ammo_ids = [8.0]

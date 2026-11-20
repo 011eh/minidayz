@@ -2,21 +2,48 @@
 
 [ext_resource type="Script" uid="uid://b31hdybrcyk4k" path="res://item/res/script/ranged_weapon_resource.gd" id="1_3qnpy"]
 [ext_resource type="Texture2D" uid="uid://cmevaffkak21p" path="res://asset/images/equipment/weapon/main/sporter_22.png" id="2_km2nw"]
+[ext_resource type="Texture2D" uid="uid://bb5h2ev7gk3ua" path="res://asset/images/equipment/weapon/main/gui_main_weapon.png" id="3_gu5wm"]
+[ext_resource type="Script" uid="uid://dmfyxgm0r4cbq" path="res://item/ranged_weapon.gd" id="4_8acy4"]
+[ext_resource type="Resource" uid="uid://bmg81qqxcwgpu" path="res://item/res/number_item/.22lr_ammo.tres" id="2_ffny7"]
+[ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_7c74g"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("3_gu5wm")
+region = Rect2(0, 740, 68, 185)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("3_gu5wm")
+region = Rect2(0, 740, 68, 185)
 
 [resource]
 script = ExtResource("1_3qnpy")
-basic_spread = 8
-min_spread = 5
-max_spread = 56
-spread_per_shot = 16
+basic_spread = 4.0
+min_spread = 5.6
+max_spread = 25.0
+spread_per_shot = 8.0
+spread_recovery = 2.0
 mag_size = 30
-ammo_type = PackedInt32Array(8)
+ammo_types = Array[ExtResource("1_7c74g")]([ExtResource("2_ffny7")])
 aim_speed = 4.0
 reload_time = 2.5
+fire_mode = 1
+noise_radius = 100.0
 min_damage = 15
 max_damage = 25
-run_penalty = 3
+run_penalty = 3.0
 wear_per_use = 0.4
-id = 20
+id = 185
 item_name = &"Sporter 22"
 texture = ExtResource("2_km2nw")
+instance_script = ExtResource("4_8acy4")
+category = &"main"
+equip_slot = 6
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+icon_rotation_degrees = 45.0
+world_hframes = 4
+world_vframes = 16
+world_frame = 39
+metadata/source_path = "res://item/res/ranged_weapon/sporter_22.tres"
+metadata/ammo_ids = [8.0]

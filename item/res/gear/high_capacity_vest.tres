@@ -2,12 +2,30 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_rpocj"]
 [ext_resource type="Texture2D" uid="uid://bt0box648f07c" path="res://asset/images/equipment/vest/high_capacity_vest.png" id="2_2gqyp"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_g8gy3"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_2gqyp")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_2gqyp")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_rpocj")
-type = 3
 slot_number = 3
 armor = 1.0
-id = 44
+id = 139
 item_name = &"High Capacity Vest"
 texture = ExtResource("2_2gqyp")
+instance_script = ExtResource("2_g8gy3")
+category = &"gear"
+equip_slot = 4
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/high_capacity_vest.tres"

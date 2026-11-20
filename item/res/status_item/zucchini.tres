@@ -2,12 +2,32 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_5ovps"]
 [ext_resource type="Texture2D" uid="uid://bxvulny55x80y" path="res://asset/images/item/zucchini.png" id="2_26dlw"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_6tk5o"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_l2brl"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_rktt1"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_rktt1")
+hunger = 20.0
+drink = 20.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_6tk5o")
+region = Rect2(64, 384, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_6tk5o")
+region = Rect2(64, 384, 32, 32)
 
 [resource]
 script = ExtResource("1_5ovps")
-hunger = 10
-drink = 15
 stack_limit = 5
+consumable = SubResource("consumable")
 id = 62
 item_name = &"Zucchini"
 texture = ExtResource("2_26dlw")
+instance_script = ExtResource("3_l2brl")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/zucchini.tres"

@@ -2,12 +2,31 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_sedgn"]
 [ext_resource type="Texture2D" uid="uid://f8g6k2lj8wqt" path="res://asset/images/item/energy_drink.png" id="2_wlrdd"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_ps2cm"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_xskct"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_wiidt"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_wiidt")
+drink = 20.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_ps2cm")
+region = Rect2(64, 288, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_ps2cm")
+region = Rect2(64, 288, 32, 32)
 
 [resource]
 script = ExtResource("1_sedgn")
-hunger = 3
-drink = 40
 stack_limit = 3
+consumable = SubResource("consumable")
 id = 47
 item_name = &"Energy Drink"
 texture = ExtResource("2_wlrdd")
+instance_script = ExtResource("3_xskct")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/energy_drink.tres"

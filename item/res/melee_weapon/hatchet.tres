@@ -1,16 +1,37 @@
 [gd_resource type="Resource" script_class="MeleeWeaponResource" format=3 uid="uid://bmk41jqu81n0k"]
 
 [ext_resource type="Script" uid="uid://jlepxj6nyo1i" path="res://item/res/script/melee_weapon_resource.gd" id="1_ivol3"]
-[ext_resource type="Texture2D" uid="uid://cnl33e7onom36" path="res://asset/images/equipment/weapon/melee/baseball_bat.png" id="2_wat6x"]
+[ext_resource type="Texture2D" uid="uid://ct57wuigxfkic" path="res://asset/images/equipment/weapon/melee/hatchet.png" id="2_wat6x"]
+[ext_resource type="Texture2D" uid="uid://boowax7ow4uom" path="res://asset/images/equipment/weapon/melee/gui_melee.png" id="1_teifr"]
+[ext_resource type="Script" uid="uid://b4v7phg5texmx" path="res://item/durability_item.gd" id="2_7a62v"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_teifr")
+region = Rect2(0, 0, 44, 44)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_teifr")
+region = Rect2(0, 0, 44, 44)
 
 [resource]
 script = ExtResource("1_ivol3")
 crit_chance = 0.25
 block_chance = 0.25
-min_damage = 48
-max_damage = 52
-run_penalty = 2
+min_damage = 37
+max_damage = 63
+run_penalty = 2.0
 attack_rate = 1.5
-wear_per_use = 0.2
+wear_per_use = 0.5
+id = 151
 item_name = &"Hatchet"
 texture = ExtResource("2_wat6x")
+instance_script = ExtResource("2_7a62v")
+category = &"melee"
+equip_slot = 8
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 17
+world_frame = 39
+metadata/source_path = "res://item/res/melee_weapon/hatchet.tres"

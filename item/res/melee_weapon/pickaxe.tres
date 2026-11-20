@@ -2,16 +2,36 @@
 
 [ext_resource type="Script" uid="uid://jlepxj6nyo1i" path="res://item/res/script/melee_weapon_resource.gd" id="1_oj6it"]
 [ext_resource type="Texture2D" uid="uid://hxf1fflycclu" path="res://asset/images/equipment/weapon/melee/pickaxe.png" id="2_w5k51"]
+[ext_resource type="Texture2D" uid="uid://boowax7ow4uom" path="res://asset/images/equipment/weapon/melee/gui_melee.png" id="1_4ywql"]
+[ext_resource type="Script" uid="uid://b4v7phg5texmx" path="res://item/durability_item.gd" id="2_ym2in"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_4ywql")
+region = Rect2(220, 0, 44, 44)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_4ywql")
+region = Rect2(220, 0, 44, 44)
 
 [resource]
 script = ExtResource("1_oj6it")
 crit_chance = 0.15
 block_chance = 0.35
-min_damage = 42
-max_damage = 46
-run_penalty = 2
+min_damage = 33
+max_damage = 55
+run_penalty = 2.0
 attack_rate = 1.3
-wear_per_use = 0.2
-id = 5
+wear_per_use = 0.5
+id = 156
 item_name = &"Pickaxe"
 texture = ExtResource("2_w5k51")
+instance_script = ExtResource("2_ym2in")
+category = &"melee"
+equip_slot = 8
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 17
+world_frame = 39
+metadata/source_path = "res://item/res/melee_weapon/pickaxe.tres"

@@ -2,12 +2,32 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_f51af"]
 [ext_resource type="Texture2D" uid="uid://py84xpr7c828" path="res://asset/images/item/bilberry.png" id="2_06fvj"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_hbwqe"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_orucj"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_gbyb6"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_gbyb6")
+hunger = 10.0
+drink = 20.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_hbwqe")
+region = Rect2(128, 384, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_hbwqe")
+region = Rect2(128, 384, 32, 32)
 
 [resource]
 script = ExtResource("1_f51af")
-hunger = 5
-drink = 10
 stack_limit = 5
+consumable = SubResource("consumable")
 id = 64
 item_name = &"Bilberry"
 texture = ExtResource("2_06fvj")
+instance_script = ExtResource("3_orucj")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/bilberry.tres"

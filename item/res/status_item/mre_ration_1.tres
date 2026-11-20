@@ -2,12 +2,40 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_weabg"]
 [ext_resource type="Texture2D" uid="uid://ckacx2rehbi51" path="res://asset/images/item/mre_ration.png" id="2_wub2a"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_c0gop"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_n5su3"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_uos56"]
+[ext_resource type="Script" uid="uid://d18ty55bch8ix" path="res://item/res/script/portion_data.gd" id="4_qvd1m"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_uos56")
+hunger = 40.0
+drink = 40.0
+use_seconds = 3.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_c0gop")
+region = Rect2(96, 480, 32, 32)
+
+[sub_resource type="Resource" id="portions"]
+script = ExtResource("4_qvd1m")
+food_per_use = 50.0
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_c0gop")
+region = Rect2(96, 480, 32, 32)
 
 [resource]
 script = ExtResource("1_weabg")
-hunger = 90
-drink = 80
-stack_limit = 5
+stackable = false
+stack_limit = 1
+consumable = SubResource("consumable")
+portions = SubResource("portions")
 id = 78
 item_name = &"MRE Ration 1"
 texture = ExtResource("2_wub2a")
+instance_script = ExtResource("3_n5su3")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/mre_ration_1.tres"

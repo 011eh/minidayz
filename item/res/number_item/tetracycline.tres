@@ -2,10 +2,32 @@
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_hptbw"]
 [ext_resource type="Texture2D" uid="uid://dq2qh5pkb5xj6" path="res://asset/images/item/tetracycline.png" id="2_nhx6n"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_upqt1"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_j03xy"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_jj5c6"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_jj5c6")
+cures_infection = true
+use_seconds = 3.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_upqt1")
+region = Rect2(0, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_upqt1")
+region = Rect2(0, 160, 32, 32)
 
 [resource]
 script = ExtResource("1_hptbw")
 stack_limit = 3
+consumable = SubResource("consumable")
 id = 25
 item_name = &"Tetracycline"
 texture = ExtResource("2_nhx6n")
+instance_script = ExtResource("3_j03xy")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/number_item/tetracycline.tres"

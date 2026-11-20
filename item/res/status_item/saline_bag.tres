@@ -2,13 +2,33 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_5m7nk"]
 [ext_resource type="Texture2D" uid="uid://bweqkbjrr5tih" path="res://asset/images/item/saline_bag.png" id="2_gwym5"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_hgbac"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_f52rb"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_gvoi1"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_gvoi1")
+health = 25.0
+use_seconds = 6.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_hgbac")
+region = Rect2(0, 512, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_hgbac")
+region = Rect2(0, 512, 32, 32)
 
 [resource]
 script = ExtResource("1_5m7nk")
-health = 20
-drink = 5
 stackable = false
 stack_limit = 5
+consumable = SubResource("consumable")
 id = 80
 item_name = &"Saline Bag"
 texture = ExtResource("2_gwym5")
+instance_script = ExtResource("3_f52rb")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/saline_bag.tres"

@@ -2,12 +2,31 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_dw3wi"]
 [ext_resource type="Texture2D" uid="uid://0q1l8b3f8n4b" path="res://asset/images/item/spite.png" id="2_30j1s"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_a0gdi"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_dmf83"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_p8cxv"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_p8cxv")
+drink = 30.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_a0gdi")
+region = Rect2(64, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_a0gdi")
+region = Rect2(64, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_dw3wi")
-hunger = 3
-drink = 10
 stack_limit = 3
+consumable = SubResource("consumable")
 id = 52
 item_name = &"Spite"
 texture = ExtResource("2_30j1s")
+instance_script = ExtResource("3_dmf83")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/spite.tres"

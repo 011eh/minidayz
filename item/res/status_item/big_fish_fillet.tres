@@ -2,11 +2,34 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_gqano"]
 [ext_resource type="Texture2D" uid="uid://d35uilm5meovx" path="res://asset/images/item/big_fish_fillet.png" id="2_h84ma"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_h5b5l"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_q4jfq"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_j72r5"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_j72r5")
+health = 15.0
+hunger = 50.0
+drink = 10.0
+use_seconds = 3.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_h5b5l")
+region = Rect2(64, 480, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_h5b5l")
+region = Rect2(64, 480, 32, 32)
 
 [resource]
 script = ExtResource("1_gqano")
-hunger = 80
 stack_limit = 5
+consumable = SubResource("consumable")
 id = 77
 item_name = &"Big Fish Fillet"
 texture = ExtResource("2_h84ma")
+instance_script = ExtResource("3_q4jfq")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/big_fish_fillet.tres"

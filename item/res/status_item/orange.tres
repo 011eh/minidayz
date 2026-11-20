@@ -2,12 +2,32 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_v2yvi"]
 [ext_resource type="Texture2D" uid="uid://d2dns5boa33qn" path="res://asset/images/item/orange.png" id="2_4qdyb"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_xd6wg"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_ustna"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_qttv2"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_qttv2")
+hunger = 15.0
+drink = 15.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_xd6wg")
+region = Rect2(0, 384, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_xd6wg")
+region = Rect2(0, 384, 32, 32)
 
 [resource]
 script = ExtResource("1_v2yvi")
-hunger = 5
-drink = 10
 stack_limit = 5
+consumable = SubResource("consumable")
 id = 60
 item_name = &"Orange"
 texture = ExtResource("2_4qdyb")
+instance_script = ExtResource("3_ustna")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/orange.tres"

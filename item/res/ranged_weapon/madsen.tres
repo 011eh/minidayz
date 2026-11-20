@@ -2,22 +2,49 @@
 
 [ext_resource type="Script" uid="uid://b31hdybrcyk4k" path="res://item/res/script/ranged_weapon_resource.gd" id="1_mqpv5"]
 [ext_resource type="Texture2D" uid="uid://bdjsa25ibiw8c" path="res://asset/images/equipment/weapon/main/madsen.png" id="2_vdclk"]
+[ext_resource type="Texture2D" uid="uid://bb5h2ev7gk3ua" path="res://asset/images/equipment/weapon/main/gui_main_weapon.png" id="3_3a46f"]
+[ext_resource type="Script" uid="uid://dmfyxgm0r4cbq" path="res://item/ranged_weapon.gd" id="4_4ossw"]
+[ext_resource type="Resource" uid="uid://cb88hpiyv7rpw" path="res://item/res/number_item/7.62_ammo.tres" id="2_evvxb"]
+[ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_it5ny"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("3_3a46f")
+region = Rect2(136, 370, 68, 185)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("3_3a46f")
+region = Rect2(136, 370, 68, 185)
 
 [resource]
 script = ExtResource("1_mqpv5")
-basic_spread = 12
-min_spread = 8
-max_spread = 48
-spread_per_shot = 12
+basic_spread = 6.0
+min_spread = 8.4
+max_spread = 25.0
+spread_per_shot = 6.0
+spread_recovery = 2.0
 mag_size = 20
-ammo_type = PackedInt32Array(2)
+ammo_types = Array[ExtResource("1_it5ny")]([ExtResource("2_evvxb")])
 aim_speed = 4.0
 reload_time = 3.0
+noise_radius = 350.0
+headshot_chance_bonus = 5.0
 min_damage = 52
-max_damage = 87
-run_penalty = 2
-attack_rate = 500.0
+max_damage = 88
+run_penalty = 2.0
+attack_rate = 0.12
 wear_per_use = 0.5
-id = 12
+id = 177
 item_name = &"Madsen"
 texture = ExtResource("2_vdclk")
+instance_script = ExtResource("4_4ossw")
+category = &"main"
+equip_slot = 6
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+icon_rotation_degrees = 45.0
+world_hframes = 4
+world_vframes = 16
+world_frame = 39
+metadata/source_path = "res://item/res/ranged_weapon/madsen.tres"
+metadata/ammo_ids = [2.0]

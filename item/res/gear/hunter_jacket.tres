@@ -2,11 +2,30 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_4gafo"]
 [ext_resource type="Texture2D" uid="uid://ckh1fq6h6cu6h" path="res://asset/images/equipment/clothes/hunter_jacket.png" id="2_8pryn"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_06aum"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_8pryn")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_8pryn")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_4gafo")
 slot_number = 3
 heat = 6.0
-id = 6
+id = 101
 item_name = &"Hunter Jacket"
 texture = ExtResource("2_8pryn")
+instance_script = ExtResource("2_06aum")
+category = &"gear"
+equip_slot = 1
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/hunter_jacket.tres"

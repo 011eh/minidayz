@@ -2,12 +2,34 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_rja2o"]
 [ext_resource type="Texture2D" uid="uid://b0g2gk5lnalcw" path="res://asset/images/item/ruffe.png" id="2_t1wek"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_0ijju"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_fdj8f"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_a8k71"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_a8k71")
+hunger = 20.0
+drink = 10.0
+infection_chance = 0.5
+use_seconds = 3.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_0ijju")
+region = Rect2(128, 448, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_0ijju")
+region = Rect2(128, 448, 32, 32)
 
 [resource]
 script = ExtResource("1_rja2o")
-hunger = 20
-drink = 3
 stack_limit = 5
+consumable = SubResource("consumable")
 id = 74
 item_name = &"Ruffe"
 texture = ExtResource("2_t1wek")
+instance_script = ExtResource("3_fdj8f")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/ruffe.tres"

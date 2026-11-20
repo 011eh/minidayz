@@ -2,12 +2,34 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_khjgp"]
 [ext_resource type="Texture2D" uid="uid://cm4452bgf2r5p" path="res://asset/images/item/rabbit_meat.png" id="2_tbibe"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_6kx6u"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_illm6"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_bpapu"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_bpapu")
+hunger = 25.0
+drink = 10.0
+infection_chance = 0.5
+use_seconds = 3.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_6kx6u")
+region = Rect2(96, 416, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_6kx6u")
+region = Rect2(96, 416, 32, 32)
 
 [resource]
 script = ExtResource("1_khjgp")
-hunger = 15
-drink = 3
 stack_limit = 5
+consumable = SubResource("consumable")
 id = 68
 item_name = &"Rabbit Meat"
 texture = ExtResource("2_tbibe")
+instance_script = ExtResource("3_illm6")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/rabbit_meat.tres"

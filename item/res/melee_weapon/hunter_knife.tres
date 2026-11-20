@@ -2,16 +2,35 @@
 
 [ext_resource type="Script" uid="uid://jlepxj6nyo1i" path="res://item/res/script/melee_weapon_resource.gd" id="1_m1sxe"]
 [ext_resource type="Texture2D" uid="uid://ulcigs3jc07e" path="res://asset/images/equipment/weapon/melee/hunter_knife.png" id="2_u77m3"]
+[ext_resource type="Texture2D" uid="uid://boowax7ow4uom" path="res://asset/images/equipment/weapon/melee/gui_melee.png" id="1_7c66i"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="4_mx8j2"]
+[ext_resource type="Script" uid="uid://b4v7phg5texmx" path="res://item/durability_item.gd" id="2_2ahxn"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_7c66i")
+region = Rect2(264, 44, 44, 44)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("4_mx8j2")
+region = Rect2(64, 608, 32, 32)
 
 [resource]
 script = ExtResource("1_m1sxe")
-crit_chance = 0.1
+crit_chance = 0.15
 block_chance = 0.05
-min_damage = 16
-max_damage = 22
-run_penalty = 1
+min_damage = 15
+max_damage = 25
+run_penalty = 1.0
 attack_rate = 0.8
-wear_per_use = 0.4
-id = 13
+id = 164
 item_name = &"Hunter Knife"
 texture = ExtResource("2_u77m3")
+instance_script = ExtResource("2_2ahxn")
+category = &"knife"
+equip_slot = 8
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 17
+world_frame = 39
+metadata/source_path = "res://item/res/melee_weapon/hunter_knife.tres"

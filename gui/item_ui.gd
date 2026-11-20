@@ -1,99 +1,71 @@
-extends 'res://gui/inventory_card.gd'
-
+extends InventoryCard
 class_name ItemUI
 
-
-signal pick_pile_item_slotted
-signal item_clicked
-
-
+signal item_clicked(card: InventoryCard, position: Vector2, title: StringName, options: Array[ItemActions.ItemAction])
 
 const EQUIPMENT_TYPE = PlayerInventory.EquipmentType
 const NUMBER_FORMAT = '%d'
-const ATLAS_REGION = Rect2(0, 320, 32, 32)
 
+@onready var icon := $Icon as TextureRect
+@onready var number_or_durability := %NumberOrDurability as Label
 
-var owning_gear_equipment_type: PlayerInventory.EquipmentType
-@export
-var atlas_texture:= preload('res://asset/images/item/gui_slot_item.png')
-@export
-var atlas_texture_id_offset := 0
-@export
-var column_number := 5
-@export
-var icon_size := Vector2(32, 32)
-@export
-var can_drop_item_list:Array[GDScript] = [NumberItem, Craft, Knife]
-@onready
-var icon := $Icon
-@onready
-var number_or_durability := $Info/NumberOrDurability
+func _ready() -> void:
+	ItemDropHighlight.attach(self)
 
+func update_item_ui(value: Item) -> void:
+	item = value
+	_refresh()
 
-func _ready():
-	var atlas := AtlasTexture.new()
-	icon.texture = atlas
-	atlas.atlas = atlas_texture
-
-func update_item_ui(item: Item) -> void:
-	if not is_instance_valid(item):
+func _refresh() -> void:
+	if not Item.is_live(item):
 		change_ui_visible(false)
 		return
-	item_id = item.get_instance_id()
-	if item is Knife:
-		update_general_ui(item, -67)
-	else:
-		update_general_ui(item)
+	icon.rotation_degrees = 0
+	$Info/BulletNumber.text = ''
+	update_general_ui(item)
 	change_ui_visible(true)
 
-func update_general_ui(item: Item, offset: int = 0) -> void:
-	var index := item.get_item_id() + offset
-	icon.texture.region = Rect2(
-		(index + atlas_texture_id_offset) % column_number * icon_size.x,
-		(index + atlas_texture_id_offset) / column_number * icon_size.y,
-		icon_size.x,
-		icon_size.y)
-
-	var label_text: String
-	if item is NumberItem:
-		label_text = NUMBER_FORMAT % item.number
+func update_general_ui(value: Item) -> void:
+	icon.texture = value.resource.slot_icon
+	if value is NumberItem:
+		if value.is_water_container():
+			number_or_durability.text = '%.0f%%' % value.water_remaining
+		elif value.is_portioned_food():
+			number_or_durability.text = '%.0f%%' % value.food_remaining
+		else:
+			number_or_durability.text = NUMBER_FORMAT % value.number
 	else:
-		label_text = (NUMBER_FORMAT + '%%') % item.durability
-	number_or_durability.text = label_text
-	if item is RangedWeapon:
-		$Info/BulletNumber.text = NUMBER_FORMAT % item.get_round_count()
+		number_or_durability.text = (NUMBER_FORMAT + '%%') % value.durability
+	if value is RangedWeapon and not value.is_equipment():
+		$Info/BulletNumber.text = NUMBER_FORMAT % value.get_round_count()
 
-func change_ui_visible(visible: bool) -> void:
-	has_data = visible
-	icon.visible = visible
-	$Info.visible = visible
+func change_ui_visible(show_data: bool) -> void:
+	has_data = show_data
+	if not show_data:
+		item = null
+	icon.visible = show_data
+	$Info.visible = show_data
 
-func _get_drag_data(at_position):
+func _drag_texture() -> Texture2D:
+	return icon.texture
+
+func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
+	return can_receive_drag(data) and item_actions.inventory.can_move(data.source, slot_ref, data.item)
+
+func _drop_data(at_position: Vector2, data: Variant) -> void:
+	if not _can_drop_data(at_position, data):
+		return
 	if has_data:
-		var rect := TextureRect.new()
-		rect.texture = icon.texture
-		set_drag_preview(rect)
-		return self
-	return null
-
-func _can_drop_data(at_position, ui):
-	if ui is PickPileItemUI:
-		return not has_data and ui.equipment_type == EQUIPMENT_TYPE.SIMPLE_ITEM
+		item_ui_dropped.emit(self, data)
 	else:
-		return ui.equipment_type == EQUIPMENT_TYPE.SIMPLE_ITEM or not has_data \
-			and ui.equipment_type == EQUIPMENT_TYPE.MELEE_WEAPON \
-			and instance_from_id(ui.item_id) is Knife
+		item_actions.inventory.move(data.source, slot_ref, data.item)
 
-func _drop_data(at_position, ui):
-	if ui is PickPileItemUI:
-		pick_pile_item_slotted.emit(owning_gear_equipment_type, get_index(), ui.item_id)
-	elif ui != self:
-		item_ui_dropped.emit(self, ui)
-
-func _gui_input(event):
-	if  has_data and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT \
-	and event.is_pressed() and not self is PickPileItemUI:
-		var item := instance_from_id(item_id) as Item
-		item_clicked.emit(get_instance_id(), get_global_mouse_position(), item.get_item_name(), \
-			ItemActionTable.create_options(item))
+func _gui_input(event: InputEvent) -> void:
+	if can_drag_item() \
+			and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT \
+			and event.is_pressed() and item_actions != null:
+		_show_item_menu()
 		accept_event()
+
+func _show_item_menu() -> void:
+	item_clicked.emit(self, global_position, item.get_item_name(), item_actions.create_options(item))

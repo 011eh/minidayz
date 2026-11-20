@@ -3,48 +3,27 @@ extends ItemCardUI
 class_name PickPileItemUI
 
 
-const LABEL_OFFSET := 7
-const SLOT_ITEM_TEXTURE := preload('res://asset/images/item/gui_slot_item.png')
-const MAIN_WEAPON_TEXTURE := preload('res://asset/images/equipment/weapon/main/gui_main_weapon.png')
-const PISTOL_TEXTURE := preload('res://asset/images/equipment/weapon/pistol/gui_pistol.png')
-const MELEE_WEAPON_TEXTURE := preload('res://asset/images/equipment/weapon/melee/gui_melee.png')
-
-
 @onready
-var name_label := $Name
+var name_label := %Name
 
 
-func update_item_ui(item: Item) -> void:
-	item_id = item.get_instance_id()
-	equipment_type = get_equipment_type(item)
-	if item is MeleeWeapon or item is Knife:
-		change_atlas_data(7, -151, Vector2(44, 44), MELEE_WEAPON_TEXTURE)
-	elif item is Pistol:
-		change_atlas_data(4, -190, Vector2(82, 82), PISTOL_TEXTURE)
-	elif item is MainWeapon:
-		icon.rotation_degrees = 45
-		change_atlas_data(5, -165, Vector2(68, 185), MAIN_WEAPON_TEXTURE)
-	else:
-		change_atlas_data(5, 0, Vector2(32, 32), SLOT_ITEM_TEXTURE)
+func _refresh() -> void:
+	if not Item.is_live(item):
+		change_ui_visible(false)
+		return
+	equipment_type = PlayerInventory.get_equipment_type(item) if item.is_equipment() else PlayerInventory.EquipmentType.SIMPLE_ITEM
+	icon.rotation_degrees = item.resource.icon_rotation_degrees
 
-	name_label.text = item.resource.item_name
-	if name_label.get_line_count() > 1:
-		number_or_durability.position.y += LABEL_OFFSET
-	super.update_item_ui(item)
+	name_label.text = tr(item.resource.item_name)
+	super._refresh()
 
-func get_equipment_type(item: Item) -> PlayerInventory.EquipmentType:
-	if item is Gear:
-		return item.resource.type
-	if item is MainWeapon:
-		return PlayerInventory.EquipmentType.MAIN_WEAPON
-	if item is Pistol:
-		return PlayerInventory.EquipmentType.PISTOL
-	if item is MeleeWeapon:
-		return PlayerInventory.EquipmentType.MELEE_WEAPON
-	return PlayerInventory.EquipmentType.SIMPLE_ITEM
+func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
+	return is_instance_valid(data) and data is ItemDragData and data.context == item_actions and data.is_current() \
+		and item_actions.inventory.can_drop(data.source, data.item)
 
-func change_atlas_data(col_number: int, id_offset: int, icon_size: Vector2, texture: Texture2D) -> void:
-	column_number = col_number
-	self.icon_size = icon_size
-	atlas_texture_id_offset = id_offset
-	icon.texture.atlas = texture
+func _drop_data(at_position: Vector2, data: Variant) -> void:
+	if _can_drop_data(at_position, data):
+		item_actions.inventory.drop(data.source, data.item)
+
+func _show_item_menu() -> void:
+	pass

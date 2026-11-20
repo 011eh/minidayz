@@ -2,22 +2,48 @@
 
 [ext_resource type="Script" uid="uid://b31hdybrcyk4k" path="res://item/res/script/ranged_weapon_resource.gd" id="1_50ijl"]
 [ext_resource type="Texture2D" uid="uid://dyw442amki7lc" path="res://asset/images/equipment/weapon/main/ump-45.png" id="2_v8hwe"]
+[ext_resource type="Texture2D" uid="uid://bb5h2ev7gk3ua" path="res://asset/images/equipment/weapon/main/gui_main_weapon.png" id="3_s4ccm"]
+[ext_resource type="Script" uid="uid://dmfyxgm0r4cbq" path="res://item/ranged_weapon.gd" id="4_jtacd"]
+[ext_resource type="Resource" uid="uid://dy07tkh8p18vi" path="res://item/res/number_item/.45_acp_ammo.tres" id="2_buxoh"]
+[ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_pdnnh"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("3_s4ccm")
+region = Rect2(204, 740, 68, 185)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("3_s4ccm")
+region = Rect2(204, 740, 68, 185)
 
 [resource]
 script = ExtResource("1_50ijl")
-basic_spread = 14
-min_spread = 9
-max_spread = 32
-spread_per_shot = 6
+basic_spread = 7.0
+min_spread = 9.8
+max_spread = 20.0
+spread_per_shot = 3.0
+spread_recovery = 2.0
 mag_size = 30
-ammo_type = PackedInt32Array(9)
+ammo_types = Array[ExtResource("1_pdnnh")]([ExtResource("2_buxoh")])
 aim_speed = 4.0
 reload_time = 2.0
+noise_radius = 350.0
 min_damage = 13
 max_damage = 23
-run_penalty = 1
-attack_rate = 650.0
+run_penalty = 1.0
+attack_rate = 0.09
 wear_per_use = 0.3
-id = 23
+id = 188
 item_name = &"UMP-45"
 texture = ExtResource("2_v8hwe")
+instance_script = ExtResource("4_jtacd")
+category = &"main"
+equip_slot = 6
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+icon_rotation_degrees = 45.0
+world_hframes = 4
+world_vframes = 16
+world_frame = 39
+metadata/source_path = "res://item/res/ranged_weapon/ump-45.tres"
+metadata/ammo_ids = [9.0]

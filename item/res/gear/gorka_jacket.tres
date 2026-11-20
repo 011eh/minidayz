@@ -2,11 +2,30 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_ydkhq"]
 [ext_resource type="Texture2D" uid="uid://beyhutbuaki8c" path="res://asset/images/equipment/clothes/gorka_jacket.png" id="2_16glt"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_1yghd"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_16glt")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_16glt")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_ydkhq")
 slot_number = 3
 heat = 6.0
-id = 3
+id = 98
 item_name = &"Gorka Jacket"
 texture = ExtResource("2_16glt")
+instance_script = ExtResource("2_1yghd")
+category = &"gear"
+equip_slot = 1
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/gorka_jacket.tres"

@@ -2,12 +2,30 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_2rl4o"]
 [ext_resource type="Texture2D" uid="uid://74clpoiqq66t" path="res://asset/images/equipment/pants/worker_pants.png" id="2_n2iax"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_72vam"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_n2iax")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_n2iax")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_2rl4o")
-type = 1
 slot_number = 3
 heat = 4.0
-id = 23
+id = 118
 item_name = &"Worker Pants"
 texture = ExtResource("2_n2iax")
+instance_script = ExtResource("2_72vam")
+category = &"gear"
+equip_slot = 2
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/worker_pants.tres"

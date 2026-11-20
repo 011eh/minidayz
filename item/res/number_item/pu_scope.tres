@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_vye2b"]
 [ext_resource type="Texture2D" uid="uid://chdm7uweaf5sh" path="res://asset/images/item/pu_scope.png" id="2_6nj5o"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_uuru2"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="2_3kkon"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_uuru2")
+region = Rect2(128, 224, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_uuru2")
+region = Rect2(128, 224, 32, 32)
 
 [resource]
 script = ExtResource("1_vye2b")
@@ -9,3 +19,8 @@ stack_limit = 3
 id = 39
 item_name = &"PU Scope"
 texture = ExtResource("2_6nj5o")
+instance_script = ExtResource("2_3kkon")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/number_item/pu_scope.tres"

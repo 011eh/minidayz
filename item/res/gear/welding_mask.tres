@@ -2,11 +2,29 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_d52d2"]
 [ext_resource type="Texture2D" uid="uid://10nds1wuxoe5" path="res://asset/images/equipment/helmet/welding_mask.png" id="2_6nihm"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_kc45k"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_6nihm")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_6nihm")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_d52d2")
-type = 2
 heat = 0.3
-id = 41
+id = 136
 item_name = &"Welding Mask"
 texture = ExtResource("2_6nihm")
+instance_script = ExtResource("2_kc45k")
+category = &"gear"
+equip_slot = 3
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/welding_mask.tres"

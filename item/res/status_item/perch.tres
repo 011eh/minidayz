@@ -2,12 +2,34 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_ivfox"]
 [ext_resource type="Texture2D" uid="uid://c36qcbahxxg7w" path="res://asset/images/item/perch.png" id="2_edpij"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_w1vdj"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_r3328"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_pkieq"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_pkieq")
+hunger = 30.0
+drink = 15.0
+infection_chance = 0.5
+use_seconds = 3.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_w1vdj")
+region = Rect2(96, 448, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_w1vdj")
+region = Rect2(96, 448, 32, 32)
 
 [resource]
 script = ExtResource("1_ivfox")
-hunger = 25
-drink = 3
 stack_limit = 5
+consumable = SubResource("consumable")
 id = 73
 item_name = &"Perch"
 texture = ExtResource("2_edpij")
+instance_script = ExtResource("3_r3328")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/perch.tres"

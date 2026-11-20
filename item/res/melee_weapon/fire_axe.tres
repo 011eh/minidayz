@@ -2,16 +2,36 @@
 
 [ext_resource type="Script" uid="uid://jlepxj6nyo1i" path="res://item/res/script/melee_weapon_resource.gd" id="1_yy2cx"]
 [ext_resource type="Texture2D" uid="uid://5oia8fbakmbg" path="res://asset/images/equipment/weapon/melee/fire_axe.png" id="2_ownm5"]
+[ext_resource type="Texture2D" uid="uid://boowax7ow4uom" path="res://asset/images/equipment/weapon/melee/gui_melee.png" id="1_ai0xm"]
+[ext_resource type="Script" uid="uid://b4v7phg5texmx" path="res://item/durability_item.gd" id="2_3k71c"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_ai0xm")
+region = Rect2(132, 0, 44, 44)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_ai0xm")
+region = Rect2(132, 0, 44, 44)
 
 [resource]
 script = ExtResource("1_yy2cx")
 crit_chance = 0.25
 block_chance = 0.25
-min_damage = 58
-max_damage = 62
-run_penalty = 2
+min_damage = 45
+max_damage = 75
+run_penalty = 2.0
 attack_rate = 1.6
-wear_per_use = 0.1
-id = 3
+wear_per_use = 0.2
+id = 154
 item_name = &"Fire axe"
 texture = ExtResource("2_ownm5")
+instance_script = ExtResource("2_3k71c")
+category = &"melee"
+equip_slot = 8
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 17
+world_frame = 39
+metadata/source_path = "res://item/res/melee_weapon/fire_axe.tres"

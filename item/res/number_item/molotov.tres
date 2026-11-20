@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_k0ng2"]
 [ext_resource type="Texture2D" uid="uid://dfwnh45xsjhb" path="res://asset/images/item/molotov.png" id="2_kva2o"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_h4aab"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="2_t3vy8"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_h4aab")
+region = Rect2(128, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_h4aab")
+region = Rect2(128, 160, 32, 32)
 
 [resource]
 script = ExtResource("1_k0ng2")
@@ -9,3 +19,8 @@ stack_limit = 3
 id = 29
 item_name = &"Molotov"
 texture = ExtResource("2_kva2o")
+instance_script = ExtResource("2_t3vy8")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/number_item/molotov.tres"

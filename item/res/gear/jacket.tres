@@ -2,11 +2,30 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_jubfc"]
 [ext_resource type="Texture2D" uid="uid://bg2yvm1mv6b0y" path="res://asset/images/equipment/clothes/jacket.png" id="2_ta02f"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_w1npx"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_ta02f")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_ta02f")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_jubfc")
 slot_number = 1
 heat = 4.0
-id = 7
+id = 102
 item_name = &"Jacket"
 texture = ExtResource("2_ta02f")
+instance_script = ExtResource("2_w1npx")
+category = &"gear"
+equip_slot = 1
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/jacket.tres"

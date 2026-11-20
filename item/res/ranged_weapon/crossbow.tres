@@ -2,22 +2,48 @@
 
 [ext_resource type="Script" uid="uid://b31hdybrcyk4k" path="res://item/res/script/ranged_weapon_resource.gd" id="1_v16xd"]
 [ext_resource type="Texture2D" uid="uid://bqak8emwbmig6" path="res://asset/images/equipment/weapon/main/crossbow.png" id="2_jl70g"]
+[ext_resource type="Texture2D" uid="uid://bb5h2ev7gk3ua" path="res://asset/images/equipment/weapon/main/gui_main_weapon.png" id="4_b5p3l"]
+[ext_resource type="Script" uid="uid://dmfyxgm0r4cbq" path="res://item/ranged_weapon.gd" id="5_qu4f6"]
+[ext_resource type="Resource" uid="uid://bo5acpjqj1d5u" path="res://item/res/number_item/composite_arrow.tres" id="3_sx542"]
+[ext_resource type="Resource" uid="uid://dvmv7y2p8q5vj" path="res://item/res/number_item/crafted_arrow.tres" id="2_orxw0"]
+[ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_22iij"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("4_b5p3l")
+region = Rect2(68, 0, 68, 185)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("4_b5p3l")
+region = Rect2(68, 0, 68, 185)
 
 [resource]
 script = ExtResource("1_v16xd")
-basic_spread = 6
-min_spread = 4
-max_spread = 126
-spread_per_shot = 40
+basic_spread = 3.0
+min_spread = 4.2
+max_spread = 25.0
+spread_per_shot = 20.0
+spread_recovery = 2.0
 mag_size = 1
-ammo_type = PackedInt32Array(11, 12)
+ammo_types = Array[ExtResource("1_22iij")]([ExtResource("2_orxw0"), ExtResource("3_sx542")])
 aim_speed = 4.0
 reload_time = 2.0
+fire_mode = 3
 min_damage = 37
 max_damage = 63
-run_penalty = 3
-attack_rate = 2.0
+run_penalty = 3.0
 wear_per_use = 0.8
-id = 1
+id = 166
 item_name = &"Crossbow"
 texture = ExtResource("2_jl70g")
+instance_script = ExtResource("5_qu4f6")
+category = &"main"
+equip_slot = 6
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+icon_rotation_degrees = 45.0
+world_hframes = 4
+world_vframes = 16
+world_frame = 39
+metadata/source_path = "res://item/res/ranged_weapon/crossbow.tres"
+metadata/ammo_ids = [11.0, 12.0]

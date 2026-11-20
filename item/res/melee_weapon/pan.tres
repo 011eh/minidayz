@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="MeleeWeaponResource" format=3 uid="uid://bvttnacc7lloq"]
+
+[ext_resource type="Script" uid="uid://jlepxj6nyo1i" path="res://item/res/script/melee_weapon_resource.gd" id="1_wjqe7"]
+[ext_resource type="Texture2D" uid="uid://dgqgx8asl360h" path="res://asset/images/equipment/weapon/melee/pan.png" id="2_b7l8e"]
+[ext_resource type="Texture2D" uid="uid://boowax7ow4uom" path="res://asset/images/equipment/weapon/melee/gui_melee.png" id="1_sbscq"]
+[ext_resource type="Script" uid="uid://b4v7phg5texmx" path="res://item/durability_item.gd" id="2_swdsh"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_sbscq")
+region = Rect2(176, 0, 44, 44)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_sbscq")
+region = Rect2(176, 0, 44, 44)
+
+[resource]
+script = ExtResource("1_wjqe7")
+crit_chance = 0.4
+block_chance = 0.35
+min_damage = 25
+max_damage = 41
+run_penalty = 2.0
+attack_rate = 0.9
+wear_per_use = 0.2
+id = 155
+item_name = &"Pan"
+texture = ExtResource("2_b7l8e")
+instance_script = ExtResource("2_swdsh")
+category = &"melee"
+equip_slot = 8
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 17
+world_frame = 39
+metadata/source_path = "res://item/res/melee_weapon/pan.tres"

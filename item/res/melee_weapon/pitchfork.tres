@@ -2,16 +2,36 @@
 
 [ext_resource type="Script" uid="uid://jlepxj6nyo1i" path="res://item/res/script/melee_weapon_resource.gd" id="1_mkq6i"]
 [ext_resource type="Texture2D" uid="uid://cdhyy2jc2qh6" path="res://asset/images/equipment/weapon/melee/pitchfork.png" id="2_u3brb"]
+[ext_resource type="Texture2D" uid="uid://boowax7ow4uom" path="res://asset/images/equipment/weapon/melee/gui_melee.png" id="1_yesbu"]
+[ext_resource type="Script" uid="uid://b4v7phg5texmx" path="res://item/durability_item.gd" id="2_8jwlq"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_yesbu")
+region = Rect2(0, 44, 44, 44)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_yesbu")
+region = Rect2(0, 44, 44, 44)
 
 [resource]
 script = ExtResource("1_mkq6i")
 crit_chance = 0.15
 block_chance = 0.35
-min_damage = 38
-max_damage = 42
-run_penalty = 3
+min_damage = 33
+max_damage = 55
+run_penalty = 3.0
 attack_rate = 1.2
-wear_per_use = 0.3
-id = 7
+wear_per_use = 0.5
+id = 158
 item_name = &"Pitchfork"
 texture = ExtResource("2_u3brb")
+instance_script = ExtResource("2_8jwlq")
+category = &"melee"
+equip_slot = 8
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 17
+world_frame = 39
+metadata/source_path = "res://item/res/melee_weapon/pitchfork.tres"

@@ -2,12 +2,33 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_71vsi"]
 [ext_resource type="Texture2D" uid="uid://c67kne1iofj2d" path="res://asset/images/item/cloudberry.png" id="2_4attb"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_47asy"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_3xbm2"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_8ws77"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_8ws77")
+hunger = 10.0
+drink = 10.0
+vitamin_seconds = 30.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_47asy")
+region = Rect2(32, 416, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_47asy")
+region = Rect2(32, 416, 32, 32)
 
 [resource]
 script = ExtResource("1_71vsi")
-hunger = 5
-drink = 10
 stack_limit = 5
+consumable = SubResource("consumable")
 id = 66
 item_name = &"Cloudberry"
 texture = ExtResource("2_4attb")
+instance_script = ExtResource("3_3xbm2")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/cloudberry.tres"

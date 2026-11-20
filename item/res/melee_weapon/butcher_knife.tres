@@ -2,16 +2,35 @@
 
 [ext_resource type="Script" uid="uid://jlepxj6nyo1i" path="res://item/res/script/melee_weapon_resource.gd" id="1_gxiig"]
 [ext_resource type="Texture2D" uid="uid://oq8t5atkpb11" path="res://asset/images/equipment/weapon/melee/butcher_knife.png" id="2_psk7n"]
+[ext_resource type="Texture2D" uid="uid://boowax7ow4uom" path="res://asset/images/equipment/weapon/melee/gui_melee.png" id="1_tibsi"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="4_8dc44"]
+[ext_resource type="Script" uid="uid://b4v7phg5texmx" path="res://item/durability_item.gd" id="2_3e6s2"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_tibsi")
+region = Rect2(220, 44, 44, 44)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("4_8dc44")
+region = Rect2(32, 608, 32, 32)
 
 [resource]
 script = ExtResource("1_gxiig")
-crit_chance = 0.15
+crit_chance = 0.2
 block_chance = 0.05
-min_damage = 17
-max_damage = 23
-run_penalty = 1
+min_damage = 16
+max_damage = 26
+run_penalty = 1.0
 attack_rate = 0.8
-wear_per_use = 0.4
-id = 12
+id = 163
 item_name = &"Butcher Knife"
 texture = ExtResource("2_psk7n")
+instance_script = ExtResource("2_3e6s2")
+category = &"knife"
+equip_slot = 8
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 17
+world_frame = 39
+metadata/source_path = "res://item/res/melee_weapon/butcher_knife.tres"

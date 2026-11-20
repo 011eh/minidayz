@@ -2,12 +2,38 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_oyrt5"]
 [ext_resource type="Texture2D" uid="uid://wl7s2c3se8se" path="res://asset/images/item/water_bottle.png" id="2_abjn8"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_ly4gp"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_wgpp0"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_y2kxm"]
+[ext_resource type="Script" uid="uid://d18ty55bch8ix" path="res://item/res/script/portion_data.gd" id="4_hfkdk"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_y2kxm")
+drink = 12.5
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_ly4gp")
+region = Rect2(64, 512, 32, 32)
+
+[sub_resource type="Resource" id="portions"]
+script = ExtResource("4_hfkdk")
+water_per_use = 25.0
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_ly4gp")
+region = Rect2(64, 512, 32, 32)
 
 [resource]
 script = ExtResource("1_oyrt5")
-drink = 6
 stackable = false
 stack_limit = 4
+consumable = SubResource("consumable")
+portions = SubResource("portions")
 id = 82
 item_name = &"Water Bottle"
 texture = ExtResource("2_abjn8")
+instance_script = ExtResource("3_wgpp0")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/water_bottle.tres"

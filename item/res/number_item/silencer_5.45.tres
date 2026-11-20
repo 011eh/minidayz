@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_lb4t2"]
 [ext_resource type="Texture2D" uid="uid://bkmq7fdhnbmu4" path="res://asset/images/item/silencer_5.45.png" id="2_7d6fp"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_1tv0t"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="2_ciemg"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_1tv0t")
+region = Rect2(32, 256, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_1tv0t")
+region = Rect2(32, 256, 32, 32)
 
 [resource]
 script = ExtResource("1_lb4t2")
@@ -9,3 +19,8 @@ stack_limit = 3
 id = 41
 item_name = &"Silencer 5.45"
 texture = ExtResource("2_7d6fp")
+instance_script = ExtResource("2_ciemg")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/number_item/silencer_5.45.tres"

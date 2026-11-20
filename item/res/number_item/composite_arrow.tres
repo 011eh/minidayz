@@ -1,11 +1,36 @@
 [gd_resource type="Resource" script_class="NumberItemResource" format=3 uid="uid://bo5acpjqj1d5u"]
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_c7jmh"]
+[ext_resource type="Texture2D" uid="uid://deujecbv6efud" path="res://asset/images/equipment/weapon/bullet/composite_arrow.png" id="1_t7ts5"]
 [ext_resource type="Texture2D" uid="uid://drqvkypucic8u" path="res://asset/images/item/composite_arrow.png" id="2_mdpne"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="3_u22eh"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="4_c5ud7"]
+[ext_resource type="Script" uid="uid://cobtlipalt8hi" path="res://item/res/script/ammo_data.gd" id="1_j6363"]
+
+[sub_resource type="Resource" id="ammo"]
+script = ExtResource("1_j6363")
+damage = 75.0
+speed = 550.0
+recover_chance = 0.5
+texture = ExtResource("1_t7ts5")
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("3_u22eh")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("3_u22eh")
+region = Rect2(64, 64, 32, 32)
 
 [resource]
 script = ExtResource("1_c7jmh")
 stack_limit = 30
+ammo = SubResource("ammo")
 id = 12
 item_name = &"Composite Arrow"
 texture = ExtResource("2_mdpne")
+instance_script = ExtResource("4_c5ud7")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/number_item/composite_arrow.tres"

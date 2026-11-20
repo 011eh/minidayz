@@ -2,12 +2,30 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_hg6pr"]
 [ext_resource type="Texture2D" uid="uid://rq8pxpeobfuq" path="res://asset/images/equipment/vest/assault_vest.png" id="2_7xcbg"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_40uqm"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_7xcbg")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_7xcbg")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_hg6pr")
-type = 3
 slot_number = 2
 armor = 1.0
-id = 42
+id = 137
 item_name = &"Assault Vest"
 texture = ExtResource("2_7xcbg")
+instance_script = ExtResource("2_40uqm")
+category = &"gear"
+equip_slot = 4
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/assault_vest.tres"

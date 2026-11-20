@@ -2,12 +2,31 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_q4gnx"]
 [ext_resource type="Texture2D" uid="uid://bwm3lhp043djf" path="res://asset/images/item/tactical_bacon.png" id="2_o1ipx"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_e05bx"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_4ctm3"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_42j2f"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_42j2f")
+hunger = 35.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_e05bx")
+region = Rect2(64, 352, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_e05bx")
+region = Rect2(64, 352, 32, 32)
 
 [resource]
 script = ExtResource("1_q4gnx")
-hunger = 40
-drink = 10
 stack_limit = 3
+consumable = SubResource("consumable")
 id = 57
 item_name = &"Tactical Bacon"
 texture = ExtResource("2_o1ipx")
+instance_script = ExtResource("3_4ctm3")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/tactical_bacon.tres"

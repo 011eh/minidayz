@@ -2,10 +2,28 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_v3a5r"]
 [ext_resource type="Texture2D" uid="uid://beg81tgv76mla" path="res://asset/images/equipment/helmet/headlamp.png" id="2_2e333"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_7bwmi"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_2e333")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_2e333")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_v3a5r")
-type = 2
-id = 34
+id = 129
 item_name = &"Headlamp"
 texture = ExtResource("2_2e333")
+instance_script = ExtResource("2_7bwmi")
+category = &"gear"
+equip_slot = 3
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/headlamp.tres"

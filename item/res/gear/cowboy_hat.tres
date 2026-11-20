@@ -2,11 +2,29 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_jysfb"]
 [ext_resource type="Texture2D" uid="uid://o5gxqcoawqaa" path="res://asset/images/equipment/helmet/cowboy_hat.png" id="2_dmuvv"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_qctnq"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_dmuvv")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_dmuvv")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_jysfb")
-type = 2
 heat = 2.0
-id = 29
+id = 124
 item_name = &"Cowboy Hat"
 texture = ExtResource("2_dmuvv")
+instance_script = ExtResource("2_qctnq")
+category = &"gear"
+equip_slot = 3
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/cowboy_hat.tres"

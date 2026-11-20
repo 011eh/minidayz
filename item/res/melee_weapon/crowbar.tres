@@ -2,16 +2,36 @@
 
 [ext_resource type="Script" uid="uid://jlepxj6nyo1i" path="res://item/res/script/melee_weapon_resource.gd" id="1_3j5om"]
 [ext_resource type="Texture2D" uid="uid://cqr6ffkvjj53j" path="res://asset/images/equipment/weapon/melee/crowbar.png" id="2_g60ek"]
+[ext_resource type="Texture2D" uid="uid://boowax7ow4uom" path="res://asset/images/equipment/weapon/melee/gui_melee.png" id="1_7h4g8"]
+[ext_resource type="Script" uid="uid://b4v7phg5texmx" path="res://item/durability_item.gd" id="2_6xxiw"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_7h4g8")
+region = Rect2(88, 0, 44, 44)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_7h4g8")
+region = Rect2(88, 0, 44, 44)
 
 [resource]
 script = ExtResource("1_3j5om")
 crit_chance = 0.25
 block_chance = 0.15
-min_damage = 22
-max_damage = 28
-run_penalty = 2
+min_damage = 19
+max_damage = 31
+run_penalty = 2.0
 attack_rate = 1.2
-wear_per_use = 0.3
-id = 2
+wear_per_use = 0.2
+id = 153
 item_name = &"Crowbar"
 texture = ExtResource("2_g60ek")
+instance_script = ExtResource("2_6xxiw")
+category = &"melee"
+equip_slot = 8
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 17
+world_frame = 39
+metadata/source_path = "res://item/res/melee_weapon/crowbar.tres"

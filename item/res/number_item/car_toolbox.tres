@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_7y46x"]
 [ext_resource type="Texture2D" uid="uid://pnjf3hmii2iy" path="res://asset/images/item/car_toolbox.png" id="2_gl206"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_dy3dv"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="2_pwa82"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_dy3dv")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_dy3dv")
+region = Rect2(64, 192, 32, 32)
 
 [resource]
 script = ExtResource("1_7y46x")
@@ -9,3 +19,8 @@ stack_limit = 1
 id = 32
 item_name = &"Car Toolbox"
 texture = ExtResource("2_gl206")
+instance_script = ExtResource("2_pwa82")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/number_item/car_toolbox.tres"

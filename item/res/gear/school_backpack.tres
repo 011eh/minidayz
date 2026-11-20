@@ -2,11 +2,29 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_a6fww"]
 [ext_resource type="Texture2D" uid="uid://c7ha405h0fex" path="res://asset/images/equipment/backpack/school_backpack.png" id="2_vyn6i"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_5sjv0"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_vyn6i")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_vyn6i")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_a6fww")
-type = 4
 slot_number = 2
-id = 53
+id = 148
 item_name = &"School Backpack"
 texture = ExtResource("2_vyn6i")
+instance_script = ExtResource("2_5sjv0")
+category = &"gear"
+equip_slot = 5
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/school_backpack.tres"

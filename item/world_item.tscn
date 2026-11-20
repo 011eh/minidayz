@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bwk1r1ou8750n"]
+
+[ext_resource type="PackedScene" uid="uid://d0g2x7l1jodnh" path="res://mechanics/interaction_area.tscn" id="1_iwhpl"]
+[ext_resource type="Script" uid="uid://sw51fajis6t3" path="res://item/world_item.gd" id="2_item"]
+[ext_resource type="Script" uid="uid://dien6etq0tdvn" path="res://mechanics/item_pickup_interaction.gd" id="pickup"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mtdfk"]
+radius = 3.0
+height = 12.0
+
+[node name="WorldItem" type="Sprite2D"]
+z_index = -1
+script = ExtResource("2_item")
+
+[node name="InteractionArea" parent="." instance=ExtResource("1_iwhpl")]
+script = ExtResource("pickup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_mtdfk")

@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_f57b1"]
 [ext_resource type="Texture2D" uid="uid://bmm24t1t2kg6w" path="res://asset/images/item/flare.png" id="2_s1yde"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_o6qna"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="2_f5t38"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_o6qna")
+region = Rect2(64, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_o6qna")
+region = Rect2(64, 160, 32, 32)
 
 [resource]
 script = ExtResource("1_f57b1")
@@ -9,3 +19,8 @@ stack_limit = 3
 id = 27
 item_name = &"Flare"
 texture = ExtResource("2_s1yde")
+instance_script = ExtResource("2_f5t38")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/number_item/flare.tres"

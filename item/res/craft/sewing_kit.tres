@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cex83hv3yxo1w" path="res://item/res/script/durability_item_resource.gd" id="1_xr2tm"]
 [ext_resource type="Texture2D" uid="uid://cmjdebkobwo06" path="res://asset/images/item/sewing_kit.png" id="2_06hfp"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_v1u34"]
+[ext_resource type="Script" uid="uid://b4v7phg5texmx" path="res://item/durability_item.gd" id="2_kpl2r"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_v1u34")
+region = Rect2(64, 576, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_v1u34")
+region = Rect2(64, 576, 32, 32)
 
 [resource]
 script = ExtResource("1_xr2tm")
@@ -9,3 +19,8 @@ wear_per_use = 10.0
 id = 92
 item_name = &"Sewing Kit"
 texture = ExtResource("2_06hfp")
+instance_script = ExtResource("2_kpl2r")
+category = &"tool"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/craft/sewing_kit.tres"

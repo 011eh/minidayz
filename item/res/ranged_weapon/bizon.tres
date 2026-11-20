@@ -2,22 +2,48 @@
 
 [ext_resource type="Script" uid="uid://b31hdybrcyk4k" path="res://item/res/script/ranged_weapon_resource.gd" id="1_8jism"]
 [ext_resource type="Texture2D" uid="uid://hxnb2gdsd6g8" path="res://asset/images/equipment/weapon/main/bizon.png" id="2_3ot2a"]
+[ext_resource type="Texture2D" uid="uid://bb5h2ev7gk3ua" path="res://asset/images/equipment/weapon/main/gui_main_weapon.png" id="3_idtoe"]
+[ext_resource type="Script" uid="uid://dmfyxgm0r4cbq" path="res://item/ranged_weapon.gd" id="4_eqbht"]
+[ext_resource type="Resource" uid="uid://dda1dmyqbjjes" path="res://item/res/number_item/9x18_ammo.tres" id="2_drtc2"]
+[ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_8xvbl"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("3_idtoe")
+region = Rect2(68, 185, 68, 185)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("3_idtoe")
+region = Rect2(68, 185, 68, 185)
 
 [resource]
 script = ExtResource("1_8jism")
-basic_spread = 12
-min_spread = 8
-max_spread = 36
-spread_per_shot = 8
+basic_spread = 6.0
+min_spread = 8.4
+max_spread = 20.0
+spread_per_shot = 4.0
+spread_recovery = 2.0
 mag_size = 40
-ammo_type = PackedInt32Array(5)
+ammo_types = Array[ExtResource("1_8xvbl")]([ExtResource("2_drtc2")])
 aim_speed = 4.0
 reload_time = 3.5
+noise_radius = 350.0
 min_damage = 12
 max_damage = 20
-run_penalty = 1
-attack_rate = 550.0
+run_penalty = 1.0
+attack_rate = 0.11
 wear_per_use = 0.3
-id = 6
+id = 171
 item_name = &"Bizon"
 texture = ExtResource("2_3ot2a")
+instance_script = ExtResource("4_eqbht")
+category = &"main"
+equip_slot = 6
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+icon_rotation_degrees = 45.0
+world_hframes = 4
+world_vframes = 16
+world_frame = 39
+metadata/source_path = "res://item/res/ranged_weapon/bizon.tres"
+metadata/ammo_ids = [5.0]

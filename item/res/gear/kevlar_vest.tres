@@ -2,12 +2,30 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_5pkgn"]
 [ext_resource type="Texture2D" uid="uid://do62w6pcusy3x" path="res://asset/images/equipment/vest/kevlar_vest.png" id="2_njoyp"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_yl0pr"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_njoyp")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_njoyp")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_5pkgn")
-type = 3
 slot_number = 3
 armor = 3.0
-id = 45
+id = 140
 item_name = &"Kevlar Vest"
 texture = ExtResource("2_njoyp")
+instance_script = ExtResource("2_yl0pr")
+category = &"gear"
+equip_slot = 4
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/kevlar_vest.tres"

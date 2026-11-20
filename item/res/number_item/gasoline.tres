@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_jsngj"]
 [ext_resource type="Texture2D" uid="uid://cwgjdy4j8uoga" path="res://asset/images/item/gasoline.png" id="2_r234t"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_0yj3r"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="2_bu1af"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_0yj3r")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_0yj3r")
+region = Rect2(32, 192, 32, 32)
 
 [resource]
 script = ExtResource("1_jsngj")
@@ -9,3 +19,8 @@ stack_limit = 1
 id = 31
 item_name = &"Gasoline"
 texture = ExtResource("2_r234t")
+instance_script = ExtResource("2_bu1af")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/number_item/gasoline.tres"

@@ -2,11 +2,31 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_e0p2i"]
 [ext_resource type="Texture2D" uid="uid://bxlx6gvjcuth4" path="res://asset/images/item/canned_tuna.png" id="2_inc56"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_xdqm8"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_85ab3"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_1lu5k"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_1lu5k")
+hunger = 20.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_xdqm8")
+region = Rect2(0, 352, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_xdqm8")
+region = Rect2(0, 352, 32, 32)
 
 [resource]
 script = ExtResource("1_e0p2i")
-hunger = 20
 stack_limit = 3
+consumable = SubResource("consumable")
 id = 55
 item_name = &"Canned Tuna"
 texture = ExtResource("2_inc56")
+instance_script = ExtResource("3_85ab3")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/canned_tuna.tres"

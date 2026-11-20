@@ -2,11 +2,30 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_bh4w3"]
 [ext_resource type="Texture2D" uid="uid://dk8xdihoeh7w" path="res://asset/images/equipment/clothes/raider_jacket.png" id="2_wn1pi"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_qrm3c"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_wn1pi")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_wn1pi")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_bh4w3")
 slot_number = 1
 heat = 4.0
-id = 10
+id = 105
 item_name = &"Raider Jacket"
 texture = ExtResource("2_wn1pi")
+instance_script = ExtResource("2_qrm3c")
+category = &"gear"
+equip_slot = 1
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/raider_jacket.tres"

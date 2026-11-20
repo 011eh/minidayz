@@ -2,22 +2,49 @@
 
 [ext_resource type="Script" uid="uid://b31hdybrcyk4k" path="res://item/res/script/ranged_weapon_resource.gd" id="1_tnsym"]
 [ext_resource type="Texture2D" uid="uid://dc0f6ur24xqc4" path="res://asset/images/equipment/weapon/main/svd.png" id="2_e0as2"]
+[ext_resource type="Texture2D" uid="uid://bb5h2ev7gk3ua" path="res://asset/images/equipment/weapon/main/gui_main_weapon.png" id="3_q5mn8"]
+[ext_resource type="Script" uid="uid://dmfyxgm0r4cbq" path="res://item/ranged_weapon.gd" id="4_2d3te"]
+[ext_resource type="Resource" uid="uid://cb88hpiyv7rpw" path="res://item/res/number_item/7.62_ammo.tres" id="2_5k5xl"]
+[ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_jdnv0"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("3_q5mn8")
+region = Rect2(136, 740, 68, 185)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("3_q5mn8")
+region = Rect2(136, 740, 68, 185)
 
 [resource]
 script = ExtResource("1_tnsym")
-basic_spread = 6
-min_spread = 4
-max_spread = 84
-spread_per_shot = 26
+basic_spread = 3.0
+min_spread = 4.2
+max_spread = 25.0
+spread_per_shot = 13.0
+spread_recovery = 1.0
 mag_size = 10
-ammo_type = PackedInt32Array(2)
+ammo_types = Array[ExtResource("1_jdnv0")]([ExtResource("2_5k5xl")])
 aim_speed = 1.0
 reload_time = 3.0
+fire_mode = 1
+noise_radius = 450.0
 min_damage = 60
 max_damage = 100
-run_penalty = 5
+run_penalty = 5.0
 attack_rate = 0.4
 wear_per_use = 0.8
-id = 22
+id = 187
 item_name = &"SVD"
 texture = ExtResource("2_e0as2")
+instance_script = ExtResource("4_2d3te")
+category = &"main"
+equip_slot = 6
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+icon_rotation_degrees = 45.0
+world_hframes = 4
+world_vframes = 16
+world_frame = 39
+metadata/source_path = "res://item/res/ranged_weapon/svd.tres"
+metadata/ammo_ids = [2.0]

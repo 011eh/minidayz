@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cupegl1axpba5" path="res://dev_res/item_res_util.gd" id="1_4rgpr"]
 
 [node name="ItemResGenerator" type="Node2D"]
+editor_description = "Legacy item CSV-to-resource generator scene retained for data-regeneration diagnostics."
 script = ExtResource("1_4rgpr")
 
 [node name="Control" type="Control" parent="."]

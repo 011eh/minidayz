@@ -2,21 +2,48 @@
 
 [ext_resource type="Script" uid="uid://b31hdybrcyk4k" path="res://item/res/script/ranged_weapon_resource.gd" id="1_acwl3"]
 [ext_resource type="Texture2D" uid="uid://3i86tnm84se0" path="res://asset/images/equipment/weapon/main/improvised_bow.png" id="2_le7df"]
+[ext_resource type="Texture2D" uid="uid://bb5h2ev7gk3ua" path="res://asset/images/equipment/weapon/main/gui_main_weapon.png" id="4_2jec7"]
+[ext_resource type="Script" uid="uid://dmfyxgm0r4cbq" path="res://item/ranged_weapon.gd" id="5_dakib"]
+[ext_resource type="Resource" uid="uid://bo5acpjqj1d5u" path="res://item/res/number_item/composite_arrow.tres" id="3_6ufvd"]
+[ext_resource type="Resource" uid="uid://dvmv7y2p8q5vj" path="res://item/res/number_item/crafted_arrow.tres" id="2_rg4o3"]
+[ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_63yx7"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("4_2jec7")
+region = Rect2(0, 0, 68, 185)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("4_2jec7")
+region = Rect2(0, 0, 68, 185)
 
 [resource]
 script = ExtResource("1_acwl3")
-basic_spread = 12
-min_spread = 8
-max_spread = 132
-spread_per_shot = 40
+basic_spread = 6.0
+min_spread = 8.4
+max_spread = 25.0
+spread_per_shot = 20.0
+spread_recovery = 2.0
 mag_size = 1
-ammo_type = PackedInt32Array(11, 12)
+ammo_types = Array[ExtResource("1_63yx7")]([ExtResource("2_rg4o3"), ExtResource("3_6ufvd")])
 aim_speed = 4.0
 reload_time = 2.0
+fire_mode = 3
 min_damage = 37
 max_damage = 63
-run_penalty = 3
-attack_rate = 2.0
+run_penalty = 3.0
 wear_per_use = 1.0
+id = 165
 item_name = &"Improvised Bow"
 texture = ExtResource("2_le7df")
+instance_script = ExtResource("5_dakib")
+category = &"main"
+equip_slot = 6
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+icon_rotation_degrees = 45.0
+world_hframes = 4
+world_vframes = 16
+world_frame = 39
+metadata/source_path = "res://item/res/ranged_weapon/improvised_bow.tres"
+metadata/ammo_ids = [11.0, 12.0]

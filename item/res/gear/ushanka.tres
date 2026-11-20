@@ -2,11 +2,29 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_bqnim"]
 [ext_resource type="Texture2D" uid="uid://bv7x1dukr06o7" path="res://asset/images/equipment/helmet/ushanka.png" id="2_i2coh"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_4fik3"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_i2coh")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_i2coh")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_bqnim")
-type = 2
 heat = 5.0
-id = 39
+id = 134
 item_name = &"Ushanka"
 texture = ExtResource("2_i2coh")
+instance_script = ExtResource("2_4fik3")
+category = &"gear"
+equip_slot = 3
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/ushanka.tres"

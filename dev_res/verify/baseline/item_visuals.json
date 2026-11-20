@@ -1,0 +1,6870 @@
+{
+  "res://item/res/number_item/5.45x39_ammo.tres": {
+    "project_item_id": 0,
+    "item_name": "5.45x39 Ammo",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "a89d0380e13579b0dd56ce27b90a7a9e51d548991065afb193edc2b8cff67f0e",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "f7fa9e7cbc8239a1018743dc68c0d3aceb6654c4ee78f9da43ae164c3243c528",
+      "region": [
+        0.0,
+        0.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "f7fa9e7cbc8239a1018743dc68c0d3aceb6654c4ee78f9da43ae164c3243c528",
+      "region": [
+        0.0,
+        0.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/5.56x45_ammo.tres": {
+    "project_item_id": 1,
+    "item_name": "5.56x45 Ammo",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "4b8b215158cb5d73a5b58b19a75a68d5ef1d4b7d2d9b60c27d342018b5df0c09",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "334d47404773d6a1a87b869b7212547a0f0c4f78fd169e44d24d4f71135fa4e5",
+      "region": [
+        32.0,
+        0.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "334d47404773d6a1a87b869b7212547a0f0c4f78fd169e44d24d4f71135fa4e5",
+      "region": [
+        32.0,
+        0.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/.357_ammo.tres": {
+    "project_item_id": 10,
+    "item_name": ".357 Ammo",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "881496fa094d6ca36e704b3fbad294d31ddf71d6eecb591bfd5599e38ea3fe9a",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "1404351ad1fad5dc55e0267b59cb957c896e537b1cf0611a88822b2144e90627",
+      "region": [
+        0.0,
+        64.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "1404351ad1fad5dc55e0267b59cb957c896e537b1cf0611a88822b2144e90627",
+      "region": [
+        0.0,
+        64.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/hoodie_red.tres": {
+    "project_item_id": 100,
+    "item_name": "Hoodie Red",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "755fc3c5f04caa6ae4cc44493dd8c2888581b11f82531571e6f2b981284985a0",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/hoodie_red.png",
+      "pixels": "7ee9dd1092efc1d0b584bf3f5fd6ec8f66e0bade5e7167eb68f144db908a3e41",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/hoodie_red.png",
+      "pixels": "7ee9dd1092efc1d0b584bf3f5fd6ec8f66e0bade5e7167eb68f144db908a3e41",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/hunter_jacket.tres": {
+    "project_item_id": 101,
+    "item_name": "Hunter Jacket",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "c8bb5857551e22e4b80d0ca5e72103c71bc4d8f2d943438d41870d14f03159b0",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/hunter_jacket.png",
+      "pixels": "f95716e48a7954de339f955d9b7834b8f899651ed3526026cbc35ed60f6b3269",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/hunter_jacket.png",
+      "pixels": "f95716e48a7954de339f955d9b7834b8f899651ed3526026cbc35ed60f6b3269",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/jacket.tres": {
+    "project_item_id": 102,
+    "item_name": "Jacket",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "f3520cf1aec85733e51c62b45d59c3f8e09607cb27cc29a89954ff6f6f123f50",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/jacket.png",
+      "pixels": "1bab6170f69e7173a288f68ce878e3ee9791d32a9b501f712149274fb1b56a9a",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/jacket.png",
+      "pixels": "1bab6170f69e7173a288f68ce878e3ee9791d32a9b501f712149274fb1b56a9a",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/orel_jacket.tres": {
+    "project_item_id": 103,
+    "item_name": "Orel Jacket",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "544d873392fbfb3bd8e82e9d9567981d9b107a1cd09e32b1bba911b1366be675",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/orel_jacket.png",
+      "pixels": "631fcc9374b868302dd8272b419e155b0d0a5ba3aed9b1b645253899947b7873",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/orel_jacket.png",
+      "pixels": "631fcc9374b868302dd8272b419e155b0d0a5ba3aed9b1b645253899947b7873",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/paramedic_jacket.tres": {
+    "project_item_id": 104,
+    "item_name": "Paramedic Jacket",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "c733530f00ea6d326d53c5dfaf278fa7daea85084206d0bf0b5ae8d01b44b6ac",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/paramedic_jacket.png",
+      "pixels": "db6dfb982827468515a82cff88d416925c8b4c585a1d98a596231f8e28d12be7",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/paramedic_jacket.png",
+      "pixels": "db6dfb982827468515a82cff88d416925c8b4c585a1d98a596231f8e28d12be7",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/raider_jacket.tres": {
+    "project_item_id": 105,
+    "item_name": "Raider Jacket",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "f3520cf1aec85733e51c62b45d59c3f8e09607cb27cc29a89954ff6f6f123f50",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/raider_jacket.png",
+      "pixels": "1d5f99ce3a54c20a3455aac60a319a50c3066b07a52d4fb5b47f93386741b25e",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/raider_jacket.png",
+      "pixels": "1d5f99ce3a54c20a3455aac60a319a50c3066b07a52d4fb5b47f93386741b25e",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/raincoat_blue.tres": {
+    "project_item_id": 106,
+    "item_name": "Raincoat Blue",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "f2aafe35e59dfeac96a058f16337dda3818012af16de07d7cb9601634fead18c",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/raincoat_blue.png",
+      "pixels": "dfca5c87bd4be3251bb8dec9ff0e1185a584e3ddb5a118898d00a574791c21a9",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/raincoat_blue.png",
+      "pixels": "dfca5c87bd4be3251bb8dec9ff0e1185a584e3ddb5a118898d00a574791c21a9",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/shirt_gray.tres": {
+    "project_item_id": 107,
+    "item_name": "Shirt Gray",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "f1d69b4cccf5d146431e2b6de8be21e80432dfc5252dd619631831fc9ced1f15",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/shirt_gray.png",
+      "pixels": "c5ad3974af90815cf181fc063aed998dda5c7f5631c7c093369872900bc87e14",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/shirt_gray.png",
+      "pixels": "c5ad3974af90815cf181fc063aed998dda5c7f5631c7c093369872900bc87e14",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/shirt_green.tres": {
+    "project_item_id": 108,
+    "item_name": "Shirt Green",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "5e2c52bb98613bf20b2f97f5963c08ca24c3ec494680e43dbda71be41f0bebcd",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/shirt_green.png",
+      "pixels": "3b5e547c9491a111b19e43a741bc872062f3643c3bc33ca1f4bfa8572030fad5",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/shirt_green.png",
+      "pixels": "3b5e547c9491a111b19e43a741bc872062f3643c3bc33ca1f4bfa8572030fad5",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/sweater.tres": {
+    "project_item_id": 109,
+    "item_name": "Sweater",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "b76a289f5b63160172feb051cc26b1a7cfd1640107bbf38ae3da9e2bc201de1d",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/sweater.png",
+      "pixels": "6550fd7c910d35011fd6d8aa94121fa44caa9da80d74186c0c91202df1b238f2",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/sweater.png",
+      "pixels": "6550fd7c910d35011fd6d8aa94121fa44caa9da80d74186c0c91202df1b238f2",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/crafted_arrow.tres": {
+    "project_item_id": 11,
+    "item_name": "Crafted Arrow",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "c3e33df16e5651d119f16cda6f4a5637d5e68d17e42976a7defa5a0bc5296cce",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "0bd97cc378bbae25fe992a905ae6c9f37984bcc48f14eed03ab9c321ae105f74",
+      "region": [
+        32.0,
+        64.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "0bd97cc378bbae25fe992a905ae6c9f37984bcc48f14eed03ab9c321ae105f74",
+      "region": [
+        32.0,
+        64.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/tracksuit_jacket.tres": {
+    "project_item_id": 110,
+    "item_name": "Tracksuit Jacket",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "486cd75169c6facf60870bef3efd119efc11a08925a51f19cd3ce5d0dd7c2a58",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/tracksuit_jacket.png",
+      "pixels": "9c7eb2a35da903f242899bd4ebe1bf8144d40e5970a9579b3af276f0f3c3fecc",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/tracksuit_jacket.png",
+      "pixels": "9c7eb2a35da903f242899bd4ebe1bf8144d40e5970a9579b3af276f0f3c3fecc",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/tshirt.tres": {
+    "project_item_id": 111,
+    "item_name": "Tshirt",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "fd9ba6ef948e7ffdbf345d07d58770bcdcef9369e0bec7fce5851f1bbd992896",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/tshirt.png",
+      "pixels": "55a781858832423f86bb1b7eeb722f2b44e764f26ac25560b29f5310463a8793",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/tshirt.png",
+      "pixels": "55a781858832423f86bb1b7eeb722f2b44e764f26ac25560b29f5310463a8793",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/gorka_pants.tres": {
+    "project_item_id": 112,
+    "item_name": "Gorka Pants",
+    "equip_slot": "PANTS",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "dbfe11d33949278ac0f2f472d4ccc440377dd0cfa1cb67a1afffa2c9bcc1e78a",
+    "icon": {
+      "path": "res://asset/images/equipment/pants/gorka_pants.png",
+      "pixels": "6f5dc82bf18ce7e927f24798ac0ffb72b4400d6a14a44ca1e8c0ad1698945c32",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/pants/gorka_pants.png",
+      "pixels": "6f5dc82bf18ce7e927f24798ac0ffb72b4400d6a14a44ca1e8c0ad1698945c32",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/hunter_pants.tres": {
+    "project_item_id": 113,
+    "item_name": "Hunter Pants",
+    "equip_slot": "PANTS",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "d2bdea4c5e757c62e30a33c70b647a9b787e10b006b4eac0eb2c442be69d2050",
+    "icon": {
+      "path": "res://asset/images/equipment/pants/hunter_pants.png",
+      "pixels": "a92dd98eb46f372e99a65bfab6e88d669bf118c150dadca2153c058b477bf4fa",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/pants/hunter_pants.png",
+      "pixels": "a92dd98eb46f372e99a65bfab6e88d669bf118c150dadca2153c058b477bf4fa",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/jeans.tres": {
+    "project_item_id": 114,
+    "item_name": "Jeans",
+    "equip_slot": "PANTS",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "0771e22d078881c7ac71f3f989d920a2ac6878cdc7e2d44e88e642172a1a54b6",
+    "icon": {
+      "path": "res://asset/images/equipment/pants/jeans.png",
+      "pixels": "12428290a4507b41f4e86654e948d44d98ba3d699b7f69fd4f2443566e946aea",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/pants/jeans.png",
+      "pixels": "12428290a4507b41f4e86654e948d44d98ba3d699b7f69fd4f2443566e946aea",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/orel_pants.tres": {
+    "project_item_id": 115,
+    "item_name": "Orel Pants",
+    "equip_slot": "PANTS",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "0dd8a62b32e46f7895a030a5eb0faf2358bd5ff9d0583147a2eaf2086c171894",
+    "icon": {
+      "path": "res://asset/images/equipment/pants/orel_pants.png",
+      "pixels": "719f99b421b80d65c3bc452102a598a1cdbf9a6bbba326053dff22169f008226",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/pants/orel_pants.png",
+      "pixels": "719f99b421b80d65c3bc452102a598a1cdbf9a6bbba326053dff22169f008226",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/paramedic_pants.tres": {
+    "project_item_id": 116,
+    "item_name": "Paramedic Pants",
+    "equip_slot": "PANTS",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "5d0894818a1face451b35b6bd1f8b0b25e151c31e6b82d98450f2f8984415b0c",
+    "icon": {
+      "path": "res://asset/images/equipment/pants/paramedic_pants.png",
+      "pixels": "ff0fe4c9b29f39a4a6b36e98a456230ba6167183077778298306a364a001ce06",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/pants/paramedic_pants.png",
+      "pixels": "ff0fe4c9b29f39a4a6b36e98a456230ba6167183077778298306a364a001ce06",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/tracksuit_pants.tres": {
+    "project_item_id": 117,
+    "item_name": "Tracksuit Pants",
+    "equip_slot": "PANTS",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "58da10c9d807ab0824ae71c6cdd6488610f2a182f512e60466bd166d0f578c69",
+    "icon": {
+      "path": "res://asset/images/equipment/pants/tracksuit_pants.png",
+      "pixels": "83924b684970bc382d5b43d9622a656ecaa2d973c596692ae5874c54b8c7b27c",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/pants/tracksuit_pants.png",
+      "pixels": "83924b684970bc382d5b43d9622a656ecaa2d973c596692ae5874c54b8c7b27c",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/worker_pants.tres": {
+    "project_item_id": 118,
+    "item_name": "Worker Pants",
+    "equip_slot": "PANTS",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "f9e2b6c79f7565c3c1c6adec13cb86d49c32f5b41718afa357a30061780a13ee",
+    "icon": {
+      "path": "res://asset/images/equipment/pants/worker_pants.png",
+      "pixels": "131800a7bf5e00e574606d9d82a3112dd6788d21516d850465fdf28863e68a50",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/pants/worker_pants.png",
+      "pixels": "131800a7bf5e00e574606d9d82a3112dd6788d21516d850465fdf28863e68a50",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/army_helmet.tres": {
+    "project_item_id": 119,
+    "item_name": "Army Helmet",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "8a67b2fc60cede5974dfded472978c2d52bb2f2ec9dc6e6b47d0237808dc3453",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/army_helmet.png",
+      "pixels": "f05ef34ea1db77fed87dcd3706d2d3a56a074eb09068d110e64c261c05b57abf",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/army_helmet.png",
+      "pixels": "f05ef34ea1db77fed87dcd3706d2d3a56a074eb09068d110e64c261c05b57abf",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/composite_arrow.tres": {
+    "project_item_id": 12,
+    "item_name": "Composite Arrow",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "d1d416b2e61efab937915cb8062722caad30b1a56ee8491b384f752b111a74ff",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "8be2a85b8f21f197e60cc91929c6fc33e5117a020b20b47395ffa25a90e90a16",
+      "region": [
+        64.0,
+        64.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "8be2a85b8f21f197e60cc91929c6fc33e5117a020b20b47395ffa25a90e90a16",
+      "region": [
+        64.0,
+        64.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/balaklava.tres": {
+    "project_item_id": 120,
+    "item_name": "Balaklava",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "ef5206580026651affa964956afe117573945041b3ac7e8c3a7f707926a371e8",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/balaklava.png",
+      "pixels": "4d81551ea6a1ef0913fa6789764d9410642dd8469d432a0719db8e6ee53ac93f",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/balaklava.png",
+      "pixels": "4d81551ea6a1ef0913fa6789764d9410642dd8469d432a0719db8e6ee53ac93f",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/bandana.tres": {
+    "project_item_id": 121,
+    "item_name": "Bandana",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "8d3da9865a48c6fd7157ab1b0a9b87f62a6bed7392aa5531fcbc552175f7bc96",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/bandana.png",
+      "pixels": "0f0e118ace9d5fee27be0b652212b868bfbccd64605194f238c7aad1000c5109",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/bandana.png",
+      "pixels": "0f0e118ace9d5fee27be0b652212b868bfbccd64605194f238c7aad1000c5109",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/baseball_cap.tres": {
+    "project_item_id": 122,
+    "item_name": "Baseball Cap",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "42f214bbb7564c9967b29b85723ed5954507959e1e29bfd45182d9847b180cfd",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/baseball_cap.png",
+      "pixels": "afbe7905c1e107806aa6ad2caa5ea79c654fa30f3e82a4c5b1f9bdd0f119ed85",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/baseball_cap.png",
+      "pixels": "afbe7905c1e107806aa6ad2caa5ea79c654fa30f3e82a4c5b1f9bdd0f119ed85",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/beret.tres": {
+    "project_item_id": 123,
+    "item_name": "Beret",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "295aeb5431c21f3d02aad0a7b8f7a2533f4e03a3ffc44d94c7c688e60f413c62",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/beret.png",
+      "pixels": "48c2bb28985e0d926295126156486ecbf053d4b86c8572c0eff7a2f277c3db56",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/beret.png",
+      "pixels": "48c2bb28985e0d926295126156486ecbf053d4b86c8572c0eff7a2f277c3db56",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/cowboy_hat.tres": {
+    "project_item_id": 124,
+    "item_name": "Cowboy Hat",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "95ff4e504645921a0a0c2925e7b755ebca9c89dae5a2cb063ec3cfc9b622d6d3",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/cowboy_hat.png",
+      "pixels": "321587919170920496a1fe24cfa8fbebbb1275e69c44acc4ef438745b0b06382",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/cowboy_hat.png",
+      "pixels": "321587919170920496a1fe24cfa8fbebbb1275e69c44acc4ef438745b0b06382",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/crusader_helmet.tres": {
+    "project_item_id": 125,
+    "item_name": "Crusader_helmet",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "ee2f59b3e6a7c4558536deac888622df5cb7abf492405715338944a7f72049ae",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/crusader_helmet.png",
+      "pixels": "c5415e3d6bfd344405fdb3ccfd119177c1955ccbb937d75d0ba0b18d3d0256af",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/crusader_helmet.png",
+      "pixels": "c5415e3d6bfd344405fdb3ccfd119177c1955ccbb937d75d0ba0b18d3d0256af",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/gasmask.tres": {
+    "project_item_id": 126,
+    "item_name": "Gasmask",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "6fd392c540788179ec8c70a183c7a72f6730c17ce2bd29549787493240893b8d",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/gasmask.png",
+      "pixels": "d3cf7e0f4b6fa7ad94f39114a9f7064cb430aed8de1e3a42d116d26c7aaeb128",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/gasmask.png",
+      "pixels": "d3cf7e0f4b6fa7ad94f39114a9f7064cb430aed8de1e3a42d116d26c7aaeb128",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/gorka_helmet.tres": {
+    "project_item_id": 127,
+    "item_name": "Gorka Helmet",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "2e2401b0144377e120b3afedb0559af0904ba766d0e5903ee5568c0644cb9d09",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/gorka_helmet.png",
+      "pixels": "a6e098fc21784c2972bcc7ef6fd29da2f48ac1fcf1b075c5f5f76f27137e7a91",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/gorka_helmet.png",
+      "pixels": "a6e098fc21784c2972bcc7ef6fd29da2f48ac1fcf1b075c5f5f76f27137e7a91",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/hard_helmet.tres": {
+    "project_item_id": 128,
+    "item_name": "Hard Helmet",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "5bdf23f17885f0c1f2967cb7f4ed684ff49fe2ee63d1feb637bd27ee5dca6d09",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/hard_helmet.png",
+      "pixels": "ef102ccbf33ce5a6f394845acc9e399eed551ac5401380a01052e43582cc9940",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/hard_helmet.png",
+      "pixels": "ef102ccbf33ce5a6f394845acc9e399eed551ac5401380a01052e43582cc9940",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/headlamp.tres": {
+    "project_item_id": 129,
+    "item_name": "Headlamp",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "097a82c798cbc4f0bb51ad2f69ab90570858a7634ac7fd011ce8e4a7641b5335",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/headlamp.png",
+      "pixels": "963607780da1ce8e58f8c920443054d7043254ca487b7a38fc821bc566330fe0",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/headlamp.png",
+      "pixels": "963607780da1ce8e58f8c920443054d7043254ca487b7a38fc821bc566330fe0",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/ashwood_stick.tres": {
+    "project_item_id": 13,
+    "item_name": "Ashwood Stick",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "7811d03a3cbe394b6eba29cd179ea52bcb0f53e57ec2933bc455b1a0b3cc47d6",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "988e7e0e82e8a2f51bec1b3583008bf4c14574b74abbf632ea86ba52ca0da04a",
+      "region": [
+        96.0,
+        64.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "988e7e0e82e8a2f51bec1b3583008bf4c14574b74abbf632ea86ba52ca0da04a",
+      "region": [
+        96.0,
+        64.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/moto_helmet.tres": {
+    "project_item_id": 130,
+    "item_name": "Moto Helmet",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "0c5d9f853b75fc06e040a9031dd317cac753b469c2183e3facca4fd16e69542c",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/moto_helmet.png",
+      "pixels": "4c9865e4487ddb960a0b5add162f9e7dc6d4bddf90d786e95d3eefc1944a284e",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/moto_helmet.png",
+      "pixels": "4c9865e4487ddb960a0b5add162f9e7dc6d4bddf90d786e95d3eefc1944a284e",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/moto_helmet_red.tres": {
+    "project_item_id": 131,
+    "item_name": "Moto Helmet Red",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "83cb5528685cecb0bd0574347446d9cba18f823e3ebcfbc7d994d106e9813e45",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/moto_helmet_red.png",
+      "pixels": "6c66de625df0d9e7aadbd681393e15e8651b67c7ec0d5bbb8509c2428077a3c9",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/moto_helmet_red.png",
+      "pixels": "6c66de625df0d9e7aadbd681393e15e8651b67c7ec0d5bbb8509c2428077a3c9",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/nvg.tres": {
+    "project_item_id": 132,
+    "item_name": "NVG",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "0eaba4281570d84978b3a13cd78b9cb8e63558130d96f1cbff98fe1f8baa3a25",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/nvg.png",
+      "pixels": "bd3aaabc253206f971d8828aafa3a26ee70d233b6763dbb4477bb09c3573b9d4",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/nvg.png",
+      "pixels": "bd3aaabc253206f971d8828aafa3a26ee70d233b6763dbb4477bb09c3573b9d4",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/police_hat.tres": {
+    "project_item_id": 133,
+    "item_name": "Police Hat",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "a1f1aee63219cc697cceadeb5c570de348ea3823b373770de14b8f2983dbe0a6",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/police_hat.png",
+      "pixels": "32786053a7303b14a873e1bde7c7ad572e3eada57ac0cef40f1f1096056b70c0",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/police_hat.png",
+      "pixels": "32786053a7303b14a873e1bde7c7ad572e3eada57ac0cef40f1f1096056b70c0",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/ushanka.tres": {
+    "project_item_id": 134,
+    "item_name": "Ushanka",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "ebddcbcb67ea2e5e08bb3c720047a275d7876dbcebcc33385be4f37611726d54",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/ushanka.png",
+      "pixels": "707b78dc3e49439540722c7c09fa2d16f51fc73144b9185dcd2bc3f72f48150b",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/ushanka.png",
+      "pixels": "707b78dc3e49439540722c7c09fa2d16f51fc73144b9185dcd2bc3f72f48150b",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/warm_hat.tres": {
+    "project_item_id": 135,
+    "item_name": "Warm Hat",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "cc163312816028b7cb97398362593b2d7cd4688371c1228c0b9ff5453a8b0b22",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/warm_hat.png",
+      "pixels": "261cabfafce58fa61e0ef9ab4b9b50813ae4ee0db2f6499c3252864cd34d899b",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/warm_hat.png",
+      "pixels": "261cabfafce58fa61e0ef9ab4b9b50813ae4ee0db2f6499c3252864cd34d899b",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/welding_mask.tres": {
+    "project_item_id": 136,
+    "item_name": "Welding Mask",
+    "equip_slot": "HELMET",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "ae8180c3e0047ad46af60c3d23b99e02ddfea5327fd451959da085860d712d04",
+    "icon": {
+      "path": "res://asset/images/equipment/helmet/welding_mask.png",
+      "pixels": "ce78ff54f46e6808ff6ff4b88f016b8e369accd253583ae826343608f1d3a112",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/helmet/welding_mask.png",
+      "pixels": "ce78ff54f46e6808ff6ff4b88f016b8e369accd253583ae826343608f1d3a112",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/assault_vest.tres": {
+    "project_item_id": 137,
+    "item_name": "Assault Vest",
+    "equip_slot": "VEST",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "1472eccae9eb25dadccc09e32f3053b08e535be6cf548a08a7417c8c4d3973e1",
+    "icon": {
+      "path": "res://asset/images/equipment/vest/assault_vest.png",
+      "pixels": "96eb38aedee653db676615d7589f34a4e80160cb510a643d4bb756e3d87e1667",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/vest/assault_vest.png",
+      "pixels": "96eb38aedee653db676615d7589f34a4e80160cb510a643d4bb756e3d87e1667",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/bulletproof_vest.tres": {
+    "project_item_id": 138,
+    "item_name": "Bulletproof Vest",
+    "equip_slot": "VEST",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "96186efdbb6cc08e1ac0f16d3c0b82dc98b3fcb1651e4626b5a4286ee6656ec6",
+    "icon": {
+      "path": "res://asset/images/equipment/vest/bulletproof_vest.png",
+      "pixels": "9bc734810e7354ddcd5c46c72b4bd800e0ded2e30f5ba56cfd3e89fbf9ba7148",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/vest/bulletproof_vest.png",
+      "pixels": "9bc734810e7354ddcd5c46c72b4bd800e0ded2e30f5ba56cfd3e89fbf9ba7148",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/high_capacity_vest.tres": {
+    "project_item_id": 139,
+    "item_name": "High Capacity Vest",
+    "equip_slot": "VEST",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "4157c141af54c1678a982a09f1a794add5cd4e32bdea598bccd2c2b090f04549",
+    "icon": {
+      "path": "res://asset/images/equipment/vest/high_capacity_vest.png",
+      "pixels": "86f132c466f2ef9041e167e8698c1878e8e457b52dfb365ad33fe5b6a93bb7ed",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/vest/high_capacity_vest.png",
+      "pixels": "86f132c466f2ef9041e167e8698c1878e8e457b52dfb365ad33fe5b6a93bb7ed",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/wood_sticks.tres": {
+    "project_item_id": 14,
+    "item_name": "Wood Sticks",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "37cb940cb658e49f30d22e809d8c9efa6269dfaa4ad55446ec29ef640a897848",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "e58672136724c4865a688ec90b6889251abda379dbef3dacc2753780209131cc",
+      "region": [
+        128.0,
+        64.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "e58672136724c4865a688ec90b6889251abda379dbef3dacc2753780209131cc",
+      "region": [
+        128.0,
+        64.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/kevlar_vest.tres": {
+    "project_item_id": 140,
+    "item_name": "Kevlar Vest",
+    "equip_slot": "VEST",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "43de067846f0e0f7ee68b72c44eebbf2ca425f3436c6b0ca936c81c7c0d1b626",
+    "icon": {
+      "path": "res://asset/images/equipment/vest/kevlar_vest.png",
+      "pixels": "c1c91fefb49300563eec3e9964080ae529ae222b7448984e52aca279efed54ab",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/vest/kevlar_vest.png",
+      "pixels": "c1c91fefb49300563eec3e9964080ae529ae222b7448984e52aca279efed54ab",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/press_vest.tres": {
+    "project_item_id": 141,
+    "item_name": "Press Vest",
+    "equip_slot": "VEST",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "4f9a1a1467cf88ed9a3049bfb0e0433ada06d751a48368813d11dc1c871c5556",
+    "icon": {
+      "path": "res://asset/images/equipment/vest/press_vest.png",
+      "pixels": "3c06882da0b25658996d1312b19212dfa31299255a3f2517104458c0064dc7c8",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/vest/press_vest.png",
+      "pixels": "3c06882da0b25658996d1312b19212dfa31299255a3f2517104458c0064dc7c8",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/soviet_vest.tres": {
+    "project_item_id": 142,
+    "item_name": "Soviet Vest",
+    "equip_slot": "VEST",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "6dd34e1bb40fdaa5d8a9fde295d39349e5b4ed6d9e6196d2a828131ee8026bdb",
+    "icon": {
+      "path": "res://asset/images/equipment/vest/soviet_vest.png",
+      "pixels": "9f1d51aa87947a6def34450f4bbb8733082445bf2a1fdc194d6c752ba83a8108",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/vest/soviet_vest.png",
+      "pixels": "9f1d51aa87947a6def34450f4bbb8733082445bf2a1fdc194d6c752ba83a8108",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/bag.tres": {
+    "project_item_id": 143,
+    "item_name": "Bag",
+    "equip_slot": "BACKPACK",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "c8177b3b408b0fa2434315870ec90fe1df383b72aafff7380f29450c3aa798ab",
+    "icon": {
+      "path": "res://asset/images/equipment/backpack/bag.png",
+      "pixels": "87f82c43a153bcee8015c66689c779694fdfd78d990b894d771337575acf3c13",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/backpack/bag.png",
+      "pixels": "87f82c43a153bcee8015c66689c779694fdfd78d990b894d771337575acf3c13",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/civilian_tent.tres": {
+    "project_item_id": 144,
+    "item_name": "Civilian Tent",
+    "equip_slot": "BACKPACK",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "1e404233ea219a73f228fd26bb7ef7fa61b7fd134835bb04fed3cd51b071ea17",
+    "icon": {
+      "path": "res://asset/images/equipment/backpack/civilian_tent.png",
+      "pixels": "9e9bd8ab49e49a4d50d6303d73de9db17738883d0588383588a12f09d66e111e",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/backpack/civilian_tent.png",
+      "pixels": "9e9bd8ab49e49a4d50d6303d73de9db17738883d0588383588a12f09d66e111e",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/hunter_backpack.tres": {
+    "project_item_id": 145,
+    "item_name": "Hunter Backpack",
+    "equip_slot": "BACKPACK",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "8a48591d9c97e8f45df169335f6a06bd9352f5a056e88c71bec31242730e682e",
+    "icon": {
+      "path": "res://asset/images/equipment/backpack/hunter_backpack.png",
+      "pixels": "c30a3f834751e508a08f49b02b253a152254100b8581fd9e189d74c4a5815cf8",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/backpack/hunter_backpack.png",
+      "pixels": "c30a3f834751e508a08f49b02b253a152254100b8581fd9e189d74c4a5815cf8",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/improvised_bag.tres": {
+    "project_item_id": 146,
+    "item_name": "Improvised Bag",
+    "equip_slot": "BACKPACK",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "93b99cbad27786aea7432e93ddecef696e78edb5f6809706065da3cdde2a274c",
+    "icon": {
+      "path": "res://asset/images/equipment/backpack/improvised_bag.png",
+      "pixels": "730cb3d5f3e9554f82ab73d118915314618af8540e453337896230d04d70d98a",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/backpack/improvised_bag.png",
+      "pixels": "730cb3d5f3e9554f82ab73d118915314618af8540e453337896230d04d70d98a",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/mountain_backpack.tres": {
+    "project_item_id": 147,
+    "item_name": "Mountain Backpack",
+    "equip_slot": "BACKPACK",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "8f2c55563df5a19e3e51387bbe0253c2643453ab1bacbe9e9a9e00b81404905c",
+    "icon": {
+      "path": "res://asset/images/equipment/backpack/mountain_backpack.png",
+      "pixels": "2e7e9e82776b72df0853b366c6e39b878d0f5c6ba7244de66f315c8933c10ebe",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/backpack/mountain_backpack.png",
+      "pixels": "2e7e9e82776b72df0853b366c6e39b878d0f5c6ba7244de66f315c8933c10ebe",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/school_backpack.tres": {
+    "project_item_id": 148,
+    "item_name": "School Backpack",
+    "equip_slot": "BACKPACK",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "c879dbf151f790bba95b1beae84849976e63b3f7c980b54167e6e78b95adc2c6",
+    "icon": {
+      "path": "res://asset/images/equipment/backpack/school_backpack.png",
+      "pixels": "ab17d8267b5be64cc662633077591a0ea49fbe3d8b76d1f9a2e22c42826d7386",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/backpack/school_backpack.png",
+      "pixels": "ab17d8267b5be64cc662633077591a0ea49fbe3d8b76d1f9a2e22c42826d7386",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/taloon_backpack.tres": {
+    "project_item_id": 149,
+    "item_name": "Taloon Backpack",
+    "equip_slot": "BACKPACK",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "1563f56f25e8da85d1e721e8b09396df6a13e2a4fa5c023ae9b7f1bc103c610c",
+    "icon": {
+      "path": "res://asset/images/equipment/backpack/taloon_backpack.png",
+      "pixels": "05de65b037c2b2beef3b4ca20fcbb7c9fa3b17871a852b22684b7e9317c5d821",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/backpack/taloon_backpack.png",
+      "pixels": "05de65b037c2b2beef3b4ca20fcbb7c9fa3b17871a852b22684b7e9317c5d821",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/wood_piles.tres": {
+    "project_item_id": 15,
+    "item_name": "Wood Piles",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "39d7c930746e1b5d3b009eec7ecbb8ec57916babe87cd1c02009456c285074d1",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "f3ddffbc07b9baa281658529391da9903244d71618c45fbe06a2ca011d198316",
+      "region": [
+        0.0,
+        96.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "f3ddffbc07b9baa281658529391da9903244d71618c45fbe06a2ca011d198316",
+      "region": [
+        0.0,
+        96.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/tortilla_backpack.tres": {
+    "project_item_id": 150,
+    "item_name": "Tortilla Backpack",
+    "equip_slot": "BACKPACK",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "e1e7fd17bc1893fa8d4e1ef54383d713fdec54c9a27d867d791f2f1ed334053b",
+    "icon": {
+      "path": "res://asset/images/equipment/backpack/tortilla_backpack.png",
+      "pixels": "0282c89a0cef8c5959fd49c242a19b0720fe955ee9da953ff19863692d8983c4",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/backpack/tortilla_backpack.png",
+      "pixels": "0282c89a0cef8c5959fd49c242a19b0720fe955ee9da953ff19863692d8983c4",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/hatchet.tres": {
+    "project_item_id": 151,
+    "item_name": "Hatchet",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "101ddb57b46c097a0e5be16f485bb6d300890371db1312cd679f73869c123c5c",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "346ba8a96349801230c9cedf2920a6b76033a4ba5cd4c8abddde22fa048d4d76",
+      "region": [
+        0.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "346ba8a96349801230c9cedf2920a6b76033a4ba5cd4c8abddde22fa048d4d76",
+      "region": [
+        0.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/baseball_bat.tres": {
+    "project_item_id": 152,
+    "item_name": "Baseball bat",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "e133405ed49dc8bc5f624daccc4bf0c79889c8d8469b1b869d323e97e854f9b4",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "9fdaa1c9e6b0070190a866577eb46eaa4934545d8f039108eb7d20070d3e51bf",
+      "region": [
+        44.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "9fdaa1c9e6b0070190a866577eb46eaa4934545d8f039108eb7d20070d3e51bf",
+      "region": [
+        44.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/crowbar.tres": {
+    "project_item_id": 153,
+    "item_name": "Crowbar",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "cda9f0085d8d653fb97635fc39bcb69f610f71d2a1b3194cc740334356b1ac56",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "54e9dd18d067f5a67972113cdcdbeb5c90ec2da0799489fcd16b572f68ae12c3",
+      "region": [
+        88.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "54e9dd18d067f5a67972113cdcdbeb5c90ec2da0799489fcd16b572f68ae12c3",
+      "region": [
+        88.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/fire_axe.tres": {
+    "project_item_id": 154,
+    "item_name": "Fire axe",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "70623d226cab882d823cf68a61d9f8c7ed3baade7da912fabe3e785d8dc85041",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "209747dbf649346ee0f1ad3880c2ad15a7d2570d988255cb374a2c8e5b94ccd8",
+      "region": [
+        132.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "209747dbf649346ee0f1ad3880c2ad15a7d2570d988255cb374a2c8e5b94ccd8",
+      "region": [
+        132.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/pan.tres": {
+    "project_item_id": 155,
+    "item_name": "Pan",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "9a6aeae414103287e3c8529f8925d231691f7401a424eb4193cc5cd866cc4dd3",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "571b4ea3b31714f666607aebf4af2f18c71a2401a1365a39f16017f8035e384c",
+      "region": [
+        176.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "571b4ea3b31714f666607aebf4af2f18c71a2401a1365a39f16017f8035e384c",
+      "region": [
+        176.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/pickaxe.tres": {
+    "project_item_id": 156,
+    "item_name": "Pickaxe",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "727d7ecdbd274ddc17d46add3ef64c586adb75535b8f3ab7adac00c6db2e2a7b",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "871ce0d7bf2e8c0b3226fc97bedece1032422282513975cbe00cf1a5ee6e43c2",
+      "region": [
+        220.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "871ce0d7bf2e8c0b3226fc97bedece1032422282513975cbe00cf1a5ee6e43c2",
+      "region": [
+        220.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/pipe_wrench.tres": {
+    "project_item_id": 157,
+    "item_name": "Pipe Wrench",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "ea8532e2ada313d986bc2cf64f02c866f220757679c0df34fa7fba65c7915e93",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "b5793c64cf1bc1d18e08a90efb636fc9d3fc95c9c1dea8075394c5de77eb838a",
+      "region": [
+        264.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "b5793c64cf1bc1d18e08a90efb636fc9d3fc95c9c1dea8075394c5de77eb838a",
+      "region": [
+        264.0,
+        0.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/pitchfork.tres": {
+    "project_item_id": 158,
+    "item_name": "Pitchfork",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "d389077f3faf5fe5e59e91cb7742e04700a8a297d3afaffd02596d0c5bbd5371",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "5d561867764309a76fcd97e19c866abbcfe7eaef2c36134d9cc815ccd786f6c4",
+      "region": [
+        0.0,
+        44.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "5d561867764309a76fcd97e19c866abbcfe7eaef2c36134d9cc815ccd786f6c4",
+      "region": [
+        0.0,
+        44.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/shovel.tres": {
+    "project_item_id": 159,
+    "item_name": "Shovel",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "18e2d1ac1209fda14e469ba53791b14d4070187268e149fcd1c8c648dda0e20e",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "0e6383164ad40f19824d75fb9b568bd48e67f0aa07948b9b0edcf71644f942d4",
+      "region": [
+        44.0,
+        44.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "0e6383164ad40f19824d75fb9b568bd48e67f0aa07948b9b0edcf71644f942d4",
+      "region": [
+        44.0,
+        44.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/campfire_kit.tres": {
+    "project_item_id": 16,
+    "item_name": "Campfire Kit",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "ee3066c6db27074b6d14a3247e01cdc02c815f7614dbb2e664d9d284a3bf316d",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "470696dee7447f325f83abc6147cd7d8b59058397909e5524d8fbb8971733535",
+      "region": [
+        32.0,
+        96.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "470696dee7447f325f83abc6147cd7d8b59058397909e5524d8fbb8971733535",
+      "region": [
+        32.0,
+        96.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/sledgehammer.tres": {
+    "project_item_id": 160,
+    "item_name": "Sledgehammer",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "468b077d44654268d6716b11af341ef43524791b0a3909499edf3d8f59e1015d",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "8d65d90bc192372890fddfe6d009d608208540d1c696578be839db2f8941b69b",
+      "region": [
+        88.0,
+        44.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "8d65d90bc192372890fddfe6d009d608208540d1c696578be839db2f8941b69b",
+      "region": [
+        88.0,
+        44.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/sword.tres": {
+    "project_item_id": 161,
+    "item_name": "Sword",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "a6ec0f7960ab3d2c46412544135261fcb993b752549a0890743a2f448c639274",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "a4b11bb0e1281205e760965b7507f2a621240f5d5fa6680c4e8a7d3e4d69386a",
+      "region": [
+        132.0,
+        44.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "a4b11bb0e1281205e760965b7507f2a621240f5d5fa6680c4e8a7d3e4d69386a",
+      "region": [
+        132.0,
+        44.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/army_knife.tres": {
+    "project_item_id": 162,
+    "item_name": "Army Knife",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "e8359352402e6d334193b39f746863450f449ab0285ccb3d95e8d3af0952415f",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "e14b324670c1ba29edde5ad136b848cb5e580541a34a83f133ef9b09f610045b",
+      "region": [
+        176.0,
+        44.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "0b434615682c2ce59c7a14ffd58a7c88ee4d0ccf5e6157a7608d794fc9eb156b",
+      "region": [
+        0.0,
+        608.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/butcher_knife.tres": {
+    "project_item_id": 163,
+    "item_name": "Butcher Knife",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "1f09264c86ad97511a24e49faa4b5913931112e138ba904a50a4d2da272671b8",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "e8f86ce74e3cc849909e5a8b7b2edbc47c992ee22a4f5a70fe618ecd51409809",
+      "region": [
+        220.0,
+        44.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "6a636cd870189972e16138dfeddf5e3dfcdc83a1f712b860270e1612beea9632",
+      "region": [
+        32.0,
+        608.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/melee_weapon/hunter_knife.tres": {
+    "project_item_id": 164,
+    "item_name": "Hunter Knife",
+    "equip_slot": "MELEE_WEAPON",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 17,
+    "world_frame": 39,
+    "world_pixels": "836b017f0703e3c17982d0fdfaf7a3cffe8d3ea77637849a9b2ebe93a258b212",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/melee/gui_melee.png",
+      "pixels": "7809ec368695ee51bf312e1d2de799a6411156d0118135642e054afff48edb89",
+      "region": [
+        264.0,
+        44.0,
+        44.0,
+        44.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "f7bdc91c07b1473e7624ee69bdd68b5fc8a8bab45f8167e548330e5ca481ac01",
+      "region": [
+        64.0,
+        608.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/improvised_bow.tres": {
+    "project_item_id": 165,
+    "item_name": "Improvised Bow",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "d67f4aad9e15ca396cd74c587b3cc2d23a682bc372ecc7dd2b0a11c6cd138729",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "f205bea3a44256be2820b7f1ea5cdb64b77b3e64f0f98ce180f576e1b1a663ef",
+      "region": [
+        0.0,
+        0.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "f205bea3a44256be2820b7f1ea5cdb64b77b3e64f0f98ce180f576e1b1a663ef",
+      "region": [
+        0.0,
+        0.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/crossbow.tres": {
+    "project_item_id": 166,
+    "item_name": "Crossbow",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "95832748aa6e89df47d7a16fd72d7d55aa1a90dd2f15a00abf26e7bdfb2be317",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "62f5aa5c57745a0de8c0caa320f7bee37b3d1c74e63ef82b00d4365cdfb1d2ed",
+      "region": [
+        68.0,
+        0.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "62f5aa5c57745a0de8c0caa320f7bee37b3d1c74e63ef82b00d4365cdfb1d2ed",
+      "region": [
+        68.0,
+        0.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/ak-74.tres": {
+    "project_item_id": 167,
+    "item_name": "AK-74",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "add7ba307226aaec9ab22154afc34861771e5b9b241821275fd4ad0e559b64a3",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "85221e5a8ab8d5e91a91c712595ed97336975a06ff2da32af260b3f702acf872",
+      "region": [
+        136.0,
+        0.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "85221e5a8ab8d5e91a91c712595ed97336975a06ff2da32af260b3f702acf872",
+      "region": [
+        136.0,
+        0.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/akm.tres": {
+    "project_item_id": 168,
+    "item_name": "AKM",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "17e32937088aad37beb8848ef6e093cbd48d676295d0aaf45956a4ffad9a7d4f",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "dab461adff3fdca8c1c2b00e70f17c37361faf5380e2da64cbd459026c423e82",
+      "region": [
+        204.0,
+        0.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "dab461adff3fdca8c1c2b00e70f17c37361faf5380e2da64cbd459026c423e82",
+      "region": [
+        204.0,
+        0.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/aks74u.tres": {
+    "project_item_id": 169,
+    "item_name": "AKS74U",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "d6908e23f6791527d69951abbda826f2f0910f2d849938d7581e714e4d2bba14",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "7c809492ca05dffd356a66b190bbcace4e208f7af5968f1769dfc2f3e12ee854",
+      "region": [
+        272.0,
+        0.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "7c809492ca05dffd356a66b190bbcace4e208f7af5968f1769dfc2f3e12ee854",
+      "region": [
+        272.0,
+        0.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/rope.tres": {
+    "project_item_id": 17,
+    "item_name": "Rope",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "27e469103dd9d13f519d2a5ba3e22b0d27876fddb73e3dc5337b22f86209036d",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "130e7208009c6b0cc1b3099f7527eaed258cc2eb6c8a20f7454ed8f126b5931c",
+      "region": [
+        64.0,
+        96.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "130e7208009c6b0cc1b3099f7527eaed258cc2eb6c8a20f7454ed8f126b5931c",
+      "region": [
+        64.0,
+        96.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/aug.tres": {
+    "project_item_id": 170,
+    "item_name": "AUG",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "26614f72adcf40badd939ed2664f4645e4b07f6563deb79fcf30de453dd2439c",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "ada2851795e722f505f73632904d69f85560c4ac00ea763446609a40cf5ba9c4",
+      "region": [
+        0.0,
+        185.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "ada2851795e722f505f73632904d69f85560c4ac00ea763446609a40cf5ba9c4",
+      "region": [
+        0.0,
+        185.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/bizon.tres": {
+    "project_item_id": 171,
+    "item_name": "Bizon",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "f06ec947d16e73a64fd20f097497839808ca265ee82fed82f79b5882234d4015",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "49e598d80128ae9b1e33c12df341175076cfa2fd733132f4d7b2f706ea0debee",
+      "region": [
+        68.0,
+        185.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "49e598d80128ae9b1e33c12df341175076cfa2fd733132f4d7b2f706ea0debee",
+      "region": [
+        68.0,
+        185.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/izh-43.tres": {
+    "project_item_id": 172,
+    "item_name": "IZH-43",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "cf76387063ab3bfafd4a0b2cdfa0b270f8084d20624d5cefaa79b3f18ba64e8c",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "0e9129a6f17a40620e3cc15ee6f31ce2d9fb9f771f4a422a32868535bce9b45a",
+      "region": [
+        136.0,
+        185.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "0e9129a6f17a40620e3cc15ee6f31ce2d9fb9f771f4a422a32868535bce9b45a",
+      "region": [
+        136.0,
+        185.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/fn_cal.tres": {
+    "project_item_id": 173,
+    "item_name": "FN CAL",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "58878be66bb69d302cea181dd7a9445c88efe988e3fb4ebf0f813c2a98c2f842",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "683c4f4b59ce8997096ae0cac3799b2b959c8555b628e5f2a435dd3a363c7b6c",
+      "region": [
+        204.0,
+        185.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "683c4f4b59ce8997096ae0cac3799b2b959c8555b628e5f2a435dd3a363c7b6c",
+      "region": [
+        204.0,
+        185.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/groza.tres": {
+    "project_item_id": 174,
+    "item_name": "Groza",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "7ffb7e774105bb01a43c92917df11a1dff37ddecc2fbb810e81397c02522ace2",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "4b1f61ae3216b4148f2865fd92814149e9ca20cf92856300224190e374a5fbbf",
+      "region": [
+        272.0,
+        185.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "4b1f61ae3216b4148f2865fd92814149e9ca20cf92856300224190e374a5fbbf",
+      "region": [
+        272.0,
+        185.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/l85.tres": {
+    "project_item_id": 175,
+    "item_name": "L85",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "c1140575e6ccc6c7a0fae9d998b2e14b2b63bfa920f068d72359ec7b1e345656",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "f954f8671dd8521aefc36c328852b64052f3c808571421b485a6d976ff4a9649",
+      "region": [
+        0.0,
+        370.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "f954f8671dd8521aefc36c328852b64052f3c808571421b485a6d976ff4a9649",
+      "region": [
+        0.0,
+        370.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/m4_carbine.tres": {
+    "project_item_id": 176,
+    "item_name": "M4 Carbine",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "1f80baa7b13eaff355a5121384ed58f993397cba2b4cece846db73267a7578cd",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "eee5d8414fc739ca771fa598955662302bef6b3e5f67d0738eafc1844ada1141",
+      "region": [
+        68.0,
+        370.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "eee5d8414fc739ca771fa598955662302bef6b3e5f67d0738eafc1844ada1141",
+      "region": [
+        68.0,
+        370.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/madsen.tres": {
+    "project_item_id": 177,
+    "item_name": "Madsen",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "c77f5af2bc0b3c980248342e338a92c6249fb4a4bb0666757368eb08790e0e5f",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "32e740eb964dfb1eb715a6677832950d2b83f5119c10578dd27e5b0ffeb3b2ec",
+      "region": [
+        136.0,
+        370.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "32e740eb964dfb1eb715a6677832950d2b83f5119c10578dd27e5b0ffeb3b2ec",
+      "region": [
+        136.0,
+        370.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/mosin.tres": {
+    "project_item_id": 178,
+    "item_name": "Mosin",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "e0090d2ab427da543759548bfd931d4aeee7dad8a89014064cd4e01857c9b48e",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "125c76aa4d195889a9d0e7f26c1d41a6c627f6ab870ce63c0126cac43480e23f",
+      "region": [
+        204.0,
+        370.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "125c76aa4d195889a9d0e7f26c1d41a6c627f6ab870ce63c0126cac43480e23f",
+      "region": [
+        204.0,
+        370.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/mp5k.tres": {
+    "project_item_id": 179,
+    "item_name": "MP5K",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "c71b7abed066224872fb39f087ff99f90811b1d9851a929311651bf77c95a120",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "d965a2b7efe23cc4f8b844c6be015b1ba6cc2ada0f26b23da31f9e8a3f96dbe1",
+      "region": [
+        272.0,
+        370.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "d965a2b7efe23cc4f8b844c6be015b1ba6cc2ada0f26b23da31f9e8a3f96dbe1",
+      "region": [
+        272.0,
+        370.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/papers.tres": {
+    "project_item_id": 18,
+    "item_name": "Papers",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "a8a0eee6879282f8c4c7737fc3d5436ecbf8c13e03fc9e5f5db53ce2d186e0b9",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "33d105f540bf528c23cc0e3064dec957c6a2a9ffabe5ecc940e709c14f73f298",
+      "region": [
+        96.0,
+        96.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "33d105f540bf528c23cc0e3064dec957c6a2a9ffabe5ecc940e709c14f73f298",
+      "region": [
+        96.0,
+        96.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/remington_870.tres": {
+    "project_item_id": 180,
+    "item_name": "Remington 870",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "b812d91f06cdd79b1787aabdf719d50a68f68f4f4bb4893a6446dea5a91e5552",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "3c3d0afbc3205a466ab4b062a4860d5b67e445f6aa3601be22484dda73d7d908",
+      "region": [
+        0.0,
+        555.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "3c3d0afbc3205a466ab4b062a4860d5b67e445f6aa3601be22484dda73d7d908",
+      "region": [
+        0.0,
+        555.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/repeater.tres": {
+    "project_item_id": 181,
+    "item_name": "Repeater",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "79da542493c24767131c653b34eb93a069b9572950ebcf20dbe669fe3c5a9887",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "3bc7685294f10c55e7d418f3d968fea0d7736b2ff7d207ce57df865fd5ab3d34",
+      "region": [
+        68.0,
+        555.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "3bc7685294f10c55e7d418f3d968fea0d7736b2ff7d207ce57df865fd5ab3d34",
+      "region": [
+        68.0,
+        555.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/rpk.tres": {
+    "project_item_id": 182,
+    "item_name": "RPK",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "138b9399ec3e3e9fec4618c0cd62fdc1ab9d5fc72140d877c78e11a1c64fe07d",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "c05d3032bbb9d2281a9b851d74361c83ce2d5e588ab21f62134ae47299139b6b",
+      "region": [
+        136.0,
+        555.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "c05d3032bbb9d2281a9b851d74361c83ce2d5e588ab21f62134ae47299139b6b",
+      "region": [
+        136.0,
+        555.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/saiga-12.tres": {
+    "project_item_id": 183,
+    "item_name": "Saiga-12",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "3d060ff18605e46867539c10f7d343672db014c7704e90be5422bb85a2be5435",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "487dad6091c1a405001cdc281020a174df04ea22c7b5d5feeea7502f46fcdd5e",
+      "region": [
+        204.0,
+        555.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "487dad6091c1a405001cdc281020a174df04ea22c7b5d5feeea7502f46fcdd5e",
+      "region": [
+        204.0,
+        555.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/sks.tres": {
+    "project_item_id": 184,
+    "item_name": "SKS",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "c350ae8e0eeb1d55467218998dc578845805105ac631f91b2e39851b05d8b8b5",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "932047a09fd2e8e27276e11058993f0009aa32b79800f975c4c0a6dcd802df1e",
+      "region": [
+        272.0,
+        555.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "932047a09fd2e8e27276e11058993f0009aa32b79800f975c4c0a6dcd802df1e",
+      "region": [
+        272.0,
+        555.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/sporter_22.tres": {
+    "project_item_id": 185,
+    "item_name": "Sporter 22",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "69a339f4245c4ec96ceb7a0f75ea6ea8c12d46ddd09bb748fb8a5efa0708ac2c",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "59c8a9abd67e6f2301d14ba37a47a781f3c191d6076cf2e7998fcd516fa03263",
+      "region": [
+        0.0,
+        740.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "59c8a9abd67e6f2301d14ba37a47a781f3c191d6076cf2e7998fcd516fa03263",
+      "region": [
+        0.0,
+        740.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/sv-98.tres": {
+    "project_item_id": 186,
+    "item_name": "SV-98",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "cd17f734ca1536afda03e63d9ea1d1133d317f1c972bea46c178536f2cb89667",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "ca9db759bbb322a706d1f335fc3fda0621d9c75220f5dcdeb48feddb0cbd7491",
+      "region": [
+        68.0,
+        740.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "ca9db759bbb322a706d1f335fc3fda0621d9c75220f5dcdeb48feddb0cbd7491",
+      "region": [
+        68.0,
+        740.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/svd.tres": {
+    "project_item_id": 187,
+    "item_name": "SVD",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "305dbfce8cfbc3182d75ea8c9ecba8abcffb00896b5c785aab4d44a90c9f0eb7",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "c5ceaa4c8517df095a26a636a873675709911443a13571762f66f61606d6c998",
+      "region": [
+        136.0,
+        740.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "c5ceaa4c8517df095a26a636a873675709911443a13571762f66f61606d6c998",
+      "region": [
+        136.0,
+        740.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/ump-45.tres": {
+    "project_item_id": 188,
+    "item_name": "UMP-45",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "9f36f039ff8d5fad9950dc39c4284736f45ae187211e96dee6c3a84f2640b459",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "f311b980656f23fe87a88a43187b5991c529b8cb3e2f158de80be8aa497e72c5",
+      "region": [
+        204.0,
+        740.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "f311b980656f23fe87a88a43187b5991c529b8cb3e2f158de80be8aa497e72c5",
+      "region": [
+        204.0,
+        740.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/vss.tres": {
+    "project_item_id": 189,
+    "item_name": "VSS",
+    "equip_slot": "MAIN_WEAPON",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 16,
+    "world_frame": 39,
+    "world_pixels": "ebfa70683a40813683d38c198bfac55c816435313479837d115d82912cd7377a",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "43e02c05c08b3ccc926ac0f1dffdfd1d10c56f162679f3eddf741a02910c98f9",
+      "region": [
+        272.0,
+        740.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 45.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/main/gui_main_weapon.png",
+      "pixels": "43e02c05c08b3ccc926ac0f1dffdfd1d10c56f162679f3eddf741a02910c98f9",
+      "region": [
+        272.0,
+        740.0,
+        68.0,
+        185.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/burlap_sack.tres": {
+    "project_item_id": 19,
+    "item_name": "Burlap Sack",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "7f220615da52a5f5c7fc92e419e27788dd4e14a453c4c5dc3db6afe80331108a",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "6fcac1365341619ca4cfdd620261ccde183a2453f40f52f5c26a9729be949c85",
+      "region": [
+        128.0,
+        96.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "6fcac1365341619ca4cfdd620261ccde183a2453f40f52f5c26a9729be949c85",
+      "region": [
+        128.0,
+        96.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/amphibia.tres": {
+    "project_item_id": 190,
+    "item_name": "Amphibia",
+    "equip_slot": "PISTOL",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 7,
+    "world_frame": 24,
+    "world_pixels": "4798445c8638685f43bcffd58461cd3214c66214526caf5471ab3dd490cbde10",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "4a29c2fe43c0036af06941b0fdbc5b7c9301ec2ac5daa7e9e7486ddf45a4555e",
+      "region": [
+        0.0,
+        0.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "4a29c2fe43c0036af06941b0fdbc5b7c9301ec2ac5daa7e9e7486ddf45a4555e",
+      "region": [
+        0.0,
+        0.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/kolt_1911.tres": {
+    "project_item_id": 191,
+    "item_name": "Kolt 1911",
+    "equip_slot": "PISTOL",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 7,
+    "world_frame": 24,
+    "world_pixels": "7068bd720b58930a266bdc2ed100886afc03d617a76fade9f5cfe0e8557f4b20",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "ec6f5c2d63fd7bdeef101280e4dc9551702760ddb7bc9470548b16551edb6ac3",
+      "region": [
+        82.0,
+        0.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "ec6f5c2d63fd7bdeef101280e4dc9551702760ddb7bc9470548b16551edb6ac3",
+      "region": [
+        82.0,
+        0.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/fnx-45.tres": {
+    "project_item_id": 192,
+    "item_name": "FNX-45",
+    "equip_slot": "PISTOL",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 7,
+    "world_frame": 24,
+    "world_pixels": "73f5e61dbba676d67ddf95964d024a14a85dae659344581cf739aedabe95b4b6",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "62423890ad4ca42e23c3045362040e27ba221e661926a8142545f1363a391827",
+      "region": [
+        164.0,
+        0.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "62423890ad4ca42e23c3045362040e27ba221e661926a8142545f1363a391827",
+      "region": [
+        164.0,
+        0.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/glock.tres": {
+    "project_item_id": 193,
+    "item_name": "Glock",
+    "equip_slot": "PISTOL",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 7,
+    "world_frame": 24,
+    "world_pixels": "7afa139d0664fefb97565e0fae9b7b8936a984e5f36c8a97d57d7beb3243a4d2",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "4b981f6b71f69b7cb3a90e0464a5dcbc8200e93cf3ad40388231470d6d7a790b",
+      "region": [
+        246.0,
+        0.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "4b981f6b71f69b7cb3a90e0464a5dcbc8200e93cf3ad40388231470d6d7a790b",
+      "region": [
+        246.0,
+        0.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/mac-10.tres": {
+    "project_item_id": 194,
+    "item_name": "MAC-10",
+    "equip_slot": "PISTOL",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 7,
+    "world_frame": 24,
+    "world_pixels": "713108f2e14d9edfb97cff15062f15b078502d34555295682cbb6b5c6df17e5c",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "ec2bc7515fc4872864751ce71f08a6b2f365094fbff08088b71fe84a63c775be",
+      "region": [
+        0.0,
+        82.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "ec2bc7515fc4872864751ce71f08a6b2f365094fbff08088b71fe84a63c775be",
+      "region": [
+        0.0,
+        82.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/magnum.tres": {
+    "project_item_id": 195,
+    "item_name": "Magnum",
+    "equip_slot": "PISTOL",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 7,
+    "world_frame": 24,
+    "world_pixels": "9b4f767bd304555f08a1f17f2e07a4874c4ce54cc95363184213414cca339537",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "c1f0a801ad8cce77d386e580185fcc425211c20565205f098662677d4856b709",
+      "region": [
+        82.0,
+        82.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "c1f0a801ad8cce77d386e580185fcc425211c20565205f098662677d4856b709",
+      "region": [
+        82.0,
+        82.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/pb.tres": {
+    "project_item_id": 196,
+    "item_name": "PB",
+    "equip_slot": "PISTOL",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 7,
+    "world_frame": 24,
+    "world_pixels": "2661c1fea910f0c07d4b775bd5fc283107d3fd2c643dcf45c70b3592c5d25164",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "e5b7d601b086d05d4cfc53d7f6328e39879b5aa7835d72e77370df9ec6055795",
+      "region": [
+        164.0,
+        82.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "e5b7d601b086d05d4cfc53d7f6328e39879b5aa7835d72e77370df9ec6055795",
+      "region": [
+        164.0,
+        82.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/pm.tres": {
+    "project_item_id": 197,
+    "item_name": "PM",
+    "equip_slot": "PISTOL",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 7,
+    "world_frame": 24,
+    "world_pixels": "d5c66839f509abc6078341a6e10310b7fc2ff3bce30360301c38d807e9c3d8a3",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "3401dc571be73f0404124dbe30310ec1461c80bf673893e2d031ca2a49d9899e",
+      "region": [
+        246.0,
+        82.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "3401dc571be73f0404124dbe30310ec1461c80bf673893e2d031ca2a49d9899e",
+      "region": [
+        246.0,
+        82.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/rare_kolt_1911.tres": {
+    "project_item_id": 198,
+    "item_name": "Rare Kolt 1911",
+    "equip_slot": "PISTOL",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 7,
+    "world_frame": 24,
+    "world_pixels": "9880ff3553ecd7acb3946b0bdb0017ad110763ee8dddd9806541b1f700b8e97c",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "33bd99e7f11d509284b0c2615c229943c27e79c74e0bd75b74d9fed4da924a85",
+      "region": [
+        0.0,
+        164.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "33bd99e7f11d509284b0c2615c229943c27e79c74e0bd75b74d9fed4da924a85",
+      "region": [
+        0.0,
+        164.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/sawed_izh-43.tres": {
+    "project_item_id": 199,
+    "item_name": "Sawed IZH-43",
+    "equip_slot": "PISTOL",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 7,
+    "world_frame": 24,
+    "world_pixels": "91435ef35e0122d25e450ebc74bab9a69dc56fe3cccc378adbeccc257477e7b2",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "f59de126fd290255c0aac1ed0002d8bb5409ac71342314612ee4d147827cf314",
+      "region": [
+        82.0,
+        164.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "f59de126fd290255c0aac1ed0002d8bb5409ac71342314612ee4d147827cf314",
+      "region": [
+        82.0,
+        164.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/7.62_ammo.tres": {
+    "project_item_id": 2,
+    "item_name": "7.62 Ammo",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "16b098b867df1a9b11c67183a35a3c76d501a8b1afc9b6dbc98e2537531b155e",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "3ca318f327ab0f377ccb3a77cfcea63045d910ebb3972949c31367c0c32fe482",
+      "region": [
+        64.0,
+        0.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "3ca318f327ab0f377ccb3a77cfcea63045d910ebb3972949c31367c0c32fe482",
+      "region": [
+        64.0,
+        0.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/matches.tres": {
+    "project_item_id": 20,
+    "item_name": "Matches",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "cab23ca52d795c8d5fc28ffabac37727f119eb6d71ed40a8bf2bef6f650e0e76",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "083e35acf3ea62a38cb9989d8518b796f41e4555fbaf3f7c64a3c045a1b57f59",
+      "region": [
+        0.0,
+        128.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "083e35acf3ea62a38cb9989d8518b796f41e4555fbaf3f7c64a3c045a1b57f59",
+      "region": [
+        0.0,
+        128.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/sawed_repeater.tres": {
+    "project_item_id": 200,
+    "item_name": "Sawed Repeater",
+    "equip_slot": "PISTOL",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 7,
+    "world_frame": 24,
+    "world_pixels": "e8d64e6ed4fb4866a4f2623b8ececc3f870abc42ca0776ce04a3e6d9e62b6f34",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "96282667859bc0b4589aff37d54b0bdc2607c950d9ea2a2c9df2c2dcda4b0292",
+      "region": [
+        164.0,
+        164.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "96282667859bc0b4589aff37d54b0bdc2607c950d9ea2a2c9df2c2dcda4b0292",
+      "region": [
+        164.0,
+        164.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/ranged_weapon/sawed_mosin.tres": {
+    "project_item_id": 201,
+    "item_name": "Sawed Mosin",
+    "equip_slot": "PISTOL",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 7,
+    "world_frame": 24,
+    "world_pixels": "ef7e5ef93c2854111b4d5200d7fe2c9febdef4d8565a64766271b0371755f992",
+    "icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "916612ed362e6e098ddde741792c1d1a8ec6b56a80039048820d14e8d34fa886",
+      "region": [
+        246.0,
+        164.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/weapon/pistol/gui_pistol.png",
+      "pixels": "916612ed362e6e098ddde741792c1d1a8ec6b56a80039048820d14e8d34fa886",
+      "region": [
+        246.0,
+        164.0,
+        82.0,
+        82.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/protective_case.tres": {
+    "project_item_id": 21,
+    "item_name": "Protective Case",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "b97c9cf91dfb50f0cb7d4e5ef11680983f7cb849662bdd8460d2665b9b854614",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "2fc3f2a2f23fcc78d57f5853acbf425c07bbc9a6ab2f41a99e41d397461a665f",
+      "region": [
+        32.0,
+        128.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "2fc3f2a2f23fcc78d57f5853acbf425c07bbc9a6ab2f41a99e41d397461a665f",
+      "region": [
+        32.0,
+        128.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/rag.tres": {
+    "project_item_id": 22,
+    "item_name": "Rag",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "0c528e1adb943026779a94618f816faaa3601452d26fb82bad3190e5aa511328",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "11b286852c443ab1cbe9f1c7372e250b336b1874c6d5dd8eda36fa37eefda0ae",
+      "region": [
+        64.0,
+        128.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "11b286852c443ab1cbe9f1c7372e250b336b1874c6d5dd8eda36fa37eefda0ae",
+      "region": [
+        64.0,
+        128.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/bandage.tres": {
+    "project_item_id": 23,
+    "item_name": "Bandage",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "7bf82f203e5d6954b785aa4f4ec2ab10c709d8064c82a1ba44aab4812cfa646a",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "9cfa62a0bef44b28db9f50c081320fe8ef3e1291d5fa8c33eb1e5381d1adcbe3",
+      "region": [
+        96.0,
+        128.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "9cfa62a0bef44b28db9f50c081320fe8ef3e1291d5fa8c33eb1e5381d1adcbe3",
+      "region": [
+        96.0,
+        128.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/vitamins.tres": {
+    "project_item_id": 24,
+    "item_name": "Vitamins",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "123cdc35252e05da71877341cb2ba39a44413437d74b2c59ef73f5a5f5a76c13",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "3fbb94879c4d45fc0ab0a994fe773a8ef6b98b2c6077d41d2d36af52a4869564",
+      "region": [
+        128.0,
+        128.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "3fbb94879c4d45fc0ab0a994fe773a8ef6b98b2c6077d41d2d36af52a4869564",
+      "region": [
+        128.0,
+        128.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/tetracycline.tres": {
+    "project_item_id": 25,
+    "item_name": "Tetracycline",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "b7351d7284fb309a82eb6f553d24ea54a9ad3c6e90a1290cee1d3c569089e3f6",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "b03ad921fc99b1eb749bd7513428e1574baa7f6d0689816d8a2d66416f0a1850",
+      "region": [
+        0.0,
+        160.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "b03ad921fc99b1eb749bd7513428e1574baa7f6d0689816d8a2d66416f0a1850",
+      "region": [
+        0.0,
+        160.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/morphine.tres": {
+    "project_item_id": 26,
+    "item_name": "Morphine",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "7c1f6197117f04c122e5b415ecc7558c1dccbff40ef4c10ca56a484069c72476",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "c79bb1feb33978af44d7bd38ed715b6119722fbc74109d1cb14798b7b9557207",
+      "region": [
+        32.0,
+        160.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "c79bb1feb33978af44d7bd38ed715b6119722fbc74109d1cb14798b7b9557207",
+      "region": [
+        32.0,
+        160.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/flare.tres": {
+    "project_item_id": 27,
+    "item_name": "Flare",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "c88142ab334888d47bb29212a12e753b98acfdd96e7389a7470553297456c1e8",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "170f1776c60312a48eba38306498790f9b605a5ef058fb29711b971cbe00be35",
+      "region": [
+        64.0,
+        160.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "170f1776c60312a48eba38306498790f9b605a5ef058fb29711b971cbe00be35",
+      "region": [
+        64.0,
+        160.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/f1_grenade.tres": {
+    "project_item_id": 28,
+    "item_name": "F1 Grenade",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "bce37762124838b509186fd3738542d25b8235a67af67aaebd2b726b4e58cf0a",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "e9cf21cce46075bdc5f77bd52a46c23e7d5a4d0d8236c09e2e220ea82c27ba24",
+      "region": [
+        96.0,
+        160.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "e9cf21cce46075bdc5f77bd52a46c23e7d5a4d0d8236c09e2e220ea82c27ba24",
+      "region": [
+        96.0,
+        160.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/molotov.tres": {
+    "project_item_id": 29,
+    "item_name": "Molotov",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "95244f5cf1ffa54298c28a5b9ecb507798c3ea82a5bac77aa7816ed4efe73782",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "81f87e8650da6dec8a6ee58e4a6dd48154c4744a186b5c4ce9fc777719ced720",
+      "region": [
+        128.0,
+        160.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "81f87e8650da6dec8a6ee58e4a6dd48154c4744a186b5c4ce9fc777719ced720",
+      "region": [
+        128.0,
+        160.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/7.62x39_ammo.tres": {
+    "project_item_id": 3,
+    "item_name": "7.62x39 Ammo",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "48bf086a7cfc287931b2388fc0b29d89db76dcd8a04674824b7587adf2f90ebc",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "fc9416adffba9991bffb67b213f336bb23262ac5b57e827a9b2e8aeaa24238ef",
+      "region": [
+        96.0,
+        0.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "fc9416adffba9991bffb67b213f336bb23262ac5b57e827a9b2e8aeaa24238ef",
+      "region": [
+        96.0,
+        0.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/duct_tape.tres": {
+    "project_item_id": 30,
+    "item_name": "Duct Tape",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "9cada7c8f3f9fa8c69ddce531d8f29aeb853a5f132c5cc83ba35bf43fff3db3c",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "ce020c52dee523a86728a89699ff0e189fda9ee611d5e67435c939967e7089cf",
+      "region": [
+        0.0,
+        192.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "ce020c52dee523a86728a89699ff0e189fda9ee611d5e67435c939967e7089cf",
+      "region": [
+        0.0,
+        192.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/gasoline.tres": {
+    "project_item_id": 31,
+    "item_name": "Gasoline",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "020b14945475015f5622ab6baa8f61958a937ef2c3f409d0cf00b3081daea6a8",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "8473b9d4992e222aad463d7eb7cfa1126ff08fc5cb79bc9e44c0ff62db4c88be",
+      "region": [
+        32.0,
+        192.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "8473b9d4992e222aad463d7eb7cfa1126ff08fc5cb79bc9e44c0ff62db4c88be",
+      "region": [
+        32.0,
+        192.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/car_toolbox.tres": {
+    "project_item_id": 32,
+    "item_name": "Car Toolbox",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "383e8290febaca7bc4fdb57f818ecf532cb90288ba264af0fee4bde461ebb8d4",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "5bf78f30f24e90643532ceb85c9b6e7f92c1750fcaea12539a7c03f4f9ca409f",
+      "region": [
+        64.0,
+        192.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "5bf78f30f24e90643532ceb85c9b6e7f92c1750fcaea12539a7c03f4f9ca409f",
+      "region": [
+        64.0,
+        192.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/bandolier.tres": {
+    "project_item_id": 33,
+    "item_name": "Bandolier",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "483b1412c7265a8d9ea38b94b7910349c7f8003160ddbcc3a10d2b2c61b0eabe",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "4ed3b4aea09485379ecb0ba2a77b78d2d7209e87d8aa23b7a24da4ae45c62c6c",
+      "region": [
+        96.0,
+        192.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "4ed3b4aea09485379ecb0ba2a77b78d2d7209e87d8aa23b7a24da4ae45c62c6c",
+      "region": [
+        96.0,
+        192.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/magpul.tres": {
+    "project_item_id": 34,
+    "item_name": "Magpul",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "f3ca1ea6173c10fb15e2728693d25cca87fcbbd0afaa75dd4ddeda0cd6498850",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "b98210ba31eecfccb148c62243b4c4954d28357402ba899b2d08ab4fe2643cdf",
+      "region": [
+        128.0,
+        192.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "b98210ba31eecfccb148c62243b4c4954d28357402ba899b2d08ab4fe2643cdf",
+      "region": [
+        128.0,
+        192.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/choke.tres": {
+    "project_item_id": 35,
+    "item_name": "Choke",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "0568e046916add6239dcfd098cc581ad6edd14c459480d766cb94dc7ae0b234b",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "71df6525d0d1fd3084352ee066e219f5091d79905d403389f43b51a2fd1202cd",
+      "region": [
+        0.0,
+        224.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "71df6525d0d1fd3084352ee066e219f5091d79905d403389f43b51a2fd1202cd",
+      "region": [
+        0.0,
+        224.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/acog_scope.tres": {
+    "project_item_id": 36,
+    "item_name": "ACOG Scope",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "b65998384d9bf10cf05073ab536f0f66b0d72289fafb946d0c688467f51cd8e0",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "5b09c6ecffafbcc58412d8bded92d6cc558bbf77dda558ceca0718a1d26c06c3",
+      "region": [
+        32.0,
+        224.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "5b09c6ecffafbcc58412d8bded92d6cc558bbf77dda558ceca0718a1d26c06c3",
+      "region": [
+        32.0,
+        224.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/long_range_scope.tres": {
+    "project_item_id": 37,
+    "item_name": "Long Range Scope",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "867eeeefd4b28ad9566f412f5fc40d47bfcb1f6cf55b805fda59cf6ef7d83440",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "2a865bbcd5b8389feafb6db736ed88ca1c94991669edc16bfcac3cae4b316c31",
+      "region": [
+        64.0,
+        224.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "2a865bbcd5b8389feafb6db736ed88ca1c94991669edc16bfcac3cae4b316c31",
+      "region": [
+        64.0,
+        224.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/pso-1_scope.tres": {
+    "project_item_id": 38,
+    "item_name": "PSO-1 Scope",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "1555d39c25434c9277c32dce6914048aecf57cc5c791db03837511b8fe32fd53",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "bdfe3c8b0ac1bfd4b0269920fa7af9259f5d8a07a864bd2a010de1cea5ddf55e",
+      "region": [
+        96.0,
+        224.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "bdfe3c8b0ac1bfd4b0269920fa7af9259f5d8a07a864bd2a010de1cea5ddf55e",
+      "region": [
+        96.0,
+        224.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/pu_scope.tres": {
+    "project_item_id": 39,
+    "item_name": "PU Scope",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "cec140df9648abe992686e9725e38ac527b0b1dc1f1d1e65f10bc1e3a54359bc",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "276fb7446a4b28c9467409b8fb8877b30a3ca17a547d412eba3891893bd429c7",
+      "region": [
+        128.0,
+        224.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "276fb7446a4b28c9467409b8fb8877b30a3ca17a547d412eba3891893bd429c7",
+      "region": [
+        128.0,
+        224.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/9mm_ammo.tres": {
+    "project_item_id": 4,
+    "item_name": "9mm Ammo",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "6d9bcae1fd7a4a21ab2df64fdec19e314a3e65f09704ec971e45392b7b878e3c",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "066feec410ce0d0ca57fd025486708c29692a23d73930758d9e9fbf94106e0ea",
+      "region": [
+        128.0,
+        0.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "066feec410ce0d0ca57fd025486708c29692a23d73930758d9e9fbf94106e0ea",
+      "region": [
+        128.0,
+        0.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/rds_scope.tres": {
+    "project_item_id": 40,
+    "item_name": "RDS Scope",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "67a63c661b55884529ff19e6b4409d2c0a9107189a1ec09361927076a7e08560",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "db66ccbaf48c9b83fad86952dbcc5bee47394d6a2f71d64b6b1d8075fa40d68a",
+      "region": [
+        0.0,
+        256.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "db66ccbaf48c9b83fad86952dbcc5bee47394d6a2f71d64b6b1d8075fa40d68a",
+      "region": [
+        0.0,
+        256.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/silencer_5.45.tres": {
+    "project_item_id": 41,
+    "item_name": "Silencer 5.45",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "37cf22b34877f7accf712c42b3aff5ce0717ead46678add381095107089bfc5a",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "c594f1faa313c3a888b80c8c5aa4adfdfa3e7f0e6e23b1f04a4bdb6600b0abf0",
+      "region": [
+        32.0,
+        256.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "c594f1faa313c3a888b80c8c5aa4adfdfa3e7f0e6e23b1f04a4bdb6600b0abf0",
+      "region": [
+        32.0,
+        256.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/silencer_5.56.tres": {
+    "project_item_id": 42,
+    "item_name": "Silencer 5.56",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "d335cb7ce8c5a959d6aea5e9d3e2724686eaf8c4421257d0c2310ddfd9007372",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "fa7545f0cb1fcd999bcc3f6424f7be993d2e357cedeef318c2893c99a03a2bc5",
+      "region": [
+        64.0,
+        256.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "fa7545f0cb1fcd999bcc3f6424f7be993d2e357cedeef318c2893c99a03a2bc5",
+      "region": [
+        64.0,
+        256.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/barbed_wire.tres": {
+    "project_item_id": 43,
+    "item_name": "Barbed Wire",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "9d06691dc3368e63c02580b2d369b857ca6ee1708dc1a9ef1bf3e071a50d5eda",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "088a40d924df60d88944ce5500343dd9b1b4b80026d199e1ec756a18479c3ff2",
+      "region": [
+        96.0,
+        256.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "088a40d924df60d88944ce5500343dd9b1b4b80026d199e1ec756a18479c3ff2",
+      "region": [
+        96.0,
+        256.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/bear_trap.tres": {
+    "project_item_id": 44,
+    "item_name": "Bear Trap",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "0658b7bc2559cede6e9d92ec5f11d74d7b9c5f370745dc9ca6719e12e4a76d45",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "32da5922e4765c11fd2b1c46ff4d3d8d4de2637f5bdaaf4467a81e053682f0d7",
+      "region": [
+        128.0,
+        256.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "32da5922e4765c11fd2b1c46ff4d3d8d4de2637f5bdaaf4467a81e053682f0d7",
+      "region": [
+        128.0,
+        256.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/landmine.tres": {
+    "project_item_id": 45,
+    "item_name": "Landmine",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "99c3fe4a24397b1932686d040d3ce5674a16e45a151c2a425c4eac26bed03aae",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "3d7beb5bf10fcaa3091206ed1697b0b2c91af7138a5a5083955eee0efaad3148",
+      "region": [
+        0.0,
+        288.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "3d7beb5bf10fcaa3091206ed1697b0b2c91af7138a5a5083955eee0efaad3148",
+      "region": [
+        0.0,
+        288.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/claymore.tres": {
+    "project_item_id": 46,
+    "item_name": "Claymore",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "83166b0087a54a00b0bf1462a542ef62845a6be06dbfde52da11ae9c19466772",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "a4b73e4aca8e3809a2444a5477d15d3207fb29f81e9414e79281e47540362362",
+      "region": [
+        32.0,
+        288.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "a4b73e4aca8e3809a2444a5477d15d3207fb29f81e9414e79281e47540362362",
+      "region": [
+        32.0,
+        288.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/energy_drink.tres": {
+    "project_item_id": 47,
+    "item_name": "Energy Drink",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "fc1840540f12e811d96ef34a717d880e931a42a5053d46ffa59423276d0369e6",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "7c1c00151b05596e81720ffb1d71bb0083c80ce2cf62dcd0cdaff38d1db68bca",
+      "region": [
+        64.0,
+        288.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "7c1c00151b05596e81720ffb1d71bb0083c80ce2cf62dcd0cdaff38d1db68bca",
+      "region": [
+        64.0,
+        288.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/kvas.tres": {
+    "project_item_id": 48,
+    "item_name": "Kvas",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "b5af008017934edda952be0ffd8cce0e6587c2976e18c111bd83d0123b6ad21f",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "9a598abea0420b222940cb257714d60d491b70b88abee07c8e6228cecb8f4876",
+      "region": [
+        96.0,
+        288.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "9a598abea0420b222940cb257714d60d491b70b88abee07c8e6228cecb8f4876",
+      "region": [
+        96.0,
+        288.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/nota_cola.tres": {
+    "project_item_id": 49,
+    "item_name": "Nota Cola",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "836a81cf10b1b008054ffb9d4486c244db93560f23b97e91a71564da7a003a32",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "0189566df13ac2a1ac4b5c6e0e54e081b7de7d99d2832229c12a6e67143dcfb7",
+      "region": [
+        128.0,
+        288.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "0189566df13ac2a1ac4b5c6e0e54e081b7de7d99d2832229c12a6e67143dcfb7",
+      "region": [
+        128.0,
+        288.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/9x18_ammo.tres": {
+    "project_item_id": 5,
+    "item_name": "9x18 Ammo",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "2c053946495d1aff36e0fcbef32984d0c976c23fb809e3d701891fd01929d337",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "b39c5a9f6009792174790076aab57123c8aa5e3f799e08085aceaa437d825396",
+      "region": [
+        0.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "b39c5a9f6009792174790076aab57123c8aa5e3f799e08085aceaa437d825396",
+      "region": [
+        0.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/nuko_cola.tres": {
+    "project_item_id": 50,
+    "item_name": "Nuko Cola",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "7bcb9f35733868c632625dedf21da68ca4fddae3f3fab618c966c8d6abf87572",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "ccaee5d4c7310d7a2b7215f0107377dbfc9bb50a370a1e9d4eb7a6534ab385b9",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "ccaee5d4c7310d7a2b7215f0107377dbfc9bb50a370a1e9d4eb7a6534ab385b9",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/pipsi.tres": {
+    "project_item_id": 51,
+    "item_name": "Pipsi",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "c0f356f4bef2ea0498f3cefb7cd4365084c7b16d477e772680deea3ad93092b5",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "874cde7152e48fec16e70d12cf192d0b8178958fdeaf88a4220719536e12b671",
+      "region": [
+        32.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "874cde7152e48fec16e70d12cf192d0b8178958fdeaf88a4220719536e12b671",
+      "region": [
+        32.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/spite.tres": {
+    "project_item_id": 52,
+    "item_name": "Spite",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "ad814b7549934fe4b4d56c1d86f55817b9591927f9588c3c1f58043cba078e7d",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "29934b27b166807a274dfcc8eaf260f65aa9559146cb5724a26c12bd685722a3",
+      "region": [
+        64.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "29934b27b166807a274dfcc8eaf260f65aa9559146cb5724a26c12bd685722a3",
+      "region": [
+        64.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/whiskey.tres": {
+    "project_item_id": 53,
+    "item_name": "Whiskey",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "cf91c6241bb96ff14acf6a8f39aecf22be07544246f8874ba57ea059ce3a6166",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "0d8cd2179951636258abc317bd7144392709494903653bb8111866812efe8fce",
+      "region": [
+        96.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "0d8cd2179951636258abc317bd7144392709494903653bb8111866812efe8fce",
+      "region": [
+        96.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/canned_bean.tres": {
+    "project_item_id": 54,
+    "item_name": "Canned Bean",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "4417436cf43651d20240bac36f88dfa7d4a5967bbc5ae9a94f2c0974b00efaf3",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "39f4d263a256a3df623ba7cfacc0e8237580b81805e8d6ef61687cec756692e4",
+      "region": [
+        128.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "39f4d263a256a3df623ba7cfacc0e8237580b81805e8d6ef61687cec756692e4",
+      "region": [
+        128.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/canned_tuna.tres": {
+    "project_item_id": 55,
+    "item_name": "Canned Tuna",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "c6d755346ce38ed5b86ea0563cb7e9d5d0bfd8123fca6714c7c02f9f461dafd7",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "7d89612f2761884e019ff570a8e13f24ae7662b08e4cc2b1b6f01e8d1dbefd37",
+      "region": [
+        0.0,
+        352.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "7d89612f2761884e019ff570a8e13f24ae7662b08e4cc2b1b6f01e8d1dbefd37",
+      "region": [
+        0.0,
+        352.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/rice.tres": {
+    "project_item_id": 56,
+    "item_name": "Rice",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "b404492c173aecb0bc5e3d7ccbcde9f9e9b2cb8b713d1e79f17d31edfd254c3b",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "ac5a8697dfd12597e8958627947b8ba77d9c862d84e0fe1ab1955620a940c076",
+      "region": [
+        32.0,
+        352.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "ac5a8697dfd12597e8958627947b8ba77d9c862d84e0fe1ab1955620a940c076",
+      "region": [
+        32.0,
+        352.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/tactical_bacon.tres": {
+    "project_item_id": 57,
+    "item_name": "Tactical Bacon",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "d843e125ec73b29a94ae97f8f7786fe0670792f1af9f366a3d8c53abf7b0d074",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "0642216de19d6d4360cdc84bdad19dbd73f1a3a9b168d0cb8d775a9d9a35f768",
+      "region": [
+        64.0,
+        352.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "0642216de19d6d4360cdc84bdad19dbd73f1a3a9b168d0cb8d775a9d9a35f768",
+      "region": [
+        64.0,
+        352.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/apple.tres": {
+    "project_item_id": 58,
+    "item_name": "Apple",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "9767ddd337cf59e621bbf69c00714182d23e9442df3901a0ed71af394d939e81",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "c4860bbcb98aff0fdf4e736183a1526e676ffed0bf598033811a3610bdfa6783",
+      "region": [
+        96.0,
+        352.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "c4860bbcb98aff0fdf4e736183a1526e676ffed0bf598033811a3610bdfa6783",
+      "region": [
+        96.0,
+        352.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/banana.tres": {
+    "project_item_id": 59,
+    "item_name": "Banana",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "0b0046ddce0e7a9dd19e4ca9368b70a974ac1b86ae10a2fae02e574decffa2b3",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "ca0fff53745a22f09e5fd40131ca31792e61e9879015356de7df468f32cb8aa0",
+      "region": [
+        128.0,
+        352.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "ca0fff53745a22f09e5fd40131ca31792e61e9879015356de7df468f32cb8aa0",
+      "region": [
+        128.0,
+        352.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/9x39_ammo.tres": {
+    "project_item_id": 6,
+    "item_name": "9x39 Ammo",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "aab264c23a9de5f6a586b67931dbe28c1c239e00bb7787c97ac0e554f91fe7df",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "2cce70a630b68614d84f2b0a5573edb90d09e9f42b9f6f6b2f20d684647fc940",
+      "region": [
+        32.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "2cce70a630b68614d84f2b0a5573edb90d09e9f42b9f6f6b2f20d684647fc940",
+      "region": [
+        32.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/orange.tres": {
+    "project_item_id": 60,
+    "item_name": "Orange",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "648a538317fe3a815169784c42b330a1a15dab8fe1099ebd2ce58da3b14bb180",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "a03fbc596d7efcb91ad9036905e6f0a9ed17301a63af1afed17366745fb56e19",
+      "region": [
+        0.0,
+        384.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "a03fbc596d7efcb91ad9036905e6f0a9ed17301a63af1afed17366745fb56e19",
+      "region": [
+        0.0,
+        384.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/bell_pepper.tres": {
+    "project_item_id": 61,
+    "item_name": "Bell Pepper",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "0d1aec2bd1f8482e54f6341d0c8fac2da7580c9b90ccdc0ef79347d703bd6246",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "9f5a7573bb808554a9ed489d7e2eda8806994da22b73594eef63f9fafae08271",
+      "region": [
+        32.0,
+        384.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "9f5a7573bb808554a9ed489d7e2eda8806994da22b73594eef63f9fafae08271",
+      "region": [
+        32.0,
+        384.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/zucchini.tres": {
+    "project_item_id": 62,
+    "item_name": "Zucchini",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "64ca32a680848b079f10a6509855cdd97faaafa4de7f7a87bbe034157e6c1a8c",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "fbbf2990a3493973d79fd8057581f77a004fed3cbeb6c3b3629194dd94822b19",
+      "region": [
+        64.0,
+        384.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "fbbf2990a3493973d79fd8057581f77a004fed3cbeb6c3b3629194dd94822b19",
+      "region": [
+        64.0,
+        384.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/tomato.tres": {
+    "project_item_id": 63,
+    "item_name": "Tomato",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "48b24165923f88375fb7b320a1fd3b3591e390cd049bcf6d6f8ec2d370a46997",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "fd9532bb63912c605a6eb011f574614eea43da34d6e373fa044df63a57cbe2ae",
+      "region": [
+        96.0,
+        384.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "fd9532bb63912c605a6eb011f574614eea43da34d6e373fa044df63a57cbe2ae",
+      "region": [
+        96.0,
+        384.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/bilberry.tres": {
+    "project_item_id": 64,
+    "item_name": "Bilberry",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "b75584bbdd6229e3eed5e1355cf5363296370fd83f3e9fc9847f225f922b146b",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "4a7d854b5876b647ad40e17df64c5e2e0a71676d7cf11684c9eb22363336fbe4",
+      "region": [
+        128.0,
+        384.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "4a7d854b5876b647ad40e17df64c5e2e0a71676d7cf11684c9eb22363336fbe4",
+      "region": [
+        128.0,
+        384.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/cranberry.tres": {
+    "project_item_id": 65,
+    "item_name": "Cranberry",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "c08ee18ce4634a553bded5368d8f340800ed913e6c8fb4919ae67d4338710b25",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "00aff9ecad4d3f27dcc5fafdd7ecbcb25cc2dcdccf02d8240a3e5d7606bf3faf",
+      "region": [
+        0.0,
+        416.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "00aff9ecad4d3f27dcc5fafdd7ecbcb25cc2dcdccf02d8240a3e5d7606bf3faf",
+      "region": [
+        0.0,
+        416.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/cloudberry.tres": {
+    "project_item_id": 66,
+    "item_name": "Cloudberry",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "bb68b03c1cc8bf6d940d806f7d71ecab2fb4c66577b62596f3c0e76052a9cb81",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "7efdf9fc822be533ecaed0f3aeaf20f8aadd5daf15512a76f3334c3e03566a99",
+      "region": [
+        32.0,
+        416.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "7efdf9fc822be533ecaed0f3aeaf20f8aadd5daf15512a76f3334c3e03566a99",
+      "region": [
+        32.0,
+        416.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/mushroom.tres": {
+    "project_item_id": 67,
+    "item_name": "Mushroom",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "6660011b8534041112bc1832f5c560226e743b139f0a2e418ced0174ee9e56b3",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "caae73407d467e406591f6f9d85e72fa613140a63a10a7fcfcda9d8c50b9a807",
+      "region": [
+        64.0,
+        416.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "caae73407d467e406591f6f9d85e72fa613140a63a10a7fcfcda9d8c50b9a807",
+      "region": [
+        64.0,
+        416.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/rabbit_meat.tres": {
+    "project_item_id": 68,
+    "item_name": "Rabbit Meat",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "f3f6aed53efbb457888da697bc9fd06e8b2b05fa31a14f85f547d4fe8b011dc8",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "c54d71b0931f540c7f2a53a65db8f7f6a2139f10790e37b19a338334e39ff5f4",
+      "region": [
+        96.0,
+        416.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "c54d71b0931f540c7f2a53a65db8f7f6a2139f10790e37b19a338334e39ff5f4",
+      "region": [
+        96.0,
+        416.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/cooked_rabbit_meat.tres": {
+    "project_item_id": 69,
+    "item_name": "Cooked Rabbit Meat",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "755cf4e2ed51626053603e6d8202091902918198bff3945bc7dd89cab1d83e21",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "189f8b70b0dd86fd5ee68103b519b77dcdbdd6c997aa36bf4898052118070f7c",
+      "region": [
+        128.0,
+        416.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "189f8b70b0dd86fd5ee68103b519b77dcdbdd6c997aa36bf4898052118070f7c",
+      "region": [
+        128.0,
+        416.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/12cal_ammo.tres": {
+    "project_item_id": 7,
+    "item_name": "12cal Ammo",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "23dbb75a34ba129a9e7b519ce8640cf900f775fcf7025ba893e53c0fd5dfa00b",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "076c869b6c6a9f96ea7a7b7515d28a4ac0ea06d277887c5f85a23a8d21bfa066",
+      "region": [
+        64.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "076c869b6c6a9f96ea7a7b7515d28a4ac0ea06d277887c5f85a23a8d21bfa066",
+      "region": [
+        64.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/raw_steak.tres": {
+    "project_item_id": 70,
+    "item_name": "Raw Steak",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "013c7d75de8fbe5287a706052b61a5d55bae4644b933ed6faa49fc8a5fd7edb6",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "c1ef1fee6a3db4ef7e4193cc2f7f84de2ff5a44a1247289c4a352a01e029e01e",
+      "region": [
+        0.0,
+        448.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "c1ef1fee6a3db4ef7e4193cc2f7f84de2ff5a44a1247289c4a352a01e029e01e",
+      "region": [
+        0.0,
+        448.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/cooked_steak.tres": {
+    "project_item_id": 71,
+    "item_name": "Cooked Steak",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "2b3f95bacdf174950d290fdec9a78ec85322fdab0c6d690092ebe406a2e4b5e2",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "aef637879e16430379c84ca576367355be804adc377de3ea1037be3233079f0f",
+      "region": [
+        32.0,
+        448.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "aef637879e16430379c84ca576367355be804adc377de3ea1037be3233079f0f",
+      "region": [
+        32.0,
+        448.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/herring.tres": {
+    "project_item_id": 72,
+    "item_name": "Herring",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "a0a70cb0a1af38bd2790dab95a974b05146284257eb602cac0ff390fd7efd90e",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "708b32c2ab98e163f00035055b7dcf597f5124111d4c5ea394cf507ede9a14c8",
+      "region": [
+        64.0,
+        448.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "708b32c2ab98e163f00035055b7dcf597f5124111d4c5ea394cf507ede9a14c8",
+      "region": [
+        64.0,
+        448.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/perch.tres": {
+    "project_item_id": 73,
+    "item_name": "Perch",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "0d060cdc39d9a8b4715fa73ecb16406619b58b2a736b0ecbbc455788d3c4b1b2",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "445ea0b93f075515032fdb7bd76793b7353510c63df89bbb21185af9d287b03e",
+      "region": [
+        96.0,
+        448.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "445ea0b93f075515032fdb7bd76793b7353510c63df89bbb21185af9d287b03e",
+      "region": [
+        96.0,
+        448.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/ruffe.tres": {
+    "project_item_id": 74,
+    "item_name": "Ruffe",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "110cd4d3c63a5cbc5ee9057928802614bef3934f75db9e29e58c132f7a17a9bc",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "1462a35aa95c9935e686fe19f10fb4ac30cbc270727fb2ec0cede7151f42c8a8",
+      "region": [
+        128.0,
+        448.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "1462a35aa95c9935e686fe19f10fb4ac30cbc270727fb2ec0cede7151f42c8a8",
+      "region": [
+        128.0,
+        448.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/salmon.tres": {
+    "project_item_id": 75,
+    "item_name": "Salmon",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "970aa8abb68904599147ef522f85c87f2a40bc7863ea38ea745a4f83eda3b87a",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "07b5123c5a76e100422b131ee5f1aa1ae2bf1dcfa8bfae27b932e1d4d816e4d1",
+      "region": [
+        0.0,
+        480.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "07b5123c5a76e100422b131ee5f1aa1ae2bf1dcfa8bfae27b932e1d4d816e4d1",
+      "region": [
+        0.0,
+        480.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/small_fish_fillet.tres": {
+    "project_item_id": 76,
+    "item_name": "Small Fish Fillet",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "600698472bbcb1016098c6c2c6ecf7054da7701136d6fe59c905f9faf6e44c97",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "fb9569cb5d1a7fe905ed84cd61eed11aaf5b6de6a047294cb53710b896f33e13",
+      "region": [
+        32.0,
+        480.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "fb9569cb5d1a7fe905ed84cd61eed11aaf5b6de6a047294cb53710b896f33e13",
+      "region": [
+        32.0,
+        480.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/big_fish_fillet.tres": {
+    "project_item_id": 77,
+    "item_name": "Big Fish Fillet",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "8ce2e5bd95c0f792781f62183ff4cc549a909527460b0458ba919ef5c1cfd31f",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "156df107bc8d3bea4fd728b91bfcc58aa3047bb22407649d86c1551bc4e9b6b7",
+      "region": [
+        64.0,
+        480.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "156df107bc8d3bea4fd728b91bfcc58aa3047bb22407649d86c1551bc4e9b6b7",
+      "region": [
+        64.0,
+        480.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/mre_ration_1.tres": {
+    "project_item_id": 78,
+    "item_name": "MRE Ration 1",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "a362055506c3af4d21e2455aff374eb811426c32c875ec34b76d9760557c1831",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "8fa111d1ce920a37211aaed222c91cd6eef1ba4ccbc525e5e9fe1e1b5b196390",
+      "region": [
+        96.0,
+        480.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "8fa111d1ce920a37211aaed222c91cd6eef1ba4ccbc525e5e9fe1e1b5b196390",
+      "region": [
+        96.0,
+        480.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/mre_ration_2.tres": {
+    "project_item_id": 79,
+    "item_name": "MRE Ration 2",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "a362055506c3af4d21e2455aff374eb811426c32c875ec34b76d9760557c1831",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "00c2bfba9d61a37848ad1c56c271a01bbf385c2db88a8cca40118364a35cf1f5",
+      "region": [
+        128.0,
+        480.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "00c2bfba9d61a37848ad1c56c271a01bbf385c2db88a8cca40118364a35cf1f5",
+      "region": [
+        128.0,
+        480.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/.22lr_ammo.tres": {
+    "project_item_id": 8,
+    "item_name": ".22lr Ammo",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "bfe10d83bd6235150c72a5f3f50f016be0cc821bf45591b40436814537b2e2e3",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "31a07a7d400bb561509586629666c15111d25759924ee2bba676dfefe0219d90",
+      "region": [
+        96.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "31a07a7d400bb561509586629666c15111d25759924ee2bba676dfefe0219d90",
+      "region": [
+        96.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/saline_bag.tres": {
+    "project_item_id": 80,
+    "item_name": "Saline Bag",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "1a9bbc7a016340e6cac85f704bd6728cac866d4516c86a36f72e1a6717633e8a",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "5c69aec3c49028d29218c8649fc047b5d2175166eb4570e9a583c2c872311638",
+      "region": [
+        0.0,
+        512.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "5c69aec3c49028d29218c8649fc047b5d2175166eb4570e9a583c2c872311638",
+      "region": [
+        0.0,
+        512.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/blood_bag.tres": {
+    "project_item_id": 81,
+    "item_name": "Blood Bag",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "99d49287ea93b319712111c9beb8e23431c827bf2d6a4ae098ed7aa108d521dd",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "49d291ead6c9a02668875dfb806770fa8b55ac14693224cc38b622d33c8d708a",
+      "region": [
+        32.0,
+        512.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "49d291ead6c9a02668875dfb806770fa8b55ac14693224cc38b622d33c8d708a",
+      "region": [
+        32.0,
+        512.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/water_bottle.tres": {
+    "project_item_id": 82,
+    "item_name": "Water Bottle",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "4dda29f5fc92db5464ddaa2817223b1c24d5bf193f3a3c3873f607de54a6daa3",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "77fcdb784c85a6f13aa1acba43102e0c81df140a5cfc20e465d31488dd10fa6e",
+      "region": [
+        64.0,
+        512.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "77fcdb784c85a6f13aa1acba43102e0c81df140a5cfc20e465d31488dd10fa6e",
+      "region": [
+        64.0,
+        512.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/canteen.tres": {
+    "project_item_id": 83,
+    "item_name": "Canteen",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "3f9600c30db3c6177f33172423d5cae2dfaf3d01a80b9f53d9e1580d753f3fd1",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "daccd89339a56a20f57b109e4f674d064e8b506ed57f2e44c8582d1ba7f9dcaf",
+      "region": [
+        96.0,
+        512.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "daccd89339a56a20f57b109e4f674d064e8b506ed57f2e44c8582d1ba7f9dcaf",
+      "region": [
+        96.0,
+        512.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/status_item/heat_pack.tres": {
+    "project_item_id": 84,
+    "item_name": "Heat Pack",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": true,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "db0b70b8bb356e5a26e71a6cfd643aecc2b7d6fa65e552851d4b8a08c29099ec",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "9e482600ac095d49cb5c07dce8249afaa660ee7fbd70fa19e4fd562d8f067089",
+      "region": [
+        128.0,
+        512.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "9e482600ac095d49cb5c07dce8249afaa660ee7fbd70fa19e4fd562d8f067089",
+      "region": [
+        128.0,
+        512.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/craft/battery.tres": {
+    "project_item_id": 85,
+    "item_name": "Battery",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "09cb4270c63f0aabedf4eadb44e8197961929a8d00b842ab5caa73b004dd0c44",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "a83015182f1ccc07c75d3df0d88ee59890689ad2c11fab41d8f8ac3f5edaa3dc",
+      "region": [
+        0.0,
+        544.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "a83015182f1ccc07c75d3df0d88ee59890689ad2c11fab41d8f8ac3f5edaa3dc",
+      "region": [
+        0.0,
+        544.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/craft/tomato_seeds_pack.tres": {
+    "project_item_id": 86,
+    "item_name": "Tomato Seeds Pack",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "02394e6b4c9b16a14df5a9a663ea76db27bbab27cda9a259ceede9870ef65491",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "8ef29bd9f519db08af93dec973c802fadc35f5bbf9c206af250ebeed4d157f82",
+      "region": [
+        32.0,
+        544.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "8ef29bd9f519db08af93dec973c802fadc35f5bbf9c206af250ebeed4d157f82",
+      "region": [
+        32.0,
+        544.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/craft/pepper_seeds_pack.tres": {
+    "project_item_id": 87,
+    "item_name": "Pepper Seeds Pack",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "ebae95a21a499dc3179c0c498300071bce0d497996a3be62fce53e6ae2bdd8e4",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "270f18fc61f255bb88961fb3f4b2046b67d6607b28f916bf28a5a65c540c9bfb",
+      "region": [
+        64.0,
+        544.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "270f18fc61f255bb88961fb3f4b2046b67d6607b28f916bf28a5a65c540c9bfb",
+      "region": [
+        64.0,
+        544.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/craft/zucchini_seeds_pack.tres": {
+    "project_item_id": 88,
+    "item_name": "Zucchini Seeds Pack",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "78f46bede9206b92eb33dcb18bdc6a5a76a6ce207e22af5420b3ba20dc5c5574",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "2be3b5090e2c3de011408fea420d873a507a81a6b20e9bebf1f40f705c03344d",
+      "region": [
+        96.0,
+        544.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "2be3b5090e2c3de011408fea420d873a507a81a6b20e9bebf1f40f705c03344d",
+      "region": [
+        96.0,
+        544.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/craft/radio.tres": {
+    "project_item_id": 89,
+    "item_name": "Radio",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "827326e3220b73a03324b7d723545171cc46a9ca6f49301e6e787af2e5a0f495",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "db962360916879b63004b80292594b3121f2528a8ea98088b3c74f1af6af0a22",
+      "region": [
+        128.0,
+        544.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "db962360916879b63004b80292594b3121f2528a8ea98088b3c74f1af6af0a22",
+      "region": [
+        128.0,
+        544.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/number_item/.45_acp_ammo.tres": {
+    "project_item_id": 9,
+    "item_name": ".45 ACP Ammo",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "848ece05c07c79c550563eb8003fb3e8ee467b131fcc936ad1cf102def397f68",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "3204d691660731da075fc5f6b86ae5395ab4092c05d0817eb28b0d4be23cb800",
+      "region": [
+        128.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "3204d691660731da075fc5f6b86ae5395ab4092c05d0817eb28b0d4be23cb800",
+      "region": [
+        128.0,
+        32.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/craft/hacksaw.tres": {
+    "project_item_id": 90,
+    "item_name": "Hacksaw",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "3250eb6f3ce7789877c362b8d6ef9c50d4792161db214cf44c09672b415bf72c",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "6014cef488ab8b28089783e52ceae2f193f291e7e7811fc66e030511fff09ae0",
+      "region": [
+        0.0,
+        576.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "6014cef488ab8b28089783e52ceae2f193f291e7e7811fc66e030511fff09ae0",
+      "region": [
+        0.0,
+        576.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/craft/cleaning_kit.tres": {
+    "project_item_id": 91,
+    "item_name": "Cleaning Kit",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "79a3e207918e19209ea20ff90d47f561401815bccc98dba0799f541912613a31",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "43641e6d62dfe37a8ed33e4fd4e4443707ad6247c6ba56e6a4301490d13e7d58",
+      "region": [
+        32.0,
+        576.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "43641e6d62dfe37a8ed33e4fd4e4443707ad6247c6ba56e6a4301490d13e7d58",
+      "region": [
+        32.0,
+        576.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/craft/sewing_kit.tres": {
+    "project_item_id": 92,
+    "item_name": "Sewing Kit",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "8edbc95288e944783dfd3f6bf6108b249409267a3bb51c21b4be893405f40d95",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "91eb2d7c17b35b7318d2314868195ea691abbed94652578121150aa732c94993",
+      "region": [
+        64.0,
+        576.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "91eb2d7c17b35b7318d2314868195ea691abbed94652578121150aa732c94993",
+      "region": [
+        64.0,
+        576.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/craft/basic_fishing_rod.tres": {
+    "project_item_id": 93,
+    "item_name": "Basic Fishing Rod",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "89eb23431f6fb691c4d9345c2a0e957d339be517f5f1c58064bc5a970e7cf05c",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "deff4d3b1fee3f01b0352bb6be4f87cbdb0db2e3d33e6ea678815836457766cb",
+      "region": [
+        96.0,
+        576.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "deff4d3b1fee3f01b0352bb6be4f87cbdb0db2e3d33e6ea678815836457766cb",
+      "region": [
+        96.0,
+        576.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/craft/spinning_fishing_rod.tres": {
+    "project_item_id": 94,
+    "item_name": "Spinning Fishing Rod",
+    "equip_slot": "NONE",
+    "equip_on_pickup": false,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 1,
+    "world_vframes": 1,
+    "world_frame": 0,
+    "world_pixels": "3f96e4f5c1d1958d1a0c1583c266ec427b37a7f78e8bf4497bc208e2e9a656ea",
+    "icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "f5967c813dd4efd7c2c142be2ae76fffc23e0dc4f2ffe7d2f5689fc9a731cf39",
+      "region": [
+        128.0,
+        576.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/item/gui_slot_item.png",
+      "pixels": "f5967c813dd4efd7c2c142be2ae76fffc23e0dc4f2ffe7d2f5689fc9a731cf39",
+      "region": [
+        128.0,
+        576.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/cloak_brown.tres": {
+    "project_item_id": 95,
+    "item_name": "Cloak Brown",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "67721fb3fa5168abc42c9410d1a04bc09fc86d43b2d4c0636e5fcac1481cf4aa",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/cloak_brown.png",
+      "pixels": "ed06e3c0441a29fcbe0eab2b895f37b443d55664332e39ee56d12c66cbcdb30f",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/cloak_brown.png",
+      "pixels": "ed06e3c0441a29fcbe0eab2b895f37b443d55664332e39ee56d12c66cbcdb30f",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/down_jacket.tres": {
+    "project_item_id": 96,
+    "item_name": "Down Jacket",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "6ec7def53c6a328384a98451d6f6386a8fe230e821a477d24394747be1a0d257",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/down_jacket.png",
+      "pixels": "8385c7ac789b63f1ff5e5337ff83f190312c64d1b459c9b490433d824a318165",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/down_jacket.png",
+      "pixels": "8385c7ac789b63f1ff5e5337ff83f190312c64d1b459c9b490433d824a318165",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/dress.tres": {
+    "project_item_id": 97,
+    "item_name": "Dress",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "e89349d4e67dd8ba1f67a67f19b45a27fd4d8ee8eb20c8eebfb0cd5ed20fa6fb",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/dress.png",
+      "pixels": "8f6c2ea4642fbdc9224c3db8f6c599aa1e6ebad79b89694481f65ddb94dcd972",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/dress.png",
+      "pixels": "8f6c2ea4642fbdc9224c3db8f6c599aa1e6ebad79b89694481f65ddb94dcd972",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/gorka_jacket.tres": {
+    "project_item_id": 98,
+    "item_name": "Gorka Jacket",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "e176427a7c6dead9c2e9671b22820d488d4eeaa05f2f19692399860d14838343",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/gorka_jacket.png",
+      "pixels": "dca972183122df05196fce57faf97380148fa2710a9e53a8393468a6e84162c0",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/gorka_jacket.png",
+      "pixels": "dca972183122df05196fce57faf97380148fa2710a9e53a8393468a6e84162c0",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  },
+  "res://item/res/gear/hoodie_gray.tres": {
+    "project_item_id": 99,
+    "item_name": "Hoodie Gray",
+    "equip_slot": "CLOTHES",
+    "equip_on_pickup": true,
+    "fits_in_container": true,
+    "consumable": false,
+    "world_hframes": 4,
+    "world_vframes": 11,
+    "world_frame": 39,
+    "world_pixels": "ef2dc2278caf1e90bd9e9242541af952fb1e5f0bd0e0faa246d92218692e43f2",
+    "icon": {
+      "path": "res://asset/images/equipment/clothes/hoodie_gray.png",
+      "pixels": "e051fad22f4c20ac95a02f0f1de7b987262ef1cd68160065fb8f3d6dea4df9c0",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    },
+    "slot_icon": {
+      "path": "res://asset/images/equipment/clothes/hoodie_gray.png",
+      "pixels": "e051fad22f4c20ac95a02f0f1de7b987262ef1cd68160065fb8f3d6dea4df9c0",
+      "region": [
+        0.0,
+        320.0,
+        32.0,
+        32.0
+      ],
+      "rotation": 0.0
+    }
+  }
+}

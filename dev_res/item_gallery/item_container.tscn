@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://vebwxyrkl8k5" path="res://dev_res/item_gallery/item_container.gd" id="1_pj25y"]
 
 [node name="Slot Item2" type="HSplitContainer"]
+editor_description = "Reusable item-gallery list and details pane."
 offset_right = 162.0
 offset_bottom = 150.0
 script = ExtResource("1_pj25y")

@@ -2,11 +2,30 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_x7ds0"]
 [ext_resource type="Texture2D" uid="uid://dax52st2k3ecj" path="res://asset/images/equipment/clothes/sweater.png" id="2_sqrmt"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_5nhpk"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_sqrmt")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_sqrmt")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_x7ds0")
 slot_number = 1
 heat = 6.0
-id = 14
+id = 109
 item_name = &"Sweater"
 texture = ExtResource("2_sqrmt")
+instance_script = ExtResource("2_5nhpk")
+category = &"gear"
+equip_slot = 1
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/sweater.tres"

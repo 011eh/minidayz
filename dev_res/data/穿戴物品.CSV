@@ -1,57 +1,57 @@
-id,item_name,texture,type,slot_number,heat,armor
-0,Cloak Brown,res://asset/images/equipment/clothes/cloak_brown.png,0,1,8,0
-1,Down Jacket,res://asset/images/equipment/clothes/down_jacket.png,0,2,7,0
-2,Dress,res://asset/images/equipment/clothes/dress.png,0,1,4,0
-3,Gorka Jacket,res://asset/images/equipment/clothes/gorka_jacket.png,0,3,6,0
-4,Hoodie Gray,res://asset/images/equipment/clothes/hoodie_gray.png,0,2,5,0
-5,Hoodie Red,res://asset/images/equipment/clothes/hoodie_red.png,0,2,5,0
-6,Hunter Jacket,res://asset/images/equipment/clothes/hunter_jacket.png,0,3,6,0
-7,Jacket,res://asset/images/equipment/clothes/jacket.png,0,1,4,0
-8,Orel Jacket,res://asset/images/equipment/clothes/orel_jacket.png,0,2,5,0
-9,Paramedic Jacket,res://asset/images/equipment/clothes/paramedic_jacket.png,0,2,5,0
-10,Raider Jacket,res://asset/images/equipment/clothes/raider_jacket.png,0,1,4,0
-11,Raincoat Blue,res://asset/images/equipment/clothes/raincoat_blue.png,0,2,6,0
-12,Shirt Gray,res://asset/images/equipment/clothes/shirt_gray.png,0,1,3,0
-13,Shirt Green,res://asset/images/equipment/clothes/shirt_green.png,0,1,3,0
-14,Sweater,res://asset/images/equipment/clothes/sweater.png,0,1,6,0
-15,Tracksuit Jacket,res://asset/images/equipment/clothes/tracksuit_jacket.png,0,1,4,0
-16,Tshirt,res://asset/images/equipment/clothes/tshirt.png,0,0,2,0
-17,Gorka Pants,res://asset/images/equipment/pants/gorka_pants.png,1,3,5,0
-18,Hunter Pants,res://asset/images/equipment/pants/hunter_pants.png,1,3,5,0
-19,Jeans,res://asset/images/equipment/pants/jeans.png,1,2,4,0
-20,Orel Pants,res://asset/images/equipment/pants/orel_pants.png,1,2,4,0
-21,Paramedic Pants,res://asset/images/equipment/pants/paramedic_pants.png,1,2,3,0
-22,Tracksuit Pants,res://asset/images/equipment/pants/tracksuit_pants.png,1,2,3,0
-23,Worker Pants,res://asset/images/equipment/pants/worker_pants.png,1,3,4,0
-24,Army Helmet,res://asset/images/equipment/helmet/army_helmet.png,2,0,2,3
-25,Balaklava,res://asset/images/equipment/helmet/balaklava.png,2,0,3,0
-26,Bandana,res://asset/images/equipment/helmet/bandana.png,2,0,1,0
-27,Baseball Cap,res://asset/images/equipment/helmet/baseball_cap.png,2,0,2,0
-28,Beret,res://asset/images/equipment/helmet/beret.png,2,0,2,0
-29,Cowboy Hat,res://asset/images/equipment/helmet/cowboy_hat.png,2,0,2,0
-30,Crusader_helmet,res://asset/images/equipment/helmet/crusader_helmet.png,2,0,4,3
-31,Gasmask,res://asset/images/equipment/helmet/gasmask.png,2,0,2,0
-32,Gorka Helmet,res://asset/images/equipment/helmet/gorka_helmet.png,2,0,3,4
-33,Hard Helmet,res://asset/images/equipment/helmet/hard_helmet.png,2,0,2,1
-34,Headlamp,res://asset/images/equipment/helmet/headlamp.png,2,0,0,0
-35,Moto Helmet,res://asset/images/equipment/helmet/moto_helmet.png,2,0,3,2
-36,Moto Helmet Red,res://asset/images/equipment/helmet/moto_helmet_red.png,2,0,3,2
-37,NVG,res://asset/images/equipment/helmet/nvg.png,2,0,0,0
-38,Police Hat,res://asset/images/equipment/helmet/police_hat.png,2,0,2,0
-39,Ushanka,res://asset/images/equipment/helmet/ushanka.png,2,0,5,0
-40,Warm Hat,res://asset/images/equipment/helmet/warm_hat.png,2,0,4,0
-41,Welding Mask,res://asset/images/equipment/helmet/welding_mask.png,2,0,0.3,0
-42,Assault Vest,res://asset/images/equipment/vest/assault_vest.png,3,2,0,1
-43,Bulletproof Vest,res://asset/images/equipment/vest/bulletproof_vest.png,3,0,0,3
-44,High Capacity Vest,res://asset/images/equipment/vest/high_capacity_vest.png,3,3,0,1
-45,Kevlar Vest,res://asset/images/equipment/vest/kevlar_vest.png,3,3,0,3
-46,Press Vest,res://asset/images/equipment/vest/press_vest.png,3,1,0,2
-47,Soviet Vest,res://asset/images/equipment/vest/soviet_vest.png,3,,0,
-48,Bag,res://asset/images/equipment/backpack/bag.png,4,3,0,0
-49,Civilian Tent,res://asset/images/equipment/backpack/civilian_tent.png,4,0,0,0
-50,Hunter Backpack,res://asset/images/equipment/backpack/hunter_backpack.png,4,5,0,0
-51,Improvised Bag,res://asset/images/equipment/backpack/improvised_bag.png,4,5,0,0
-52,Mountain Backpack,res://asset/images/equipment/backpack/mountain_backpack.png,4,7,0,0
-53,School Backpack,res://asset/images/equipment/backpack/school_backpack.png,4,2,0,0
-54,Taloon Backpack,res://asset/images/equipment/backpack/taloon_backpack.png,4,3,0,0
-55,Tortilla Backpack,res://asset/images/equipment/backpack/tortilla_backpack.png,4,6,0,0
+id,item_name,texture,slot_number,heat,armor,cull_exempt,spares_contact_wear,instance_script,source_path,category,equip_slot,equip_on_pickup,fits_in_container,world_hframes,world_vframes,world_frame,icon_rotation_degrees,icon_atlas,icon_region,slot_icon_atlas,slot_icon_region,consumable_enabled
+95,Cloak Brown,res://asset/images/equipment/clothes/cloak_brown.png,1,8,0,0,0,res://item/gear.gd,res://item/res/gear/cloak_brown.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/cloak_brown.png,"[0,320,32,32]",res://asset/images/equipment/clothes/cloak_brown.png,"[0,320,32,32]",0
+96,Down Jacket,res://asset/images/equipment/clothes/down_jacket.png,2,7,0,0,0,res://item/gear.gd,res://item/res/gear/down_jacket.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/down_jacket.png,"[0,320,32,32]",res://asset/images/equipment/clothes/down_jacket.png,"[0,320,32,32]",0
+97,Dress,res://asset/images/equipment/clothes/dress.png,1,4,0,0,0,res://item/gear.gd,res://item/res/gear/dress.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/dress.png,"[0,320,32,32]",res://asset/images/equipment/clothes/dress.png,"[0,320,32,32]",0
+98,Gorka Jacket,res://asset/images/equipment/clothes/gorka_jacket.png,3,6,0,0,0,res://item/gear.gd,res://item/res/gear/gorka_jacket.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/gorka_jacket.png,"[0,320,32,32]",res://asset/images/equipment/clothes/gorka_jacket.png,"[0,320,32,32]",0
+99,Hoodie Gray,res://asset/images/equipment/clothes/hoodie_gray.png,2,5,0,0,0,res://item/gear.gd,res://item/res/gear/hoodie_gray.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/hoodie_gray.png,"[0,320,32,32]",res://asset/images/equipment/clothes/hoodie_gray.png,"[0,320,32,32]",0
+100,Hoodie Red,res://asset/images/equipment/clothes/hoodie_red.png,2,5,0,0,0,res://item/gear.gd,res://item/res/gear/hoodie_red.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/hoodie_red.png,"[0,320,32,32]",res://asset/images/equipment/clothes/hoodie_red.png,"[0,320,32,32]",0
+101,Hunter Jacket,res://asset/images/equipment/clothes/hunter_jacket.png,3,6,0,0,0,res://item/gear.gd,res://item/res/gear/hunter_jacket.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/hunter_jacket.png,"[0,320,32,32]",res://asset/images/equipment/clothes/hunter_jacket.png,"[0,320,32,32]",0
+102,Jacket,res://asset/images/equipment/clothes/jacket.png,1,4,0,0,0,res://item/gear.gd,res://item/res/gear/jacket.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/jacket.png,"[0,320,32,32]",res://asset/images/equipment/clothes/jacket.png,"[0,320,32,32]",0
+103,Orel Jacket,res://asset/images/equipment/clothes/orel_jacket.png,2,5,0,0,0,res://item/gear.gd,res://item/res/gear/orel_jacket.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/orel_jacket.png,"[0,320,32,32]",res://asset/images/equipment/clothes/orel_jacket.png,"[0,320,32,32]",0
+104,Paramedic Jacket,res://asset/images/equipment/clothes/paramedic_jacket.png,2,5,0,0,0,res://item/gear.gd,res://item/res/gear/paramedic_jacket.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/paramedic_jacket.png,"[0,320,32,32]",res://asset/images/equipment/clothes/paramedic_jacket.png,"[0,320,32,32]",0
+105,Raider Jacket,res://asset/images/equipment/clothes/raider_jacket.png,1,4,0,0,0,res://item/gear.gd,res://item/res/gear/raider_jacket.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/raider_jacket.png,"[0,320,32,32]",res://asset/images/equipment/clothes/raider_jacket.png,"[0,320,32,32]",0
+106,Raincoat Blue,res://asset/images/equipment/clothes/raincoat_blue.png,2,6,0,0,0,res://item/gear.gd,res://item/res/gear/raincoat_blue.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/raincoat_blue.png,"[0,320,32,32]",res://asset/images/equipment/clothes/raincoat_blue.png,"[0,320,32,32]",0
+107,Shirt Gray,res://asset/images/equipment/clothes/shirt_gray.png,1,3,0,0,0,res://item/gear.gd,res://item/res/gear/shirt_gray.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/shirt_gray.png,"[0,320,32,32]",res://asset/images/equipment/clothes/shirt_gray.png,"[0,320,32,32]",0
+108,Shirt Green,res://asset/images/equipment/clothes/shirt_green.png,1,3,0,0,0,res://item/gear.gd,res://item/res/gear/shirt_green.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/shirt_green.png,"[0,320,32,32]",res://asset/images/equipment/clothes/shirt_green.png,"[0,320,32,32]",0
+109,Sweater,res://asset/images/equipment/clothes/sweater.png,1,6,0,0,0,res://item/gear.gd,res://item/res/gear/sweater.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/sweater.png,"[0,320,32,32]",res://asset/images/equipment/clothes/sweater.png,"[0,320,32,32]",0
+110,Tracksuit Jacket,res://asset/images/equipment/clothes/tracksuit_jacket.png,1,4,0,0,0,res://item/gear.gd,res://item/res/gear/tracksuit_jacket.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/tracksuit_jacket.png,"[0,320,32,32]",res://asset/images/equipment/clothes/tracksuit_jacket.png,"[0,320,32,32]",0
+111,Tshirt,res://asset/images/equipment/clothes/tshirt.png,0,2,0,0,0,res://item/gear.gd,res://item/res/gear/tshirt.tres,gear,1,1,1,4,11,39,0,res://asset/images/equipment/clothes/tshirt.png,"[0,320,32,32]",res://asset/images/equipment/clothes/tshirt.png,"[0,320,32,32]",0
+112,Gorka Pants,res://asset/images/equipment/pants/gorka_pants.png,3,5,0,0,0,res://item/gear.gd,res://item/res/gear/gorka_pants.tres,gear,2,1,1,4,11,39,0,res://asset/images/equipment/pants/gorka_pants.png,"[0,320,32,32]",res://asset/images/equipment/pants/gorka_pants.png,"[0,320,32,32]",0
+113,Hunter Pants,res://asset/images/equipment/pants/hunter_pants.png,3,5,0,0,0,res://item/gear.gd,res://item/res/gear/hunter_pants.tres,gear,2,1,1,4,11,39,0,res://asset/images/equipment/pants/hunter_pants.png,"[0,320,32,32]",res://asset/images/equipment/pants/hunter_pants.png,"[0,320,32,32]",0
+114,Jeans,res://asset/images/equipment/pants/jeans.png,2,4,0,0,0,res://item/gear.gd,res://item/res/gear/jeans.tres,gear,2,1,1,4,11,39,0,res://asset/images/equipment/pants/jeans.png,"[0,320,32,32]",res://asset/images/equipment/pants/jeans.png,"[0,320,32,32]",0
+115,Orel Pants,res://asset/images/equipment/pants/orel_pants.png,2,4,0,0,0,res://item/gear.gd,res://item/res/gear/orel_pants.tres,gear,2,1,1,4,11,39,0,res://asset/images/equipment/pants/orel_pants.png,"[0,320,32,32]",res://asset/images/equipment/pants/orel_pants.png,"[0,320,32,32]",0
+116,Paramedic Pants,res://asset/images/equipment/pants/paramedic_pants.png,2,3,0,0,0,res://item/gear.gd,res://item/res/gear/paramedic_pants.tres,gear,2,1,1,4,11,39,0,res://asset/images/equipment/pants/paramedic_pants.png,"[0,320,32,32]",res://asset/images/equipment/pants/paramedic_pants.png,"[0,320,32,32]",0
+117,Tracksuit Pants,res://asset/images/equipment/pants/tracksuit_pants.png,2,3,0,0,0,res://item/gear.gd,res://item/res/gear/tracksuit_pants.tres,gear,2,1,1,4,11,39,0,res://asset/images/equipment/pants/tracksuit_pants.png,"[0,320,32,32]",res://asset/images/equipment/pants/tracksuit_pants.png,"[0,320,32,32]",0
+118,Worker Pants,res://asset/images/equipment/pants/worker_pants.png,3,4,0,0,0,res://item/gear.gd,res://item/res/gear/worker_pants.tres,gear,2,1,1,4,11,39,0,res://asset/images/equipment/pants/worker_pants.png,"[0,320,32,32]",res://asset/images/equipment/pants/worker_pants.png,"[0,320,32,32]",0
+119,Army Helmet,res://asset/images/equipment/helmet/army_helmet.png,0,2,3,0,0,res://item/gear.gd,res://item/res/gear/army_helmet.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/army_helmet.png,"[0,320,32,32]",res://asset/images/equipment/helmet/army_helmet.png,"[0,320,32,32]",0
+120,Balaklava,res://asset/images/equipment/helmet/balaklava.png,0,3,0,0,0,res://item/gear.gd,res://item/res/gear/balaklava.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/balaklava.png,"[0,320,32,32]",res://asset/images/equipment/helmet/balaklava.png,"[0,320,32,32]",0
+121,Bandana,res://asset/images/equipment/helmet/bandana.png,0,1,0,0,0,res://item/gear.gd,res://item/res/gear/bandana.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/bandana.png,"[0,320,32,32]",res://asset/images/equipment/helmet/bandana.png,"[0,320,32,32]",0
+122,Baseball Cap,res://asset/images/equipment/helmet/baseball_cap.png,0,2,0,0,0,res://item/gear.gd,res://item/res/gear/baseball_cap.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/baseball_cap.png,"[0,320,32,32]",res://asset/images/equipment/helmet/baseball_cap.png,"[0,320,32,32]",0
+123,Beret,res://asset/images/equipment/helmet/beret.png,0,2,0,0,0,res://item/gear.gd,res://item/res/gear/beret.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/beret.png,"[0,320,32,32]",res://asset/images/equipment/helmet/beret.png,"[0,320,32,32]",0
+124,Cowboy Hat,res://asset/images/equipment/helmet/cowboy_hat.png,0,2,0,0,0,res://item/gear.gd,res://item/res/gear/cowboy_hat.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/cowboy_hat.png,"[0,320,32,32]",res://asset/images/equipment/helmet/cowboy_hat.png,"[0,320,32,32]",0
+125,Crusader_helmet,res://asset/images/equipment/helmet/crusader_helmet.png,0,4,3,0,0,res://item/gear.gd,res://item/res/gear/crusader_helmet.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/crusader_helmet.png,"[0,320,32,32]",res://asset/images/equipment/helmet/crusader_helmet.png,"[0,320,32,32]",0
+126,Gasmask,res://asset/images/equipment/helmet/gasmask.png,0,2,0,0,0,res://item/gear.gd,res://item/res/gear/gasmask.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/gasmask.png,"[0,320,32,32]",res://asset/images/equipment/helmet/gasmask.png,"[0,320,32,32]",0
+127,Gorka Helmet,res://asset/images/equipment/helmet/gorka_helmet.png,0,3,4,0,0,res://item/gear.gd,res://item/res/gear/gorka_helmet.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/gorka_helmet.png,"[0,320,32,32]",res://asset/images/equipment/helmet/gorka_helmet.png,"[0,320,32,32]",0
+128,Hard Helmet,res://asset/images/equipment/helmet/hard_helmet.png,0,2,1,0,0,res://item/gear.gd,res://item/res/gear/hard_helmet.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/hard_helmet.png,"[0,320,32,32]",res://asset/images/equipment/helmet/hard_helmet.png,"[0,320,32,32]",0
+129,Headlamp,res://asset/images/equipment/helmet/headlamp.png,0,0,0,0,0,res://item/gear.gd,res://item/res/gear/headlamp.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/headlamp.png,"[0,320,32,32]",res://asset/images/equipment/helmet/headlamp.png,"[0,320,32,32]",0
+130,Moto Helmet,res://asset/images/equipment/helmet/moto_helmet.png,0,3,2,0,0,res://item/gear.gd,res://item/res/gear/moto_helmet.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/moto_helmet.png,"[0,320,32,32]",res://asset/images/equipment/helmet/moto_helmet.png,"[0,320,32,32]",0
+131,Moto Helmet Red,res://asset/images/equipment/helmet/moto_helmet_red.png,0,3,2,0,0,res://item/gear.gd,res://item/res/gear/moto_helmet_red.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/moto_helmet_red.png,"[0,320,32,32]",res://asset/images/equipment/helmet/moto_helmet_red.png,"[0,320,32,32]",0
+132,NVG,res://asset/images/equipment/helmet/nvg.png,0,0,0,0,0,res://item/gear.gd,res://item/res/gear/nvg.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/nvg.png,"[0,320,32,32]",res://asset/images/equipment/helmet/nvg.png,"[0,320,32,32]",0
+133,Police Hat,res://asset/images/equipment/helmet/police_hat.png,0,2,0,0,0,res://item/gear.gd,res://item/res/gear/police_hat.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/police_hat.png,"[0,320,32,32]",res://asset/images/equipment/helmet/police_hat.png,"[0,320,32,32]",0
+134,Ushanka,res://asset/images/equipment/helmet/ushanka.png,0,5,0,0,0,res://item/gear.gd,res://item/res/gear/ushanka.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/ushanka.png,"[0,320,32,32]",res://asset/images/equipment/helmet/ushanka.png,"[0,320,32,32]",0
+135,Warm Hat,res://asset/images/equipment/helmet/warm_hat.png,0,4,0,0,0,res://item/gear.gd,res://item/res/gear/warm_hat.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/warm_hat.png,"[0,320,32,32]",res://asset/images/equipment/helmet/warm_hat.png,"[0,320,32,32]",0
+136,Welding Mask,res://asset/images/equipment/helmet/welding_mask.png,0,0.3,0,0,0,res://item/gear.gd,res://item/res/gear/welding_mask.tres,gear,3,1,1,4,11,39,0,res://asset/images/equipment/helmet/welding_mask.png,"[0,320,32,32]",res://asset/images/equipment/helmet/welding_mask.png,"[0,320,32,32]",0
+137,Assault Vest,res://asset/images/equipment/vest/assault_vest.png,2,0,1,0,0,res://item/gear.gd,res://item/res/gear/assault_vest.tres,gear,4,1,1,4,11,39,0,res://asset/images/equipment/vest/assault_vest.png,"[0,320,32,32]",res://asset/images/equipment/vest/assault_vest.png,"[0,320,32,32]",0
+138,Bulletproof Vest,res://asset/images/equipment/vest/bulletproof_vest.png,0,0,3,0,0,res://item/gear.gd,res://item/res/gear/bulletproof_vest.tres,gear,4,1,1,4,11,39,0,res://asset/images/equipment/vest/bulletproof_vest.png,"[0,320,32,32]",res://asset/images/equipment/vest/bulletproof_vest.png,"[0,320,32,32]",0
+139,High Capacity Vest,res://asset/images/equipment/vest/high_capacity_vest.png,3,0,1,0,0,res://item/gear.gd,res://item/res/gear/high_capacity_vest.tres,gear,4,1,1,4,11,39,0,res://asset/images/equipment/vest/high_capacity_vest.png,"[0,320,32,32]",res://asset/images/equipment/vest/high_capacity_vest.png,"[0,320,32,32]",0
+140,Kevlar Vest,res://asset/images/equipment/vest/kevlar_vest.png,3,0,3,0,0,res://item/gear.gd,res://item/res/gear/kevlar_vest.tres,gear,4,1,1,4,11,39,0,res://asset/images/equipment/vest/kevlar_vest.png,"[0,320,32,32]",res://asset/images/equipment/vest/kevlar_vest.png,"[0,320,32,32]",0
+141,Press Vest,res://asset/images/equipment/vest/press_vest.png,1,0,2,0,0,res://item/gear.gd,res://item/res/gear/press_vest.tres,gear,4,1,1,4,11,39,0,res://asset/images/equipment/vest/press_vest.png,"[0,320,32,32]",res://asset/images/equipment/vest/press_vest.png,"[0,320,32,32]",0
+142,Soviet Vest,res://asset/images/equipment/vest/soviet_vest.png,,0,,0,0,res://item/gear.gd,res://item/res/gear/soviet_vest.tres,gear,4,1,1,4,11,39,0,res://asset/images/equipment/vest/soviet_vest.png,"[0,320,32,32]",res://asset/images/equipment/vest/soviet_vest.png,"[0,320,32,32]",0
+143,Bag,res://asset/images/equipment/backpack/bag.png,3,0,0,0,0,res://item/gear.gd,res://item/res/gear/bag.tres,gear,5,1,1,4,11,39,0,res://asset/images/equipment/backpack/bag.png,"[0,320,32,32]",res://asset/images/equipment/backpack/bag.png,"[0,320,32,32]",0
+144,Civilian Tent,res://asset/images/equipment/backpack/civilian_tent.png,0,0,0,0,1,res://item/gear.gd,res://item/res/gear/civilian_tent.tres,gear,5,1,1,4,11,39,0,res://asset/images/equipment/backpack/civilian_tent.png,"[0,320,32,32]",res://asset/images/equipment/backpack/civilian_tent.png,"[0,320,32,32]",0
+145,Hunter Backpack,res://asset/images/equipment/backpack/hunter_backpack.png,5,0,0,0,0,res://item/gear.gd,res://item/res/gear/hunter_backpack.tres,gear,5,1,1,4,11,39,0,res://asset/images/equipment/backpack/hunter_backpack.png,"[0,320,32,32]",res://asset/images/equipment/backpack/hunter_backpack.png,"[0,320,32,32]",0
+146,Improvised Bag,res://asset/images/equipment/backpack/improvised_bag.png,5,0,0,0,0,res://item/gear.gd,res://item/res/gear/improvised_bag.tres,gear,5,1,1,4,11,39,0,res://asset/images/equipment/backpack/improvised_bag.png,"[0,320,32,32]",res://asset/images/equipment/backpack/improvised_bag.png,"[0,320,32,32]",0
+147,Mountain Backpack,res://asset/images/equipment/backpack/mountain_backpack.png,7,0,0,0,0,res://item/gear.gd,res://item/res/gear/mountain_backpack.tres,gear,5,1,1,4,11,39,0,res://asset/images/equipment/backpack/mountain_backpack.png,"[0,320,32,32]",res://asset/images/equipment/backpack/mountain_backpack.png,"[0,320,32,32]",0
+148,School Backpack,res://asset/images/equipment/backpack/school_backpack.png,2,0,0,0,0,res://item/gear.gd,res://item/res/gear/school_backpack.tres,gear,5,1,1,4,11,39,0,res://asset/images/equipment/backpack/school_backpack.png,"[0,320,32,32]",res://asset/images/equipment/backpack/school_backpack.png,"[0,320,32,32]",0
+149,Taloon Backpack,res://asset/images/equipment/backpack/taloon_backpack.png,3,0,0,0,0,res://item/gear.gd,res://item/res/gear/taloon_backpack.tres,gear,5,1,1,4,11,39,0,res://asset/images/equipment/backpack/taloon_backpack.png,"[0,320,32,32]",res://asset/images/equipment/backpack/taloon_backpack.png,"[0,320,32,32]",0
+150,Tortilla Backpack,res://asset/images/equipment/backpack/tortilla_backpack.png,6,0,0,0,0,res://item/gear.gd,res://item/res/gear/tortilla_backpack.tres,gear,5,1,1,4,11,39,0,res://asset/images/equipment/backpack/tortilla_backpack.png,"[0,320,32,32]",res://asset/images/equipment/backpack/tortilla_backpack.png,"[0,320,32,32]",0

@@ -2,10 +2,29 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_nc85j"]
 [ext_resource type="Texture2D" uid="uid://br7df7j2xx6j0" path="res://asset/images/equipment/backpack/civilian_tent.png" id="2_f1vwt"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_m4c4f"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_f1vwt")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_f1vwt")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_nc85j")
-type = 4
-id = 49
+spares_contact_wear = true
+id = 144
 item_name = &"Civilian Tent"
 texture = ExtResource("2_f1vwt")
+instance_script = ExtResource("2_m4c4f")
+category = &"gear"
+equip_slot = 5
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/civilian_tent.tres"

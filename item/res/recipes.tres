@@ -1,0 +1,164 @@
+[gd_resource type="Resource" script_class="RecipeBook" format=3 uid="uid://y1dx3xboijur"]
+
+[ext_resource type="Script" uid="uid://dbk7lbib0ltu3" path="res://item/recipe_book.gd" id="1_book"]
+[ext_resource type="Script" uid="uid://bv0tmbrlkrj6o" path="res://item/recipe.gd" id="2_recipe"]
+[ext_resource type="Script" uid="uid://f3aelksk0xl6" path="res://item/recipe_ingredient.gd" id="3_ingredient"]
+[ext_resource type="Resource" uid="uid://d0rd0ajiybvkp" path="res://item/res/gear/bag.tres" id="4_bag"]
+[ext_resource type="Resource" uid="uid://barlb2qqojtk4" path="res://item/res/gear/improvised_bag.tres" id="5_improvised_bag"]
+[ext_resource type="Resource" uid="uid://ce8i0p8ypbjnu" path="res://item/res/number_item/campfire_kit.tres" id="6_campfire"]
+[ext_resource type="Resource" uid="uid://dvmv7y2p8q5vj" path="res://item/res/number_item/crafted_arrow.tres" id="7_arrow"]
+[ext_resource type="Resource" uid="uid://cjktq4wcev2vk" path="res://item/res/ranged_weapon/improvised_bow.tres" id="8_bow"]
+[ext_resource type="Resource" uid="uid://doo73opad2wpa" path="res://item/res/craft/basic_fishing_rod.tres" id="9_fishing_rod"]
+[ext_resource type="Resource" uid="uid://dfwb1d1psn2er" path="res://item/res/number_item/ashwood_stick.tres" id="ingredient_13"]
+[ext_resource type="Resource" uid="uid://c3lxpyymjh6wg" path="res://item/res/number_item/wood_sticks.tres" id="ingredient_14"]
+[ext_resource type="Resource" uid="uid://b3q70lndlc5nc" path="res://item/res/number_item/wood_piles.tres" id="ingredient_15"]
+[ext_resource type="Resource" uid="uid://bds3h146k0mlu" path="res://item/res/number_item/rope.tres" id="ingredient_17"]
+[ext_resource type="Resource" uid="uid://du1tnyjqakow1" path="res://item/res/number_item/papers.tres" id="ingredient_18"]
+[ext_resource type="Resource" uid="uid://dw7l0hh8v3f3n" path="res://item/res/number_item/burlap_sack.tres" id="ingredient_19"]
+[ext_resource type="Resource" uid="uid://cy5lwafcwxhkx" path="res://item/res/number_item/rag.tres" id="ingredient_22"]
+[ext_resource type="Resource" uid="uid://dbyekbo5owum3" path="res://item/res/melee_weapon/army_knife.tres" id="ingredient_162"]
+[ext_resource type="Resource" uid="uid://cm6fg6a1rdwbh" path="res://item/res/melee_weapon/butcher_knife.tres" id="ingredient_163"]
+[ext_resource type="Resource" uid="uid://cmjm2rvdb4jvp" path="res://item/res/melee_weapon/hunter_knife.tres" id="ingredient_164"]
+
+[sub_resource type="Resource" id="Rope"]
+resource_name = "绳子（本项目物品 id 17）"
+script = ExtResource("3_ingredient")
+item = ExtResource("ingredient_17")
+
+[sub_resource type="Resource" id="BurlapSack"]
+resource_name = "麻袋（本项目物品 id 19）"
+script = ExtResource("3_ingredient")
+item = ExtResource("ingredient_19")
+
+[sub_resource type="Resource" id="CraftBag"]
+script = ExtResource("2_recipe")
+components = Array[ExtResource("3_ingredient")]([SubResource("Rope"), SubResource("BurlapSack")])
+result = ExtResource("4_bag")
+craft_seconds = 5.0
+drop_at_feet = true
+
+[sub_resource type="Resource" id="ThreeSticks"]
+resource_name = "木棍（本项目物品 id 14）"
+script = ExtResource("3_ingredient")
+item = ExtResource("ingredient_14")
+quantity = 3
+
+[sub_resource type="Resource" id="EquippedBag"]
+resource_name = "已装备布袋（本项目物品 id 143）"
+script = ExtResource("3_ingredient")
+item = ExtResource("4_bag")
+requires_equipped = true
+
+[sub_resource type="Resource" id="UpgradeBag"]
+script = ExtResource("2_recipe")
+components = Array[ExtResource("3_ingredient")]([SubResource("ThreeSticks"), SubResource("EquippedBag")])
+result = ExtResource("5_improvised_bag")
+craft_seconds = 5.0
+drop_at_feet = true
+
+[sub_resource type="Resource" id="WoodPiles"]
+resource_name = "木堆（本项目物品 id 15）"
+script = ExtResource("3_ingredient")
+item = ExtResource("ingredient_15")
+
+[sub_resource type="Resource" id="Rag"]
+resource_name = "破布（本项目物品 id 22）"
+script = ExtResource("3_ingredient")
+item = ExtResource("ingredient_22")
+
+[sub_resource type="Resource" id="CampfireRag"]
+script = ExtResource("2_recipe")
+components = Array[ExtResource("3_ingredient")]([SubResource("WoodPiles"), SubResource("Rag")])
+result = ExtResource("6_campfire")
+craft_seconds = 3.0
+
+[sub_resource type="Resource" id="Papers"]
+resource_name = "纸（本项目物品 id 18）"
+script = ExtResource("3_ingredient")
+item = ExtResource("ingredient_18")
+
+[sub_resource type="Resource" id="CampfirePapers"]
+script = ExtResource("2_recipe")
+components = Array[ExtResource("3_ingredient")]([SubResource("WoodPiles"), SubResource("Papers")])
+result = ExtResource("6_campfire")
+craft_seconds = 3.0
+
+[sub_resource type="Resource" id="CampfireSticks"]
+script = ExtResource("2_recipe")
+components = Array[ExtResource("3_ingredient")]([SubResource("WoodPiles"), SubResource("ThreeSticks")])
+result = ExtResource("6_campfire")
+craft_seconds = 3.0
+
+[sub_resource type="Resource" id="SelectedSticks"]
+resource_name = "选中整堆木棍（本项目物品 id 14）"
+script = ExtResource("3_ingredient")
+item = ExtResource("ingredient_14")
+quantity_rule = 1
+
+[sub_resource type="Resource" id="ArmyKnife"]
+resource_name = "军刀（本项目物品 id 162）"
+script = ExtResource("3_ingredient")
+item = ExtResource("ingredient_162")
+consumed = false
+requires_usable_tool_when_equipped = true
+durability_per_result = 3.0
+
+[sub_resource type="Resource" id="ArrowArmyKnife"]
+script = ExtResource("2_recipe")
+components = Array[ExtResource("3_ingredient")]([SubResource("SelectedSticks"), SubResource("ArmyKnife")])
+result = ExtResource("7_arrow")
+result_quantity_rule = 1
+craft_seconds = 5.0
+
+[sub_resource type="Resource" id="Cleaver"]
+resource_name = "屠刀（本项目物品 id 163）"
+script = ExtResource("3_ingredient")
+item = ExtResource("ingredient_163")
+consumed = false
+requires_usable_tool_when_equipped = true
+durability_per_result = 3.0
+
+[sub_resource type="Resource" id="ArrowCleaver"]
+script = ExtResource("2_recipe")
+components = Array[ExtResource("3_ingredient")]([SubResource("SelectedSticks"), SubResource("Cleaver")])
+result = ExtResource("7_arrow")
+result_quantity_rule = 1
+craft_seconds = 5.0
+
+[sub_resource type="Resource" id="HuntingKnife"]
+resource_name = "猎刀（本项目物品 id 164）"
+script = ExtResource("3_ingredient")
+item = ExtResource("ingredient_164")
+consumed = false
+requires_usable_tool_when_equipped = true
+durability_per_result = 3.0
+
+[sub_resource type="Resource" id="ArrowHuntingKnife"]
+script = ExtResource("2_recipe")
+components = Array[ExtResource("3_ingredient")]([SubResource("SelectedSticks"), SubResource("HuntingKnife")])
+result = ExtResource("7_arrow")
+result_quantity_rule = 1
+craft_seconds = 5.0
+
+[sub_resource type="Resource" id="AshwoodStick"]
+resource_name = "白蜡木棍（本项目物品 id 13）"
+script = ExtResource("3_ingredient")
+item = ExtResource("ingredient_13")
+
+[sub_resource type="Resource" id="CraftBow"]
+script = ExtResource("2_recipe")
+components = Array[ExtResource("3_ingredient")]([SubResource("AshwoodStick"), SubResource("Rope")])
+result = ExtResource("8_bow")
+craft_seconds = 5.0
+drop_at_feet = true
+
+[sub_resource type="Resource" id="CraftFishingRod"]
+script = ExtResource("2_recipe")
+components = Array[ExtResource("3_ingredient")]([SubResource("AshwoodStick"), SubResource("Rope")])
+result = ExtResource("9_fishing_rod")
+craft_seconds = 4.0
+drop_at_feet = true
+
+[resource]
+script = ExtResource("1_book")
+recipes = Array[ExtResource("2_recipe")]([SubResource("CraftBag"), SubResource("UpgradeBag"), SubResource("CampfireRag"), SubResource("CampfirePapers"), SubResource("CampfireSticks"), SubResource("ArrowArmyKnife"), SubResource("ArrowCleaver"), SubResource("ArrowHuntingKnife"), SubResource("CraftBow"), SubResource("CraftFishingRod")])

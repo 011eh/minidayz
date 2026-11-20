@@ -2,10 +2,26 @@
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_vtdw8"]
 [ext_resource type="Texture2D" uid="uid://dmd62i80xwiwh" path="res://asset/images/item/bandage.png" id="2_onwp7"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_7g2dy"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="2_f6hwe"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_7g2dy")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_7g2dy")
+region = Rect2(96, 128, 32, 32)
 
 [resource]
 script = ExtResource("1_vtdw8")
 stack_limit = 5
+bandage_seconds = 3.0
 id = 23
 item_name = &"Bandage"
 texture = ExtResource("2_onwp7")
+instance_script = ExtResource("2_f6hwe")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/number_item/bandage.tres"

@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_d1qkm"]
 [ext_resource type="Texture2D" uid="uid://byaa1xuk7k7c0" path="res://asset/images/item/morphine.png" id="2_b5bx1"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_unr8d"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="2_u0ank"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_unr8d")
+region = Rect2(32, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_unr8d")
+region = Rect2(32, 160, 32, 32)
 
 [resource]
 script = ExtResource("1_d1qkm")
@@ -9,3 +19,8 @@ stack_limit = 3
 id = 26
 item_name = &"Morphine"
 texture = ExtResource("2_b5bx1")
+instance_script = ExtResource("2_u0ank")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/number_item/morphine.tres"

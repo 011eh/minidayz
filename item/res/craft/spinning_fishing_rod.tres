@@ -2,10 +2,25 @@
 
 [ext_resource type="Script" uid="uid://cex83hv3yxo1w" path="res://item/res/script/durability_item_resource.gd" id="1_s8npn"]
 [ext_resource type="Texture2D" uid="uid://8nc66esf5vrj" path="res://asset/images/item/spinning_fishing_rod.png" id="2_51mye"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_6jjrx"]
+[ext_resource type="Script" uid="uid://b4v7phg5texmx" path="res://item/durability_item.gd" id="2_cbvcr"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_6jjrx")
+region = Rect2(128, 576, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_6jjrx")
+region = Rect2(128, 576, 32, 32)
 
 [resource]
 script = ExtResource("1_s8npn")
-wear_per_use = 15.0
+wear_per_use = 10.0
 id = 94
 item_name = &"Spinning Fishing Rod"
 texture = ExtResource("2_51mye")
+instance_script = ExtResource("2_cbvcr")
+category = &"tool"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/craft/spinning_fishing_rod.tres"

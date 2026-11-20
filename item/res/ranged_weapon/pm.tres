@@ -2,21 +2,47 @@
 
 [ext_resource type="Script" uid="uid://b31hdybrcyk4k" path="res://item/res/script/ranged_weapon_resource.gd" id="1_cfsbo"]
 [ext_resource type="Texture2D" uid="uid://rwsmuel8mkpx" path="res://asset/images/equipment/weapon/pistol/pm.png" id="2_s02jw"]
+[ext_resource type="Texture2D" uid="uid://3amhjsr2gevu" path="res://asset/images/equipment/weapon/pistol/gui_pistol.png" id="3_xhy6y"]
+[ext_resource type="Script" uid="uid://dmfyxgm0r4cbq" path="res://item/ranged_weapon.gd" id="4_yeiyh"]
+[ext_resource type="Resource" uid="uid://dda1dmyqbjjes" path="res://item/res/number_item/9x18_ammo.tres" id="2_y7ywk"]
+[ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_v43bj"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("3_xhy6y")
+region = Rect2(246, 82, 82, 82)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("3_xhy6y")
+region = Rect2(246, 82, 82, 82)
 
 [resource]
 script = ExtResource("1_cfsbo")
-basic_spread = 16
-min_spread = 11
-max_spread = 76
-spread_per_shot = 20
+basic_spread = 8.0
+min_spread = 11.2
+max_spread = 20.0
+spread_per_shot = 10.0
+spread_recovery = 4.0
 mag_size = 8
-ammo_type = PackedInt32Array(5)
+ammo_types = Array[ExtResource("1_v43bj")]([ExtResource("2_y7ywk")])
 aim_speed = 8.0
 reload_time = 2.0
-min_damage = 18
-max_damage = 30
-attack_rate = 450.0
-wear_per_use = 0.8
-id = 32
+fire_mode = 1
+noise_radius = 300.0
+min_damage = 17
+max_damage = 29
+run_penalty = 2.0
+wear_per_use = 0.5
+id = 197
 item_name = &"PM"
 texture = ExtResource("2_s02jw")
+instance_script = ExtResource("4_yeiyh")
+category = &"pistol"
+equip_slot = 7
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 7
+world_frame = 24
+metadata/source_path = "res://item/res/ranged_weapon/pm.tres"
+metadata/ammo_ids = [5.0]

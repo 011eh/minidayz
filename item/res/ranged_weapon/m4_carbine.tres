@@ -2,22 +2,48 @@
 
 [ext_resource type="Script" uid="uid://b31hdybrcyk4k" path="res://item/res/script/ranged_weapon_resource.gd" id="1_jov3p"]
 [ext_resource type="Texture2D" uid="uid://biiiva8l8ybte" path="res://asset/images/equipment/weapon/main/m4_carbine.png" id="2_1rgvg"]
+[ext_resource type="Texture2D" uid="uid://bb5h2ev7gk3ua" path="res://asset/images/equipment/weapon/main/gui_main_weapon.png" id="3_war0t"]
+[ext_resource type="Script" uid="uid://dmfyxgm0r4cbq" path="res://item/ranged_weapon.gd" id="4_wug2c"]
+[ext_resource type="Resource" uid="uid://sh6hwblvd5hq" path="res://item/res/number_item/5.56x45_ammo.tres" id="2_c5nv3"]
+[ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_108q4"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("3_war0t")
+region = Rect2(68, 370, 68, 185)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("3_war0t")
+region = Rect2(68, 370, 68, 185)
 
 [resource]
 script = ExtResource("1_jov3p")
-basic_spread = 8
-min_spread = 5
-max_spread = 26
-spread_per_shot = 6
+basic_spread = 4.0
+min_spread = 5.6
+max_spread = 25.0
+spread_per_shot = 3.0
+spread_recovery = 1.5
 mag_size = 30
-ammo_type = PackedInt32Array(1)
+ammo_types = Array[ExtResource("1_108q4")]([ExtResource("2_c5nv3")])
 aim_speed = 3.0
 reload_time = 2.5
+noise_radius = 350.0
 min_damage = 18
 max_damage = 30
-run_penalty = 2
-attack_rate = 600.0
+run_penalty = 2.0
+attack_rate = 0.1
 wear_per_use = 0.4
-id = 11
+id = 176
 item_name = &"M4 Carbine"
 texture = ExtResource("2_1rgvg")
+instance_script = ExtResource("4_wug2c")
+category = &"main"
+equip_slot = 6
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+icon_rotation_degrees = 45.0
+world_hframes = 4
+world_vframes = 16
+world_frame = 39
+metadata/source_path = "res://item/res/ranged_weapon/m4_carbine.tres"
+metadata/ammo_ids = [1.0]

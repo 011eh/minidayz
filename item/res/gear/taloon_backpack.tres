@@ -2,11 +2,29 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_fa00k"]
 [ext_resource type="Texture2D" uid="uid://j1r5moswvqlo" path="res://asset/images/equipment/backpack/taloon_backpack.png" id="2_i6805"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_widlf"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_i6805")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_i6805")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_fa00k")
-type = 4
 slot_number = 3
-id = 54
+id = 149
 item_name = &"Taloon Backpack"
 texture = ExtResource("2_i6805")
+instance_script = ExtResource("2_widlf")
+category = &"gear"
+equip_slot = 5
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/taloon_backpack.tres"

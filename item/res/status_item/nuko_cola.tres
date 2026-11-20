@@ -2,12 +2,32 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_dppwf"]
 [ext_resource type="Texture2D" uid="uid://c8cjm7tltjv5c" path="res://asset/images/item/nuko_cola.png" id="2_5gn5p"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_g1p3e"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_pqhq5"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_4dhst"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_4dhst")
+fills_thirst = true
+vitamin_seconds = 60.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_g1p3e")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_g1p3e")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_dppwf")
-hunger = 3
-drink = 10
 stack_limit = 3
+consumable = SubResource("consumable")
 id = 50
 item_name = &"Nuko Cola"
 texture = ExtResource("2_5gn5p")
+instance_script = ExtResource("3_pqhq5")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/nuko_cola.tres"

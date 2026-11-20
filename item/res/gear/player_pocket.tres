@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GearResource" load_steps=3 format=3 uid="uid://63yq527omjq0"]
+
+[ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="type"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="instance"]
+
+[resource]
+script = ExtResource("type")
+id = -1
+item_name = &"Player Pocket"
+instance_script = ExtResource("instance")
+category = &"player_pocket"
+equip_slot = 0
+fits_in_container = false
+slot_number = 1

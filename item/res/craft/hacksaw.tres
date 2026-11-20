@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cex83hv3yxo1w" path="res://item/res/script/durability_item_resource.gd" id="1_2xt6c"]
 [ext_resource type="Texture2D" uid="uid://0wadyfl2p23o" path="res://asset/images/item/hacksaw.png" id="2_8squj"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_7xom1"]
+[ext_resource type="Script" uid="uid://b4v7phg5texmx" path="res://item/durability_item.gd" id="2_ocx77"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_7xom1")
+region = Rect2(0, 576, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_7xom1")
+region = Rect2(0, 576, 32, 32)
 
 [resource]
 script = ExtResource("1_2xt6c")
@@ -9,3 +19,8 @@ wear_per_use = 10.0
 id = 90
 item_name = &"Hacksaw"
 texture = ExtResource("2_8squj")
+instance_script = ExtResource("2_ocx77")
+category = &"tool"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/craft/hacksaw.tres"

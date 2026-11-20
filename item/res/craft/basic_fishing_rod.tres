@@ -2,10 +2,25 @@
 
 [ext_resource type="Script" uid="uid://cex83hv3yxo1w" path="res://item/res/script/durability_item_resource.gd" id="1_jwsid"]
 [ext_resource type="Texture2D" uid="uid://dne811f3aq243" path="res://asset/images/item/basic_fishing_rod.png" id="2_ty60k"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_fat6s"]
+[ext_resource type="Script" uid="uid://b4v7phg5texmx" path="res://item/durability_item.gd" id="2_5ott0"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_fat6s")
+region = Rect2(96, 576, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_fat6s")
+region = Rect2(96, 576, 32, 32)
 
 [resource]
 script = ExtResource("1_jwsid")
-wear_per_use = 20.0
+wear_per_use = 25.0
 id = 93
 item_name = &"Basic Fishing Rod"
 texture = ExtResource("2_ty60k")
+instance_script = ExtResource("2_5ott0")
+category = &"tool"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/craft/basic_fishing_rod.tres"

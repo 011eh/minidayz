@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_lbps8"]
 [ext_resource type="Texture2D" uid="uid://cnk262aeyup03" path="res://asset/images/item/protective_case.png" id="2_ci3fx"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_skmlf"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="2_aumsl"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_skmlf")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_skmlf")
+region = Rect2(32, 128, 32, 32)
 
 [resource]
 script = ExtResource("1_lbps8")
@@ -9,3 +19,9 @@ stack_limit = 1
 id = 21
 item_name = &"Protective Case"
 texture = ExtResource("2_ci3fx")
+instance_script = ExtResource("2_aumsl")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+cull_exempt = true
+metadata/source_path = "res://item/res/number_item/protective_case.tres"

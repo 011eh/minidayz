@@ -2,11 +2,30 @@
 
 [ext_resource type="Script" uid="uid://c0dpwv07k6wum" path="res://item/res/script/gear_resource.gd" id="1_jkwm3"]
 [ext_resource type="Texture2D" uid="uid://hn7re8tc3rks" path="res://asset/images/equipment/clothes/raincoat_blue.png" id="2_rx7uf"]
+[ext_resource type="Script" uid="uid://4m5tmiobtxvh" path="res://item/gear.gd" id="2_hik7d"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_rx7uf")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_rx7uf")
+region = Rect2(0, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_jkwm3")
 slot_number = 2
 heat = 6.0
-id = 11
+id = 106
 item_name = &"Raincoat Blue"
 texture = ExtResource("2_rx7uf")
+instance_script = ExtResource("2_hik7d")
+category = &"gear"
+equip_slot = 1
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 11
+world_frame = 39
+metadata/source_path = "res://item/res/gear/raincoat_blue.tres"

@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ddn8p450q0ofg" path="res://item/res/script/number_item_resource.gd" id="1_jwmh0"]
 [ext_resource type="Texture2D" uid="uid://dw3ep2nfcx43l" path="res://asset/images/item/rds_scope.png" id="2_axm45"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="1_xnrdy"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="2_rs8t8"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_xnrdy")
+region = Rect2(0, 256, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_xnrdy")
+region = Rect2(0, 256, 32, 32)
 
 [resource]
 script = ExtResource("1_jwmh0")
@@ -9,3 +19,8 @@ stack_limit = 3
 id = 40
 item_name = &"RDS Scope"
 texture = ExtResource("2_axm45")
+instance_script = ExtResource("2_rs8t8")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/number_item/rds_scope.tres"

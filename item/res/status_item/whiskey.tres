@@ -2,12 +2,32 @@
 
 [ext_resource type="Script" uid="uid://38ikqxiywme2" path="res://item/res/script/status_item_resource.gd" id="1_oy46f"]
 [ext_resource type="Texture2D" uid="uid://cl2hiyg1yi5q4" path="res://asset/images/item/whiskey.png" id="2_5l8kn"]
+[ext_resource type="Texture2D" uid="uid://cjghv7gg0twlm" path="res://asset/images/item/gui_slot_item.png" id="2_o40fg"]
+[ext_resource type="Script" uid="uid://b80c2mpge58hw" path="res://item/number_item.gd" id="3_nuhf4"]
+[ext_resource type="Script" uid="uid://7i0tkikkvpcd" path="res://item/res/script/consumable_effect.gd" id="1_dmw2u"]
+
+[sub_resource type="Resource" id="consumable"]
+script = ExtResource("1_dmw2u")
+drink = 20.0
+heat = 40.0
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("2_o40fg")
+region = Rect2(96, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("2_o40fg")
+region = Rect2(96, 320, 32, 32)
 
 [resource]
 script = ExtResource("1_oy46f")
-hunger = 3
-drink = 5
 stack_limit = 3
+consumable = SubResource("consumable")
 id = 53
 item_name = &"Whiskey"
 texture = ExtResource("2_5l8kn")
+instance_script = ExtResource("3_nuhf4")
+category = &"number"
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+metadata/source_path = "res://item/res/status_item/whiskey.tres"

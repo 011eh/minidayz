@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://cq406q33pnchp"]
+
+[resource]
+InventoryText/base_type = &"VBoxContainer"
+InventoryText/constants/separation = 0
+InventorySlots/base_type = &"HBoxContainer"
+InventorySlots/constants/separation = 1
+ItemMenuOptions/base_type = &"VBoxContainer"
+ItemMenuOptions/constants/separation = -1
+StatusPanels/base_type = &"HBoxContainer"
+StatusPanels/constants/separation = 15

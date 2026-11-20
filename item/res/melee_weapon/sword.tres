@@ -2,16 +2,36 @@
 
 [ext_resource type="Script" uid="uid://jlepxj6nyo1i" path="res://item/res/script/melee_weapon_resource.gd" id="1_goukm"]
 [ext_resource type="Texture2D" uid="uid://h6y4f3bclgn6" path="res://asset/images/equipment/weapon/melee/sword.png" id="2_ict4k"]
+[ext_resource type="Texture2D" uid="uid://boowax7ow4uom" path="res://asset/images/equipment/weapon/melee/gui_melee.png" id="1_wftr7"]
+[ext_resource type="Script" uid="uid://b4v7phg5texmx" path="res://item/durability_item.gd" id="2_yqxox"]
+
+[sub_resource type="AtlasTexture" id="icon"]
+atlas = ExtResource("1_wftr7")
+region = Rect2(132, 44, 44, 44)
+
+[sub_resource type="AtlasTexture" id="slot_icon"]
+atlas = ExtResource("1_wftr7")
+region = Rect2(132, 44, 44, 44)
 
 [resource]
 script = ExtResource("1_goukm")
 crit_chance = 0.35
 block_chance = 0.25
-min_damage = 73
-max_damage = 78
-run_penalty = 2
+min_damage = 56
+max_damage = 94
+run_penalty = 2.0
 attack_rate = 1.5
-wear_per_use = 0.3
-id = 10
+wear_per_use = 0.5
+id = 161
 item_name = &"Sword"
 texture = ExtResource("2_ict4k")
+instance_script = ExtResource("2_yqxox")
+category = &"melee"
+equip_slot = 8
+equip_on_pickup = true
+icon = SubResource("icon")
+slot_icon = SubResource("slot_icon")
+world_hframes = 4
+world_vframes = 17
+world_frame = 39
+metadata/source_path = "res://item/res/melee_weapon/sword.tres"

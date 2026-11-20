@@ -1,11 +1,11 @@
-id,item_name,texture,wear_per_use
-85,Battery,res://asset/images/item/battery.png,10
-86,Tomato Seeds Pack,res://asset/images/item/tomato_seeds_pack.png,20
-87,Pepper Seeds Pack,res://asset/images/item/pepper_seeds_pack.png,20
-88,Zucchini Seeds Pack,res://asset/images/item/zucchini_seeds_pack.png,20
-89,Radio,res://asset/images/item/radio.png,20
-90,Hacksaw,res://asset/images/item/hacksaw.png,10
-91,Cleaning Kit,res://asset/images/item/cleaning_kit.png,10
-92,Sewing Kit,res://asset/images/item/sewing_kit.png,10
-93,Basic Fishing Rod,res://asset/images/item/basic_fishing_rod.png,20
-94,Spinning Fishing Rod,res://asset/images/item/spinning_fishing_rod.png,15
+id,item_name,texture,wear_per_use,cull_exempt,instance_script,source_path,category,equip_slot,equip_on_pickup,fits_in_container,world_hframes,world_vframes,world_frame,icon_rotation_degrees,icon_atlas,icon_region,slot_icon_atlas,slot_icon_region,consumable_enabled
+85,Battery,res://asset/images/item/battery.png,10,0,res://item/durability_item.gd,res://item/res/craft/battery.tres,tool,-1,0,1,1,1,0,0,res://asset/images/item/gui_slot_item.png,"[0,544,32,32]",res://asset/images/item/gui_slot_item.png,"[0,544,32,32]",0
+86,Tomato Seeds Pack,res://asset/images/item/tomato_seeds_pack.png,20,0,res://item/durability_item.gd,res://item/res/craft/tomato_seeds_pack.tres,tool,-1,0,1,1,1,0,0,res://asset/images/item/gui_slot_item.png,"[32,544,32,32]",res://asset/images/item/gui_slot_item.png,"[32,544,32,32]",0
+87,Pepper Seeds Pack,res://asset/images/item/pepper_seeds_pack.png,20,0,res://item/durability_item.gd,res://item/res/craft/pepper_seeds_pack.tres,tool,-1,0,1,1,1,0,0,res://asset/images/item/gui_slot_item.png,"[64,544,32,32]",res://asset/images/item/gui_slot_item.png,"[64,544,32,32]",0
+88,Zucchini Seeds Pack,res://asset/images/item/zucchini_seeds_pack.png,20,0,res://item/durability_item.gd,res://item/res/craft/zucchini_seeds_pack.tres,tool,-1,0,1,1,1,0,0,res://asset/images/item/gui_slot_item.png,"[96,544,32,32]",res://asset/images/item/gui_slot_item.png,"[96,544,32,32]",0
+89,Radio,res://asset/images/item/radio.png,20,0,res://item/durability_item.gd,res://item/res/craft/radio.tres,tool,-1,0,1,1,1,0,0,res://asset/images/item/gui_slot_item.png,"[128,544,32,32]",res://asset/images/item/gui_slot_item.png,"[128,544,32,32]",0
+90,Hacksaw,res://asset/images/item/hacksaw.png,10,0,res://item/durability_item.gd,res://item/res/craft/hacksaw.tres,tool,-1,0,1,1,1,0,0,res://asset/images/item/gui_slot_item.png,"[0,576,32,32]",res://asset/images/item/gui_slot_item.png,"[0,576,32,32]",0
+91,Cleaning Kit,res://asset/images/item/cleaning_kit.png,10,0,res://item/durability_item.gd,res://item/res/craft/cleaning_kit.tres,tool,-1,0,1,1,1,0,0,res://asset/images/item/gui_slot_item.png,"[32,576,32,32]",res://asset/images/item/gui_slot_item.png,"[32,576,32,32]",0
+92,Sewing Kit,res://asset/images/item/sewing_kit.png,10,0,res://item/durability_item.gd,res://item/res/craft/sewing_kit.tres,tool,-1,0,1,1,1,0,0,res://asset/images/item/gui_slot_item.png,"[64,576,32,32]",res://asset/images/item/gui_slot_item.png,"[64,576,32,32]",0
+93,Basic Fishing Rod,res://asset/images/item/basic_fishing_rod.png,25,0,res://item/durability_item.gd,res://item/res/craft/basic_fishing_rod.tres,tool,-1,0,1,1,1,0,0,res://asset/images/item/gui_slot_item.png,"[96,576,32,32]",res://asset/images/item/gui_slot_item.png,"[96,576,32,32]",0
+94,Spinning Fishing Rod,res://asset/images/item/spinning_fishing_rod.png,10,0,res://item/durability_item.gd,res://item/res/craft/spinning_fishing_rod.tres,tool,-1,0,1,1,1,0,0,res://asset/images/item/gui_slot_item.png,"[128,576,32,32]",res://asset/images/item/gui_slot_item.png,"[128,576,32,32]",0
