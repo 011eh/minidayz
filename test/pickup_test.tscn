@@ -9,12 +9,13 @@
 radius = 18.0278
 
 [node name="Test" type="Node2D" unique_id=5473997]
+editor_description = "Full item pickup, inventory, status-HUD, and crafting sandbox used by inventory snapshots."
 script = ExtResource("1_mtblv")
 
 [node name="Area1" type="Area2D" parent="." unique_id=1348710758]
 position = Vector2(1318, -5)
 collision_layer = 0
-collision_mask = 2
+collision_mask = 4
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area1" unique_id=935509865]
@@ -23,7 +24,7 @@ shape = SubResource("CircleShape2D_y24dr")
 [node name="Area3" type="Area2D" parent="." unique_id=1926907522]
 position = Vector2(1392, -4)
 collision_layer = 0
-collision_mask = 2
+collision_mask = 4
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area3" unique_id=2122660842]
@@ -32,7 +33,7 @@ shape = SubResource("CircleShape2D_y24dr")
 [node name="Area4" type="Area2D" parent="." unique_id=443330882]
 position = Vector2(1429, -4)
 collision_layer = 0
-collision_mask = 2
+collision_mask = 4
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area4" unique_id=1237522134]
@@ -41,7 +42,7 @@ shape = SubResource("CircleShape2D_y24dr")
 [node name="Area5" type="Area2D" parent="." unique_id=1063995439]
 position = Vector2(1466, -3)
 collision_layer = 0
-collision_mask = 2
+collision_mask = 4
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area5" unique_id=830186161]
@@ -50,7 +51,7 @@ shape = SubResource("CircleShape2D_y24dr")
 [node name="Area2" type="Area2D" parent="." unique_id=870254909]
 position = Vector2(1355, -4)
 collision_layer = 0
-collision_mask = 2
+collision_mask = 4
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2" unique_id=818801377]

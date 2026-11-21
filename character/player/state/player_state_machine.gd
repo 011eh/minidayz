@@ -1,67 +1,67 @@
-extends Node
-
 class_name PlayerStateMachine
+extends StateMachine
 
+const WeaponState = WeaponHands.HandMode
 
-const states := ['Idle', 'Run', 'MeleeAttack', 'Aim']
+var player: Player
+var attack_held := false
+var aim_held := false
+var combat_input_enabled: bool:
+	get:
+		return player.locks.allows(ControlLocks.COMBAT)
 
+func setup(context: Node) -> void:
+	var next_player := context as Player
+	if next_player == null:
+		return
+	if is_instance_valid(player) and player != next_player:
+		if player.locks.changed.is_connected(_on_locks_changed):
+			player.locks.changed.disconnect(_on_locks_changed)
+		if player.weapon_hands.held_weapon_changed.is_connected(_on_held_weapon_changed):
+			player.weapon_hands.held_weapon_changed.disconnect(_on_held_weapon_changed)
+	player = next_player
+	super.setup(context)
+	for child in get_children():
+		if child is PlayerState:
+			child.machine = self
+	if not player.locks.changed.is_connected(_on_locks_changed):
+		player.locks.changed.connect(_on_locks_changed)
+	if not player.weapon_hands.held_weapon_changed.is_connected(_on_held_weapon_changed):
+		player.weapon_hands.held_weapon_changed.connect(_on_held_weapon_changed)
 
-enum WeaponState {
-	MAIN_WEAPON, PISTOL, MELEE_WEAPON
-}
+func _input(event: InputEvent) -> void:
+	if event.is_action_released(&"attack"):
+		attack_held = false
+	if event.is_action_released(&"aim"):
+		aim_held = false
 
+func _unhandled_input(event: InputEvent) -> void:
+	if player == null or not combat_input_enabled:
+		return
+	if event.is_action_pressed(&"attack"):
+		attack_held = true
+	elif event.is_action_pressed(&"aim"):
+		aim_held = true
+	elif event.is_action_pressed(&"reload"):
+		player.ranged_firer.start_reload()
+	elif event.is_action_pressed(&"with_rifle"):
+		player.weapon_hands.request(PlayerInventory.EquipmentType.MAIN_WEAPON)
+	elif event.is_action_pressed(&"with_pistol"):
+		player.weapon_hands.request(PlayerInventory.EquipmentType.PISTOL)
+	elif event.is_action_pressed(&"with_melee"):
+		player.weapon_hands.request(PlayerInventory.EquipmentType.MELEE_WEAPON)
+	else:
+		handle_input(event)
+		return
+	get_viewport().set_input_as_handled()
 
-@onready
-var weapon_switch_timer := $WeaponSwitchTimer
-@onready
-var attack_timer := $AttackTimer
-var current_state: State
-var inventory: Array[Item]
+func _on_locks_changed() -> void:
+	if not combat_input_enabled:
+		attack_held = false
+		aim_held = false
+		if current is PlayerMeleeAttackState or current == get_state(PlayerState.AIM):
+			transition_to(PlayerState.RUN if player.is_moving() else PlayerState.IDLE)
 
-
-func _ready() -> void:
-	setup()
-	attack_timer.timeout.connect($MeleeAttack.end)
-
-func setup() -> void:
-	inventory = owner.get_inventory()
-
-	for state_name in states:
-		var state := get_node(state_name) as State
-		state.finished.connect(set_state)
-
-func set_state(state_name: String) -> void:
-	assert(has_node(state_name), '状态机没有 %s 状态！' % state_name)
-
-	if state_name == 'MeleeAttack':
-		if attack_timer.is_stopped():
-			attack_timer.start()
-		else:
-			return
-	var state = get_node(state_name)
-	if current_state != state:
-		state.start()
-		current_state = state
-
-func run() -> void:
-	current_state.run()
-	if is_instance_valid(inventory[PlayerInventory.EquipmentType.MAIN_WEAPON])\
-		and Input.is_action_just_pressed('with_rifle'):
-		switch_weapon(WeaponState.MAIN_WEAPON)
-	elif is_instance_valid(inventory[PlayerInventory.EquipmentType.PISTOL])\
-		and Input.is_action_just_pressed('with_pistol'):
-		switch_weapon(WeaponState.PISTOL)
-	elif Input.is_action_just_pressed('with_melee'):
-		switch_weapon(WeaponState.MELEE_WEAPON)
-
-func switch_weapon(weapon: int) -> void:
-	if weapon_switch_timer.is_stopped():
-		weapon_switch_timer.start()
-		owner.weapon_state = weapon
-		owner.animation_tree.set('parameters/Idle/blend_position', weapon)
-		owner.animation_tree.set('parameters/Run/WeaponState/blend_position', weapon)
-		owner.animation_tree.set('parameters/Idle/%d/blend_position' % weapon, owner.last_direction)
-		if weapon != WeaponState.MELEE_WEAPON:
-			owner.animation_tree.set('parameters/Aim/blend_position', weapon)
-		if owner.is_moving():
-			owner.animation_tree.set('parameters/Run/Seek/seek_position', owner.playback.get_current_play_position())
+func _on_held_weapon_changed(_slot: PlayerInventory.EquipmentType) -> void:
+	if player.weapon_hands.is_melee() and current == get_state(PlayerState.AIM):
+		transition_to(PlayerState.RUN if player.is_moving() else PlayerState.IDLE)

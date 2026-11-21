@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c2228peqfk4l0" path="res://environment/objects/car_van.tscn" id="3_car_van"]
 
 [node name="InteractionTest" type="Node2D" unique_id=2113404849]
+editor_description = "Player interaction sandbox for nearby searchable vehicles."
 y_sort_enabled = true
 script = ExtResource("1_script")
 

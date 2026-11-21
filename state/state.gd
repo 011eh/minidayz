@@ -1,16 +1,22 @@
+class_name State
 extends Node
 
-class_name State
+signal finished(next_state: StringName)
 
-
-signal finished
-
-
-func start() -> void:
+func setup(_context: Node) -> void:
 	pass
 
-func run() -> void:
+func can_enter() -> bool:
+	return true
+
+func enter(_params: Dictionary) -> void:
 	pass
 
-func end() -> void:
+func exit() -> void:
+	pass
+
+func physics_update(_delta: float) -> void:
+	pass
+
+func handle_input(_event: InputEvent) -> void:
 	pass

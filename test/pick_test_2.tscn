@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c8cjokc6bhr8r" path="res://environment/building/door_double.tscn" id="3_h6dvv"]
 
 [node name="pick_test_2" type="Node2D" unique_id=1618307179]
+editor_description = "Small player and detached-door interaction sandbox."
 script = ExtResource("1_1jrk2")
 
 [node name="Player" parent="." unique_id=41449176 instance=ExtResource("2_tmfs2")]

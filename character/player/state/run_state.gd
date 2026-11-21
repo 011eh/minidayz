@@ -1,15 +1,18 @@
-extends State
+extends PlayerState
 
+func enter(_params: Dictionary) -> void:
+	player.animator.play_action(RUN)
 
-func start() -> void:
-	owner.playback.travel('Run')
-
-func run() -> void:
-	owner.get_input_direction()
-	if owner.is_moving():
-		var param := 'parameters/Run/WeaponState/%d/blend_position' % owner.weapon_state as String
-		owner.animation_tree.set(param, owner.velocity)
+func physics_update(_delta: float) -> void:
+	player.get_input_direction()
+	if player.is_moving():
+		player.animator.show_pose(RUN, player.weapon_hands.held_slot, player.velocity)
 	else:
-		emit_signal('finished','Idle')
-	if owner.weapon_state == PlayerStateMachine.WeaponState.MELEE_WEAPON and Input.is_action_pressed("attack"):
-		emit_signal('finished','MeleeAttack')
+		finished.emit(IDLE)
+		return
+	if not machine.combat_input_enabled:
+		return
+	if player.weapon_hands.is_melee() and machine.attack_held:
+		finished.emit(MELEE_ATTACK)
+	elif not player.weapon_hands.is_melee() and machine.aim_held:
+		finished.emit(AIM)
