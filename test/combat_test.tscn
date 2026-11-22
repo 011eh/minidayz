@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://c1a2salmvnjd5"]
+
+[ext_resource type="Script" uid="uid://rolbbokff7d3" path="res://test/combat_test.gd" id="1_test"]
+[ext_resource type="Script" uid="uid://d1r6mjhq55ydj" path="res://combat/noise_bus.gd" id="2_noise"]
+[ext_resource type="PackedScene" uid="uid://bc0vqye7xndin" path="res://character/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://cp8xdrac4b3kn" path="res://combat/dummy.tscn" id="4_dummy"]
+[ext_resource type="PackedScene" uid="uid://iwyei4l0bm53" path="res://gui/status/status_ui.tscn" id="5_status"]
+[ext_resource type="PackedScene" uid="uid://dai086rmd3g3s" path="res://gui/inventory_ui.tscn" id="6_inventory"]
+[ext_resource type="PackedScene" uid="uid://jwq16g5gwbxu" path="res://gui/combat/weapon_hud.tscn" id="7_hud"]
+[ext_resource type="Script" uid="uid://loxklt5jwfjr" path="res://loot/loot_system.gd" id="8_loot"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(16, 120)
+
+[node name="CombatTest" type="Node2D"]
+editor_description = "Debug firing range for melee, firearm, wall, test-dummy, and projectile checks."
+y_sort_enabled = true
+script = ExtResource("1_test")
+
+[node name="Ground" type="ColorRect" parent="."]
+z_index = -10
+offset_right = 800.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.36, 0.45, 0.27, 1)
+
+[node name="NoiseBus" type="Node" parent="."]
+script = ExtResource("2_noise")
+
+[node name="LootSystem" type="Node" parent="."]
+script = ExtResource("8_loot")
+
+[node name="Entities" type="Node2D" parent="." groups=["entities_root"]]
+y_sort_enabled = true
+
+[node name="Player" parent="Entities" instance=ExtResource("3_player")]
+position = Vector2(400, 300)
+
+[node name="Dummy" parent="Entities" instance=ExtResource("4_dummy")]
+position = Vector2(406, 322)
+
+[node name="Dummy2" parent="Entities" instance=ExtResource("4_dummy")]
+position = Vector2(560, 300)
+
+[node name="Dummy3" parent="Entities" instance=ExtResource("4_dummy")]
+position = Vector2(240, 300)
+
+[node name="Wall" type="StaticBody2D" parent="Entities"]
+position = Vector2(330, 300)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Wall"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="ColorRect" type="ColorRect" parent="Entities/Wall"]
+offset_left = -8.0
+offset_top = -72.0
+offset_right = 8.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.45, 0.4, 0.35, 1)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="StatusUI" parent="UI" instance=ExtResource("5_status")]
+
+[node name="InventoryUI" parent="UI" instance=ExtResource("6_inventory")]
+visible = false
+
+[node name="WeaponHUD" parent="UI" instance=ExtResource("7_hud")]

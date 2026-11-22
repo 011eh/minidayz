@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cp8xdrac4b3kn"]
+
+[ext_resource type="Script" uid="uid://tqac5nelmt57" path="res://combat/dummy.gd" id="1_dummy"]
+[ext_resource type="Texture2D" uid="uid://bgnvq3i65encu" path="res://asset/images/zed/zed_normal_skin1.png" id="2_skin"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(12, 24)
+
+[node name="Dummy" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_dummy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -14)
+texture = ExtResource("2_skin")
+hframes = 4
+vframes = 14

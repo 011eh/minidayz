@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bxkfgof1km6pt"]
+
+[ext_resource type="Script" uid="uid://2h20ta8rrege" path="res://combat/ranged_firer.gd" id="1_firer"]
+[ext_resource type="Texture2D" uid="uid://cu2j7p8qibcsx" path="res://asset/images/effect/muzzle_sprite.png" id="2_muzzle"]
+
+[node name="RangedFirer" type="Node2D" unique_id=1113497251]
+script = ExtResource("1_firer")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=655312031]
+position = Vector2(0, -14)
+
+[node name="Flash" type="Sprite2D" parent="Muzzle" unique_id=1619861044]
+visible = false
+texture = ExtResource("2_muzzle")
+offset = Vector2(22, 0)
+
+[node name="ShotRay" type="RayCast2D" parent="." unique_id=501142967]
+position = Vector2(0, -14)
+enabled = false
+target_position = Vector2(360, 0)
+collision_mask = 10
+
+[node name="Tracer" type="Line2D" parent="." unique_id=2146510377]
+visible = false
+top_level = true
+width = 1.0
+default_color = Color(1, 0.92, 0.6, 0.8)
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=1492106658]

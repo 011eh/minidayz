@@ -1,16 +1,16 @@
-extends State
+extends PlayerState
 
+func enter(_params: Dictionary) -> void:
+	player.animator.play_action(AIM, true)
 
-func start() -> void:
-	owner.playback.start('Aim')
+func exit() -> void:
+	player.ranged_firer.trigger(false, Vector2.ZERO)
 
-func run() -> void:
-	owner.get_input_direction()
-	if owner.is_moving():
-		emit_signal('finished','Run')
+func physics_update(_delta: float) -> void:
+	player.get_input_direction()
+	if not machine.aim_held:
+		finished.emit(RUN if player.is_moving() else IDLE)
 		return
-	if Input.is_action_pressed('aim'):
-		var param := 'parameters/Aim/%d/blend_position' % owner.weapon_state as String
-		owner.animation_tree.set(param, owner.direction_to_mouse())
-	else:
-		emit_signal('finished','Idle')
+	var direction := player.direction_to_mouse()
+	player.animator.show_pose(AIM, player.weapon_hands.held_slot, direction)
+	player.ranged_firer.trigger(machine.attack_held, direction)

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://jwq16g5gwbxu"]
+
+[ext_resource type="Script" uid="uid://dr174a7atybl4" path="res://gui/combat/weapon_hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://e6e81li1eh54" path="res://asset/images/gui/gaming/gui_target.png" id="2_target"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_target"]
+atlas = ExtResource("2_target")
+region = Rect2(42.666668, 42, 42.666668, 42)
+
+[node name="WeaponHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Ammo" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -136.0
+offset_top = -40.0
+offset_right = -16.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "0 / 0"
+horizontal_alignment = 2
+
+[node name="Crosshair" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 42.666668
+offset_bottom = 42.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_target")

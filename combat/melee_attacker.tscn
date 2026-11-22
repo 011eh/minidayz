@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://wosn64omsi18"]
+
+[ext_resource type="Script" uid="uid://cbkdevhh0qhr5" path="res://combat/melee_attacker.gd" id="1_melee"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_swing"]
+size = Vector2(10, 21)
+
+[node name="MeleeAttacker" type="Node2D" unique_id=1486985075]
+script = ExtResource("1_melee")
+
+[node name="HitCast" type="ShapeCast2D" parent="." unique_id=172967010]
+enabled = false
+shape = SubResource("RectangleShape2D_swing")
+target_position = Vector2(0, 0)
+max_results = 16
+collision_mask = 10

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bk03cqfvyt2e4"]
+
+[ext_resource type="Script" uid="uid://quj5tapmyk07" path="res://character/player/block_popup.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://drp5he3ai8sf3" path="res://asset/images/gui/gaming/shield_icon.png" id="texture"]
+
+[node name="BlockPopup" type="Sprite2D"]
+texture = ExtResource("texture")
+script = ExtResource("script")

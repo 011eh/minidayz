@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://u6ncwk1auuug"]
+
+[ext_resource type="Script" uid="uid://bnpc07q5ip34r" path="res://combat/arrow_projectile.gd" id="1_arrow"]
+
+[node name="Arrow" type="Sprite2D"]
+script = ExtResource("1_arrow")
