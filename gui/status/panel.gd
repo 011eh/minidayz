@@ -1,10 +1,9 @@
+class_name StatusPanel
 extends TextureRect
-
-
 var alert_icon: TextureRect
 
 
-func _ready():
+func _ready() -> void:
 	if has_node('AlertIcon'):
 		alert_icon = $AlertIcon
 		alert_icon.visible = false
@@ -12,7 +11,4 @@ func _ready():
 func set_value(value: float) -> void:
 	%Bar.value = value
 	if is_instance_valid(alert_icon):
-		if value == 0:
-			alert_icon.show()
-		if value != 0:
-			alert_icon.hide()
+		alert_icon.visible = is_zero_approx(value)

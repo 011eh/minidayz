@@ -1,0 +1,13 @@
+[gd_resource type="AudioBusLayout" format=3 uid="uid://m22khgx1y5t5"]
+
+[sub_resource type="AudioEffectHardLimiter" id="Limiter"]
+
+[resource]
+bus/1/name = &"Creatures"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = 0.0
+bus/1/send = &"Master"
+bus/1/effect/0/effect = SubResource("Limiter")
+bus/1/effect/0/enabled = true

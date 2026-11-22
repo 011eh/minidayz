@@ -1,76 +1,88 @@
+class_name StatusUI
 extends Control
 
-
-const SICK_ICON_OFFSET = 15
-const NORMAL_RESTORE_ICON_OFFSET = 73
-const FAST_RESTORE_ICON_OFFSET = 90
-
+const NORMAL_RESTORE_ICON: AtlasTexture = preload("res://gui/status/icons/restore_normal.tres")
+const FAST_RESTORE_ICON: AtlasTexture = preload("res://gui/status/icons/restore_fast.tres")
+const SICK_FIRST_ICON: AtlasTexture = preload("res://gui/status/icons/sick_first.tres")
+const SICK_SECOND_ICON: AtlasTexture = preload("res://gui/status/icons/sick_second.tres")
 
 var status: PlayerStatus
 var bleeding_tween: Tween
 var sick_tween: Tween
+var _bindings := SignalBindings.new()
 
-
-func _ready():
+func _ready() -> void:
+	%RestoreIcon.hide()
 	%BleedingIcon.hide()
 	%SickIcon.hide()
-	bleeding_tween = %HealthPanel.create_tween()
-	bleeding_tween.tween_callback(%BleedingIcon.show).set_delay(1)
-	bleeding_tween.tween_callback(%BleedingIcon.hide).set_delay(1)
-	bleeding_tween.set_loops()
-	bleeding_tween.stop()
-	
-	sick_tween = %HealthPanel.create_tween()
-	sick_tween.tween_callback(func() -> void: %SickIcon.texture.region.position.x = 108).set_delay(1)
-	sick_tween.tween_callback(func() -> void: %SickIcon.texture.region.position.x = 123).set_delay(1)
-	sick_tween.set_loops()
-	sick_tween.stop()
-	
-	setup(PlayerStatus)
+	_disconnect_status()
 
-func setup(status: PlayerStatus):
-	self.status = status
-	status.status_changed.connect(update_status_ui)
-	status.bleeding_state_changed.connect(func(is_bleeding: bool) -> void:
-		if is_bleeding:
-			bleeding_tween.play()
-		else:
-			%BleedingIcon.hide()
-			bleeding_tween.stop()
-	)
-	status.sick_state_changed.connect(func(is_sick: bool) -> void:
-		if is_sick:
-			%SickIcon.show()
-			sick_tween.play()
-		else:
-			%SickIcon.hide()
-			sick_tween.stop()
-	)
-	status.restore_state_changed.connect(func(state) -> void:
-		match state:
-			PlayerStatus.NOT_RESTORING:
-				%RestoreIcon.hide()
-			PlayerStatus.RESTORING:
-				%RestoreIcon.show()
-				%RestoreIcon.texture.region.position.x = NORMAL_RESTORE_ICON_OFFSET
-			PlayerStatus.FAST_RESTORING:
-				%RestoreIcon.show()
-				%RestoreIcon.texture.region.position.x = FAST_RESTORE_ICON_OFFSET
-	)
+func setup(value: PlayerStatus) -> void:
+	if is_instance_valid(value) and not value.is_queued_for_deletion() and status == value:
+		return
+	_disconnect_status()
+	status = value
+	if not is_instance_valid(status) or status.is_queued_for_deletion():
+		status = null
+		return
+	_bindings.bind(status.status_changed, update_status_ui)
+	_bindings.bind(status.bleeding_state_changed, _on_bleeding_changed)
+	_bindings.bind(status.sick_state_changed, _on_sick_changed)
+	_bindings.bind(status.restore_state_changed, _on_restore_changed)
+	for panel in [%HealthPanel, %ThirstPanel, %HungerPanel, %TemperaturePanel]:
+		panel.show()
+	update_status_ui()
+	_on_bleeding_changed(status.is_bleeding)
+	_on_sick_changed(status.is_sick)
+	_on_restore_changed(status.get_restore_state())
+
+func _disconnect_status() -> void:
+	_bindings.clear()
+	_on_bleeding_changed(false)
+	_on_sick_changed(false)
+	%RestoreIcon.hide()
+	for panel in [%HealthPanel, %ThirstPanel, %HungerPanel, %TemperaturePanel]:
+		panel.set_value(0.0)
+		panel.hide()
+
+func _on_bleeding_changed(value: bool) -> void:
+	if bleeding_tween != null:
+		bleeding_tween.kill()
+		bleeding_tween = null
+	%BleedingIcon.visible = value
+	if value:
+		bleeding_tween = %HealthPanel.create_tween().set_loops()
+		bleeding_tween.tween_callback(%BleedingIcon.show).set_delay(1.0)
+		bleeding_tween.tween_callback(%BleedingIcon.hide).set_delay(1.0)
+
+func _on_sick_changed(value: bool) -> void:
+	if sick_tween != null:
+		sick_tween.kill()
+		sick_tween = null
+	_set_sick_icon(SICK_FIRST_ICON)
+	%SickIcon.visible = value
+	if value:
+		sick_tween = %HealthPanel.create_tween().set_loops()
+		sick_tween.tween_callback(_set_sick_icon.bind(SICK_FIRST_ICON)).set_delay(1.0)
+		sick_tween.tween_callback(_set_sick_icon.bind(SICK_SECOND_ICON)).set_delay(1.0)
+
+func _set_sick_icon(texture: AtlasTexture) -> void:
+	%SickIcon.texture = texture
+
+func _on_restore_changed(state: int) -> void:
+	if not is_instance_valid(status):
+		%RestoreIcon.hide()
+		return
+	%RestoreIcon.visible = state != status.NOT_RESTORING
+	if state == status.FAST_RESTORING:
+		%RestoreIcon.texture = FAST_RESTORE_ICON
+	else:
+		%RestoreIcon.texture = NORMAL_RESTORE_ICON
 
 func update_status_ui() -> void:
+	if not is_instance_valid(status) or status.is_queued_for_deletion():
+		return
 	%HealthPanel.set_value(status.health)
 	%ThirstPanel.set_value(status.thirst)
 	%HungerPanel.set_value(status.hunger)
 	%TemperaturePanel.set_value(status.temperature)
-#	if status.is_bleeding and not bleeding_tween.is_running():
-#		bleeding_tween.play()
-#	else:
-#		sick_tween.stop()
-#
-#
-#	if status.is_sick and not sick_tween.is_running():
-#		print('sick')
-#		sick_tween.play()
-#	elif sick_tween.is_running():
-#		sick_tween.stop()

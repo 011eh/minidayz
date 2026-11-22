@@ -14,7 +14,6 @@ region = Rect2(111, 91, 1, 5)
 [node name="Panel" type="TextureRect"]
 offset_right = 58.0
 offset_bottom = 18.0
-scale = Vector2(1, 1.00885)
 texture = SubResource("AtlasTexture_qk1ug")
 script = ExtResource("2_eicb1")
 

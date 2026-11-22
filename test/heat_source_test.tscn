@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://diwkojg75walr"]
+
+[ext_resource type="Texture2D" uid="uid://1peg11whwoug" path="res://asset/images/item/campfire_kit_deployed.png" id="1_dncql"]
+[ext_resource type="Script" uid="uid://bqolegbhqrulv" path="res://world_systems/heat_source.gd" id="2_ssxl2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kjlo1"]
+radius = 100.0
+
+[node name="TestHeat" type="Node2D" unique_id=530392285]
+editor_description = "Minimal heat-source area used by survival diagnostics."
+
+[node name="Fire" type="Sprite2D" parent="." unique_id=1617599959]
+texture = ExtResource("1_dncql")
+
+[node name="HeatSource" type="Area2D" parent="." unique_id=1881773882]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_ssxl2")
+heat_value = 15.0
+kind = 1
+provides_light = true
+
+[node name="WarmthRange" type="CollisionShape2D" parent="HeatSource" unique_id=896791348]
+shape = SubResource("CircleShape2D_kjlo1")

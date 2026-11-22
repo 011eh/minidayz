@@ -1,10 +1,12 @@
 extends Node
 
-func _ready():
-	$PlayerStatus.hunger = 0 
-	$PlayerStatus.thirst = 0 
-	$CanvasLayer/StatusUI.setup($PlayerStatus)
+@onready var status: PlayerStatus = $Status
 
-func _unhandled_input(event):
+func _ready() -> void:
+	status.hunger = 0
+	status.thirst = 0
+	$CanvasLayer/StatusUI.setup(status)
+
+func _unhandled_input(event: InputEvent) -> void:
 	if event.is_pressed():
-		$PlayerStatus.to_restore(1,2)
+		status.start_vitamins(2)

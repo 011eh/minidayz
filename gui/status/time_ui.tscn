@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cg8vmvy4nwgd8"]
+
+[ext_resource type="AudioStream" uid="uid://dgbt4rwdr8vn7" path="res://asset/media/effect/empty_click.ogg" id="1_click"]
+
+[node name="TimeDisplay" type="VBoxContainer"]
+mouse_filter = 2
+
+[node name="TimeLabel" type="Label" parent="."]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DayLabel" type="Label" parent="."]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="DayHintAudio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_click")
+volume_db = -10.0
