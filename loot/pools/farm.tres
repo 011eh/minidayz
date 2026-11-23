@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://dlh30ctkg3rgl"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_2iino"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_uuf7y"]
+
+[resource]
+script = ExtResource("2_uuf7y")
+key = &"farm"
+display_name = "农舍园艺"
+source_description = "农舍园艺池（导入池号 10）"
+weighted_item_ids = PackedInt32Array(13, 14, 14, 19, 17, 164, 86, 87, 15, 44, 88, 43, 159, 151, 153, 156, 158, 160, 135, 122, 124, 136, 114, 118, 117, 108, 102, 99, 100, 95, 110, 96, 109) ; 本项目物品 id 13（Ashwood Stick）、本项目物品 id 14（Wood Sticks）、本项目物品 id 14（Wood Sticks）、本项目物品 id 19（Burlap Sack）、本项目物品 id 17（Rope）、本项目物品 id 164（Hunter Knife）、本项目物品 id 86（Tomato Seeds Pack）、本项目物品 id 87（Pepper Seeds Pack）、本项目物品 id 15（Wood Piles）、本项目物品 id 44（Bear Trap）、本项目物品 id 88（Zucchini Seeds Pack）、本项目物品 id 43（Barbed Wire）、本项目物品 id 159（Shovel）、本项目物品 id 151（Hatchet）、本项目物品 id 153（Crowbar）、本项目物品 id 156（Pickaxe）、本项目物品 id 158（Pitchfork）、本项目物品 id 160（Sledgehammer）、本项目物品 id 135（Warm Hat）、本项目物品 id 122（Baseball Cap）、本项目物品 id 124（Cowboy Hat）、本项目物品 id 136（Welding Mask）、本项目物品 id 114（Jeans）、本项目物品 id 118（Worker Pants）、本项目物品 id 117（Tracksuit Pants）、本项目物品 id 108（Shirt Green）、本项目物品 id 102（Jacket）、本项目物品 id 99（Hoodie Gray）、本项目物品 id 100（Hoodie Red）、本项目物品 id 95（Cloak Brown）、本项目物品 id 110（Tracksuit Jacket）、本项目物品 id 96（Down Jacket）、本项目物品 id 109（Sweater）
+spawn_chance = 0.75

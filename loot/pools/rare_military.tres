@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://cqhfqw0ndn8g1"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_atyq2"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_rs4pm"]
+
+[resource]
+script = ExtResource("2_rs4pm")
+key = &"rare_military"
+display_name = "稀有军事"
+source_description = "稀有军事池（导入池号 15）"
+weighted_item_ids = PackedInt32Array(57, 57, 52, 1, 1, 9, 9, 27, 27, 28, 28, 91, 162, 83, 45, 4, 40, 33, 78, 34, 192, 192, 176, 175, 179, 188, 170, 194, 126, 126, 119, 119, 123, 123, 120, 120, 129, 129, 127, 132, 112, 98, 138, 137, 139, 145, 147, 150) ; 本项目物品 id 57（Tactical Bacon）、本项目物品 id 57（Tactical Bacon）、本项目物品 id 52（Spite）、本项目物品 id 1（5.56x45 Ammo）、本项目物品 id 1（5.56x45 Ammo）、本项目物品 id 9（.45 ACP Ammo）、本项目物品 id 9（.45 ACP Ammo）、本项目物品 id 27（Flare）、本项目物品 id 27（Flare）、本项目物品 id 28（F1 Grenade）、本项目物品 id 28（F1 Grenade）、本项目物品 id 91（Cleaning Kit）、本项目物品 id 162（Army Knife）、本项目物品 id 83（Canteen）、本项目物品 id 45（Landmine）、本项目物品 id 4（9mm Ammo）、本项目物品 id 40（RDS Scope）、本项目物品 id 33（Bandolier）、本项目物品 id 78（MRE Ration 1）、本项目物品 id 34（Magpul）、本项目物品 id 192（FNX-45）、本项目物品 id 192（FNX-45）、本项目物品 id 176（M4 Carbine）、本项目物品 id 175（L85）、本项目物品 id 179（MP5K）、本项目物品 id 188（UMP-45）、本项目物品 id 170（AUG）、本项目物品 id 194（MAC-10）、本项目物品 id 126（Gasmask）、本项目物品 id 126（Gasmask）、本项目物品 id 119（Army Helmet）、本项目物品 id 119（Army Helmet）、本项目物品 id 123（Beret）、本项目物品 id 123（Beret）、本项目物品 id 120（Balaklava）、本项目物品 id 120（Balaklava）、本项目物品 id 129（Headlamp）、本项目物品 id 129（Headlamp）、本项目物品 id 127（Gorka Helmet）、本项目物品 id 132（NVG）、本项目物品 id 112（Gorka Pants）、本项目物品 id 98（Gorka Jacket）、本项目物品 id 138（Bulletproof Vest）、本项目物品 id 137（Assault Vest）、本项目物品 id 139（High Capacity Vest）、本项目物品 id 145（Hunter Backpack）、本项目物品 id 147（Mountain Backpack）、本项目物品 id 150（Tortilla Backpack）
+spawn_chance = 0.8
+rare_military = true

@@ -1,0 +1,111 @@
+scene,point_name,x,y,pool_id,pool_name,requires_search,original_object,source_line,source_file,periodic_respawn
+res://environment/building/bus.tscn,LootPoint1,33.0,-44.0,7,LARGE_GENERAL,false,bus室内（数据对象 t567）,5912,map_generation.decoded.txt,true
+res://environment/building/bus.tscn,LootPoint2,-61.0,-45.0,4,GENERAL,false,bus室内（数据对象 t567）,5915,map_generation.decoded.txt,true
+res://environment/building/church.tscn,LootPoint1,-62.0,-190.0,1,FOOD,false,church室内（数据对象 t395）,5521,map_generation.decoded.txt,true
+res://environment/building/church.tscn,LootPoint2,-25.0,-188.0,4,GENERAL,false,church室内（数据对象 t395）,5524,map_generation.decoded.txt,true
+res://environment/building/church.tscn,LootPoint3,25.0,-187.0,3,CLOTHING,false,church室内（数据对象 t395）,5527,map_generation.decoded.txt,true
+res://environment/building/church.tscn,LootPoint4,60.0,-186.0,4,GENERAL,false,church室内（数据对象 t395）,5530,map_generation.decoded.txt,true
+res://environment/building/city_house_1.tscn,LootPoint1,70.0,-77.0,13,LARGE_HOUSEHOLD,false,city_house_1室内（数据对象 t293）,5812,map_generation.decoded.txt,true
+res://environment/building/city_house_1.tscn,LootPoint2,-44.0,-97.0,1,FOOD,false,city_house_1室内（数据对象 t293）,5815,map_generation.decoded.txt,true
+res://environment/building/city_house_2.tscn,LootPoint1,-79.0,-38.0,13,LARGE_HOUSEHOLD,false,city_house_2室内（数据对象 t302）,5836,map_generation.decoded.txt,true
+res://environment/building/city_house_2.tscn,LootPoint2,86.0,-36.0,1,FOOD,false,city_house_2室内（数据对象 t302）,5838,map_generation.decoded.txt,true
+res://environment/building/city_house_3.tscn,LootPoint1,63.0,-48.0,13,LARGE_HOUSEHOLD,false,city_house_3室内（数据对象 t303）,5859,map_generation.decoded.txt,true
+res://environment/building/city_house_3.tscn,LootPoint2,123.0,-95.0,1,FOOD,false,city_house_3室内（数据对象 t303）,5861,map_generation.decoded.txt,true
+res://environment/building/city_house_4.tscn,LootPoint1,-49.0,-97.0,13,LARGE_HOUSEHOLD,false,city_house_4室内（数据对象 t304）,5888,map_generation.decoded.txt,true
+res://environment/building/city_house_4.tscn,LootPoint2,-49.0,-48.0,1,FOOD,false,city_house_4室内（数据对象 t304）,5891,map_generation.decoded.txt,true
+res://environment/building/dot.tscn,LootPoint1,29.0,55.0,9,ADVANCED_MILITARY,false,dot室内（数据对象 t426）,5215,map_generation.decoded.txt,true
+res://environment/building/dot.tscn,LootPoint2,54.0,45.0,9,ADVANCED_MILITARY,false,dot室内（数据对象 t426）,5218,map_generation.decoded.txt,true
+res://environment/building/dot.tscn,LootPoint3,19.0,33.0,17,VENDING,false,dot室内（数据对象 t426）,5221,map_generation.decoded.txt,true
+res://environment/building/fire_station.tscn,LootPoint1,148.0,-77.0,5,TOOLS,false,fire_station室内（数据对象 t300）,5664,map_generation.decoded.txt,true
+res://environment/building/fire_station.tscn,LootPoint2,-47.0,-61.0,5,TOOLS,false,fire_station室内（数据对象 t300）,5667,map_generation.decoded.txt,true
+res://environment/building/fire_station.tscn,LootPoint3,-124.0,-76.0,1,FOOD,false,fire_station室内（数据对象 t300）,5670,map_generation.decoded.txt,true
+res://environment/building/fire_station.tscn,LootPoint4,-234.0,-79.0,1,FOOD,false,fire_station室内（数据对象 t300）,5673,map_generation.decoded.txt,true
+res://environment/building/garage_blue.tscn,LootPoint1,25.0,-37.0,7,LARGE_GENERAL,false,garage_blue室内（数据对象 t240）,5242,map_generation.decoded.txt,true
+res://environment/building/garage_brown.tscn,LootPoint1,25.0,-37.0,7,LARGE_GENERAL,false,garage_brown室内（数据对象 t240）,5242,map_generation.decoded.txt,true
+res://environment/building/garage_green.tscn,LootPoint1,25.0,-32.0,7,LARGE_GENERAL,false,garage_green室内（数据对象 t509）,5282,map_generation.decoded.txt,true
+res://environment/building/gas_fuelling_island.tscn,LootPoint1,41.0,-85.0,16,SMALL_MISC,false,gas_fuelling_island室内（数据对象 t775）,6060,map_generation.decoded.txt,true
+res://environment/building/gas_station.tscn,LootPoint1,13.0,-33.0,16,SMALL_MISC,false,gas_station室内（数据对象 t772）,6042,map_generation.decoded.txt,true
+res://environment/building/gunshop.tscn,LootPoint1,67.0,-48.0,9,ADVANCED_MILITARY,false,gunshop室内（数据对象 t852）,6091,map_generation.decoded.txt,true
+res://environment/building/gunshop.tscn,LootPoint2,-66.0,-39.0,19,GUN_RACK,false,gunshop室内（数据对象 t852）,6094,map_generation.decoded.txt,true
+res://environment/building/gunshop.tscn,LootPoint3,20.0,-45.0,9,ADVANCED_MILITARY,false,gunshop室内（数据对象 t852）,6097,map_generation.decoded.txt,true
+res://environment/building/hospital.tscn,LootPoint1,10.0,-93.0,6,MEDICAL,false,hospital室内（数据对象 t294）,5700,map_generation.decoded.txt,true
+res://environment/building/hospital.tscn,LootPoint2,71.0,-100.0,6,MEDICAL,false,hospital室内（数据对象 t294）,5703,map_generation.decoded.txt,true
+res://environment/building/hospital.tscn,LootPoint3,-228.0,-84.0,6,MEDICAL,false,hospital室内（数据对象 t294）,5706,map_generation.decoded.txt,true
+res://environment/building/hospital.tscn,LootPoint4,32.0,-89.0,6,MEDICAL,false,hospital室内（数据对象 t294）,5709,map_generation.decoded.txt,true
+res://environment/building/hostel.tscn,LootPoint1,64.0,-42.0,1,FOOD,false,hostel室内（数据对象 t196）,5435,map_generation.decoded.txt,true
+res://environment/building/hostel.tscn,LootPoint2,-12.0,-44.0,3,CLOTHING,false,hostel室内（数据对象 t196）,5438,map_generation.decoded.txt,true
+res://environment/building/hunter_shelter.tscn,LootPoint1,2.0,-23.0,111,HUNTER_WEAPONS,false,hunter_shelter室内（数据对象 t696）,8187,game_events.decoded.txt,false
+res://environment/building/hunter_shelter.tscn,LootPoint2,-8.0,-14.0,112,HUNTER_SUPPLIES,false,hunter_shelter室内（数据对象 t696）,8188,game_events.decoded.txt,false
+res://environment/building/hunter_shelter.tscn,LootPoint3,5.0,-16.0,113,HUNTER_MEAT,false,hunter_shelter室内（数据对象 t696）,8189,game_events.decoded.txt,false
+res://environment/building/military_barrack_1.tscn,LootPoint1,49.0,-70.0,8,POLICE_AMMO,false,military_barrack_1室内（数据对象 t292）,5748,map_generation.decoded.txt,true
+res://environment/building/military_barrack_1.tscn,LootPoint2,-5.0,-79.0,8,POLICE_AMMO,false,military_barrack_1室内（数据对象 t292）,5751,map_generation.decoded.txt,true
+res://environment/building/military_barrack_1.tscn,LootPoint3,-53.0,-63.0,8,POLICE_AMMO,false,military_barrack_1室内（数据对象 t292）,5754,map_generation.decoded.txt,true
+res://environment/building/military_barrack_1.tscn,LootPoint4,-103.0,-73.0,9,ADVANCED_MILITARY,false,military_barrack_1室内（数据对象 t292）,5757,map_generation.decoded.txt,true
+res://environment/building/military_barrack_2.tscn,LootPoint1,20.0,-95.0,20,HOUSEHOLD_VARIANT,false,military_barrack_2室内（数据对象 t650）,5996,map_generation.decoded.txt,true
+res://environment/building/military_barrack_2.tscn,LootPoint2,-23.0,-91.0,20,HOUSEHOLD_VARIANT,false,military_barrack_2室内（数据对象 t650）,5999,map_generation.decoded.txt,true
+res://environment/building/military_barrack_2.tscn,LootPoint3,18.0,-50.0,20,HOUSEHOLD_VARIANT,false,military_barrack_2室内（数据对象 t650）,6002,map_generation.decoded.txt,true
+res://environment/building/military_barrack_2.tscn,LootPoint4,-22.0,-36.0,21,ELITE_MILITARY,false,military_barrack_2室内（数据对象 t650）,6005,map_generation.decoded.txt,true
+res://environment/building/military_shtab.tscn,LootPoint1,-142.0,-75.0,9,ADVANCED_MILITARY,false,military_shtab室内（数据对象 t173）,5785,map_generation.decoded.txt,true
+res://environment/building/military_shtab.tscn,LootPoint2,30.0,-35.0,8,POLICE_AMMO,false,military_shtab室内（数据对象 t173）,5788,map_generation.decoded.txt,true
+res://environment/building/military_shtab.tscn,LootPoint3,114.0,-38.0,8,POLICE_AMMO,false,military_shtab室内（数据对象 t173）,5791,map_generation.decoded.txt,true
+res://environment/building/militay_tent_east.tscn,LootPoint1,7.0,-26.0,20,HOUSEHOLD_VARIANT,false,militay_tent_east室内（数据对象 t890）,6118,map_generation.decoded.txt,true
+res://environment/building/militay_tent_nato.tscn,LootPoint1,-1.0,-27.0,8,POLICE_AMMO,false,militay_tent_nato室内（数据对象 t241）,5730,map_generation.decoded.txt,true
+res://environment/building/piano_house.tscn,LootPoint1,44.0,-119.0,1,FOOD,false,piano_house室内（数据对象 t297）,5486,map_generation.decoded.txt,true
+res://environment/building/piano_house.tscn,LootPoint2,-10.0,-103.0,3,CLOTHING,false,piano_house室内（数据对象 t297）,5489,map_generation.decoded.txt,true
+res://environment/building/piano_house.tscn,LootPoint3,31.0,-79.0,4,GENERAL,false,piano_house室内（数据对象 t297）,5492,map_generation.decoded.txt,true
+res://environment/building/piano_house.tscn,LootPoint4,-56.0,-82.0,4,GENERAL,false,piano_house室内（数据对象 t297）,5495,map_generation.decoded.txt,true
+res://environment/building/police_station.tscn,LootPoint1,-69.0,-102.0,11,MILITARY,false,police_station室内（数据对象 t291）,5611,map_generation.decoded.txt,true
+res://environment/building/police_station.tscn,LootPoint2,-77.0,-46.0,11,MILITARY,false,police_station室内（数据对象 t291）,5614,map_generation.decoded.txt,true
+res://environment/building/police_station.tscn,LootPoint3,54.0,-98.0,1,FOOD,false,police_station室内（数据对象 t291）,5617,map_generation.decoded.txt,true
+res://environment/building/police_station.tscn,LootPoint4,51.0,-50.0,11,MILITARY,false,police_station室内（数据对象 t291）,5620,map_generation.decoded.txt,true
+res://environment/building/red_brick.tscn,LootPoint1,-85.0,-78.0,3,CLOTHING,false,red_brick室内（数据对象 t644）,5966,map_generation.decoded.txt,true
+res://environment/building/red_brick.tscn,LootPoint2,-84.0,-32.0,4,GENERAL,false,red_brick室内（数据对象 t644）,5969,map_generation.decoded.txt,true
+res://environment/building/red_brick.tscn,LootPoint3,73.0,-82.0,1,FOOD,false,red_brick室内（数据对象 t644）,5972,map_generation.decoded.txt,true
+res://environment/building/red_brick.tscn,LootPoint4,95.0,-25.0,4,GENERAL,false,red_brick室内（数据对象 t644）,5975,map_generation.decoded.txt,true
+res://environment/building/school.tscn,LootPoint1,196.0,-78.0,12,POLICE_EQUIPMENT,false,school室内（数据对象 t299）,5581,map_generation.decoded.txt,true
+res://environment/building/school.tscn,LootPoint2,136.0,-111.0,3,CLOTHING,false,school室内（数据对象 t299）,5584,map_generation.decoded.txt,true
+res://environment/building/school.tscn,LootPoint3,-52.0,-115.0,1,FOOD,false,school室内（数据对象 t299）,5587,map_generation.decoded.txt,true
+res://environment/building/school.tscn,LootPoint4,-197.0,-91.0,1,FOOD,false,school室内（数据对象 t299）,5590,map_generation.decoded.txt,true
+res://environment/building/shed.tscn,LootPoint1,99.0,-65.0,10,FARM,false,shed室内（数据对象 t238）,5318,map_generation.decoded.txt,true
+res://environment/building/shed.tscn,LootPoint2,-30.0,-49.0,10,FARM,false,shed室内（数据对象 t238）,5321,map_generation.decoded.txt,true
+res://environment/building/small_shed.tscn,LootPoint1,-1.0,-85.0,10,FARM,false,small_shed室内（数据对象 t425）,5300,map_generation.decoded.txt,true
+res://environment/building/supermarket.tscn,LootPoint1,-99.0,-90.0,14,SUPERMARKET,false,supermarket室内（数据对象 t301）,5551,map_generation.decoded.txt,true
+res://environment/building/supermarket.tscn,LootPoint2,-96.0,-30.0,14,SUPERMARKET,false,supermarket室内（数据对象 t301）,5554,map_generation.decoded.txt,true
+res://environment/building/supermarket.tscn,LootPoint3,80.0,-75.0,1,FOOD,false,supermarket室内（数据对象 t301）,5557,map_generation.decoded.txt,true
+res://environment/building/village_brown.tscn,LootPoint1,-60.0,-56.0,1,FOOD,false,village_brown室内（数据对象 t206）,5345,map_generation.decoded.txt,true
+res://environment/building/village_green.tscn,LootPoint1,37.0,-63.0,3,CLOTHING,false,village_green室内（数据对象 t233）,5387,map_generation.decoded.txt,true
+res://environment/building/village_green.tscn,LootPoint2,-33.0,-33.0,1,FOOD,false,village_green室内（数据对象 t233）,5390,map_generation.decoded.txt,true
+res://environment/building/village_red.tscn,LootPoint1,25.0,-65.0,3,CLOTHING,false,village_red室内（数据对象 t190）,5366,map_generation.decoded.txt,true
+res://environment/building/village_red_2.tscn,LootPoint1,43.0,-51.0,1,FOOD,false,village_red_2室内（数据对象 t638）,5936,map_generation.decoded.txt,true
+res://environment/building/village_red_2.tscn,LootPoint2,-75.0,-44.0,4,GENERAL,false,village_red_2室内（数据对象 t638）,5939,map_generation.decoded.txt,true
+res://environment/building/village_red_2.tscn,LootPoint3,62.0,-26.0,3,CLOTHING,false,village_red_2室内（数据对象 t638）,5942,map_generation.decoded.txt,true
+res://environment/building/village_yard.tscn,LootPoint1,13.0,-70.0,1,FOOD,false,village_yard室内（数据对象 t295）,5459,map_generation.decoded.txt,true
+res://environment/building/village_yard.tscn,LootPoint2,50.0,-66.0,4,GENERAL,false,village_yard室内（数据对象 t295）,5462,map_generation.decoded.txt,true
+res://environment/building/village_yard.tscn,LootPoint3,-74.0,-23.0,3,CLOTHING,false,village_yard室内（数据对象 t295）,5465,map_generation.decoded.txt,true
+res://environment/building/village_yellow.tscn,LootPoint1,-74.0,-45.0,3,CLOTHING,false,village_yellow室内（数据对象 t296）,5411,map_generation.decoded.txt,true
+res://environment/building/village_yellow.tscn,LootPoint2,2.0,-58.0,1,FOOD,false,village_yellow室内（数据对象 t296）,5414,map_generation.decoded.txt,true
+res://environment/objects/car_regular.tscn,LootPoint_color_0,27.5,2.0,101,VEHICLE_CIVILIAN,true,车体（数据对象 t203）与车辆搜索区域（数据对象 t232）,5021,map_generation.decoded.txt,true
+res://environment/objects/car_regular.tscn,LootPoint_color_1,27.5,2.0,101,VEHICLE_CIVILIAN,true,车体（数据对象 t204）与车辆搜索区域（数据对象 t232）,4996,map_generation.decoded.txt,true
+res://environment/objects/car_regular.tscn,LootPoint_color_2,-28.5,1.0,101,VEHICLE_CIVILIAN,true,车体（数据对象 t205）与车辆搜索区域（数据对象 t232）,5046,map_generation.decoded.txt,true
+res://environment/objects/car_regular.tscn,LootPoint_color_3,-29.5,6.0,103,VEHICLE_POLICE,true,车体（数据对象 t181）与车辆搜索区域（数据对象 t232）,5116,map_generation.decoded.txt,true
+res://environment/objects/car_regular_vert.tscn,LootPoint_color_0,-2.5,-48.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t476）与车辆搜索区域（数据对象 t232）,5034,map_generation.decoded.txt,true
+res://environment/objects/car_regular_vert.tscn,LootPoint_color_1,-2.5,-48.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t480）与车辆搜索区域（数据对象 t232）,5009,map_generation.decoded.txt,true
+res://environment/objects/car_regular_vert.tscn,LootPoint_color_2,-2.5,-48.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t478）与车辆搜索区域（数据对象 t232）,5058,map_generation.decoded.txt,true
+res://environment/objects/car_regular_vert.tscn,LootPoint_color_3,-2.5,-48.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t479）与车辆搜索区域（数据对象 t232）,5071,map_generation.decoded.txt,true
+res://environment/objects/car_police_vert.tscn,LootPoint_color_0,0.5,-50.0,103,VEHICLE_POLICE,true,车体（数据对象 t477）与车辆搜索区域（数据对象 t232）,5128,map_generation.decoded.txt,true
+res://environment/objects/car_van.tscn,LootPoint_color_0,-59.0,16.5,102,VEHICLE_UTILITY,true,车体（数据对象 t228）与车辆搜索区域（数据对象 t232）,5105,map_generation.decoded.txt,true
+res://environment/objects/car_van.tscn,LootPoint_color_1,-59.0,16.5,102,VEHICLE_UTILITY,true,车体（数据对象 t230）与车辆搜索区域（数据对象 t232）,5094,map_generation.decoded.txt,true
+res://environment/objects/car_van.tscn,LootPoint_color_2,-59.0,17.5,102,VEHICLE_UTILITY,true,车体（数据对象 t229）与车辆搜索区域（数据对象 t232）,5083,map_generation.decoded.txt,true
+res://environment/objects/car_hatch.tscn,LootPoint_color_0,-54.5,-2.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t858）与车辆搜索区域（数据对象 t232）,5170,map_generation.decoded.txt,true
+res://environment/objects/car_hatch.tscn,LootPoint_color_1,-54.5,-2.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t857）与车辆搜索区域（数据对象 t232）,5157,map_generation.decoded.txt,true
+res://environment/objects/car_hatch.tscn,LootPoint_color_2,-54.5,-2.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t859）与车辆搜索区域（数据对象 t232）,5183,map_generation.decoded.txt,true
+res://environment/objects/hammer_crash_h.tscn,LootPoint1,-58.0,25.0,18,ARMORY,false,水平装甲车残骸（数据对象 t434）,2624,game_events.decoded.txt,true
+res://environment/objects/hammer_crash_h.tscn,LootPoint2,-6.0,33.0,18,ARMORY,false,水平装甲车残骸（数据对象 t434）,2621,game_events.decoded.txt,true
+res://environment/objects/hammer_crash_h.tscn,LootPoint3,39.0,31.0,18,ARMORY,false,水平装甲车残骸（数据对象 t434）,2618,game_events.decoded.txt,true
+res://environment/objects/hammer_crash_v.tscn,LootPoint1,-42.0,0.0,18,ARMORY,false,竖直装甲车残骸（数据对象 t434）,2624,game_events.decoded.txt,true
+res://environment/objects/hammer_crash_v.tscn,LootPoint2,47.0,-17.0,18,ARMORY,false,竖直装甲车残骸（数据对象 t434）,2621,game_events.decoded.txt,true
+res://environment/objects/hammer_crash_v.tscn,LootPoint3,52.0,30.0,18,ARMORY,false,竖直装甲车残骸（数据对象 t434）,2618,game_events.decoded.txt,true
+res://environment/objects/deer_stand.tscn,LootPoint1,1.0,19.0,2,HOUSEHOLD,false,瞭望台（数据对象 t298）,5198,map_generation.decoded.txt,true
+res://environment/objects/heli_crash.tscn,LootPoint1,19.0,60.0,15,RARE_MILITARY,false,直升机残骸（数据对象 t237）,3686,game_events.decoded.txt,true
+res://environment/objects/heli_crash.tscn,LootPoint2,85.0,46.0,15,RARE_MILITARY,false,直升机残骸（数据对象 t237）,3689,game_events.decoded.txt,true
+res://environment/objects/heli_crash.tscn,LootPoint3,134.0,11.0,15,RARE_MILITARY,false,直升机残骸（数据对象 t237）,3692,game_events.decoded.txt,true

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://b8q4r7rlxh7iw"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_bl3ri"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_s5r35"]
+
+[resource]
+script = ExtResource("2_s5r35")
+key = &"vending"
+display_name = "售货机"
+source_description = "售货机池（导入池号 17）"
+weighted_item_ids = PackedInt32Array(50) ; 本项目物品 id 50（Nuko Cola）
+spawn_chance = 0.010101010101010102

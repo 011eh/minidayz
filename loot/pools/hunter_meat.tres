@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://qs36n1gwm4hj"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_boi3k"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_mxlld"]
+
+[resource]
+script = ExtResource("2_mxlld")
+key = &"hunter_meat"
+display_name = "猎人棚生肉"
+source_description = "猎人棚生肉的直接掉落调用（数据行 8189）"
+weighted_item_ids = PackedInt32Array(70, 68) ; 本项目物品 id 70（Raw Steak）、本项目物品 id 68（Rabbit Meat）

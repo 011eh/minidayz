@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dqh7mg2vpj5s5"]
+
+[ext_resource type="Script" uid="uid://bers2gfvkumt8" path="res://loot/loot_point.gd" id="1_63e07"]
+[ext_resource type="Resource" uid="uid://7xrkt27fhnji" path="res://loot/pools/food.tres" id="decoration_food"]
+
+[node name="LootPoint" type="Marker2D" unique_id=1996004344]
+script = ExtResource("1_63e07")
+pool = ExtResource("decoration_food")

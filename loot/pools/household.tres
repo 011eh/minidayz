@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://dgumyabc45juo"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_3s7oj"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_p82r8"]
+
+[resource]
+script = ExtResource("2_p82r8")
+key = &"household"
+display_name = "民居杂物"
+source_description = "民居杂物池（导入池号 2）"
+weighted_item_ids = PackedInt32Array(54, 54, 57, 57, 2, 2, 3, 3, 7, 7, 27, 27, 20, 20, 53, 53, 84, 13, 14, 14, 164, 12, 172, 180, 178, 184, 166, 181, 151, 151, 135, 135, 122, 122, 129, 124, 113, 108, 101) ; 本项目物品 id 54（Canned Bean）、本项目物品 id 54（Canned Bean）、本项目物品 id 57（Tactical Bacon）、本项目物品 id 57（Tactical Bacon）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 7（12cal Ammo）、本项目物品 id 7（12cal Ammo）、本项目物品 id 27（Flare）、本项目物品 id 27（Flare）、本项目物品 id 20（Matches）、本项目物品 id 20（Matches）、本项目物品 id 53（Whiskey）、本项目物品 id 53（Whiskey）、本项目物品 id 84（Heat Pack）、本项目物品 id 13（Ashwood Stick）、本项目物品 id 14（Wood Sticks）、本项目物品 id 14（Wood Sticks）、本项目物品 id 164（Hunter Knife）、本项目物品 id 12（Composite Arrow）、本项目物品 id 172（IZH-43）、本项目物品 id 180（Remington 870）、本项目物品 id 178（Mosin）、本项目物品 id 184（SKS）、本项目物品 id 166（Crossbow）、本项目物品 id 181（Repeater）、本项目物品 id 151（Hatchet）、本项目物品 id 151（Hatchet）、本项目物品 id 135（Warm Hat）、本项目物品 id 135（Warm Hat）、本项目物品 id 122（Baseball Cap）、本项目物品 id 122（Baseball Cap）、本项目物品 id 129（Headlamp）、本项目物品 id 124（Cowboy Hat）、本项目物品 id 113（Hunter Pants）、本项目物品 id 108（Shirt Green）、本项目物品 id 101（Hunter Jacket）
+spawn_chance = 0.3333333333333333

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://7xrkt27fhnji"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_fsoq1"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_kmb38"]
+
+[resource]
+script = ExtResource("2_kmb38")
+key = &"food"
+display_name = "食物饮料"
+source_description = "食物饮料池（导入池号 1）"
+weighted_item_ids = PackedInt32Array(54, 54, 55, 55, 57, 57, 56, 63, 58, 59, 51, 52, 48, 23, 27, 49, 49, 62, 61, 60) ; 本项目物品 id 54（Canned Bean）、本项目物品 id 54（Canned Bean）、本项目物品 id 55（Canned Tuna）、本项目物品 id 55（Canned Tuna）、本项目物品 id 57（Tactical Bacon）、本项目物品 id 57（Tactical Bacon）、本项目物品 id 56（Rice）、本项目物品 id 63（Tomato）、本项目物品 id 58（Apple）、本项目物品 id 59（Banana）、本项目物品 id 51（Pipsi）、本项目物品 id 52（Spite）、本项目物品 id 48（Kvas）、本项目物品 id 23（Bandage）、本项目物品 id 27（Flare）、本项目物品 id 49（Nota Cola）、本项目物品 id 49（Nota Cola）、本项目物品 id 62（Zucchini）、本项目物品 id 61（Bell Pepper）、本项目物品 id 60（Orange）
+spawn_chance = 0.8

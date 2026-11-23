@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://cxuaullsssj8n"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_41ar6"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_mi11r"]
+
+[resource]
+script = ExtResource("2_mi11r")
+key = &"hunter_weapons"
+display_name = "猎人棚武器"
+source_description = "猎人棚武器的直接掉落调用（数据行 8187）"
+weighted_item_ids = PackedInt32Array(172, 180, 178, 184, 181, 185) ; 本项目物品 id 172（IZH-43）、本项目物品 id 180（Remington 870）、本项目物品 id 178（Mosin）、本项目物品 id 184（SKS）、本项目物品 id 181（Repeater）、本项目物品 id 185（Sporter 22）

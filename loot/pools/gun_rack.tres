@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://drloaru8mqll7"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_vas7a"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_1ea70"]
+
+[resource]
+script = ExtResource("2_1ea70")
+key = &"gun_rack"
+display_name = "武器架"
+source_description = "武器架池（导入池号 19）"
+weighted_item_ids = PackedInt32Array(39, 33, 192, 191, 195, 172, 180, 178, 184, 185, 181, 193, 183, 194, 197) ; 本项目物品 id 39（PU Scope）、本项目物品 id 33（Bandolier）、本项目物品 id 192（FNX-45）、本项目物品 id 191（Kolt 1911）、本项目物品 id 195（Magnum）、本项目物品 id 172（IZH-43）、本项目物品 id 180（Remington 870）、本项目物品 id 178（Mosin）、本项目物品 id 184（SKS）、本项目物品 id 185（Sporter 22）、本项目物品 id 181（Repeater）、本项目物品 id 193（Glock）、本项目物品 id 183（Saiga-12）、本项目物品 id 194（MAC-10）、本项目物品 id 197（PM）

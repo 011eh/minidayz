@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://birfc5exbufn7"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_iuuip"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_ymu44"]
+
+[resource]
+script = ExtResource("2_ymu44")
+key = &"armory"
+display_name = "军械"
+source_description = "军械池（导入池号 18）"
+weighted_item_ids = PackedInt32Array(52, 1, 1, 10, 10, 7, 7, 23, 27, 28, 85, 91, 162, 31, 31, 83, 45, 32, 4, 78, 34, 192, 191, 195, 176, 175, 179, 193, 170, 194, 157, 126, 119, 123, 120, 129, 127, 132, 138, 137, 139, 145, 150) ; 本项目物品 id 52（Spite）、本项目物品 id 1（5.56x45 Ammo）、本项目物品 id 1（5.56x45 Ammo）、本项目物品 id 10（.357 Ammo）、本项目物品 id 10（.357 Ammo）、本项目物品 id 7（12cal Ammo）、本项目物品 id 7（12cal Ammo）、本项目物品 id 23（Bandage）、本项目物品 id 27（Flare）、本项目物品 id 28（F1 Grenade）、本项目物品 id 85（Battery）、本项目物品 id 91（Cleaning Kit）、本项目物品 id 162（Army Knife）、本项目物品 id 31（Gasoline）、本项目物品 id 31（Gasoline）、本项目物品 id 83（Canteen）、本项目物品 id 45（Landmine）、本项目物品 id 32（Car Toolbox）、本项目物品 id 4（9mm Ammo）、本项目物品 id 78（MRE Ration 1）、本项目物品 id 34（Magpul）、本项目物品 id 192（FNX-45）、本项目物品 id 191（Kolt 1911）、本项目物品 id 195（Magnum）、本项目物品 id 176（M4 Carbine）、本项目物品 id 175（L85）、本项目物品 id 179（MP5K）、本项目物品 id 193（Glock）、本项目物品 id 170（AUG）、本项目物品 id 194（MAC-10）、本项目物品 id 157（Pipe Wrench）、本项目物品 id 126（Gasmask）、本项目物品 id 119（Army Helmet）、本项目物品 id 123（Beret）、本项目物品 id 120（Balaklava）、本项目物品 id 129（Headlamp）、本项目物品 id 127（Gorka Helmet）、本项目物品 id 132（NVG）、本项目物品 id 138（Bulletproof Vest）、本项目物品 id 137（Assault Vest）、本项目物品 id 139（High Capacity Vest）、本项目物品 id 145（Hunter Backpack）、本项目物品 id 150（Tortilla Backpack）
+spawn_chance = 0.5

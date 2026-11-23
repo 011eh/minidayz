@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://cjb5c3oyhuckx"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_0wfwj"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_y0ylt"]
+
+[resource]
+script = ExtResource("2_y0ylt")
+key = &"vehicle_police"
+display_name = "车辆警用"
+source_description = "车辆警用的直接掉落调用（数据行 33348）"
+weighted_item_ids = PackedInt32Array(122, 120, 114, 115, 9, 10, 7, 108, 102, 122, 120, 114, 9, 10, 7, 108, 102, 197, 157, 195, 133, 17, 5, 5, 180, 27, 22) ; 本项目物品 id 122（Baseball Cap）、本项目物品 id 120（Balaklava）、本项目物品 id 114（Jeans）、本项目物品 id 115（Orel Pants）、本项目物品 id 9（.45 ACP Ammo）、本项目物品 id 10（.357 Ammo）、本项目物品 id 7（12cal Ammo）、本项目物品 id 108（Shirt Green）、本项目物品 id 102（Jacket）、本项目物品 id 122（Baseball Cap）、本项目物品 id 120（Balaklava）、本项目物品 id 114（Jeans）、本项目物品 id 9（.45 ACP Ammo）、本项目物品 id 10（.357 Ammo）、本项目物品 id 7（12cal Ammo）、本项目物品 id 108（Shirt Green）、本项目物品 id 102（Jacket）、本项目物品 id 197（PM）、本项目物品 id 157（Pipe Wrench）、本项目物品 id 195（Magnum）、本项目物品 id 133（Police Hat）、本项目物品 id 17（Rope）、本项目物品 id 5（9x18 Ammo）、本项目物品 id 5（9x18 Ammo）、本项目物品 id 180（Remington 870）、本项目物品 id 27（Flare）、本项目物品 id 22（Rag）
+spawn_chance = 0.5

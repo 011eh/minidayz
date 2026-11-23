@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://cmmdxmk71o8ug"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_sols4"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_fw5jt"]
+
+[resource]
+script = ExtResource("2_fw5jt")
+key = &"elite_military"
+display_name = "精锐军事"
+source_description = "精锐军事池（导入池号 21）"
+weighted_item_ids = PackedInt32Array(2, 2, 3, 3, 0, 0, 23, 23, 28, 91, 162, 83, 45, 40, 38, 33, 78, 5, 5, 6, 184, 168, 167, 169, 187, 187, 183, 197, 196, 171, 174, 126, 123, 120, 129, 127, 133, 132, 112, 98, 138, 137, 142, 145) ; 本项目物品 id 2（7.62 Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 3（7.62x39 Ammo）、本项目物品 id 0（5.45x39 Ammo）、本项目物品 id 0（5.45x39 Ammo）、本项目物品 id 23（Bandage）、本项目物品 id 23（Bandage）、本项目物品 id 28（F1 Grenade）、本项目物品 id 91（Cleaning Kit）、本项目物品 id 162（Army Knife）、本项目物品 id 83（Canteen）、本项目物品 id 45（Landmine）、本项目物品 id 40（RDS Scope）、本项目物品 id 38（PSO-1 Scope）、本项目物品 id 33（Bandolier）、本项目物品 id 78（MRE Ration 1）、本项目物品 id 5（9x18 Ammo）、本项目物品 id 5（9x18 Ammo）、本项目物品 id 6（9x39 Ammo）、本项目物品 id 184（SKS）、本项目物品 id 168（AKM）、本项目物品 id 167（AK-74）、本项目物品 id 169（AKS74U）、本项目物品 id 187（SVD）、本项目物品 id 187（SVD）、本项目物品 id 183（Saiga-12）、本项目物品 id 197（PM）、本项目物品 id 196（PB）、本项目物品 id 171（Bizon）、本项目物品 id 174（Groza）、本项目物品 id 126（Gasmask）、本项目物品 id 123（Beret）、本项目物品 id 120（Balaklava）、本项目物品 id 129（Headlamp）、本项目物品 id 127（Gorka Helmet）、本项目物品 id 133（Police Hat）、本项目物品 id 132（NVG）、本项目物品 id 112（Gorka Pants）、本项目物品 id 98（Gorka Jacket）、本项目物品 id 138（Bulletproof Vest）、本项目物品 id 137（Assault Vest）、本项目物品 id 142（Soviet Vest）、本项目物品 id 145（Hunter Backpack）
+spawn_chance = 0.5

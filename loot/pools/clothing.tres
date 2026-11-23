@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://dh52j2uqiqdu2"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_ceo10"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_tcmqw"]
+
+[resource]
+script = ExtResource("2_tcmqw")
+key = &"clothing"
+display_name = "衣物"
+source_description = "衣物池（导入池号 3）"
+weighted_item_ids = PackedInt32Array(56, 48, 2, 2, 10, 10, 7, 7, 27, 85, 20, 53, 22, 22, 163, 18, 8, 157, 152, 160, 130, 131, 135, 122, 114, 117, 111, 108, 95, 110, 97, 149) ; 本项目物品 id 56（Rice）、本项目物品 id 48（Kvas）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 10（.357 Ammo）、本项目物品 id 10（.357 Ammo）、本项目物品 id 7（12cal Ammo）、本项目物品 id 7（12cal Ammo）、本项目物品 id 27（Flare）、本项目物品 id 85（Battery）、本项目物品 id 20（Matches）、本项目物品 id 53（Whiskey）、本项目物品 id 22（Rag）、本项目物品 id 22（Rag）、本项目物品 id 163（Butcher Knife）、本项目物品 id 18（Papers）、本项目物品 id 8（.22lr Ammo）、本项目物品 id 157（Pipe Wrench）、本项目物品 id 152（Baseball bat）、本项目物品 id 160（Sledgehammer）、本项目物品 id 130（Moto Helmet）、本项目物品 id 131（Moto Helmet Red）、本项目物品 id 135（Warm Hat）、本项目物品 id 122（Baseball Cap）、本项目物品 id 114（Jeans）、本项目物品 id 117（Tracksuit Pants）、本项目物品 id 111（Tshirt）、本项目物品 id 108（Shirt Green）、本项目物品 id 95（Cloak Brown）、本项目物品 id 110（Tracksuit Jacket）、本项目物品 id 97（Dress）、本项目物品 id 149（Taloon Backpack）
+spawn_chance = 0.5

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://dit5d7ej6y801"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_1mmad"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_pqgpu"]
+
+[resource]
+script = ExtResource("2_pqgpu")
+key = &"small_misc"
+display_name = "小型杂物"
+source_description = "小型杂物池（导入池号 16）"
+weighted_item_ids = PackedInt32Array(85, 53, 30, 19, 17, 31) ; 本项目物品 id 85（Battery）、本项目物品 id 53（Whiskey）、本项目物品 id 30（Duct Tape）、本项目物品 id 19（Burlap Sack）、本项目物品 id 17（Rope）、本项目物品 id 31（Gasoline）
+spawn_chance = 0.75

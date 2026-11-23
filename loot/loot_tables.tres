@@ -1,0 +1,1632 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://b40d5hcn8jap7"]
+
+[ext_resource type="Script" uid="uid://disttoein507" path="res://loot/loot_spawn_rule.gd" id="1_ksylo"]
+[ext_resource type="Script" uid="uid://dn7il2ebp8waa" path="res://loot/loot_table.gd" id="1_ube61"]
+[ext_resource type="Script" uid="uid://icad1r7xppkh" path="res://loot/loot_sample.gd" id="2_5nbvr"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="3_4fs0w"]
+[ext_resource type="Resource" uid="uid://7xrkt27fhnji" path="res://loot/pools/food.tres" id="4_03ib5"]
+[ext_resource type="Resource" uid="uid://dgumyabc45juo" path="res://loot/pools/household.tres" id="5_mq0hg"]
+[ext_resource type="Resource" uid="uid://dh52j2uqiqdu2" path="res://loot/pools/clothing.tres" id="6_o6aok"]
+[ext_resource type="Resource" uid="uid://ibvpsgx6otf1" path="res://loot/pools/general.tres" id="7_15ntl"]
+[ext_resource type="Resource" uid="uid://7gpwg3uv8itt" path="res://loot/pools/tools.tres" id="8_s21fa"]
+[ext_resource type="Resource" uid="uid://cforop54tm78o" path="res://loot/pools/medical.tres" id="9_30qog"]
+[ext_resource type="Resource" uid="uid://dn1jse6qflj2u" path="res://loot/pools/large_general.tres" id="10_62iq6"]
+[ext_resource type="Resource" uid="uid://d3dgwi4f14h3q" path="res://loot/pools/police_ammo.tres" id="11_65eer"]
+[ext_resource type="Resource" uid="uid://c2031685u07eo" path="res://loot/pools/advanced_military.tres" id="12_82pwd"]
+[ext_resource type="Resource" uid="uid://dlh30ctkg3rgl" path="res://loot/pools/farm.tres" id="13_aehs1"]
+[ext_resource type="Resource" uid="uid://b47cufipkie5l" path="res://loot/pools/military.tres" id="14_8rdoj"]
+[ext_resource type="Resource" uid="uid://b3r0yph1ggtvu" path="res://loot/pools/police_equipment.tres" id="15_0yt2p"]
+[ext_resource type="Resource" uid="uid://cgvwj7cyt0lsy" path="res://loot/pools/large_household.tres" id="16_t3abe"]
+[ext_resource type="Resource" uid="uid://b8kgdij3q1qd2" path="res://loot/pools/supermarket.tres" id="17_nrwc1"]
+[ext_resource type="Resource" uid="uid://cqhfqw0ndn8g1" path="res://loot/pools/rare_military.tres" id="18_chx1r"]
+[ext_resource type="Resource" uid="uid://dit5d7ej6y801" path="res://loot/pools/small_misc.tres" id="19_rmdri"]
+[ext_resource type="Resource" uid="uid://b8q4r7rlxh7iw" path="res://loot/pools/vending.tres" id="20_q41lf"]
+[ext_resource type="Resource" uid="uid://birfc5exbufn7" path="res://loot/pools/armory.tres" id="21_0egk1"]
+[ext_resource type="Resource" uid="uid://drloaru8mqll7" path="res://loot/pools/gun_rack.tres" id="22_iqonh"]
+[ext_resource type="Resource" uid="uid://drwc0nmqjldpo" path="res://loot/pools/household_variant.tres" id="23_40n70"]
+[ext_resource type="Resource" uid="uid://cmmdxmk71o8ug" path="res://loot/pools/elite_military.tres" id="24_tjk1a"]
+[ext_resource type="Resource" uid="uid://bu1pt2a7pnfgh" path="res://loot/pools/bunker_supplies.tres" id="25_8olxx"]
+[ext_resource type="Resource" uid="uid://qmjt8op7vmva" path="res://loot/pools/bunker_equipment.tres" id="26_dto65"]
+[ext_resource type="Resource" uid="uid://cn73ri4v7v70c" path="res://loot/pools/vehicle_civilian.tres" id="27_x7sfs"]
+[ext_resource type="Resource" uid="uid://b8xn43bp58mxj" path="res://loot/pools/vehicle_utility.tres" id="28_83yie"]
+[ext_resource type="Resource" uid="uid://cjb5c3oyhuckx" path="res://loot/pools/vehicle_police.tres" id="29_thy20"]
+[ext_resource type="Resource" uid="uid://cxuaullsssj8n" path="res://loot/pools/hunter_weapons.tres" id="30_iotfi"]
+[ext_resource type="Resource" uid="uid://2ad5k31g3v58" path="res://loot/pools/hunter_supplies.tres" id="31_5qeui"]
+[ext_resource type="Resource" uid="uid://qs36n1gwm4hj" path="res://loot/pools/hunter_meat.tres" id="32_pjx6r"]
+[ext_resource type="Resource" uid="uid://d105pvjx4jrrw" path="res://loot/pools/bunker_special.tres" id="33_5nbvr"]
+
+[sub_resource type="Resource" id="Resource_2ivdv"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(15, 20)
+
+[sub_resource type="Resource" id="Resource_worgi"]
+script = ExtResource("1_ksylo")
+project_item_id = 1
+project_item_name = "5.56x45 Ammo"
+number = SubResource("Resource_2ivdv")
+farmer_bonus = 3
+
+[sub_resource type="Resource" id="Resource_bhid7"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(10, 20)
+
+[sub_resource type="Resource" id="Resource_w2rig"]
+script = ExtResource("1_ksylo")
+project_item_id = 9
+project_item_name = ".45 ACP Ammo"
+number = SubResource("Resource_bhid7")
+farmer_bonus = 3
+
+[sub_resource type="Resource" id="Resource_5r4qp"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(5, 15)
+
+[sub_resource type="Resource" id="Resource_qrsic"]
+script = ExtResource("1_ksylo")
+project_item_id = 2
+project_item_name = "7.62 Ammo"
+number = SubResource("Resource_5r4qp")
+farmer_bonus = 3
+
+[sub_resource type="Resource" id="Resource_vahno"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(10, 20)
+
+[sub_resource type="Resource" id="Resource_qn05i"]
+script = ExtResource("1_ksylo")
+project_item_id = 3
+project_item_name = "7.62x39 Ammo"
+number = SubResource("Resource_vahno")
+farmer_bonus = 3
+
+[sub_resource type="Resource" id="Resource_lrfa0"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(15, 20)
+
+[sub_resource type="Resource" id="Resource_dkt5x"]
+script = ExtResource("1_ksylo")
+project_item_id = 0
+project_item_name = "5.45x39 Ammo"
+number = SubResource("Resource_lrfa0")
+farmer_bonus = 3
+
+[sub_resource type="Resource" id="Resource_p2rfh"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(10, 17)
+
+[sub_resource type="Resource" id="Resource_6yegy"]
+script = ExtResource("1_ksylo")
+project_item_id = 10
+project_item_name = ".357 Ammo"
+number = SubResource("Resource_p2rfh")
+farmer_bonus = 3
+
+[sub_resource type="Resource" id="Resource_2ryns"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(8, 12)
+
+[sub_resource type="Resource" id="Resource_f1xk0"]
+script = ExtResource("1_ksylo")
+project_item_id = 7
+project_item_name = "12cal Ammo"
+number = SubResource("Resource_2ryns")
+farmer_bonus = 3
+
+[sub_resource type="Resource" id="Resource_fmxve"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(1, 2, 3)
+
+[sub_resource type="Resource" id="Resource_ilwt4"]
+script = ExtResource("1_ksylo")
+project_item_id = 27
+project_item_name = "Flare"
+number = SubResource("Resource_fmxve")
+
+[sub_resource type="Resource" id="Resource_stnbu"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(10, 100)
+
+[sub_resource type="Resource" id="Resource_1k5ub"]
+script = ExtResource("1_ksylo")
+project_item_id = 85
+project_item_name = "Battery"
+durability = SubResource("Resource_stnbu")
+
+[sub_resource type="Resource" id="Resource_3ggxk"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(1, 5)
+
+[sub_resource type="Resource" id="Resource_o5frf"]
+script = ExtResource("1_ksylo")
+project_item_id = 20
+project_item_name = "Matches"
+number = SubResource("Resource_3ggxk")
+
+[sub_resource type="Resource" id="Resource_5undi"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(100)
+
+[sub_resource type="Resource" id="Resource_e62mm"]
+script = ExtResource("1_ksylo")
+project_item_id = 78
+project_item_name = "MRE Ration 1"
+food = SubResource("Resource_5undi")
+
+[sub_resource type="Resource" id="Resource_lxbrx"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(1, 2, 3, 4, 5)
+
+[sub_resource type="Resource" id="Resource_41hws"]
+script = ExtResource("1_ksylo")
+project_item_id = 14
+project_item_name = "Wood Sticks"
+number = SubResource("Resource_lxbrx")
+
+[sub_resource type="Resource" id="Resource_pg73r"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_itxnq"]
+script = ExtResource("1_ksylo")
+project_item_id = 164
+project_item_name = "Hunter Knife"
+durability = SubResource("Resource_pg73r")
+
+[sub_resource type="Resource" id="Resource_q4qin"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_m6f60"]
+script = ExtResource("1_ksylo")
+project_item_id = 162
+project_item_name = "Army Knife"
+durability = SubResource("Resource_q4qin")
+
+[sub_resource type="Resource" id="Resource_wceb6"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_6aa7g"]
+script = ExtResource("1_ksylo")
+project_item_id = 163
+project_item_name = "Butcher Knife"
+durability = SubResource("Resource_wceb6")
+
+[sub_resource type="Resource" id="Resource_pa5xu"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(1, 2, 3, 4, 5)
+
+[sub_resource type="Resource" id="Resource_g1vs3"]
+script = ExtResource("1_ksylo")
+project_item_id = 11
+project_item_name = "Crafted Arrow"
+number = SubResource("Resource_pa5xu")
+
+[sub_resource type="Resource" id="Resource_mllso"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(2, 3, 4, 5)
+
+[sub_resource type="Resource" id="Resource_08jje"]
+script = ExtResource("1_ksylo")
+project_item_id = 12
+project_item_name = "Composite Arrow"
+number = SubResource("Resource_mllso")
+
+[sub_resource type="Resource" id="Resource_q1ov8"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(0, 25, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_mtuyd"]
+script = ExtResource("1_ksylo")
+project_item_id = 82
+project_item_name = "Water Bottle"
+water = SubResource("Resource_q1ov8")
+
+[sub_resource type="Resource" id="Resource_7ij4i"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(0, 25, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_mfavo"]
+script = ExtResource("1_ksylo")
+project_item_id = 83
+project_item_name = "Canteen"
+water = SubResource("Resource_7ij4i")
+
+[sub_resource type="Resource" id="Resource_vriim"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(10, 15, 20, 25)
+
+[sub_resource type="Resource" id="Resource_8sm6f"]
+script = ExtResource("1_ksylo")
+project_item_id = 8
+project_item_name = ".22lr Ammo"
+number = SubResource("Resource_vriim")
+farmer_bonus = 3
+
+[sub_resource type="Resource" id="Resource_wa1u0"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(10, 25)
+
+[sub_resource type="Resource" id="Resource_lliw3"]
+script = ExtResource("1_ksylo")
+project_item_id = 4
+project_item_name = "9mm Ammo"
+number = SubResource("Resource_wa1u0")
+farmer_bonus = 3
+
+[sub_resource type="Resource" id="Resource_pl1d8"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(50)
+
+[sub_resource type="Resource" id="Resource_jk7nl"]
+script = ExtResource("1_ksylo")
+project_item_id = 89
+project_item_name = "Radio"
+durability = SubResource("Resource_pl1d8")
+
+[sub_resource type="Resource" id="Resource_gmyci"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_be5qd"]
+script = ExtResource("1_ksylo")
+project_item_id = 94
+project_item_name = "Spinning Fishing Rod"
+durability = SubResource("Resource_gmyci")
+
+[sub_resource type="Resource" id="Resource_7de6v"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_30vpo"]
+script = ExtResource("1_ksylo")
+project_item_id = 93
+project_item_name = "Basic Fishing Rod"
+durability = SubResource("Resource_7de6v")
+
+[sub_resource type="Resource" id="Resource_18pq5"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(10, 15, 20)
+
+[sub_resource type="Resource" id="Resource_85hq1"]
+script = ExtResource("1_ksylo")
+project_item_id = 5
+project_item_name = "9x18 Ammo"
+number = SubResource("Resource_18pq5")
+
+[sub_resource type="Resource" id="Resource_jooom"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(15, 20, 25)
+
+[sub_resource type="Resource" id="Resource_jgniu"]
+script = ExtResource("1_ksylo")
+project_item_id = 6
+project_item_name = "9x39 Ammo"
+number = SubResource("Resource_jooom")
+
+[sub_resource type="Resource" id="Resource_f5g2h"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_t8suv"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 15)
+
+[sub_resource type="Resource" id="Resource_xso1r"]
+script = ExtResource("1_ksylo")
+project_item_id = 192
+project_item_name = "FNX-45"
+durability = SubResource("Resource_f5g2h")
+loaded = SubResource("Resource_t8suv")
+
+[sub_resource type="Resource" id="Resource_7mhk6"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_ms2ij"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 7)
+
+[sub_resource type="Resource" id="Resource_d8do5"]
+script = ExtResource("1_ksylo")
+project_item_id = 191
+project_item_name = "Kolt 1911"
+durability = SubResource("Resource_7mhk6")
+loaded = SubResource("Resource_ms2ij")
+
+[sub_resource type="Resource" id="Resource_hovom"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_ttvio"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 7)
+
+[sub_resource type="Resource" id="Resource_auc1n"]
+script = ExtResource("1_ksylo")
+project_item_id = 198
+project_item_name = "Rare Kolt 1911"
+durability = SubResource("Resource_hovom")
+loaded = SubResource("Resource_ttvio")
+
+[sub_resource type="Resource" id="Resource_r8u8v"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_5s5l3"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 20)
+
+[sub_resource type="Resource" id="Resource_mfcgb"]
+script = ExtResource("1_ksylo")
+project_item_id = 194
+project_item_name = "MAC-10"
+durability = SubResource("Resource_r8u8v")
+loaded = SubResource("Resource_5s5l3")
+
+[sub_resource type="Resource" id="Resource_pr6ip"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_p76fa"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 6)
+
+[sub_resource type="Resource" id="Resource_r6crw"]
+script = ExtResource("1_ksylo")
+project_item_id = 195
+project_item_name = "Magnum"
+durability = SubResource("Resource_pr6ip")
+loaded = SubResource("Resource_p76fa")
+
+[sub_resource type="Resource" id="Resource_q1ysk"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_gevbe"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 2)
+
+[sub_resource type="Resource" id="Resource_gvopt"]
+script = ExtResource("1_ksylo")
+project_item_id = 172
+project_item_name = "IZH-43"
+durability = SubResource("Resource_q1ysk")
+loaded = SubResource("Resource_gevbe")
+
+[sub_resource type="Resource" id="Resource_b8158"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_xidly"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 6)
+
+[sub_resource type="Resource" id="Resource_86t5m"]
+script = ExtResource("1_ksylo")
+project_item_id = 180
+project_item_name = "Remington 870"
+durability = SubResource("Resource_b8158")
+loaded = SubResource("Resource_xidly")
+
+[sub_resource type="Resource" id="Resource_fssjc"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_3u52x"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 30)
+
+[sub_resource type="Resource" id="Resource_7eykn"]
+script = ExtResource("1_ksylo")
+project_item_id = 170
+project_item_name = "AUG"
+durability = SubResource("Resource_fssjc")
+loaded = SubResource("Resource_3u52x")
+
+[sub_resource type="Resource" id="Resource_g1qod"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_jcdj4"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 8)
+
+[sub_resource type="Resource" id="Resource_tevsk"]
+script = ExtResource("1_ksylo")
+project_item_id = 197
+project_item_name = "PM"
+durability = SubResource("Resource_g1qod")
+loaded = SubResource("Resource_jcdj4")
+
+[sub_resource type="Resource" id="Resource_ihso0"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_jmanm"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 8)
+
+[sub_resource type="Resource" id="Resource_ryhoi"]
+script = ExtResource("1_ksylo")
+project_item_id = 196
+project_item_name = "PB"
+durability = SubResource("Resource_ihso0")
+loaded = SubResource("Resource_jmanm")
+
+[sub_resource type="Resource" id="Resource_d6d16"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_axj25"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 30)
+
+[sub_resource type="Resource" id="Resource_0ubit"]
+script = ExtResource("1_ksylo")
+project_item_id = 171
+project_item_name = "Bizon"
+durability = SubResource("Resource_d6d16")
+loaded = SubResource("Resource_axj25")
+
+[sub_resource type="Resource" id="Resource_gwit5"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_2qdts"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 30)
+
+[sub_resource type="Resource" id="Resource_qewg6"]
+script = ExtResource("1_ksylo")
+project_item_id = 174
+project_item_name = "Groza"
+durability = SubResource("Resource_gwit5")
+loaded = SubResource("Resource_2qdts")
+
+[sub_resource type="Resource" id="Resource_dgpeq"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_c0ho7"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 20)
+
+[sub_resource type="Resource" id="Resource_fg0bt"]
+script = ExtResource("1_ksylo")
+project_item_id = 189
+project_item_name = "VSS"
+durability = SubResource("Resource_dgpeq")
+loaded = SubResource("Resource_c0ho7")
+
+[sub_resource type="Resource" id="Resource_v8ek7"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_4bc8g"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 10)
+
+[sub_resource type="Resource" id="Resource_cg0jm"]
+script = ExtResource("1_ksylo")
+project_item_id = 186
+project_item_name = "SV-98"
+durability = SubResource("Resource_v8ek7")
+loaded = SubResource("Resource_4bc8g")
+
+[sub_resource type="Resource" id="Resource_tf5oo"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(100)
+
+[sub_resource type="Resource" id="Resource_pd7am"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 20)
+
+[sub_resource type="Resource" id="Resource_fo4um"]
+script = ExtResource("1_ksylo")
+project_item_id = 177
+project_item_name = "Madsen"
+durability = SubResource("Resource_tf5oo")
+loaded = SubResource("Resource_pd7am")
+
+[sub_resource type="Resource" id="Resource_b88yr"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_rb085"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 8)
+
+[sub_resource type="Resource" id="Resource_7thkv"]
+script = ExtResource("1_ksylo")
+project_item_id = 183
+project_item_name = "Saiga-12"
+durability = SubResource("Resource_b88yr")
+loaded = SubResource("Resource_rb085")
+
+[sub_resource type="Resource" id="Resource_3v6mw"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_hm6ip"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 5)
+
+[sub_resource type="Resource" id="Resource_nquci"]
+script = ExtResource("1_ksylo")
+project_item_id = 178
+project_item_name = "Mosin"
+durability = SubResource("Resource_3v6mw")
+loaded = SubResource("Resource_hm6ip")
+
+[sub_resource type="Resource" id="Resource_4a1jq"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_rroqv"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 10)
+
+[sub_resource type="Resource" id="Resource_v4qg7"]
+script = ExtResource("1_ksylo")
+project_item_id = 187
+project_item_name = "SVD"
+durability = SubResource("Resource_4a1jq")
+loaded = SubResource("Resource_rroqv")
+
+[sub_resource type="Resource" id="Resource_0to3o"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_7rvca"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 30)
+
+[sub_resource type="Resource" id="Resource_qgvj7"]
+script = ExtResource("1_ksylo")
+project_item_id = 179
+project_item_name = "MP5K"
+durability = SubResource("Resource_0to3o")
+loaded = SubResource("Resource_7rvca")
+
+[sub_resource type="Resource" id="Resource_2nnrr"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_d56aj"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 30)
+
+[sub_resource type="Resource" id="Resource_vemj5"]
+script = ExtResource("1_ksylo")
+project_item_id = 188
+project_item_name = "UMP-45"
+durability = SubResource("Resource_2nnrr")
+loaded = SubResource("Resource_d56aj")
+
+[sub_resource type="Resource" id="Resource_k2tfs"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_oo28b"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 40)
+
+[sub_resource type="Resource" id="Resource_jivq4"]
+script = ExtResource("1_ksylo")
+project_item_id = 182
+project_item_name = "RPK"
+durability = SubResource("Resource_k2tfs")
+loaded = SubResource("Resource_oo28b")
+
+[sub_resource type="Resource" id="Resource_3lvxs"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_1fedu"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 20)
+
+[sub_resource type="Resource" id="Resource_gg600"]
+script = ExtResource("1_ksylo")
+project_item_id = 173
+project_item_name = "FN CAL"
+durability = SubResource("Resource_3lvxs")
+loaded = SubResource("Resource_1fedu")
+
+[sub_resource type="Resource" id="Resource_cj1yd"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_l5ont"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 15)
+
+[sub_resource type="Resource" id="Resource_qno5i"]
+script = ExtResource("1_ksylo")
+project_item_id = 193
+project_item_name = "Glock"
+durability = SubResource("Resource_cj1yd")
+loaded = SubResource("Resource_l5ont")
+
+[sub_resource type="Resource" id="Resource_aaedr"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_48wuh"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 2)
+
+[sub_resource type="Resource" id="Resource_umbik"]
+script = ExtResource("1_ksylo")
+project_item_id = 199
+project_item_name = "Sawed IZH-43"
+durability = SubResource("Resource_aaedr")
+loaded = SubResource("Resource_48wuh")
+
+[sub_resource type="Resource" id="Resource_igu1d"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_jn2w7"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 5)
+
+[sub_resource type="Resource" id="Resource_5joxs"]
+script = ExtResource("1_ksylo")
+project_item_id = 201
+project_item_name = "Sawed Mosin"
+durability = SubResource("Resource_igu1d")
+loaded = SubResource("Resource_jn2w7")
+
+[sub_resource type="Resource" id="Resource_ghftk"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_v8cp6"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 7)
+
+[sub_resource type="Resource" id="Resource_xmbl8"]
+script = ExtResource("1_ksylo")
+project_item_id = 200
+project_item_name = "Sawed Repeater"
+durability = SubResource("Resource_ghftk")
+loaded = SubResource("Resource_v8cp6")
+
+[sub_resource type="Resource" id="Resource_xemmx"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_hwi18"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 10)
+
+[sub_resource type="Resource" id="Resource_hy8b8"]
+script = ExtResource("1_ksylo")
+project_item_id = 184
+project_item_name = "SKS"
+durability = SubResource("Resource_xemmx")
+loaded = SubResource("Resource_hwi18")
+
+[sub_resource type="Resource" id="Resource_tlufq"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_i2k3j"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 30)
+
+[sub_resource type="Resource" id="Resource_cql70"]
+script = ExtResource("1_ksylo")
+project_item_id = 176
+project_item_name = "M4 Carbine"
+durability = SubResource("Resource_tlufq")
+loaded = SubResource("Resource_i2k3j")
+
+[sub_resource type="Resource" id="Resource_17o88"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_j0qyl"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 30)
+
+[sub_resource type="Resource" id="Resource_f5wcq"]
+script = ExtResource("1_ksylo")
+project_item_id = 168
+project_item_name = "AKM"
+durability = SubResource("Resource_17o88")
+loaded = SubResource("Resource_j0qyl")
+
+[sub_resource type="Resource" id="Resource_p0bun"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_5ytty"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 30)
+
+[sub_resource type="Resource" id="Resource_m63ad"]
+script = ExtResource("1_ksylo")
+project_item_id = 167
+project_item_name = "AK-74"
+durability = SubResource("Resource_p0bun")
+loaded = SubResource("Resource_5ytty")
+
+[sub_resource type="Resource" id="Resource_lwqqy"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_k3w10"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 30)
+
+[sub_resource type="Resource" id="Resource_wv26o"]
+script = ExtResource("1_ksylo")
+project_item_id = 169
+project_item_name = "AKS74U"
+durability = SubResource("Resource_lwqqy")
+loaded = SubResource("Resource_k3w10")
+
+[sub_resource type="Resource" id="Resource_j5hkh"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_4tvqx"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 30)
+
+[sub_resource type="Resource" id="Resource_mmjw8"]
+script = ExtResource("1_ksylo")
+project_item_id = 175
+project_item_name = "L85"
+durability = SubResource("Resource_j5hkh")
+loaded = SubResource("Resource_4tvqx")
+
+[sub_resource type="Resource" id="Resource_ctnaq"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(100)
+
+[sub_resource type="Resource" id="Resource_v84xj"]
+script = ExtResource("1_ksylo")
+project_item_id = 165
+project_item_name = "Improvised Bow"
+durability = SubResource("Resource_ctnaq")
+
+[sub_resource type="Resource" id="Resource_1286f"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_s885u"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(0, 1)
+
+[sub_resource type="Resource" id="Resource_irohm"]
+script = ExtResource("1_ksylo")
+project_item_id = 166
+project_item_name = "Crossbow"
+durability = SubResource("Resource_1286f")
+loaded = SubResource("Resource_s885u")
+loaded_chance = 1.0
+
+[sub_resource type="Resource" id="Resource_c06g5"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_x0bhk"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 10)
+
+[sub_resource type="Resource" id="Resource_pb3fl"]
+script = ExtResource("1_ksylo")
+project_item_id = 190
+project_item_name = "Amphibia"
+durability = SubResource("Resource_c06g5")
+loaded = SubResource("Resource_x0bhk")
+
+[sub_resource type="Resource" id="Resource_hjx4h"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_by7mb"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 30)
+
+[sub_resource type="Resource" id="Resource_vbtcv"]
+script = ExtResource("1_ksylo")
+project_item_id = 185
+project_item_name = "Sporter 22"
+durability = SubResource("Resource_hjx4h")
+loaded = SubResource("Resource_by7mb")
+
+[sub_resource type="Resource" id="Resource_tsm58"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_ud1qw"]
+script = ExtResource("2_5nbvr")
+mode = 1
+choices = PackedInt32Array()
+limits = Vector2i(0, 7)
+
+[sub_resource type="Resource" id="Resource_6fg3l"]
+script = ExtResource("1_ksylo")
+project_item_id = 181
+project_item_name = "Repeater"
+durability = SubResource("Resource_tsm58")
+loaded = SubResource("Resource_ud1qw")
+
+[sub_resource type="Resource" id="Resource_aafcy"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_votxl"]
+script = ExtResource("1_ksylo")
+project_item_id = 157
+project_item_name = "Pipe Wrench"
+durability = SubResource("Resource_aafcy")
+
+[sub_resource type="Resource" id="Resource_1qa8o"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_j3dmd"]
+script = ExtResource("1_ksylo")
+project_item_id = 159
+project_item_name = "Shovel"
+durability = SubResource("Resource_1qa8o")
+
+[sub_resource type="Resource" id="Resource_djps1"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_7ox0g"]
+script = ExtResource("1_ksylo")
+project_item_id = 151
+project_item_name = "Hatchet"
+durability = SubResource("Resource_djps1")
+
+[sub_resource type="Resource" id="Resource_o6sxt"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_273vg"]
+script = ExtResource("1_ksylo")
+project_item_id = 152
+project_item_name = "Baseball bat"
+durability = SubResource("Resource_o6sxt")
+
+[sub_resource type="Resource" id="Resource_1k88a"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_7t52o"]
+script = ExtResource("1_ksylo")
+project_item_id = 154
+project_item_name = "Fire axe"
+durability = SubResource("Resource_1k88a")
+
+[sub_resource type="Resource" id="Resource_xcasl"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_an5sc"]
+script = ExtResource("1_ksylo")
+project_item_id = 153
+project_item_name = "Crowbar"
+durability = SubResource("Resource_xcasl")
+
+[sub_resource type="Resource" id="Resource_d5awq"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_sj8xu"]
+script = ExtResource("1_ksylo")
+project_item_id = 156
+project_item_name = "Pickaxe"
+durability = SubResource("Resource_d5awq")
+
+[sub_resource type="Resource" id="Resource_3u71p"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_oo1d4"]
+script = ExtResource("1_ksylo")
+project_item_id = 158
+project_item_name = "Pitchfork"
+durability = SubResource("Resource_3u71p")
+
+[sub_resource type="Resource" id="Resource_opg0k"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(100)
+
+[sub_resource type="Resource" id="Resource_u0f5y"]
+script = ExtResource("1_ksylo")
+project_item_id = 161
+project_item_name = "Sword"
+durability = SubResource("Resource_opg0k")
+
+[sub_resource type="Resource" id="Resource_6xu0t"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(100)
+
+[sub_resource type="Resource" id="Resource_8q57s"]
+script = ExtResource("1_ksylo")
+project_item_id = 155
+project_item_name = "Pan"
+durability = SubResource("Resource_6xu0t")
+
+[sub_resource type="Resource" id="Resource_sa7sf"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_5j4jh"]
+script = ExtResource("1_ksylo")
+project_item_id = 160
+project_item_name = "Sledgehammer"
+durability = SubResource("Resource_sa7sf")
+
+[sub_resource type="Resource" id="Resource_moabf"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_hdwvq"]
+script = ExtResource("1_ksylo")
+project_item_id = 149
+project_item_name = "Taloon Backpack"
+durability = SubResource("Resource_moabf")
+
+[sub_resource type="Resource" id="Resource_c2sjs"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_vgbpv"]
+script = ExtResource("1_ksylo")
+project_item_id = 145
+project_item_name = "Hunter Backpack"
+durability = SubResource("Resource_c2sjs")
+
+[sub_resource type="Resource" id="Resource_64u8i"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_wqlb5"]
+script = ExtResource("1_ksylo")
+project_item_id = 147
+project_item_name = "Mountain Backpack"
+durability = SubResource("Resource_64u8i")
+
+[sub_resource type="Resource" id="Resource_uhqtx"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_ejtlp"]
+script = ExtResource("1_ksylo")
+project_item_id = 148
+project_item_name = "School Backpack"
+durability = SubResource("Resource_uhqtx")
+
+[sub_resource type="Resource" id="Resource_p2yol"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(100)
+
+[sub_resource type="Resource" id="Resource_pl0gt"]
+script = ExtResource("1_ksylo")
+project_item_id = 143
+project_item_name = "Bag"
+durability = SubResource("Resource_p2yol")
+
+[sub_resource type="Resource" id="Resource_gtuvj"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(100)
+
+[sub_resource type="Resource" id="Resource_4060n"]
+script = ExtResource("1_ksylo")
+project_item_id = 146
+project_item_name = "Improvised Bag"
+durability = SubResource("Resource_gtuvj")
+
+[sub_resource type="Resource" id="Resource_oe66r"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(100)
+
+[sub_resource type="Resource" id="Resource_dof6d"]
+script = ExtResource("1_ksylo")
+project_item_id = 144
+project_item_name = "Civilian Tent"
+durability = SubResource("Resource_oe66r")
+
+[sub_resource type="Resource" id="Resource_pjff0"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_8cvjw"]
+script = ExtResource("1_ksylo")
+project_item_id = 150
+project_item_name = "Tortilla Backpack"
+durability = SubResource("Resource_pjff0")
+
+[sub_resource type="Resource" id="Resource_drp5l"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_erljj"]
+script = ExtResource("1_ksylo")
+project_item_id = 111
+project_item_name = "Tshirt"
+durability = SubResource("Resource_drp5l")
+
+[sub_resource type="Resource" id="Resource_ojq21"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_w3hq7"]
+script = ExtResource("1_ksylo")
+project_item_id = 108
+project_item_name = "Shirt Green"
+durability = SubResource("Resource_ojq21")
+
+[sub_resource type="Resource" id="Resource_bj7vy"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_s1okc"]
+script = ExtResource("1_ksylo")
+project_item_id = 106
+project_item_name = "Raincoat Blue"
+durability = SubResource("Resource_bj7vy")
+
+[sub_resource type="Resource" id="Resource_hwxc2"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_7giux"]
+script = ExtResource("1_ksylo")
+project_item_id = 102
+project_item_name = "Jacket"
+durability = SubResource("Resource_hwxc2")
+
+[sub_resource type="Resource" id="Resource_iageo"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_3nnht"]
+script = ExtResource("1_ksylo")
+project_item_id = 109
+project_item_name = "Sweater"
+durability = SubResource("Resource_iageo")
+
+[sub_resource type="Resource" id="Resource_soyog"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_r7rqo"]
+script = ExtResource("1_ksylo")
+project_item_id = 98
+project_item_name = "Gorka Jacket"
+durability = SubResource("Resource_soyog")
+
+[sub_resource type="Resource" id="Resource_lmg72"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_pdmk5"]
+script = ExtResource("1_ksylo")
+project_item_id = 99
+project_item_name = "Hoodie Gray"
+durability = SubResource("Resource_lmg72")
+
+[sub_resource type="Resource" id="Resource_5sb7b"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_j3ulv"]
+script = ExtResource("1_ksylo")
+project_item_id = 100
+project_item_name = "Hoodie Red"
+durability = SubResource("Resource_5sb7b")
+
+[sub_resource type="Resource" id="Resource_y7sik"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_vfiha"]
+script = ExtResource("1_ksylo")
+project_item_id = 95
+project_item_name = "Cloak Brown"
+durability = SubResource("Resource_y7sik")
+
+[sub_resource type="Resource" id="Resource_4og6w"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_sqjrj"]
+script = ExtResource("1_ksylo")
+project_item_id = 104
+project_item_name = "Paramedic Jacket"
+durability = SubResource("Resource_4og6w")
+
+[sub_resource type="Resource" id="Resource_neuih"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_f076y"]
+script = ExtResource("1_ksylo")
+project_item_id = 103
+project_item_name = "Orel Jacket"
+durability = SubResource("Resource_neuih")
+
+[sub_resource type="Resource" id="Resource_3gs2k"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_gb40q"]
+script = ExtResource("1_ksylo")
+project_item_id = 110
+project_item_name = "Tracksuit Jacket"
+durability = SubResource("Resource_3gs2k")
+
+[sub_resource type="Resource" id="Resource_3f4pb"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_sk80n"]
+script = ExtResource("1_ksylo")
+project_item_id = 97
+project_item_name = "Dress"
+durability = SubResource("Resource_3f4pb")
+
+[sub_resource type="Resource" id="Resource_ychsa"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_1gm35"]
+script = ExtResource("1_ksylo")
+project_item_id = 96
+project_item_name = "Down Jacket"
+durability = SubResource("Resource_ychsa")
+
+[sub_resource type="Resource" id="Resource_tuakk"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_xvsl0"]
+script = ExtResource("1_ksylo")
+project_item_id = 101
+project_item_name = "Hunter Jacket"
+durability = SubResource("Resource_tuakk")
+
+[sub_resource type="Resource" id="Resource_1onuj"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_gkmr0"]
+script = ExtResource("1_ksylo")
+project_item_id = 138
+project_item_name = "Bulletproof Vest"
+durability = SubResource("Resource_1onuj")
+
+[sub_resource type="Resource" id="Resource_thfee"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_y0v46"]
+script = ExtResource("1_ksylo")
+project_item_id = 141
+project_item_name = "Press Vest"
+durability = SubResource("Resource_thfee")
+
+[sub_resource type="Resource" id="Resource_v3a85"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_ehe40"]
+script = ExtResource("1_ksylo")
+project_item_id = 137
+project_item_name = "Assault Vest"
+durability = SubResource("Resource_v3a85")
+
+[sub_resource type="Resource" id="Resource_2oyka"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_kx6gh"]
+script = ExtResource("1_ksylo")
+project_item_id = 139
+project_item_name = "High Capacity Vest"
+durability = SubResource("Resource_2oyka")
+
+[sub_resource type="Resource" id="Resource_qrkgf"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_82oai"]
+script = ExtResource("1_ksylo")
+project_item_id = 140
+project_item_name = "Kevlar Vest"
+durability = SubResource("Resource_qrkgf")
+
+[sub_resource type="Resource" id="Resource_j1r6y"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_oaag3"]
+script = ExtResource("1_ksylo")
+project_item_id = 142
+project_item_name = "Soviet Vest"
+durability = SubResource("Resource_j1r6y")
+
+[sub_resource type="Resource" id="Resource_caj0q"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_0lcgp"]
+script = ExtResource("1_ksylo")
+project_item_id = 126
+project_item_name = "Gasmask"
+durability = SubResource("Resource_caj0q")
+
+[sub_resource type="Resource" id="Resource_ydivj"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_uj4gk"]
+script = ExtResource("1_ksylo")
+project_item_id = 119
+project_item_name = "Army Helmet"
+durability = SubResource("Resource_ydivj")
+
+[sub_resource type="Resource" id="Resource_kyufx"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_stktl"]
+script = ExtResource("1_ksylo")
+project_item_id = 130
+project_item_name = "Moto Helmet"
+durability = SubResource("Resource_kyufx")
+
+[sub_resource type="Resource" id="Resource_gx8gj"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_liw88"]
+script = ExtResource("1_ksylo")
+project_item_id = 131
+project_item_name = "Moto Helmet Red"
+durability = SubResource("Resource_gx8gj")
+
+[sub_resource type="Resource" id="Resource_6nrxy"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_sf5b5"]
+script = ExtResource("1_ksylo")
+project_item_id = 135
+project_item_name = "Warm Hat"
+durability = SubResource("Resource_6nrxy")
+
+[sub_resource type="Resource" id="Resource_o1cor"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_ca52u"]
+script = ExtResource("1_ksylo")
+project_item_id = 123
+project_item_name = "Beret"
+durability = SubResource("Resource_o1cor")
+
+[sub_resource type="Resource" id="Resource_0sloc"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_fssns"]
+script = ExtResource("1_ksylo")
+project_item_id = 122
+project_item_name = "Baseball Cap"
+durability = SubResource("Resource_0sloc")
+
+[sub_resource type="Resource" id="Resource_kk5sa"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_5t0io"]
+script = ExtResource("1_ksylo")
+project_item_id = 120
+project_item_name = "Balaklava"
+durability = SubResource("Resource_kk5sa")
+
+[sub_resource type="Resource" id="Resource_osdyj"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_2wuwk"]
+script = ExtResource("1_ksylo")
+project_item_id = 134
+project_item_name = "Ushanka"
+durability = SubResource("Resource_osdyj")
+
+[sub_resource type="Resource" id="Resource_ylfhs"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_e843j"]
+script = ExtResource("1_ksylo")
+project_item_id = 128
+project_item_name = "Hard Helmet"
+durability = SubResource("Resource_ylfhs")
+
+[sub_resource type="Resource" id="Resource_gsj20"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_xr81b"]
+script = ExtResource("1_ksylo")
+project_item_id = 124
+project_item_name = "Cowboy Hat"
+durability = SubResource("Resource_gsj20")
+
+[sub_resource type="Resource" id="Resource_87bbi"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_7e5h2"]
+script = ExtResource("1_ksylo")
+project_item_id = 121
+project_item_name = "Bandana"
+durability = SubResource("Resource_87bbi")
+
+[sub_resource type="Resource" id="Resource_e88nn"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_grjgw"]
+script = ExtResource("1_ksylo")
+project_item_id = 125
+project_item_name = "Crusader_helmet"
+durability = SubResource("Resource_e88nn")
+
+[sub_resource type="Resource" id="Resource_14jmm"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_5xsvt"]
+script = ExtResource("1_ksylo")
+project_item_id = 136
+project_item_name = "Welding Mask"
+durability = SubResource("Resource_14jmm")
+
+[sub_resource type="Resource" id="Resource_uakji"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_5ffvm"]
+script = ExtResource("1_ksylo")
+project_item_id = 133
+project_item_name = "Police Hat"
+durability = SubResource("Resource_uakji")
+
+[sub_resource type="Resource" id="Resource_ymfev"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_f6cpb"]
+script = ExtResource("1_ksylo")
+project_item_id = 132
+project_item_name = "NVG"
+durability = SubResource("Resource_ymfev")
+
+[sub_resource type="Resource" id="Resource_rscwr"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_ubeap"]
+script = ExtResource("1_ksylo")
+project_item_id = 127
+project_item_name = "Gorka Helmet"
+durability = SubResource("Resource_rscwr")
+
+[sub_resource type="Resource" id="Resource_p5aaq"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_lrpyy"]
+script = ExtResource("1_ksylo")
+project_item_id = 129
+project_item_name = "Headlamp"
+durability = SubResource("Resource_p5aaq")
+
+[sub_resource type="Resource" id="Resource_mscv6"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_m2x8d"]
+script = ExtResource("1_ksylo")
+project_item_id = 114
+project_item_name = "Jeans"
+durability = SubResource("Resource_mscv6")
+
+[sub_resource type="Resource" id="Resource_ax07u"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_i6oa1"]
+script = ExtResource("1_ksylo")
+project_item_id = 118
+project_item_name = "Worker Pants"
+durability = SubResource("Resource_ax07u")
+
+[sub_resource type="Resource" id="Resource_jwq5a"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_84pf8"]
+script = ExtResource("1_ksylo")
+project_item_id = 113
+project_item_name = "Hunter Pants"
+durability = SubResource("Resource_jwq5a")
+
+[sub_resource type="Resource" id="Resource_xvny8"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_ao2wy"]
+script = ExtResource("1_ksylo")
+project_item_id = 117
+project_item_name = "Tracksuit Pants"
+durability = SubResource("Resource_xvny8")
+
+[sub_resource type="Resource" id="Resource_24ri3"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_a3181"]
+script = ExtResource("1_ksylo")
+project_item_id = 112
+project_item_name = "Gorka Pants"
+durability = SubResource("Resource_24ri3")
+
+[sub_resource type="Resource" id="Resource_gtnap"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_2lb3m"]
+script = ExtResource("1_ksylo")
+project_item_id = 115
+project_item_name = "Orel Pants"
+durability = SubResource("Resource_gtnap")
+
+[sub_resource type="Resource" id="Resource_dshr5"]
+script = ExtResource("2_5nbvr")
+choices = PackedInt32Array(25, 25, 50, 50, 75, 100)
+
+[sub_resource type="Resource" id="Resource_7wje5"]
+script = ExtResource("1_ksylo")
+project_item_id = 116
+project_item_name = "Paramedic Pants"
+durability = SubResource("Resource_dshr5")
+
+[resource]
+script = ExtResource("1_ube61")
+pools = Dictionary[StringName, ExtResource("3_4fs0w")]({
+&"advanced_military": ExtResource("12_82pwd"),
+&"armory": ExtResource("21_0egk1"),
+&"bunker_equipment": ExtResource("26_dto65"),
+&"bunker_special": ExtResource("33_5nbvr"),
+&"bunker_supplies": ExtResource("25_8olxx"),
+&"clothing": ExtResource("6_o6aok"),
+&"elite_military": ExtResource("24_tjk1a"),
+&"farm": ExtResource("13_aehs1"),
+&"food": ExtResource("4_03ib5"),
+&"general": ExtResource("7_15ntl"),
+&"gun_rack": ExtResource("22_iqonh"),
+&"household": ExtResource("5_mq0hg"),
+&"household_variant": ExtResource("23_40n70"),
+&"hunter_meat": ExtResource("32_pjx6r"),
+&"hunter_supplies": ExtResource("31_5qeui"),
+&"hunter_weapons": ExtResource("30_iotfi"),
+&"large_general": ExtResource("10_62iq6"),
+&"large_household": ExtResource("16_t3abe"),
+&"medical": ExtResource("9_30qog"),
+&"military": ExtResource("14_8rdoj"),
+&"police_ammo": ExtResource("11_65eer"),
+&"police_equipment": ExtResource("15_0yt2p"),
+&"rare_military": ExtResource("18_chx1r"),
+&"small_misc": ExtResource("19_rmdri"),
+&"supermarket": ExtResource("17_nrwc1"),
+&"tools": ExtResource("8_s21fa"),
+&"vehicle_civilian": ExtResource("27_x7sfs"),
+&"vehicle_police": ExtResource("29_thy20"),
+&"vehicle_utility": ExtResource("28_83yie"),
+&"vending": ExtResource("20_q41lf")
+})
+item_rules = Array[ExtResource("1_ksylo")]([SubResource("Resource_worgi"), SubResource("Resource_w2rig"), SubResource("Resource_qrsic"), SubResource("Resource_qn05i"), SubResource("Resource_dkt5x"), SubResource("Resource_6yegy"), SubResource("Resource_f1xk0"), SubResource("Resource_ilwt4"), SubResource("Resource_1k5ub"), SubResource("Resource_o5frf"), SubResource("Resource_e62mm"), SubResource("Resource_41hws"), SubResource("Resource_itxnq"), SubResource("Resource_m6f60"), SubResource("Resource_6aa7g"), SubResource("Resource_g1vs3"), SubResource("Resource_08jje"), SubResource("Resource_mtuyd"), SubResource("Resource_mfavo"), SubResource("Resource_8sm6f"), SubResource("Resource_lliw3"), SubResource("Resource_jk7nl"), SubResource("Resource_be5qd"), SubResource("Resource_30vpo"), SubResource("Resource_85hq1"), SubResource("Resource_jgniu"), SubResource("Resource_xso1r"), SubResource("Resource_d8do5"), SubResource("Resource_auc1n"), SubResource("Resource_mfcgb"), SubResource("Resource_r6crw"), SubResource("Resource_gvopt"), SubResource("Resource_86t5m"), SubResource("Resource_7eykn"), SubResource("Resource_tevsk"), SubResource("Resource_ryhoi"), SubResource("Resource_0ubit"), SubResource("Resource_qewg6"), SubResource("Resource_fg0bt"), SubResource("Resource_cg0jm"), SubResource("Resource_fo4um"), SubResource("Resource_7thkv"), SubResource("Resource_nquci"), SubResource("Resource_v4qg7"), SubResource("Resource_qgvj7"), SubResource("Resource_vemj5"), SubResource("Resource_jivq4"), SubResource("Resource_gg600"), SubResource("Resource_qno5i"), SubResource("Resource_umbik"), SubResource("Resource_5joxs"), SubResource("Resource_xmbl8"), SubResource("Resource_hy8b8"), SubResource("Resource_cql70"), SubResource("Resource_f5wcq"), SubResource("Resource_m63ad"), SubResource("Resource_wv26o"), SubResource("Resource_mmjw8"), SubResource("Resource_v84xj"), SubResource("Resource_irohm"), SubResource("Resource_pb3fl"), SubResource("Resource_vbtcv"), SubResource("Resource_6fg3l"), SubResource("Resource_votxl"), SubResource("Resource_j3dmd"), SubResource("Resource_7ox0g"), SubResource("Resource_273vg"), SubResource("Resource_7t52o"), SubResource("Resource_an5sc"), SubResource("Resource_sj8xu"), SubResource("Resource_oo1d4"), SubResource("Resource_u0f5y"), SubResource("Resource_8q57s"), SubResource("Resource_5j4jh"), SubResource("Resource_hdwvq"), SubResource("Resource_vgbpv"), SubResource("Resource_wqlb5"), SubResource("Resource_ejtlp"), SubResource("Resource_pl0gt"), SubResource("Resource_4060n"), SubResource("Resource_dof6d"), SubResource("Resource_8cvjw"), SubResource("Resource_erljj"), SubResource("Resource_w3hq7"), SubResource("Resource_s1okc"), SubResource("Resource_7giux"), SubResource("Resource_3nnht"), SubResource("Resource_r7rqo"), SubResource("Resource_pdmk5"), SubResource("Resource_j3ulv"), SubResource("Resource_vfiha"), SubResource("Resource_sqjrj"), SubResource("Resource_f076y"), SubResource("Resource_gb40q"), SubResource("Resource_sk80n"), SubResource("Resource_1gm35"), SubResource("Resource_xvsl0"), SubResource("Resource_gkmr0"), SubResource("Resource_y0v46"), SubResource("Resource_ehe40"), SubResource("Resource_kx6gh"), SubResource("Resource_82oai"), SubResource("Resource_oaag3"), SubResource("Resource_0lcgp"), SubResource("Resource_uj4gk"), SubResource("Resource_stktl"), SubResource("Resource_liw88"), SubResource("Resource_sf5b5"), SubResource("Resource_ca52u"), SubResource("Resource_fssns"), SubResource("Resource_5t0io"), SubResource("Resource_2wuwk"), SubResource("Resource_e843j"), SubResource("Resource_xr81b"), SubResource("Resource_7e5h2"), SubResource("Resource_grjgw"), SubResource("Resource_5xsvt"), SubResource("Resource_5ffvm"), SubResource("Resource_f6cpb"), SubResource("Resource_ubeap"), SubResource("Resource_lrpyy"), SubResource("Resource_m2x8d"), SubResource("Resource_i6oa1"), SubResource("Resource_84pf8"), SubResource("Resource_ao2wy"), SubResource("Resource_a3181"), SubResource("Resource_2lb3m"), SubResource("Resource_7wje5")])

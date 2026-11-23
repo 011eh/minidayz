@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://2ad5k31g3v58"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_gn2ka"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_qw6ih"]
+
+[resource]
+script = ExtResource("2_qw6ih")
+key = &"hunter_supplies"
+display_name = "猎人棚补给"
+source_description = "猎人棚补给的直接掉落调用（数据行 8188）"
+weighted_item_ids = PackedInt32Array(44, 83, 164, 91, 84, 53) ; 本项目物品 id 44（Bear Trap）、本项目物品 id 83（Canteen）、本项目物品 id 164（Hunter Knife）、本项目物品 id 91（Cleaning Kit）、本项目物品 id 84（Heat Pack）、本项目物品 id 53（Whiskey）

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://b8kgdij3q1qd2"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_2eab6"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_4mwed"]
+
+[resource]
+script = ExtResource("2_4mwed")
+key = &"supermarket"
+display_name = "超市"
+source_description = "超市池（导入池号 14）"
+weighted_item_ids = PackedInt32Array(54, 55, 57, 56, 63, 58, 59, 51, 51, 52, 52, 48, 9, 2, 7, 23, 27, 85, 20, 53, 49, 62, 61, 60, 30, 19, 17, 82, 47, 157, 152, 122, 128) ; 本项目物品 id 54（Canned Bean）、本项目物品 id 55（Canned Tuna）、本项目物品 id 57（Tactical Bacon）、本项目物品 id 56（Rice）、本项目物品 id 63（Tomato）、本项目物品 id 58（Apple）、本项目物品 id 59（Banana）、本项目物品 id 51（Pipsi）、本项目物品 id 51（Pipsi）、本项目物品 id 52（Spite）、本项目物品 id 52（Spite）、本项目物品 id 48（Kvas）、本项目物品 id 9（.45 ACP Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 7（12cal Ammo）、本项目物品 id 23（Bandage）、本项目物品 id 27（Flare）、本项目物品 id 85（Battery）、本项目物品 id 20（Matches）、本项目物品 id 53（Whiskey）、本项目物品 id 49（Nota Cola）、本项目物品 id 62（Zucchini）、本项目物品 id 61（Bell Pepper）、本项目物品 id 60（Orange）、本项目物品 id 30（Duct Tape）、本项目物品 id 19（Burlap Sack）、本项目物品 id 17（Rope）、本项目物品 id 82（Water Bottle）、本项目物品 id 47（Energy Drink）、本项目物品 id 157（Pipe Wrench）、本项目物品 id 152（Baseball bat）、本项目物品 id 122（Baseball Cap）、本项目物品 id 128（Hard Helmet）
+spawn_chance = 0.8

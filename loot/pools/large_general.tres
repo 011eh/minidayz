@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://dn1jse6qflj2u"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_5xy5v"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_r1x52"]
+
+[resource]
+script = ExtResource("2_r1x52")
+key = &"large_general"
+display_name = "大型综合"
+source_description = "大型综合池（导入池号 7）"
+weighted_item_ids = PackedInt32Array(9, 9, 10, 10, 7, 7, 27, 27, 85, 20, 53, 13, 14, 14, 30, 19, 17, 164, 15, 12, 31, 44, 32, 90, 166, 157, 159, 151, 152, 153, 156, 158, 160, 130, 131, 135, 122, 134, 129, 136, 121, 114, 118, 117, 113, 111, 108, 102, 99, 100, 95, 110, 96, 101, 109, 149) ; 本项目物品 id 9（.45 ACP Ammo）、本项目物品 id 9（.45 ACP Ammo）、本项目物品 id 10（.357 Ammo）、本项目物品 id 10（.357 Ammo）、本项目物品 id 7（12cal Ammo）、本项目物品 id 7（12cal Ammo）、本项目物品 id 27（Flare）、本项目物品 id 27（Flare）、本项目物品 id 85（Battery）、本项目物品 id 20（Matches）、本项目物品 id 53（Whiskey）、本项目物品 id 13（Ashwood Stick）、本项目物品 id 14（Wood Sticks）、本项目物品 id 14（Wood Sticks）、本项目物品 id 30（Duct Tape）、本项目物品 id 19（Burlap Sack）、本项目物品 id 17（Rope）、本项目物品 id 164（Hunter Knife）、本项目物品 id 15（Wood Piles）、本项目物品 id 12（Composite Arrow）、本项目物品 id 31（Gasoline）、本项目物品 id 44（Bear Trap）、本项目物品 id 32（Car Toolbox）、本项目物品 id 90（Hacksaw）、本项目物品 id 166（Crossbow）、本项目物品 id 157（Pipe Wrench）、本项目物品 id 159（Shovel）、本项目物品 id 151（Hatchet）、本项目物品 id 152（Baseball bat）、本项目物品 id 153（Crowbar）、本项目物品 id 156（Pickaxe）、本项目物品 id 158（Pitchfork）、本项目物品 id 160（Sledgehammer）、本项目物品 id 130（Moto Helmet）、本项目物品 id 131（Moto Helmet Red）、本项目物品 id 135（Warm Hat）、本项目物品 id 122（Baseball Cap）、本项目物品 id 134（Ushanka）、本项目物品 id 129（Headlamp）、本项目物品 id 136（Welding Mask）、本项目物品 id 121（Bandana）、本项目物品 id 114（Jeans）、本项目物品 id 118（Worker Pants）、本项目物品 id 117（Tracksuit Pants）、本项目物品 id 113（Hunter Pants）、本项目物品 id 111（Tshirt）、本项目物品 id 108（Shirt Green）、本项目物品 id 102（Jacket）、本项目物品 id 99（Hoodie Gray）、本项目物品 id 100（Hoodie Red）、本项目物品 id 95（Cloak Brown）、本项目物品 id 110（Tracksuit Jacket）、本项目物品 id 96（Down Jacket）、本项目物品 id 101（Hunter Jacket）、本项目物品 id 109（Sweater）、本项目物品 id 149（Taloon Backpack）
+spawn_chance = 0.75

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LootPool" format=3 uid="uid://b8xn43bp58mxj"]
+
+[ext_resource type="Script" uid="uid://7a1y7pm5ew2p" path="res://loot/loot_bundle.gd" id="1_02p27"]
+[ext_resource type="Script" uid="uid://c0m81xqlhcke6" path="res://loot/loot_pool.gd" id="2_67m0v"]
+
+[resource]
+script = ExtResource("2_67m0v")
+key = &"vehicle_utility"
+display_name = "车辆厢式"
+source_description = "车辆厢式的直接掉落调用（数据行 33333）"
+weighted_item_ids = PackedInt32Array(130, 131, 135, 122, 128, 114, 118, 117, 111, 108, 106, 102, 99, 100, 56, 53, 10, 7, 23, 27, 85, 20, 195, 172, 180, 149, 157, 159, 151, 152, 153, 166, 12, 30, 19, 17, 15, 8, 2, 47) ; 本项目物品 id 130（Moto Helmet）、本项目物品 id 131（Moto Helmet Red）、本项目物品 id 135（Warm Hat）、本项目物品 id 122（Baseball Cap）、本项目物品 id 128（Hard Helmet）、本项目物品 id 114（Jeans）、本项目物品 id 118（Worker Pants）、本项目物品 id 117（Tracksuit Pants）、本项目物品 id 111（Tshirt）、本项目物品 id 108（Shirt Green）、本项目物品 id 106（Raincoat Blue）、本项目物品 id 102（Jacket）、本项目物品 id 99（Hoodie Gray）、本项目物品 id 100（Hoodie Red）、本项目物品 id 56（Rice）、本项目物品 id 53（Whiskey）、本项目物品 id 10（.357 Ammo）、本项目物品 id 7（12cal Ammo）、本项目物品 id 23（Bandage）、本项目物品 id 27（Flare）、本项目物品 id 85（Battery）、本项目物品 id 20（Matches）、本项目物品 id 195（Magnum）、本项目物品 id 172（IZH-43）、本项目物品 id 180（Remington 870）、本项目物品 id 149（Taloon Backpack）、本项目物品 id 157（Pipe Wrench）、本项目物品 id 159（Shovel）、本项目物品 id 151（Hatchet）、本项目物品 id 152（Baseball bat）、本项目物品 id 153（Crowbar）、本项目物品 id 166（Crossbow）、本项目物品 id 12（Composite Arrow）、本项目物品 id 30（Duct Tape）、本项目物品 id 19（Burlap Sack）、本项目物品 id 17（Rope）、本项目物品 id 15（Wood Piles）、本项目物品 id 8（.22lr Ammo）、本项目物品 id 2（7.62 Ammo）、本项目物品 id 47（Energy Drink）
+spawn_chance = 0.5
