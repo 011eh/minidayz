@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="PerkCatalog" format=3 uid="uid://ppv4et8460yk"]
+
+[ext_resource type="Resource" uid="uid://8mj5wlxudohr" path="res://progression/perks/agronom.tres" id="agronom"]
+[ext_resource type="Resource" uid="uid://c4k3dkthoi0kw" path="res://progression/perks/camel.tres" id="camel"]
+[ext_resource type="Script" uid="uid://vjowgq4qlhfm" path="res://progression/perk_catalog.gd" id="catalog"]
+[ext_resource type="Resource" uid="uid://cr2mka2h0t0et" path="res://progression/perks/eye.tres" id="eye"]
+[ext_resource type="Resource" uid="uid://0jbqkejj83io" path="res://progression/perks/farmer.tres" id="farmer"]
+[ext_resource type="Resource" uid="uid://3mdmkohwtl8v" path="res://progression/perks/hamster.tres" id="hamster"]
+[ext_resource type="Resource" uid="uid://chlhinkk5yw05" path="res://progression/perks/header.tres" id="header"]
+[ext_resource type="Resource" uid="uid://brif0v5mug652" path="res://progression/perks/hunter.tres" id="hunter"]
+[ext_resource type="Resource" uid="uid://81u6gnm0f6su" path="res://progression/perks/meleeatk.tres" id="meleeatk"]
+[ext_resource type="Resource" uid="uid://4k6khd803yjc" path="res://progression/perks/meleedef.tres" id="meleedef"]
+[ext_resource type="Resource" uid="uid://bbdlcian2wwu8" path="res://progression/perks/metabolism.tres" id="metabolism"]
+[ext_resource type="Script" uid="uid://cn4evqp7uy2id" path="res://progression/perk_resource.gd" id="perk_script"]
+[ext_resource type="Resource" uid="uid://drdn8qdp8rfvy" path="res://progression/perks/regen.tres" id="regen"]
+[ext_resource type="Resource" uid="uid://dgkfgak1kwynq" path="res://progression/perks/runner.tres" id="runner"]
+[ext_resource type="Resource" uid="uid://bdonde8k6gcly" path="res://progression/perks/snowborn.tres" id="snowborn"]
+[ext_resource type="Resource" uid="uid://bd4etuna1leqg" path="res://progression/perks/spotter.tres" id="spotter"]
+[ext_resource type="Resource" uid="uid://dk8ycsy4ph7ib" path="res://progression/perks/sweethome.tres" id="sweethome"]
+[ext_resource type="Resource" uid="uid://dk2oxxq832uaq" path="res://progression/perks/trunkster.tres" id="trunkster"]
+
+[resource]
+script = ExtResource("catalog")
+entries = Array[ExtResource("perk_script")]([ExtResource("header"), ExtResource("spotter"), ExtResource("runner"), ExtResource("camel"), ExtResource("hamster"), ExtResource("snowborn"), ExtResource("farmer"), ExtResource("regen"), ExtResource("meleedef"), ExtResource("meleeatk"), ExtResource("trunkster"), ExtResource("hunter"), ExtResource("sweethome"), ExtResource("metabolism"), ExtResource("eye"), ExtResource("agronom")])
+layout = Array[StringName]([&"metabolism", &"sweethome", &"spotter", &"snowborn", &"runner", &"hamster", &"header", &"regen", &"meleedef", &"farmer", &"meleeatk", &"camel", &"trunkster", &"hunter", &"agronom", &"eye"])

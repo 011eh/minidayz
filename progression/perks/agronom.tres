@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PerkResource" format=3 uid="uid://8mj5wlxudohr"]
+
+[ext_resource type="Script" uid="uid://cn4evqp7uy2id" path="res://progression/perk_resource.gd" id="perk"]
+
+[resource]
+script = ExtResource("perk")
+id = &"agronom"
+display_name = "Agronomist"
+description = "采集更多浆果，作物更不易枯萎。"
+icon_frame = 15

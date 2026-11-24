@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CreatureRewards" format=3 uid="uid://bocxnvqoxscq7"]
+
+[ext_resource type="Script" uid="uid://cwksrfgvemmrn" path="res://progression/creature_rewards.gd" id="rewards"]
+
+[resource]
+script = ExtResource("rewards")
+experience_by_type = Dictionary[StringName, int]({
+&"crow": 0,
+&"deer": 0,
+&"rabbit": 0,
+&"wolf": 5,
+&"zed_army": 8,
+&"zed_buried": 8,
+&"zed_fast": 8,
+&"zed_normal": 8,
+&"zed_screamer": 0,
+&"zed_shooter": 8,
+&"zed_shooter_puncher": 8,
+&"zed_tank": 20
+})
+hit_experience_by_type = Dictionary[StringName, int]({
+&"zed_screamer": 6
+})

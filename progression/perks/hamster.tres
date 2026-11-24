@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PerkResource" format=3 uid="uid://3mdmkohwtl8v"]
+
+[ext_resource type="Script" uid="uid://cn4evqp7uy2id" path="res://progression/perk_resource.gd" id="perk"]
+
+[resource]
+script = ExtResource("perk")
+id = &"hamster"
+display_name = "Hamster"
+description = "每5秒补回0.3饥饿值。"
+icon_frame = 4

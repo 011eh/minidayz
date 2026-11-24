@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="PerkResource" format=3 uid="uid://chlhinkk5yw05"]
+
+[ext_resource type="Script" uid="uid://cn4evqp7uy2id" path="res://progression/perk_resource.gd" id="perk"]
+
+[resource]
+script = ExtResource("perk")
+id = &"header"
+display_name = "Sharpshooter"
+description = "精准远程攻击的爆头概率增加10个百分点。"

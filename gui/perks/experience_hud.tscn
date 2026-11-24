@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://j020l0mnwh16"]
+
+[ext_resource type="AudioStream" uid="uid://5ue1cfgs4xt1" path="res://asset/media/effect/md_perk_2.ogg" id="audio"]
+[ext_resource type="Script" uid="uid://d0mbj5srxtqtb" path="res://gui/perks/experience_hud.gd" id="hud"]
+
+[node name="ExperienceHUD" type="HBoxContainer" unique_id=1988035942]
+offset_left = 1010.0
+offset_top = 18.0
+offset_right = 1260.0
+offset_bottom = 54.0
+mouse_filter = 2
+theme_override_constants/separation = 16
+script = ExtResource("hud")
+
+[node name="Experience" type="Label" parent="." unique_id=813118923]
+layout_mode = 2
+text = "XP 0"
+vertical_alignment = 1
+
+[node name="Perks" type="Button" parent="." unique_id=1751965723]
+layout_mode = 2
+text = "Perks [P]"
+
+[node name="NotificationAudio" type="AudioStreamPlayer" parent="." unique_id=1969397005]
+stream = ExtResource("audio")

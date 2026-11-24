@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PerkResource" format=3 uid="uid://cr2mka2h0t0et"]
+
+[ext_resource type="Script" uid="uid://cn4evqp7uy2id" path="res://progression/perk_resource.gd" id="perk"]
+
+[resource]
+script = ExtResource("perk")
+id = &"eye"
+display_name = "Nightcrawler"
+description = "夜晚的视野更加明亮。"
+icon_frame = 14

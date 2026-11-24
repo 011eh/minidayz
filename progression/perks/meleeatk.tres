@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PerkResource" format=3 uid="uid://81u6gnm0f6su"]
+
+[ext_resource type="Script" uid="uid://cn4evqp7uy2id" path="res://progression/perk_resource.gd" id="perk"]
+
+[resource]
+script = ExtResource("perk")
+id = &"meleeatk"
+display_name = "Puncher"
+description = "近战攻击的暴击概率增加10个百分点。"
+icon_frame = 9

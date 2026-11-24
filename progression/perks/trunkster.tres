@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PerkResource" format=3 uid="uid://dk2oxxq832uaq"]
+
+[ext_resource type="Script" uid="uid://cn4evqp7uy2id" path="res://progression/perk_resource.gd" id="perk"]
+
+[resource]
+script = ExtResource("perk")
+id = &"trunkster"
+display_name = "Trunk Digger"
+description = "提高车辆后备箱中找到物品的机会。"
+icon_frame = 10

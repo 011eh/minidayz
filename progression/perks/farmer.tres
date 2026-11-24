@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PerkResource" format=3 uid="uid://0jbqkejj83io"]
+
+[ext_resource type="Script" uid="uid://cn4evqp7uy2id" path="res://progression/perk_resource.gd" id="perk"]
+
+[resource]
+script = ExtResource("perk")
+id = &"farmer"
+display_name = "The Bullet Farmer"
+description = "找到的弹药堆额外增加3发。"
+icon_frame = 6
