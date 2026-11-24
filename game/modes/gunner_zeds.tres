@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GameModeProfile" format=3]
+
+[ext_resource type="Script" uid="uid://dpelq5mtp1x7s" path="res://game/game_mode_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "持枪僵尸"
+new_run_difficulty = 2
+spawn_policy = 1
+spawn_delay_seconds = 5.0

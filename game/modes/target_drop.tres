@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GameModeProfile" format=3]
+
+[ext_resource type="Script" uid="uid://dpelq5mtp1x7s" path="res://game/game_mode_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "定向空投"
+unavailable_reason = "空投波次防守尚未开放。"

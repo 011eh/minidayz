@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CharacterProfile" format=3]
+
+[ext_resource type="Script" uid="uid://dtqnce1jlqyh8" path="res://game/character_profile.gd" id="profile"]
+[ext_resource type="Script" uid="uid://cc4m7g7k452wx" path="res://game/character_starting_item.gd" id="entry"]
+[ext_resource type="Texture2D" uid="uid://do8ste45sk3rj" path="res://asset/images/character/player_skin/player_skin_doc.png" id="skin"]
+[ext_resource type="Resource" uid="uid://dixtfrm5hrw5q" path="res://item/res/gear/tshirt.tres" id="tshirt"]
+[ext_resource type="Resource" uid="uid://daukfqakya5bd" path="res://item/res/gear/paramedic_pants.tres" id="paramedic_pants"]
+[ext_resource type="Resource" uid="uid://cn6643oixvnos" path="res://item/res/number_item/bandage.tres" id="bandage"]
+
+[sub_resource type="Resource" id="starting_0"]
+script = ExtResource("entry")
+item_type = ExtResource("tshirt")
+
+[sub_resource type="Resource" id="starting_1"]
+script = ExtResource("entry")
+item_type = ExtResource("paramedic_pants")
+
+[sub_resource type="Resource" id="starting_2"]
+script = ExtResource("entry")
+item_type = ExtResource("bandage")
+
+[resource]
+script = ExtResource("profile")
+character_id = 5
+display_name = "Doc"
+skin = ExtResource("skin")
+starting_items = Array[ExtResource("entry")]([SubResource("starting_0"), SubResource("starting_1"), SubResource("starting_2")])
+perks = Array[StringName]([&"metabolism"])
+

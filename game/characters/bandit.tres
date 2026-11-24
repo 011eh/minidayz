@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CharacterProfile" format=3]
+
+[ext_resource type="Script" uid="uid://dtqnce1jlqyh8" path="res://game/character_profile.gd" id="profile"]
+[ext_resource type="Script" uid="uid://cc4m7g7k452wx" path="res://game/character_starting_item.gd" id="entry"]
+[ext_resource type="Texture2D" uid="uid://0lu2jipeddjx" path="res://asset/images/character/player_skin/player_skin_bandit.png" id="skin"]
+[ext_resource type="Resource" uid="uid://djcirujaedhne" path="res://item/res/gear/tracksuit_pants.tres" id="tracksuit_pants"]
+[ext_resource type="Resource" uid="uid://b42eli662ljv7" path="res://item/res/gear/tracksuit_jacket.tres" id="tracksuit_jacket"]
+[ext_resource type="Resource" uid="uid://dgf0sedjl40f5" path="res://item/res/gear/balaklava.tres" id="balaclava"]
+[ext_resource type="Resource" uid="uid://clj4fa73ty1ap" path="res://item/res/melee_weapon/baseball_bat.tres" id="baseball_bat"]
+
+[sub_resource type="Resource" id="starting_0"]
+script = ExtResource("entry")
+item_type = ExtResource("tracksuit_pants")
+
+[sub_resource type="Resource" id="starting_1"]
+script = ExtResource("entry")
+item_type = ExtResource("tracksuit_jacket")
+
+[sub_resource type="Resource" id="starting_2"]
+script = ExtResource("entry")
+item_type = ExtResource("balaclava")
+
+[sub_resource type="Resource" id="starting_3"]
+script = ExtResource("entry")
+item_type = ExtResource("baseball_bat")
+
+[resource]
+script = ExtResource("profile")
+character_id = 9
+display_name = "Bandit"
+skin = ExtResource("skin")
+starting_items = Array[ExtResource("entry")]([SubResource("starting_0"), SubResource("starting_1"), SubResource("starting_2"), SubResource("starting_3")])
+perks = Array[StringName]([&"meleeatk"])
+
