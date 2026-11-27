@@ -29,6 +29,8 @@ const ROAD_TYPES: Array[BlockType] = [
 	BlockType.GAS_STATION_H, BlockType.GAS_STATION_V,
 ]
 
+var size_in_blocks := SIZE_IN_BLOCKS
+
 var _blocks: Array[BlockType] = []
 var _features: Array[Feature] = []
 
@@ -45,20 +47,21 @@ static func rng_for(world_seed: int, stream: RandomStream, block := Vector2i.ZER
 	return rng
 
 
-func _init() -> void:
-	_blocks.resize(SIZE_IN_BLOCKS * SIZE_IN_BLOCKS)
+func _init(block_count: int = SIZE_IN_BLOCKS) -> void:
+	size_in_blocks = block_count
+	_blocks.resize(size_in_blocks * size_in_blocks)
 	_blocks.fill(BlockType.EMPTY)
-	_features.resize(SIZE_IN_BLOCKS * SIZE_IN_BLOCKS)
+	_features.resize(size_in_blocks * size_in_blocks)
 	_features.fill(Feature.NONE)
 
 
 func get_feature(block: Vector2i) -> Feature:
-	return _features[block.y * SIZE_IN_BLOCKS + block.x] if is_in_grid(block) else Feature.NONE
+	return _features[block.y * size_in_blocks + block.x] if is_in_grid(block) else Feature.NONE
 
 
 func set_feature(block: Vector2i, feature: Feature) -> void:
 	if is_in_grid(block) and feature >= Feature.NONE and feature <= Feature.BUNKER_ENTRANCE:
-		_features[block.y * SIZE_IN_BLOCKS + block.x] = feature
+		_features[block.y * size_in_blocks + block.x] = feature
 
 
 func clear_features() -> void:
@@ -67,8 +70,8 @@ func clear_features() -> void:
 
 func blocks_with_feature(feature: Feature) -> Array[Vector2i]:
 	var result: Array[Vector2i] = []
-	for y in SIZE_IN_BLOCKS:
-		for x in SIZE_IN_BLOCKS:
+	for y in size_in_blocks:
+		for x in size_in_blocks:
 			var block := Vector2i(x, y)
 			if get_feature(block) == feature:
 				result.append(block)
@@ -77,8 +80,8 @@ func blocks_with_feature(feature: Feature) -> Array[Vector2i]:
 
 func feature_snapshot() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	for y in SIZE_IN_BLOCKS:
-		for x in SIZE_IN_BLOCKS:
+	for y in size_in_blocks:
+		for x in size_in_blocks:
 			var block := Vector2i(x, y)
 			var feature := get_feature(block)
 			if feature != Feature.NONE:
@@ -89,22 +92,22 @@ func feature_snapshot() -> Array[Dictionary]:
 func get_block(block: Vector2i) -> BlockType:
 	if not is_in_grid(block):
 		return BlockType.EMPTY
-	return _blocks[block.y * SIZE_IN_BLOCKS + block.x]
+	return _blocks[block.y * size_in_blocks + block.x]
 
 
 func set_block(block: Vector2i, type: BlockType) -> void:
 	if is_in_grid(block):
-		_blocks[block.y * SIZE_IN_BLOCKS + block.x] = type
+		_blocks[block.y * size_in_blocks + block.x] = type
 
 
 func is_in_grid(block: Vector2i) -> bool:
-	return block.x >= 0 and block.y >= 0 and block.x < SIZE_IN_BLOCKS and block.y < SIZE_IN_BLOCKS
+	return block.x >= 0 and block.y >= 0 and block.x < size_in_blocks and block.y < size_in_blocks
 
 
 func blocks_of(types: Array[BlockType]) -> Array[Vector2i]:
 	var result: Array[Vector2i] = []
-	for y in range(SIZE_IN_BLOCKS):
-		for x in range(SIZE_IN_BLOCKS):
+	for y in range(size_in_blocks):
+		for x in range(size_in_blocks):
 			var block := Vector2i(x, y)
 			if get_block(block) in types:
 				result.append(block)

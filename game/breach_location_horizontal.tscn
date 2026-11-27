@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/breach_location_template.gd" id="1"]
+
+[node name="BreachHorizontalRoad" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1")
+requires_footprint = false
+layout = 1
+
+[node name="Slots" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Markers" type="Node2D" parent="."]
+y_sort_enabled = true

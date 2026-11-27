@@ -118,6 +118,8 @@ func apply_mode_density(survival_seconds: float) -> void:
 		_density = SurvivalDensity.MODE
 
 func hordes_enabled() -> bool:
+	if mode_profile.breach_enabled:
+		return false
 	return level >= 2
 
 func is_seed_run() -> bool:

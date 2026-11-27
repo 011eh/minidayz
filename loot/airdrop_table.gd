@@ -18,15 +18,30 @@ const FULL_DURABILITY := 100.0
 @export var supplies_thresholds := PackedInt32Array([40, 39, 38])
 @export var equipment_thresholds := PackedInt32Array([10, 9, 8])
 @export var delivery_choices: Array[AirdropBundle] = []
+@export var independent_choices: Array[Array] = []
 
 func validation_errors() -> PackedStringArray:
 	var errors := PackedStringArray()
+	if not delivery_choices.is_empty() and not independent_choices.is_empty():
+		errors.append("Airdrop table cannot mix bundle choices and independent choices")
+		return errors
 	if not delivery_choices.is_empty():
 		for choice in delivery_choices:
 			if choice == null:
 				errors.append("Airdrop table contains an empty delivery choice")
 			else:
 				errors.append_array(choice.validation_errors())
+		return errors
+	if not independent_choices.is_empty():
+		for choices in independent_choices:
+			if choices.is_empty():
+				errors.append("Airdrop table contains an empty independent choice set")
+				continue
+			for delivery_choice in choices:
+				if not delivery_choice is Array or delivery_choice.size() != 1 or not delivery_choice[0] is AirdropDelivery:
+					errors.append("Airdrop independent choice must contain exactly one delivery")
+					continue
+				errors.append_array(delivery_choice[0].validation_errors())
 		return errors
 	for pool in [food, supplies, equipment, rare_equipment]:
 		if pool == null or pool.weighted_item_ids.is_empty():
@@ -81,7 +96,16 @@ func roll_deliveries(difficulty: int, rng: RandomNumberGenerator) -> Array[Dicti
 	if not delivery_choices.is_empty():
 		var choice := delivery_choices[rng.randi_range(0, delivery_choices.size() - 1)]
 		for delivery in choice.deliveries:
-			result.append(delivery.to_dict())
+			var record := delivery.to_dict()
+			if not record.get("empty", false):
+				result.append(record)
+		return result
+	if not independent_choices.is_empty():
+		for choices in independent_choices:
+			var delivery: AirdropDelivery = choices[rng.randi_range(0, choices.size() - 1)][0]
+			var record := delivery.to_dict()
+			if not record.get("empty", false):
+				result.append(record)
 		return result
 	var tier := _roll_tier(difficulty, rng)
 	var pool: LootPool = [food, supplies, equipment, rare_equipment][tier]

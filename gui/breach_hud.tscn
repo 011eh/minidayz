@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gui/breach_hud.gd" id="hud"]
+[ext_resource type="PackedScene" path="res://gui/interface_layout.tscn" id="layout"]
+[ext_resource type="Theme" path="res://gui/theme/interface.tres" id="theme"]
+
+[node name="BreachHUD" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("hud")
+
+[node name="Layout" parent="." instance=ExtResource("layout")]
+
+[node name="Wave" type="Label" parent="Layout/SafeArea/Bounds/Content"]
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 40.0
+offset_bottom = 53.0
+theme_type_variation = &"ItemText"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Layout/SafeArea/Bounds/Content"]
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 54.0
+offset_bottom = 68.0
+theme_type_variation = &"ItemText"
+horizontal_alignment = 1

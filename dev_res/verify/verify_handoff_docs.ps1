@@ -13,7 +13,8 @@ function Check-Text {
         [string]$RelativePath,
         [string]$ExpectedText,
         [bool]$ShouldExist,
-        [string]$Description
+        [string]$Description,
+        [string]$EntryLabel
     )
 
     $script:checks++
@@ -24,6 +25,10 @@ function Check-Text {
     }
 
     $content = Get-Content -LiteralPath $filePath -Raw -Encoding UTF8
+    if ($EntryLabel) {
+        $entryPrefix = "| $EntryLabel |"
+        $content = ($content -split '\r?\n' | Where-Object { $_.StartsWith($entryPrefix) }) -join "`n"
+    }
     $exists = $content.Contains($ExpectedText)
     if ($exists -ne $ShouldExist) {
         $expectation = 'present'
@@ -133,6 +138,28 @@ $requiredText = @(
 
 foreach ($row in $requiredText) {
     Check-Text $row[0] $row[1] $true $row[2]
+}
+
+$weaponUnlockText = @(
+    @('武器解锁进度（Breach 空投差异）', 'weapon unlock work is recorded'),
+    @('当前没有独立武器解锁进度系统', 'weapon unlock support boundary is recorded'),
+    @('Breach 空投将原版有解锁门的五把武器按已解锁处理', 'weapon unlock handoff states current drop behavior'),
+    @('原版物品 id 179 MAC-10（本项目物品 id 194 MAC-10，`mac10_unlock`）', 'weapon unlock handoff maps MAC-10 and names its original unlock flag'),
+    @('原版物品 id 185 VSS（本项目物品 id 189 VSS，`vss_unlock`）', 'weapon unlock handoff maps VSS and names its original unlock flag'),
+    @('原版物品 id 177 AUG（本项目物品 id 170 AUG，`aug_unlock`）', 'weapon unlock handoff maps AUG and names its original unlock flag'),
+    @('原版物品 id 178 Saiga 12k（本项目物品 id 183 Saiga-12，`saiga12_unlock`）', 'weapon unlock handoff maps Saiga-12 and names its original unlock flag'),
+    @('原版物品 id 186 SV-98（本项目物品 id 186 SV-98，`sv98_unlock`）', 'weapon unlock handoff maps SV-98 and names its original unlock flag'),
+    @('origin/others/文档/datajs_export/game_events.decoded.txt:26397', 'weapon unlock handoff gives the original events path'),
+    @('`game_events.decoded.txt:26397`', 'MAC-10 unlock reroll has a source location'),
+    @('`:26444`', 'VSS unlock reroll has a source location'),
+    @('`:26454`', 'AUG unlock reroll has a source location'),
+    @('`:26464`', 'Saiga-12 unlock reroll has a source location'),
+    @('`:26474`', 'SV-98 unlock reroll has a source location'),
+    @('后续独立武器解锁玩法需另行实现', 'weapon unlock deferral has a reason')
+)
+
+foreach ($row in $weaponUnlockText) {
+    Check-Text 'todo/整项目规划/遗留事项.md' $row[0] $true $row[1] '武器解锁进度（Breach 空投差异）'
 }
 
 $rejectedText = @(

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/breach_wave_button.gd" id="button"]
+[ext_resource type="Texture2D" path="res://asset/images/environment/panel_button-sheet0.png" id="texture"]
+
+[sub_resource type="CircleShape2D" id="reach"]
+radius = 16.0
+
+[node name="WaveButton" type="Area2D"]
+collision_layer = 1
+collision_mask = 0
+monitoring = false
+script = ExtResource("button")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -12)
+scale = Vector2(2, 2)
+texture = ExtResource("texture")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("reach")

@@ -427,6 +427,8 @@ func _spawn_acid(at: Vector2, scale_factor: float, seconds: float, delay := 0.0)
 func _drop_loot() -> Array[Item]:
 	var dropped: Array[Item] = []
 	var service := LootProvider.service_for(self)
+	if service == null:
+		return dropped
 	if is_finite(resource.drop_max_distance) and (target == null or distance_to_target() > resource.drop_max_distance):
 		return dropped
 	var at := global_position + DROP_OFFSET
@@ -447,7 +449,7 @@ func _drop_loot() -> Array[Item]:
 			var bonus := WorldItem.data_of(service.spawn_item_at(at, weapon.bonus_ammo_item_id, self, rng, false)) if service != null else null
 			if bonus != null:
 				dropped.append(bonus)
-	if not resource.drop_items.is_empty() and rng.randf() < resource.drop_chance:
+	if not GameConfig.mode_profile.breach_enabled and not resource.drop_items.is_empty() and rng.randf() < resource.drop_chance:
 		var item_id := resource.drop_items[rng.randi_range(0, resource.drop_items.size() - 1)]
 		var item := WorldItem.data_of(service.spawn_item_at(at, item_id, self, rng, false)) if service != null else null
 		if item != null:

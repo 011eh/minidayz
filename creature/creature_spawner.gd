@@ -194,18 +194,33 @@ func _crow_offset() -> Vector2:
 func _recyclable(resource: CreatureResource) -> bool:
 	return resource.distance_recyclable
 
-func spawn(resource: CreatureResource, at: Vector2, persistent := false) -> CreatureBody:
-	if entities == null or not entities.is_inside_tree():
+func spawn(resource: CreatureResource, at: Vector2, persistent := false, setup_seed := -1) -> CreatureBody:
+	return _spawn(resource, at, persistent, setup_seed, false)
+
+func restore(resource: CreatureResource, at: Vector2, setup_seed: int) -> CreatureBody:
+	if not WorldActionContext.belongs_to(self, entities) or setup_seed < 0:
+		return null
+	return _spawn(resource, at, true, setup_seed, true)
+
+func _spawn(resource: CreatureResource, at: Vector2, persistent: bool, setup_seed: int, restore_pose: bool) -> CreatureBody:
+	if resource == null or not at.is_finite() or not is_instance_valid(entities) or not entities.is_inside_tree():
 		return null
 	if world_bounds.has_area() and not world_bounds.has_point(at):
 		return null
-	if resource.collides_at_spawn and _blocked(at):
+	if resource.collides_at_spawn and not restore_pose and _blocked(at):
 		return null
 	if resource.scene == null:
 		push_error("生物资源 %s 缺少家族场景" % resource.id)
 		return null
 	var creature := resource.scene.instantiate() as CreatureBody
-	creature.setup(resource, rng)
+	if restore_pose and _blocked_pose(creature, at):
+		creature.free()
+		return null
+	if setup_seed >= 0:
+		creature.rng.seed = setup_seed
+		creature.setup(resource)
+	else:
+		creature.setup(resource, rng)
 	creature.bind_services(self, noise_bus, voices)
 	creature.damaged.connect(_on_creature_damaged.bind(creature))
 	creature.persistent = persistent
@@ -214,6 +229,20 @@ func spawn(resource: CreatureResource, at: Vector2, persistent := false) -> Crea
 	creature.global_position = at
 	creature_spawned.emit(creature)
 	return creature
+
+func _blocked_pose(creature: CreatureBody, at: Vector2) -> bool:
+	var pose := entities.global_transform * creature.transform
+	pose.origin = at
+	for child in creature.get_children():
+		if not child is CollisionShape2D or child.disabled or child.shape == null:
+			continue
+		var query := PhysicsShapeQueryParameters2D.new()
+		query.shape = child.shape
+		query.transform = pose * child.transform
+		query.collision_mask = PhysicsLayers.WORLD
+		if not entities.get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty():
+			return true
+	return false
 
 func _blocked(at: Vector2) -> bool:
 	var shape := CircleShape2D.new()

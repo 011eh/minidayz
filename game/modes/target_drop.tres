@@ -4,5 +4,8 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "定向空投"
-unavailable_reason = "空投波次防守尚未开放。"
+display_name = "Breach"
+unavailable_reason = ""
+forced_difficulty = 2
+breach_enabled = true
+disables_survival = true

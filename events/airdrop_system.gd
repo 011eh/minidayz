@@ -20,43 +20,83 @@ var _last_reclaim := 0.0
 var _restoring := false
 var _restore_waiting := false
 var _resume_physics := false
+var _dropping := false
 
 func setup(loot_service: LootService, map_seed: int) -> void:
-	if _restoring or _restore_waiting:
+	if _restoring or _restore_waiting or _dropping:
 		return
 	service = loot_service
 	rng.seed = hash([map_seed, RANDOM_SALT])
 
 func register_table(group: AirdropTable.DropGroup, table: AirdropTable) -> bool:
-	if _restoring or table == null or not table.validation_errors().is_empty():
+	if _restoring or _dropping or table == null or not table.validation_errors().is_empty():
 		return false
 	tables[group] = table
 	return true
 
 func _active() -> bool:
-	return not _restoring and not _restore_waiting and WorldActionContext.is_live(self) and can_process() \
-		and is_instance_valid(service) and WorldActionContext.is_live(service) and service.can_spawn_for(self)
+	return not _restoring and not _restore_waiting and not _dropping and WorldActionContext.is_live(self) and can_process() \
+		and is_instance_valid(service) and WorldActionContext.is_live(service) and service.can_process() \
+		and service.can_spawn_for(self)
 
 func can_save() -> bool:
-	return not _restoring
+	return not _restoring and not _dropping
 
 func can_mutate_crates() -> bool:
-	return not _restoring and not _restore_waiting
+	return not _restoring and not _restore_waiting and not _dropping
 
 func drop(position: Vector2, group: AirdropTable.DropGroup = AirdropTable.DropGroup.NORMAL) -> AirdropCrate:
-	if not _active() or _next_id > AirdropCrate.MAX_CRATE_ID or not position.is_finite() or not tables.has(group) \
-			or not tables[group].validation_errors().is_empty():
+	if GameConfig.mode_profile.breach_enabled and group == AirdropTable.DropGroup.NORMAL:
 		return null
-	var crate := CRATE_SCENE.instantiate() as AirdropCrate
-	crate.group = group
-	crate.crate_id = _next_id
-	_next_id += 1
-	crate.system = self
-	service.entities_root.add_child(crate)
-	crate.global_position = position
-	_track(crate)
+	var prepared := _prepare_crates([position], [group])
+	if prepared.is_empty():
+		return null
+	var crate: AirdropCrate = prepared[0]
+	_dropping = true
+	_attach_crates(prepared, [position])
 	crates_changed.emit()
+	_dropping = false
 	return crate
+
+func drop_batch(positions: Array[Vector2], groups: Array[int]) -> bool:
+	if positions.size() != groups.size() or positions.is_empty():
+		return false
+	var prepared := _prepare_crates(positions, groups)
+	if prepared.size() != positions.size():
+		return false
+	_dropping = true
+	_attach_crates(prepared, positions)
+	crates_changed.emit()
+	_dropping = false
+	return true
+
+func _prepare_crates(positions: Array[Vector2], groups: Array[int]) -> Array[AirdropCrate]:
+	if not _active() or positions.size() != groups.size() or positions.is_empty() \
+			or positions.size() > AirdropCrate.MAX_CRATE_ID - _next_id + 1:
+		return []
+	for index in positions.size():
+		var position: Vector2 = positions[index]
+		var group: int = groups[index]
+		if (GameConfig.mode_profile.breach_enabled and group == AirdropTable.DropGroup.NORMAL) \
+				or not position.is_finite() or not tables.has(group) or tables[group] == null \
+				or not tables[group].validation_errors().is_empty():
+			return []
+	var prepared: Array[AirdropCrate] = []
+	for index in positions.size():
+		var crate := CRATE_SCENE.instantiate() as AirdropCrate
+		crate.group = groups[index]
+		crate.crate_id = _next_id + index
+		crate.system = self
+		prepared.append(crate)
+	return prepared
+
+func _attach_crates(prepared: Array[AirdropCrate], positions: Array[Vector2]) -> void:
+	_next_id += prepared.size()
+	for index in prepared.size():
+		var crate: AirdropCrate = prepared[index]
+		service.entities_root.add_child(crate)
+		crate.global_position = positions[index]
+		_track(crate)
 
 func _track(crate: AirdropCrate) -> void:
 	crates.append(crate)
@@ -200,7 +240,7 @@ func valid_record(data: Dictionary) -> bool:
 	return true
 
 func can_restore(data: Dictionary) -> bool:
-	return not _restoring and WorldActionContext.is_live(self) and WorldActionContext.is_live(service) \
+	return not _restoring and not _dropping and WorldActionContext.is_live(self) and WorldActionContext.is_live(service) \
 		and WorldActionContext.is_live(service.entities_root) and service.owns_context(self) and valid_record(data)
 
 func from_dict(data: Dictionary, defer_activation := false) -> bool:
@@ -246,7 +286,7 @@ func from_dict(data: Dictionary, defer_activation := false) -> bool:
 	return true
 
 func resume_ticks() -> bool:
-	if _restoring or not WorldActionContext.is_live(self) or not WorldActionContext.is_live(service) \
+	if _restoring or _dropping or not WorldActionContext.is_live(self) or not WorldActionContext.is_live(service) \
 			or not service.can_spawn_for(self):
 		return false
 	if _restore_waiting:

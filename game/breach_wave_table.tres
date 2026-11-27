@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BreachWaveTable" format=3]
+
+[ext_resource type="Script" path="res://game/breach_wave_table.gd" id="1"]
+[ext_resource type="Script" path="res://game/breach_wave.gd" id="2"]
+
+[sub_resource type="Resource" id="Wave1"]
+script = ExtResource("2")
+normal_count = 2
+[sub_resource type="Resource" id="Wave2"]
+script = ExtResource("2")
+normal_count = 8
+[sub_resource type="Resource" id="Wave3"]
+script = ExtResource("2")
+normal_count = 6
+fast_count = 4
+[sub_resource type="Resource" id="Wave4"]
+script = ExtResource("2")
+fast_count = 10
+[sub_resource type="Resource" id="Wave5"]
+script = ExtResource("2")
+army_count = 15
+[sub_resource type="Resource" id="Wave6"]
+script = ExtResource("2")
+shooter_count = 8
+
+[resource]
+script = ExtResource("1")
+waves = Array[ExtResource("2")]([SubResource("Wave1"), SubResource("Wave2"), SubResource("Wave3"), SubResource("Wave4"), SubResource("Wave5"), SubResource("Wave6")])

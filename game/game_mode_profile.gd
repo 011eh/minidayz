@@ -20,6 +20,8 @@ const RADIATION_TREATMENTS := {
 @export var new_run_difficulty := -1
 @export var casual_respawn := false
 @export var radiation_enabled := false
+@export var breach_enabled := false
+@export var disables_survival := false
 
 func starting_difficulty() -> int:
 	return forced_difficulty if forced_difficulty >= 0 else new_run_difficulty
@@ -32,7 +34,7 @@ static func radiation_reduction_for(resource: NumberItemResource) -> float:
 	return 0.0
 
 func replaces_spawn_points() -> bool:
-	return spawn_policy != SpawnPolicy.UNCHANGED
+	return spawn_policy != SpawnPolicy.UNCHANGED or breach_enabled
 
 func replacement_frame(rng: RandomNumberGenerator) -> int:
 	if spawn_policy == SpawnPolicy.GUNNER:

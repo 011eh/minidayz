@@ -26,7 +26,7 @@ func _check(value: bool, message: String) -> void:
 func _profiles() -> void:
 	for mode in [M.NORMAL, M.GUNNER_ZEDS, M.MORE_ZEDS, M.WILDLIFE, M.STALKER, M.CASUAL]:
 		_check(GameConfig.is_mode_open(mode), "completed mode has an available profile")
-	for mode in [M.VIP, M.PUBG, M.TARGET_DROP]:
+	for mode in [M.VIP, M.PUBG]:
 		_check(not GameConfig.is_mode_open(mode) and not GameConfig.MODE_PROFILES[mode].unavailable_reason.is_empty(),
 			"unavailable gameplay has a concrete feature reason")
 	_check(not GameConfig.is_mode_open(-1) and not GameConfig.is_mode_open(M.TARGET_DROP + 1), "unknown modes rejected")
