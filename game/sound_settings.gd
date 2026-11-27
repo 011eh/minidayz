@@ -9,7 +9,7 @@ static func apply_saved() -> String:
 		return ""
 	var result := JsonStore.read_record(PATH)
 	if result.error != OK or not valid_record(result.get("data", {})):
-		return "声音设置无法读取，保留原文件。"
+		return "Sound settings could not be read. The original file was preserved."
 	AudioServer.set_bus_mute(AudioServer.get_bus_index(&"Master"), not result.data.sound_enabled)
 	return ""
 

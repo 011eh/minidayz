@@ -2,16 +2,14 @@
 
 [ext_resource type="AudioStream" uid="uid://c0qxibws4nddm" path="res://asset/media/effect/md_perk_1.ogg" id="audio"]
 [ext_resource type="Script" uid="uid://7gtl6gat8e1w" path="res://gui/perks/perk_panel.gd" id="panel"]
+[ext_resource type="PackedScene" path="res://gui/interface_layout.tscn" id="layout"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/control/pad_icon_close-sheet0.png" id="close"]
 
-[sub_resource type="StyleBoxFlat" id="window_style"]
-bg_color = Color(0.08, 0.105, 0.12, 0.98)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.5, 0.56, 0.48, 1)
+[sub_resource type="AtlasTexture" id="close_ink"]
+atlas = ExtResource("close")
+region = Rect2(15, 14, 22, 20)
 
-[node name="PerkPanel" type="Control" unique_id=1773128853]
+[node name="PerkPanel" type="Control"]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -21,100 +19,100 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("panel")
 
-[node name="Backdrop" type="ColorRect" parent="." unique_id=1585682678]
+[node name="Backdrop" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 color = Color(0, 0, 0, 0.5)
 
-[node name="Window" type="PanelContainer" parent="." unique_id=1287169546]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -368.0
-offset_top = -298.0
-offset_right = 368.0
-offset_bottom = 298.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("window_style")
+[node name="Layout" parent="." instance=ExtResource("layout")]
 
-[node name="Margin" type="MarginContainer" parent="Window" unique_id=1171355553]
-layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 16
+[node name="Window" type="PanelContainer" parent="Layout/SafeArea/Bounds/Content"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 788.0
+offset_bottom = 350.0
+theme_type_variation = &"RustPanel"
 
-[node name="Content" type="VBoxContainer" parent="Window/Margin" unique_id=1933256682]
+[node name="Content" type="Control" parent="Layout/SafeArea/Bounds/Content/Window"]
 layout_mode = 2
-theme_override_constants/separation = 14
 
-[node name="Tabs" type="HBoxContainer" parent="Window/Margin/Content" unique_id=1372157459]
-layout_mode = 2
-theme_override_constants/separation = 12
+[node name="Perks" type="Label" parent="Layout/SafeArea/Bounds/Content/Window/Content"]
+offset_right = 95.0
+offset_bottom = 22.0
+theme_type_variation = &"MenuText"
+text = "Perks"
 
-[node name="Perks" type="Label" parent="Window/Margin/Content/Tabs" unique_id=1716388081]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "PERKS"
-
-[node name="Statistics" type="Button" parent="Window/Margin/Content/Tabs" unique_id=1675337329]
-layout_mode = 2
+[node name="Statistics" type="Button" parent="Layout/SafeArea/Bounds/Content/Window/Content"]
+offset_left = 100.0
+offset_right = 190.0
+offset_bottom = 22.0
+theme_type_variation = &"ActionButton"
 disabled = true
 text = "Statistics"
 
-[node name="Spacer" type="Control" parent="Window/Margin/Content/Tabs" unique_id=1828500792]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
+[node name="Close" type="TextureButton" parent="Layout/SafeArea/Bounds/Content/Window/Content"]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -22.0
+offset_bottom = 20.0
+texture_normal = SubResource("close_ink")
+tooltip_text = "Close [P]"
 
-[node name="Close" type="Button" parent="Window/Margin/Content/Tabs" unique_id=50695626]
-layout_mode = 2
-text = "Close [P]"
+[node name="GridScroll" type="ScrollContainer" parent="Layout/SafeArea/Bounds/Content/Window/Content"]
+unique_name_in_owner = true
+anchor_right = 1.0
+offset_top = 24.0
+offset_bottom = 230.0
+follow_focus = true
+vertical_scroll_mode = 0
 
-[node name="Experience" type="Label" parent="Window/Margin/Content" unique_id=53745940]
+[node name="Grid" type="GridContainer" parent="Layout/SafeArea/Bounds/Content/Window/Content/GridScroll"]
+unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"PerkIcons"
+columns = 8
+
+[node name="Title" type="Label" parent="Layout/SafeArea/Bounds/Content/Window/Content"]
+unique_name_in_owner = true
+anchor_right = 1.0
+offset_top = 234.0
+offset_bottom = 254.0
+theme_type_variation = &"MenuText"
+
+[node name="Description" type="Label" parent="Layout/SafeArea/Bounds/Content/Window/Content"]
+unique_name_in_owner = true
+anchor_right = 1.0
+offset_top = 258.0
+offset_bottom = 280.0
+autowrap_mode = 3
+
+[node name="Experience" type="Label" parent="Layout/SafeArea/Bounds/Content/Window/Content"]
+unique_name_in_owner = true
+anchor_right = 1.0
+offset_top = 283.0
+offset_right = -170.0
+offset_bottom = 298.0
 text = "Experience: 0"
 
-[node name="Body" type="HBoxContainer" parent="Window/Margin/Content" unique_id=1807819375]
-layout_mode = 2
-theme_override_constants/separation = 24
+[node name="Cost" type="Label" parent="Layout/SafeArea/Bounds/Content/Window/Content"]
+unique_name_in_owner = true
+anchor_right = 1.0
+offset_top = 302.0
+offset_right = -170.0
+offset_bottom = 317.0
 
-[node name="Grid" type="GridContainer" parent="Window/Margin/Content/Body" unique_id=1882667169]
-layout_mode = 2
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 5
-columns = 2
-
-[node name="Details" type="VBoxContainer" parent="Window/Margin/Content/Body" unique_id=1232154527]
-custom_minimum_size = Vector2(230, 0)
-layout_mode = 2
-theme_override_constants/separation = 18
-
-[node name="Title" type="Label" parent="Window/Margin/Content/Body/Details" unique_id=540891859]
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-autowrap_mode = 3
-
-[node name="Description" type="Label" parent="Window/Margin/Content/Body/Details" unique_id=1974768525]
-layout_mode = 2
-autowrap_mode = 3
-
-[node name="Cost" type="Label" parent="Window/Margin/Content/Body/Details" unique_id=1760408761]
-layout_mode = 2
-autowrap_mode = 3
-
-[node name="Buy" type="Button" parent="Window/Margin/Content/Body/Details" unique_id=2044702035]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
+[node name="Buy" type="Button" parent="Layout/SafeArea/Bounds/Content/Window/Content"]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_top = 283.0
+offset_bottom = 322.0
+theme_type_variation = &"WoodButton"
 text = "Learn perk"
 
-[node name="LearnAudio" type="AudioStreamPlayer" parent="." unique_id=1070126589]
+[node name="LearnAudio" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("audio")

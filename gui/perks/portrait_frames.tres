@@ -1,0 +1,455 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://asset/images/gui/portrait/gui_btn_perks-sheet0.png" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/portrait/gui_btn_perks-sheet1.png" id="atlas_1"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/portrait/gui_portrait_helmet-sheet0.png" id="atlas_2"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/portrait/gui_portrait_helmet-sheet1.png" id="atlas_3"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/portrait/gui_portrait_helmet-sheet2.png" id="atlas_4"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/portrait/gui_portrait_outerwear-sheet1.png" id="atlas_5"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/portrait/gui_portrait_outerwear-sheet0.png" id="atlas_6"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/portrait/gui_portrait_vest-sheet0.png" id="atlas_7"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/portrait/gui_portrait_backpack-sheet0.png" id="atlas_8"]
+
+[sub_resource type="AtlasTexture" id="white"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1, 29, 32)
+
+[sub_resource type="AtlasTexture" id="yellow"]
+atlas = ExtResource("atlas_0")
+region = Rect2(63, 1, 29, 32)
+
+[sub_resource type="AtlasTexture" id="black"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 35, 29, 32)
+
+[sub_resource type="AtlasTexture" id="boxer"]
+atlas = ExtResource("atlas_0")
+region = Rect2(32, 35, 29, 32)
+
+[sub_resource type="AtlasTexture" id="biker"]
+atlas = ExtResource("atlas_0")
+region = Rect2(63, 35, 29, 32)
+
+[sub_resource type="AtlasTexture" id="veteran"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 69, 29, 32)
+
+[sub_resource type="AtlasTexture" id="redneck"]
+atlas = ExtResource("atlas_0")
+region = Rect2(32, 69, 29, 32)
+
+[sub_resource type="AtlasTexture" id="doc"]
+atlas = ExtResource("atlas_0")
+region = Rect2(63, 69, 29, 32)
+
+[sub_resource type="AtlasTexture" id="hanzo"]
+atlas = ExtResource("atlas_0")
+region = Rect2(94, 69, 29, 32)
+
+[sub_resource type="AtlasTexture" id="survivalist"]
+atlas = ExtResource("atlas_1")
+region = Rect2(32, 1, 29, 32)
+
+[sub_resource type="AtlasTexture" id="maniac"]
+atlas = ExtResource("atlas_1")
+region = Rect2(63, 1, 29, 32)
+
+[sub_resource type="AtlasTexture" id="bandit"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1, 35, 29, 32)
+
+[sub_resource type="AtlasTexture" id="kate"]
+atlas = ExtResource("atlas_1")
+region = Rect2(32, 35, 29, 32)
+
+[sub_resource type="AtlasTexture" id="jasmine"]
+atlas = ExtResource("atlas_1")
+region = Rect2(94, 35, 29, 32)
+
+[sub_resource type="AtlasTexture" id="aika"]
+atlas = ExtResource("atlas_1")
+region = Rect2(32, 69, 29, 32)
+
+[sub_resource type="AtlasTexture" id="moto_helmet"]
+atlas = ExtResource("atlas_2")
+region = Rect2(36, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="moto_helmet_red"]
+atlas = ExtResource("atlas_3")
+region = Rect2(36, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="gasmask"]
+atlas = ExtResource("atlas_3")
+region = Rect2(71, 71, 33, 33)
+
+[sub_resource type="AtlasTexture" id="headlamp"]
+atlas = ExtResource("atlas_3")
+region = Rect2(1, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="army_helmet"]
+atlas = ExtResource("atlas_2")
+region = Rect2(71, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="hard_helmet"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="baseball_cap"]
+atlas = ExtResource("atlas_2")
+region = Rect2(36, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="warm_hat"]
+atlas = ExtResource("atlas_2")
+region = Rect2(71, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="ushanka"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1, 71, 33, 33)
+
+[sub_resource type="AtlasTexture" id="beret"]
+atlas = ExtResource("atlas_2")
+region = Rect2(71, 71, 33, 33)
+
+[sub_resource type="AtlasTexture" id="balaklava"]
+atlas = ExtResource("atlas_2")
+region = Rect2(36, 71, 33, 33)
+
+[sub_resource type="AtlasTexture" id="cowboy_hat"]
+atlas = ExtResource("atlas_3")
+region = Rect2(71, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="bandana"]
+atlas = ExtResource("atlas_4")
+region = Rect2(1, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="welding_mask"]
+atlas = ExtResource("atlas_3")
+region = Rect2(1, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="police_hat"]
+atlas = ExtResource("atlas_3")
+region = Rect2(71, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="nvg"]
+atlas = ExtResource("atlas_3")
+region = Rect2(36, 71, 33, 33)
+
+[sub_resource type="AtlasTexture" id="gorka_helmet"]
+atlas = ExtResource("atlas_3")
+region = Rect2(1, 71, 33, 33)
+
+[sub_resource type="AtlasTexture" id="crusader_helmet"]
+atlas = ExtResource("atlas_4")
+region = Rect2(36, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="shirt_gray"]
+atlas = ExtResource("atlas_5")
+region = Rect2(1, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="shirt_green"]
+atlas = ExtResource("atlas_5")
+region = Rect2(1, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="hoodie_gray"]
+atlas = ExtResource("atlas_6")
+region = Rect2(71, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="hoodie_red"]
+atlas = ExtResource("atlas_5")
+region = Rect2(36, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="paramedic_jacket"]
+atlas = ExtResource("atlas_6")
+region = Rect2(71, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="tshirt"]
+atlas = ExtResource("atlas_5")
+region = Rect2(71, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="raincoat_blue"]
+atlas = ExtResource("atlas_6")
+region = Rect2(36, 71, 33, 33)
+
+[sub_resource type="AtlasTexture" id="tracksuit_jacket"]
+atlas = ExtResource("atlas_5")
+region = Rect2(36, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="dress"]
+atlas = ExtResource("atlas_6")
+region = Rect2(36, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="down_jacket"]
+atlas = ExtResource("atlas_6")
+region = Rect2(1, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="hunter_jacket"]
+atlas = ExtResource("atlas_6")
+region = Rect2(1, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="sweater"]
+atlas = ExtResource("atlas_5")
+region = Rect2(71, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="raider_jacket"]
+atlas = ExtResource("atlas_6")
+region = Rect2(71, 71, 33, 33)
+
+[sub_resource type="AtlasTexture" id="cloak_brown"]
+atlas = ExtResource("atlas_5")
+region = Rect2(1, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="gorka_jacket"]
+atlas = ExtResource("atlas_6")
+region = Rect2(36, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="orel_jacket"]
+atlas = ExtResource("atlas_6")
+region = Rect2(1, 71, 33, 33)
+
+[sub_resource type="AtlasTexture" id="assault_vest"]
+atlas = ExtResource("atlas_7")
+region = Rect2(1, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="press_vest"]
+atlas = ExtResource("atlas_7")
+region = Rect2(71, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="high_capacity_vest"]
+atlas = ExtResource("atlas_7")
+region = Rect2(36, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="bulletproof_vest"]
+atlas = ExtResource("atlas_7")
+region = Rect2(1, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="kevlar_vest"]
+atlas = ExtResource("atlas_7")
+region = Rect2(1, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="soviet_vest"]
+atlas = ExtResource("atlas_7")
+region = Rect2(36, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="taloon_backpack"]
+atlas = ExtResource("atlas_8")
+region = Rect2(36, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="tortilla_backpack"]
+atlas = ExtResource("atlas_8")
+region = Rect2(1, 71, 33, 33)
+
+[sub_resource type="AtlasTexture" id="improvised_bag"]
+atlas = ExtResource("atlas_8")
+region = Rect2(1, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="bag"]
+atlas = ExtResource("atlas_8")
+region = Rect2(71, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="civilian_tent"]
+atlas = ExtResource("atlas_8")
+region = Rect2(36, 71, 33, 33)
+
+[sub_resource type="AtlasTexture" id="mountain_backpack"]
+atlas = ExtResource("atlas_8")
+region = Rect2(1, 36, 33, 33)
+
+[sub_resource type="AtlasTexture" id="hunter_backpack"]
+atlas = ExtResource("atlas_8")
+region = Rect2(71, 1, 33, 33)
+
+[sub_resource type="AtlasTexture" id="school_backpack"]
+atlas = ExtResource("atlas_8")
+region = Rect2(36, 36, 33, 33)
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("white")}],
+"loop": false,
+"name": &"white",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("yellow")}],
+"loop": false,
+"name": &"yellow",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("black")}],
+"loop": false,
+"name": &"black",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("boxer")}],
+"loop": false,
+"name": &"boxer",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("biker")}],
+"loop": false,
+"name": &"biker",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("veteran")}],
+"loop": false,
+"name": &"veteran",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("redneck")}],
+"loop": false,
+"name": &"redneck",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("doc")}],
+"loop": false,
+"name": &"doc",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("hanzo")}],
+"loop": false,
+"name": &"hanzo",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("survivalist")}],
+"loop": false,
+"name": &"survivalist",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("maniac")}],
+"loop": false,
+"name": &"maniac",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("bandit")}],
+"loop": false,
+"name": &"bandit",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("kate")}],
+"loop": false,
+"name": &"kate",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("jasmine")}],
+"loop": false,
+"name": &"jasmine",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("aika")}],
+"loop": false,
+"name": &"aika",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("moto_helmet")}],
+"loop": false,
+"name": &"moto_helmet",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("moto_helmet_red")}],
+"loop": false,
+"name": &"moto_helmet_red",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("gasmask")}],
+"loop": false,
+"name": &"gasmask",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("headlamp")}],
+"loop": false,
+"name": &"headlamp",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("army_helmet")}],
+"loop": false,
+"name": &"army_helmet",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("hard_helmet")}],
+"loop": false,
+"name": &"hard_helmet",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("baseball_cap")}],
+"loop": false,
+"name": &"baseball_cap",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("warm_hat")}],
+"loop": false,
+"name": &"warm_hat",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("ushanka")}],
+"loop": false,
+"name": &"ushanka",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("beret")}],
+"loop": false,
+"name": &"beret",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("balaklava")}],
+"loop": false,
+"name": &"balaklava",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("cowboy_hat")}],
+"loop": false,
+"name": &"cowboy_hat",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("bandana")}],
+"loop": false,
+"name": &"bandana",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("welding_mask")}],
+"loop": false,
+"name": &"welding_mask",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("police_hat")}],
+"loop": false,
+"name": &"police_hat",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("nvg")}],
+"loop": false,
+"name": &"nvg",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("gorka_helmet")}],
+"loop": false,
+"name": &"gorka_helmet",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("crusader_helmet")}],
+"loop": false,
+"name": &"crusader_helmet",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("shirt_gray")}],
+"loop": false,
+"name": &"shirt_gray",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("shirt_green")}],
+"loop": false,
+"name": &"shirt_green",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("hoodie_gray")}],
+"loop": false,
+"name": &"hoodie_gray",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("hoodie_red")}],
+"loop": false,
+"name": &"hoodie_red",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("paramedic_jacket")}],
+"loop": false,
+"name": &"paramedic_jacket",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("tshirt")}],
+"loop": false,
+"name": &"tshirt",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("raincoat_blue")}],
+"loop": false,
+"name": &"raincoat_blue",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("tracksuit_jacket")}],
+"loop": false,
+"name": &"tracksuit_jacket",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("dress")}],
+"loop": false,
+"name": &"dress",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("down_jacket")}],
+"loop": false,
+"name": &"down_jacket",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("hunter_jacket")}],
+"loop": false,
+"name": &"hunter_jacket",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("sweater")}],
+"loop": false,
+"name": &"sweater",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("raider_jacket")}],
+"loop": false,
+"name": &"raider_jacket",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("cloak_brown")}],
+"loop": false,
+"name": &"cloak_brown",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("gorka_jacket")}],
+"loop": false,
+"name": &"gorka_jacket",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("orel_jacket")}],
+"loop": false,
+"name": &"orel_jacket",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("assault_vest")}],
+"loop": false,
+"name": &"assault_vest",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("press_vest")}],
+"loop": false,
+"name": &"press_vest",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("high_capacity_vest")}],
+"loop": false,
+"name": &"high_capacity_vest",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("bulletproof_vest")}],
+"loop": false,
+"name": &"bulletproof_vest",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("kevlar_vest")}],
+"loop": false,
+"name": &"kevlar_vest",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("soviet_vest")}],
+"loop": false,
+"name": &"soviet_vest",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("taloon_backpack")}],
+"loop": false,
+"name": &"taloon_backpack",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("tortilla_backpack")}],
+"loop": false,
+"name": &"tortilla_backpack",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("improvised_bag")}],
+"loop": false,
+"name": &"improvised_bag",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("bag")}],
+"loop": false,
+"name": &"bag",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("civilian_tent")}],
+"loop": false,
+"name": &"civilian_tent",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("mountain_backpack")}],
+"loop": false,
+"name": &"mountain_backpack",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("hunter_backpack")}],
+"loop": false,
+"name": &"hunter_backpack",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": SubResource("school_backpack")}],
+"loop": false,
+"name": &"school_backpack",
+"speed": 1.0}]

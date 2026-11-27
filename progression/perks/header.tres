@@ -6,4 +6,4 @@
 script = ExtResource("perk")
 id = &"header"
 display_name = "Sharpshooter"
-description = "精准远程攻击的爆头概率增加10个百分点。"
+description = "Precision ranged attacks gain 10 percentage points of headshot chance."

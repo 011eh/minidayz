@@ -53,7 +53,7 @@ func request_entry(actor: Player) -> void:
 		return
 	mark_discovered()
 	if _reopen_remaining > 0.0:
-		actor.show_message(tr("Bunker closed"))
+		actor.show_message("Bunker closed")
 		return
 	entry_requested.emit(actor, self)
 

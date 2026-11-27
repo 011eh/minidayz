@@ -597,8 +597,8 @@ func _case_icons() -> void:
 	second.sick_tween.pause()
 	var old_sick := ui.sick_tween
 	ui.sick_tween.custom_step(2.01)
-	_check(ui.get_node("HealthPanel/SickIcon").texture == ui.SICK_SECOND_ICON, "疾病第二帧切换资源引用")
-	_check(second.get_node("HealthPanel/SickIcon").texture == second.SICK_FIRST_ICON, "另一个界面的图集资源不被动画修改")
+	_check(ui.get_node("%SickIcon").texture == ui.SICK_SECOND_ICON, "疾病第二帧切换资源引用")
+	_check(second.get_node("%SickIcon").texture == second.SICK_FIRST_ICON, "另一个界面的图集资源不被动画修改")
 	_check(ui.NORMAL_RESTORE_ICON.region == Rect2(73, 0, 17, 15) and ui.FAST_RESTORE_ICON.region == Rect2(90, 0, 17, 15),
 		"普通 / 快速回血图集裁剪保持原有像素位置")
 	_check(ui.SICK_FIRST_ICON.region == Rect2(108, 1, 13, 15) and ui.SICK_SECOND_ICON.region == Rect2(123, 1, 13, 15),
@@ -606,33 +606,33 @@ func _case_icons() -> void:
 	_player.status.is_sick = false
 	_check(ui.sick_tween == null and not old_sick.is_valid(), "疾病停用释放旧动画")
 	_player.status.is_sick = true
-	_check(ui.sick_tween != old_sick and ui.get_node("HealthPanel/SickIcon").texture == ui.SICK_FIRST_ICON,
+	_check(ui.sick_tween != old_sick and ui.get_node("%SickIcon").texture == ui.SICK_FIRST_ICON,
 		"疾病重新启用从第一帧开始独立动画")
 	ui.sick_tween.pause()
 	second.sick_tween.pause()
 	ui.sick_tween.custom_step(1.01)
-	_check(ui.get_node("HealthPanel/SickIcon").texture == ui.SICK_FIRST_ICON, "疾病首秒保持第一帧")
+	_check(ui.get_node("%SickIcon").texture == ui.SICK_FIRST_ICON, "疾病首秒保持第一帧")
 	ui.sick_tween.custom_step(1.0)
-	_check(ui.get_node("HealthPanel/SickIcon").texture == ui.SICK_SECOND_ICON, "疾病第二秒切至第二帧")
+	_check(ui.get_node("%SickIcon").texture == ui.SICK_SECOND_ICON, "疾病第二秒切至第二帧")
 	_player.status.start_bleeding()
 	ui.bleeding_tween.pause()
 	second.bleeding_tween.pause()
 	var old_bleeding := ui.bleeding_tween
 	ui.bleeding_tween.custom_step(2.01)
-	_check(not ui.get_node("HealthPanel/BleedingIcon").visible, "出血第二秒隐藏")
+	_check(not ui.get_node("%BleedingIcon").visible, "出血第二秒隐藏")
 	_player.status.stop_bleeding()
 	_check(ui.bleeding_tween == null and not old_bleeding.is_valid(), "出血停用释放旧动画")
 	_player.status.start_bleeding()
-	_check(ui.bleeding_tween != old_bleeding and ui.get_node("HealthPanel/BleedingIcon").visible,
+	_check(ui.bleeding_tween != old_bleeding and ui.get_node("%BleedingIcon").visible,
 		"出血重新启用立即可见并新建动画")
 	ui.bleeding_tween.pause()
 	second.bleeding_tween.pause()
 	ui.bleeding_tween.custom_step(1.01)
-	_check(ui.get_node("HealthPanel/BleedingIcon").visible, "出血首秒保持可见")
+	_check(ui.get_node("%BleedingIcon").visible, "出血首秒保持可见")
 	ui.bleeding_tween.custom_step(1.0)
-	_check(not ui.get_node("HealthPanel/BleedingIcon").visible, "出血第二秒隐藏节奏不变")
+	_check(not ui.get_node("%BleedingIcon").visible, "出血第二秒隐藏节奏不变")
 	ui.setup(null)
-	_check(not ui.get_node("HealthPanel/SickIcon").visible and ui.sick_tween == null, "解绑关闭疾病动画")
+	_check(not ui.get_node("%SickIcon").visible and ui.sick_tween == null, "解绑关闭疾病动画")
 
 func _case_ground_group() -> void:
 	var service := _loot(_host, [_player])

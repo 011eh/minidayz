@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "野生动物"
+display_name = "Wildlife"
 new_run_difficulty = 2
 spawn_policy = 2
 density_count = 7

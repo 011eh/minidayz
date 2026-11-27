@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"runner"
 display_name = "Sprinter"
-description = "移动速度增加10。"
+description = "Movement speed increases by 10."
 icon_frame = 2

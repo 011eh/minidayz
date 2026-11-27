@@ -1,0 +1,9 @@
+[gd_resource type="SystemFont" format=3]
+
+[ext_resource type="Font" path="res://gui/theme/cjk_font.tres" id="1_cjk"]
+
+[resource]
+font_names = PackedStringArray("Times New Roman", "serif")
+allow_system_fallback = true
+multichannel_signed_distance_field = true
+fallbacks = Array[Font]([ExtResource("1_cjk")])

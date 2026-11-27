@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://gui/interaction_hint.gd" id="1_hint"]
+[ext_resource type="PackedScene" path="res://gui/interface_layout.tscn" id="2_layout"]
+[ext_resource type="Theme" path="res://gui/theme/interface.tres" id="3_theme"]
+
+[node name="InteractionHint" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_hint")
+
+[node name="Layout" parent="." instance=ExtResource("2_layout")]
+
+[node name="Hint" type="Label" parent="Layout/SafeArea/Bounds/Content"]
+layout_mode = 0
+mouse_filter = 2
+theme_type_variation = &"InteractionText"
+horizontal_alignment = 1
+autowrap_mode = 3

@@ -1,6 +1,267 @@
 [gd_resource type="Theme" format=3 uid="uid://cq406q33pnchp"]
 
+[ext_resource type="Font" path="res://gui/theme/body_font.tres" id="1_body"]
+[ext_resource type="Font" path="res://gui/theme/menu_font.tres" id="2_menu"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/control/menu_btn_wood-sheet0.png" id="3_wood"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/portrait/bg_rust.png" id="4_rust"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/inventory/item_menu_option.png" id="5_action"]
+[ext_resource type="Font" path="res://gui/theme/fonts/temperature.fnt" id="6_temperature"]
+[ext_resource type="Font" path="res://gui/theme/fonts/radiation.fnt" id="7_radiation"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/status/gui_food_bar-sheet0.png" id="8_progress"]
+
+[ext_resource type="Texture2D" path="res://asset/images/gui/pad/pad_stick-sheet0.png" id="9_tab"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/inventory/gui_pickpile_scroll_bg-sheet0.png" id="10_scroll_track"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/inventory/gui_pickpile_scroll-sheet0.png" id="11_scroll_handle"]
+
+[ext_resource type="Texture2D" path="res://asset/images/gui/portrait/gui_perk_icon_select-sheet0.png" id="12_perk_selection"]
+
+[sub_resource type="StyleBoxEmpty" id="Style_perk_icon"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="Style_perk_selected"]
+texture = ExtResource("12_perk_selection")
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+
+[sub_resource type="AtlasTexture" id="Texture_scroll_empty"]
+atlas = ExtResource("11_scroll_handle")
+region = Rect2(63, 63, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="Style_notebook_scroll_track"]
+texture = ExtResource("10_scroll_track")
+region_rect = Rect2(6, 10, 12, 12)
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="Style_notebook_scroll_vertical"]
+texture = ExtResource("11_scroll_handle")
+region_rect = Rect2(1, 1, 16, 37)
+texture_margin_left = 4.0
+texture_margin_top = 12.0
+texture_margin_right = 4.0
+texture_margin_bottom = 12.0
+content_margin_left = 8.0
+content_margin_top = 12.0
+content_margin_right = 8.0
+content_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="Style_notebook_scroll_horizontal"]
+texture = ExtResource("11_scroll_handle")
+region_rect = Rect2(19, 1, 29, 16)
+texture_margin_left = 10.0
+texture_margin_top = 4.0
+texture_margin_right = 10.0
+texture_margin_bottom = 4.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="Style_notebook_tab"]
+texture = ExtResource("9_tab")
+content_margin_left = 4.0
+content_margin_right = 16.0
+
+[sub_resource type="StyleBoxTexture" id="Style_wood"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 9.0
+texture = ExtResource("3_wood")
+region_rect = Rect2(1, 1, 160, 39)
+texture_margin_left = 8.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 9.0
+
+[sub_resource type="StyleBoxTexture" id="Style_wood_hover"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 9.0
+texture = ExtResource("3_wood")
+region_rect = Rect2(1, 1, 160, 39)
+texture_margin_left = 8.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 9.0
+modulate_color = Color(1.15, 1.15, 1.15, 1)
+
+[sub_resource type="StyleBoxTexture" id="Style_wood_pressed"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+texture = ExtResource("3_wood")
+region_rect = Rect2(1, 1, 160, 39)
+texture_margin_left = 8.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 9.0
+modulate_color = Color(0.75, 0.75, 0.75, 1)
+
+[sub_resource type="StyleBoxTexture" id="Style_wood_disabled"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 9.0
+texture = ExtResource("3_wood")
+region_rect = Rect2(1, 1, 160, 39)
+texture_margin_left = 8.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 9.0
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="StyleBoxEmpty" id="Style_empty"]
+
+[sub_resource type="StyleBoxTexture" id="Style_rust"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+texture = ExtResource("4_rust")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="Style_action"]
+content_margin_left = 7.0
+content_margin_top = 4.0
+content_margin_right = 7.0
+content_margin_bottom = 4.0
+texture = ExtResource("5_action")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="Style_progress_background"]
+bg_color = Color(0.08, 0.08, 0.08, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxTexture" id="Style_progress_fill"]
+texture = ExtResource("8_progress")
+region_rect = Rect2(0, 0, 1, 5)
+
+[sub_resource type="StyleBoxTexture" id="Style_menu_wood"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+texture = ExtResource("3_wood")
+region_rect = Rect2(1, 1, 160, 39)
+texture_margin_left = 8.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 9.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="Style_menu_wood_hover"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+texture = ExtResource("3_wood")
+region_rect = Rect2(1, 1, 160, 39)
+texture_margin_left = 8.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 9.0
+modulate_color = Color(1.15, 1.15, 1.15, 1)
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="Style_menu_wood_pressed"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+texture = ExtResource("3_wood")
+region_rect = Rect2(1, 1, 160, 39)
+texture_margin_left = 8.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 9.0
+modulate_color = Color(0.75, 0.75, 0.75, 1)
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="Style_menu_wood_disabled"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+texture = ExtResource("3_wood")
+region_rect = Rect2(1, 1, 160, 39)
+texture_margin_left = 8.0
+texture_margin_top = 5.0
+texture_margin_right = 8.0
+texture_margin_bottom = 9.0
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+expand_margin_bottom = 3.0
+
 [resource]
+default_font = ExtResource("1_body")
+default_font_size = 10
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_shadow_color = Color(0.08, 0.07, 0.06, 0.8)
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 1
+WoodButton/base_type = &"Button"
+WoodButton/fonts/font = ExtResource("2_menu")
+WoodButton/font_sizes/font_size = 16
+WoodButton/colors/font_color = Color(1, 1, 1, 1)
+WoodButton/colors/font_hover_color = Color(1, 1, 1, 1)
+WoodButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+WoodButton/colors/font_disabled_color = Color(0.62, 0.6, 0.56, 1)
+WoodButton/styles/normal = SubResource("Style_wood")
+WoodButton/styles/hover = SubResource("Style_wood_hover")
+WoodButton/styles/pressed = SubResource("Style_wood_pressed")
+WoodButton/styles/disabled = SubResource("Style_wood_disabled")
+WoodButton/styles/focus = SubResource("Style_empty")
+ActionButton/base_type = &"Button"
+ActionButton/font_sizes/font_size = 9
+ActionButton/styles/normal = SubResource("Style_action")
+ActionButton/styles/hover = SubResource("Style_action")
+ActionButton/styles/pressed = SubResource("Style_action")
+ActionButton/styles/focus = SubResource("Style_empty")
+RustPanel/base_type = &"PanelContainer"
+RustPanel/styles/panel = SubResource("Style_rust")
+MenuTitle/base_type = &"Label"
+MenuTitle/fonts/font = ExtResource("2_menu")
+MenuTitle/font_sizes/font_size = 20
+MenuText/base_type = &"Label"
+MenuText/fonts/font = ExtResource("2_menu")
+MenuText/font_sizes/font_size = 14
+HintText/base_type = &"Label"
+HintText/font_sizes/font_size = 10
+HintText/colors/font_color = Color(0.88, 0.78, 0.52, 1)
+ItemText/base_type = &"Label"
+ItemText/font_sizes/font_size = 9
+SlotText/base_type = &"Label"
+SlotText/font_sizes/font_size = 7
 InventoryText/base_type = &"VBoxContainer"
 InventoryText/constants/separation = 0
 InventorySlots/base_type = &"HBoxContainer"
@@ -9,3 +270,142 @@ ItemMenuOptions/base_type = &"VBoxContainer"
 ItemMenuOptions/constants/separation = -1
 StatusPanels/base_type = &"HBoxContainer"
 StatusPanels/constants/separation = 15
+TemperatureReading/base_type = &"Label"
+TemperatureReading/fonts/font = ExtResource("6_temperature")
+TemperatureReading/font_sizes/font_size = 8
+TemperatureReading/constants/shadow_offset_x = 0
+TemperatureReading/constants/shadow_offset_y = 0
+RadiationReading/base_type = &"TemperatureReading"
+RadiationReading/fonts/font = ExtResource("7_radiation")
+ExperienceReading/base_type = &"Label"
+ExperienceReading/font_sizes/font_size = 7
+ExperienceReading/colors/font_color = Color(0.118, 0.118, 0.118, 1)
+ExperienceReading/constants/shadow_offset_x = 0
+ExperienceReading/constants/shadow_offset_y = 0
+ClockReading/base_type = &"Label"
+ClockReading/font_sizes/font_size = 12
+ClockReading/colors/font_color = Color(0.588, 0.549, 0.514, 1)
+ClockReading/colors/font_shadow_color = Color(0, 0, 0, 1)
+ClockReading/constants/shadow_offset_x = 0
+ClockReading/constants/shadow_offset_y = -1
+DayReading/base_type = &"Label"
+DayReading/font_sizes/font_size = 24
+WeaponHint/base_type = &"Label"
+WeaponHint/font_sizes/font_size = 10
+WeaponHint/colors/font_color = Color(1, 1, 1, 1)
+WeaponHint/colors/font_outline_color = Color(0, 0, 0, 1)
+WeaponHint/constants/outline_size = 2
+ProgressOverlay/base_type = &"ProgressBar"
+ProgressOverlay/styles/background = SubResource("Style_empty")
+ProgressOverlay/styles/fill = SubResource("Style_empty")
+ActionProgressBar/base_type = &"ProgressBar"
+ActionProgressBar/styles/background = SubResource("Style_progress_background")
+ActionProgressBar/styles/fill = SubResource("Style_progress_fill")
+FloatingText/base_type = &"Label"
+FloatingText/font_sizes/font_size = 7
+FloatingText/colors/font_outline_color = Color(0, 0, 0, 1)
+FloatingText/constants/outline_size = 1
+CentralFloatingText/base_type = &"FloatingText"
+CentralFloatingText/font_sizes/font_size = 14
+InteractionText/base_type = &"FloatingText"
+InteractionText/colors/font_color = Color(1, 1, 1, 1)
+
+EquipmentText/base_type = &"Label"
+EquipmentText/font_sizes/font_size = 8
+EquipmentText/constants/line_spacing = -2
+EquipmentText/constants/shadow_offset_x = 0
+EquipmentText/constants/shadow_offset_y = 0
+GroundItemText/base_type = &"EquipmentText"
+GroundItemText/constants/line_spacing = -3
+GroundItems/base_type = &"VBoxContainer"
+GroundItems/constants/separation = 3
+
+QuantityInput/font_sizes/font_size = 10
+QuantityInput/styles/normal = SubResource("Style_action")
+QuantityInput/styles/read_only = SubResource("Style_action")
+QuantityInput/styles/focus = SubResource("Style_empty")
+QuantityInput/base_type = &"LineEdit"
+
+MenuButtons/base_type = &"VBoxContainer"
+MenuButtons/constants/separation = 0
+MenuFields/base_type = &"VBoxContainer"
+MenuFields/constants/separation = 4
+MenuColumns/base_type = &"HBoxContainer"
+MenuColumns/constants/separation = 12
+MenuChoice/base_type = &"OptionButton"
+MenuChoice/font_sizes/font_size = 12
+MenuChoice/styles/normal = SubResource("Style_action")
+MenuChoice/styles/hover = SubResource("Style_action")
+MenuChoice/styles/pressed = SubResource("Style_action")
+MenuChoice/styles/disabled = SubResource("Style_action")
+MenuChoice/styles/focus = SubResource("Style_empty")
+MenuInput/base_type = &"QuantityInput"
+MenuInput/font_sizes/font_size = 10
+PopupMenu/fonts/font = ExtResource("2_menu")
+PopupMenu/font_sizes/font_size = 12
+PopupMenu/colors/font_color = Color(1, 1, 1, 1)
+PopupMenu/colors/font_disabled_color = Color(0.62, 0.6, 0.56, 1)
+PopupMenu/styles/panel = SubResource("Style_rust")
+PopupMenu/styles/hover = SubResource("Style_action")
+
+MenuWoodButton/base_type = &"WoodButton"
+MenuWoodButton/styles/normal = SubResource("Style_menu_wood")
+MenuWoodButton/styles/hover = SubResource("Style_menu_wood_hover")
+MenuWoodButton/styles/pressed = SubResource("Style_menu_wood_pressed")
+MenuWoodButton/styles/disabled = SubResource("Style_menu_wood_disabled")
+
+SettlementText/base_type = &"Label"
+SettlementText/font_sizes/font_size = 11
+SettlementText/constants/line_spacing = 2
+
+PauseStats/base_type = &"Label"
+PauseStats/font_sizes/font_size = 7
+PauseStats/constants/line_spacing = 0
+
+NotebookText/base_type = &"Label"
+NotebookText/fonts/font = ExtResource("1_body")
+NotebookText/font_sizes/font_size = 8
+NotebookText/colors/font_color = Color(0.12, 0.11, 0.09, 1)
+NotebookText/constants/shadow_offset_x = 0
+NotebookText/constants/shadow_offset_y = 0
+NotebookText/constants/line_spacing = 0
+NotebookTitle/base_type = &"NotebookText"
+NotebookTitle/font_sizes/font_size = 10
+NotebookTab/base_type = &"Button"
+NotebookTab/fonts/font = ExtResource("2_menu")
+NotebookTab/font_sizes/font_size = 11
+NotebookTab/colors/font_color = Color(0.13, 0.12, 0.1, 1)
+NotebookTab/colors/font_hover_color = Color(0, 0, 0, 1)
+NotebookTab/colors/font_pressed_color = Color(0, 0, 0, 1)
+NotebookTab/styles/normal = SubResource("Style_notebook_tab")
+NotebookTab/styles/hover = SubResource("Style_notebook_tab")
+NotebookTab/styles/pressed = SubResource("Style_notebook_tab")
+NotebookTab/styles/focus = SubResource("Style_empty")
+
+NotebookHScrollBar/base_type = &"HScrollBar"
+NotebookHScrollBar/icons/decrement = SubResource("Texture_scroll_empty")
+NotebookHScrollBar/icons/decrement_highlight = SubResource("Texture_scroll_empty")
+NotebookHScrollBar/icons/decrement_pressed = SubResource("Texture_scroll_empty")
+NotebookHScrollBar/icons/increment = SubResource("Texture_scroll_empty")
+NotebookHScrollBar/icons/increment_highlight = SubResource("Texture_scroll_empty")
+NotebookHScrollBar/icons/increment_pressed = SubResource("Texture_scroll_empty")
+NotebookHScrollBar/styles/scroll = SubResource("Style_notebook_scroll_track")
+NotebookHScrollBar/styles/scroll_focus = SubResource("Style_empty")
+NotebookHScrollBar/styles/grabber = SubResource("Style_notebook_scroll_horizontal")
+NotebookHScrollBar/styles/grabber_highlight = SubResource("Style_notebook_scroll_horizontal")
+NotebookHScrollBar/styles/grabber_pressed = SubResource("Style_notebook_scroll_horizontal")
+NotebookVScrollBar/base_type = &"NotebookHScrollBar"
+NotebookVScrollBar/styles/grabber = SubResource("Style_notebook_scroll_vertical")
+NotebookVScrollBar/styles/grabber_highlight = SubResource("Style_notebook_scroll_vertical")
+NotebookVScrollBar/styles/grabber_pressed = SubResource("Style_notebook_scroll_vertical")
+
+PerkIcons/base_type = &"GridContainer"
+PerkIcons/constants/h_separation = 0
+PerkIcons/constants/v_separation = 0
+PerkIconButton/base_type = &"Button"
+PerkIconButton/styles/normal = SubResource("Style_perk_icon")
+PerkIconButton/styles/hover = SubResource("Style_perk_selected")
+PerkIconButton/styles/pressed = SubResource("Style_perk_selected")
+PerkIconButton/styles/focus = SubResource("Style_perk_selected")
+SelectedPerkIconButton/base_type = &"PerkIconButton"
+SelectedPerkIconButton/styles/normal = SubResource("Style_perk_selected")

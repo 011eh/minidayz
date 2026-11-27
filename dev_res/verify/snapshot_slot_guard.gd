@@ -8,15 +8,15 @@ var _previous_slot := 0
 var _slot_path := ""
 var _owns_slot := false
 
-func begin(tree: SceneTree) -> bool:
+func begin(tree: SceneTree, slot := TEMPORARY_SLOT) -> bool:
 	_tree = tree
 	_save = tree.root.get_node("SaveSystem")
-	_slot_path = ProjectSettings.globalize_path(_save.slot_path(TEMPORARY_SLOT))
+	_slot_path = ProjectSettings.globalize_path(_save.slot_path(slot))
 	if FileAccess.file_exists(_slot_path) or FileAccess.file_exists(_slot_path + ".tmp"):
 		push_error("Snapshot slot is already occupied; no world was created.")
 		return false
 	_previous_slot = _save.active_slot
-	_save.active_slot = TEMPORARY_SLOT
+	_save.active_slot = slot
 	_owns_slot = true
 	return true
 

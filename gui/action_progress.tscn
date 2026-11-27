@@ -1,28 +1,34 @@
 [gd_scene format=3 uid="uid://c16ju0gkk5e1b"]
 
 [ext_resource type="Script" uid="uid://ctfdcfxvdg5jp" path="res://gui/action_progress.gd" id="progress"]
-
-[sub_resource type="StyleBoxFlat" id="background"]
-bg_color = Color(0.08, 0.08, 0.08, 0.9)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0, 0, 0, 1)
-
-[sub_resource type="StyleBoxFlat" id="fill"]
-bg_color = Color(0.9, 0.9, 0.7, 1)
+[ext_resource type="PackedScene" path="res://gui/interface_layout.tscn" id="layout"]
 
 [node name="ActionProgress" type="ProgressBar"]
 visible = false
-offset_left = -20.0
-offset_top = -37.0
-offset_right = 20.0
-offset_bottom = -32.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/background = SubResource("background")
-theme_override_styles/fill = SubResource("fill")
+theme_type_variation = &"ProgressOverlay"
 max_value = 1.0
 step = 0.0
 show_percentage = false
 script = ExtResource("progress")
+
+[node name="Canvas" type="CanvasLayer" parent="."]
+layer = 3
+visible = false
+
+[node name="Layout" parent="Canvas" instance=ExtResource("layout")]
+
+[node name="Bar" type="ProgressBar" parent="Canvas/Layout/SafeArea/Bounds/Content"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 5.0
+mouse_filter = 2
+theme_type_variation = &"ActionProgressBar"
+max_value = 1.0
+step = 0.0
+show_percentage = false

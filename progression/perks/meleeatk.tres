@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"meleeatk"
 display_name = "Puncher"
-description = "近战攻击的暴击概率增加10个百分点。"
+description = "Melee attacks gain 10 percentage points of critical hit chance."
 icon_frame = 9

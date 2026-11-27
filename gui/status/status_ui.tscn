@@ -1,143 +1,180 @@
-[gd_scene load_steps=16 format=3 uid="uid://iwyei4l0bm53"]
+[gd_scene format=3 uid="uid://iwyei4l0bm53"]
 
-[ext_resource type="PackedScene" uid="uid://dsvhudtuui5rd" path="res://gui/status/panel.tscn" id="1_85bd1"]
-[ext_resource type="Script" uid="uid://b5jhdrfs0pefp" path="res://gui/status/status_ui.gd" id="1_pwscj"]
-[ext_resource type="Texture2D" uid="uid://cpw63lts0d7ox" path="res://asset/images/gui/status/gui_panel.png" id="3_kvtpw"]
-[ext_resource type="AtlasTexture" uid="uid://cp7eu4vipjxck" path="res://gui/status/icons/restore_normal.tres" id="4_restore"]
-[ext_resource type="AtlasTexture" uid="uid://c4pdcstva5h0w" path="res://gui/status/icons/sick_first.tres" id="5_sick"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mr3al"]
-atlas = ExtResource("3_kvtpw")
+[ext_resource type="PackedScene" path="res://gui/status/panel.tscn" id="panel"]
+[ext_resource type="Script" path="res://gui/status/status_ui.gd" id="script"]
+[ext_resource type="PackedScene" path="res://gui/interface_layout.tscn" id="layout"]
+[ext_resource type="Theme" path="res://gui/theme/interface.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/status/gui_panel-sheet0.png" id="water_panel"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/status/gui_panel-sheet1.png" id="food_panel"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/status/gui_water_bar-sheet0.png" id="water_bar"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/status/gui_food_bar-sheet0.png" id="food_bar"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/status/gui_heat_bar-sheet0.png" id="heat_bar"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/status/gui_panel.png" id="icons"]
+[ext_resource type="AtlasTexture" path="res://gui/status/icons/restore_normal.tres" id="restore"]
+[ext_resource type="AtlasTexture" path="res://gui/status/icons/sick_first.tres" id="sick"]
+
+[sub_resource type="AtlasTexture" id="water"]
+atlas = ExtResource("water_panel")
+region = Rect2(1, 23, 60, 20)
+
+[sub_resource type="AtlasTexture" id="food"]
+atlas = ExtResource("food_panel")
+region = Rect2(1, 1, 60, 20)
+
+[sub_resource type="AtlasTexture" id="heat"]
+atlas = ExtResource("food_panel")
+region = Rect2(1, 23, 60, 20)
+
+[sub_resource type="AtlasTexture" id="bleeding"]
+atlas = ExtResource("icons")
 region = Rect2(137, 0, 7, 11)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_504ja"]
-atlas = ExtResource("3_kvtpw")
-region = Rect2(15, 20, 58, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jws7i"]
-atlas = ExtResource("3_kvtpw")
-region = Rect2(112, 91, 1, 5)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bj5r1"]
-atlas = ExtResource("3_kvtpw")
+[sub_resource type="AtlasTexture" id="thirsty"]
+atlas = ExtResource("icons")
 region = Rect2(0, 20, 9, 15)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2ig25"]
-atlas = ExtResource("3_kvtpw")
-region = Rect2(16, 39, 58, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_i7g6l"]
-atlas = ExtResource("3_kvtpw")
-region = Rect2(113, 91, 1, 5)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lujg3"]
-atlas = ExtResource("3_kvtpw")
+[sub_resource type="AtlasTexture" id="starving"]
+atlas = ExtResource("icons")
 region = Rect2(0, 39, 12, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_yb6um"]
-atlas = ExtResource("3_kvtpw")
-region = Rect2(15, 61, 58, 18)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8ae57"]
-atlas = ExtResource("3_kvtpw")
-region = Rect2(114, 91, 1, 5)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_14exb"]
-atlas = ExtResource("3_kvtpw")
+[sub_resource type="AtlasTexture" id="cold"]
+atlas = ExtResource("icons")
 region = Rect2(0, 61, 9, 16)
 
-[node name="Panels" type="HBoxContainer"]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -138.5
-offset_top = 8.0
-offset_right = 138.5
-offset_bottom = 18.0
+[node name="StatusUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
-theme_type_variation = &"StatusPanels"
-script = ExtResource("1_pwscj")
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
 
-[node name="HealthPanel" parent="." instance=ExtResource("1_85bd1")]
-unique_name_in_owner = true
-layout_mode = 2
+[node name="Layout" parent="." instance=ExtResource("layout")]
 
-[node name="RestoreIcon" type="TextureRect" parent="HealthPanel"]
+[node name="Panels" type="Control" parent="Layout/SafeArea/Bounds/Content"]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 255.0
+offset_bottom = 21.0
+mouse_filter = 2
+
+[node name="HealthPanel" parent="Layout/SafeArea/Bounds/Content/Panels" instance=ExtResource("panel")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_right = 17.0
-offset_bottom = 15.0
-texture = ExtResource("4_restore")
+offset_left = 0.0
+offset_right = 60.0
 
-[node name="BleedingIcon" type="TextureRect" parent="HealthPanel"]
+[node name="ThirstPanel" parent="Layout/SafeArea/Bounds/Content/Panels" instance=ExtResource("panel")]
 unique_name_in_owner = true
+layout_mode = 0
+offset_left = 65.0
+offset_right = 125.0
+texture = SubResource("water")
+
+[node name="Bar" parent="Layout/SafeArea/Bounds/Content/Panels/ThirstPanel" index="0"]
+texture_progress = ExtResource("water_bar")
+
+[node name="HungerPanel" parent="Layout/SafeArea/Bounds/Content/Panels" instance=ExtResource("panel")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 130.0
+offset_right = 190.0
+texture = SubResource("food")
+
+[node name="Bar" parent="Layout/SafeArea/Bounds/Content/Panels/HungerPanel" index="0"]
+texture_progress = ExtResource("food_bar")
+
+[node name="TemperaturePanel" parent="Layout/SafeArea/Bounds/Content/Panels" instance=ExtResource("panel")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 195.0
+offset_right = 255.0
+texture = SubResource("heat")
+
+[node name="Bar" parent="Layout/SafeArea/Bounds/Content/Panels/TemperaturePanel" index="0"]
+texture_progress = ExtResource("heat_bar")
+
+[node name="RestoreIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panels/HealthPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 1.0
+offset_right = 17.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("restore")
+
+[node name="BleedingIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panels/HealthPanel"]
+unique_name_in_owner = true
+visible = false
 layout_mode = 0
 offset_left = 34.0
 offset_top = 2.0
 offset_right = 41.0
 offset_bottom = 13.0
-texture = SubResource("AtlasTexture_mr3al")
+mouse_filter = 2
+texture = SubResource("bleeding")
 
-[node name="SickIcon" type="TextureRect" parent="HealthPanel"]
+[node name="SickIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panels/HealthPanel"]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
-offset_left = 42.0
+offset_left = 43.0
 offset_top = 1.0
-offset_right = 55.0
+offset_right = 56.0
 offset_bottom = 16.0
-texture = ExtResource("5_sick")
+mouse_filter = 2
+texture = ExtResource("sick")
 
-[node name="ThirstPanel" parent="." instance=ExtResource("1_85bd1")]
-unique_name_in_owner = true
-layout_mode = 2
-texture = SubResource("AtlasTexture_504ja")
-
-[node name="Bar" parent="ThirstPanel" index="0"]
-texture_progress = SubResource("AtlasTexture_jws7i")
-
-[node name="AlertIcon" type="TextureRect" parent="ThirstPanel"]
+[node name="AlertIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panels/ThirstPanel"]
 visible = false
 layout_mode = 0
-offset_left = 7.0
-offset_right = 16.0
-offset_bottom = 15.0
-texture = SubResource("AtlasTexture_bj5r1")
-
-[node name="HungerPanel" parent="." instance=ExtResource("1_85bd1")]
-unique_name_in_owner = true
-layout_mode = 2
-texture = SubResource("AtlasTexture_2ig25")
-
-[node name="Bar" parent="HungerPanel" index="0"]
-offset_left = 20.0
-offset_right = 55.0
-texture_progress = SubResource("AtlasTexture_i7g6l")
-
-[node name="AlertIcon" type="TextureRect" parent="HungerPanel"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 4.0
-offset_right = 16.0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 12.0
 offset_bottom = 17.0
-texture = SubResource("AtlasTexture_lujg3")
+mouse_filter = 2
+texture = SubResource("thirsty")
 
-[node name="TemperaturePanel" parent="." instance=ExtResource("1_85bd1")]
-unique_name_in_owner = true
-layout_mode = 2
-texture = SubResource("AtlasTexture_yb6um")
-
-[node name="Bar" parent="TemperaturePanel" index="0"]
-texture_progress = SubResource("AtlasTexture_8ae57")
-
-[node name="AlertIcon" type="TextureRect" parent="TemperaturePanel"]
+[node name="AlertIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panels/HungerPanel"]
 visible = false
 layout_mode = 0
-offset_left = 7.0
-offset_right = 16.0
-offset_bottom = 16.0
-texture = SubResource("AtlasTexture_14exb")
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 14.0
+offset_bottom = 17.0
+mouse_filter = 2
+texture = SubResource("starving")
 
-[editable path="ThirstPanel"]
-[editable path="HungerPanel"]
-[editable path="TemperaturePanel"]
+[node name="AlertIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panels/TemperaturePanel"]
+visible = false
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 12.0
+offset_bottom = 18.0
+mouse_filter = 2
+texture = SubResource("cold")
+
+[node name="TemperatureReading" type="Label" parent="Layout/SafeArea/Bounds/Content/Panels/TemperaturePanel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 21.0
+offset_top = 5.0
+offset_right = 59.0
+offset_bottom = 15.0
+mouse_filter = 2
+theme_type_variation = &"TemperatureReading"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[editable path="Layout/SafeArea/Bounds/Content/Panels/ThirstPanel"]
+
+[editable path="Layout/SafeArea/Bounds/Content/Panels/HungerPanel"]
+
+[editable path="Layout/SafeArea/Bounds/Content/Panels/TemperaturePanel"]

@@ -266,10 +266,10 @@ func _same_audio() -> void:
 func _day_hint_translation() -> void:
 	var old_locale := TranslationServer.get_locale()
 	var translation := Translation.new()
-	translation.locale = "en"
-	translation.add_message("第| |{day}| 天", "DAY |{day}")
+	translation.locale = "eo"
+	translation.add_message("D|ay| |{day}", "DAY |{day}")
 	TranslationServer.add_translation(translation)
-	TranslationServer.set_locale("en")
+	TranslationServer.set_locale("eo")
 	var ui := TimeUI.new()
 	s._host.add_child(ui)
 	ui.setup(s._clock)
@@ -291,6 +291,8 @@ func _day_hint_translation() -> void:
 	TranslationServer.set_locale(old_locale)
 
 func _day_hint() -> void:
+	var previous_locale := TranslationServer.get_locale()
+	TranslationServer.set_locale("zh")
 	var ui := TimeUI.new()
 	s._host.add_child(ui)
 	ui.setup(s._clock)
@@ -317,6 +319,7 @@ func _day_hint() -> void:
 	ui.setup(null)
 	s._clock.advance(5.0)
 	s._check(not ui.visible and not ui.day_label.visible and not ui.click_audio.playing, "解绑取消提示与声音")
+	TranslationServer.set_locale(previous_locale)
 
 func _vitamin_sound() -> void:
 	var player: Player = s._player

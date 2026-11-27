@@ -64,7 +64,7 @@ func advance(seconds: float) -> void:
 		_planter = null
 		if kind == Kind.BEAR_TRAP and WorldActionContext.belongs_to(planter, self) \
 				and planter.get("status") is PlayerStatus and planter.status.health > 0.0:
-			planter.call("show_message", tr("Beartrap planted."), &"success")
+			planter.call("show_message", "Beartrap planted.", &"success")
 		armed_changed.emit(true)
 	_busy = false
 

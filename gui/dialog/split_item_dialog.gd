@@ -4,9 +4,17 @@ class_name SplitItemDialog
 var item: NumberItem
 var _amount_edited := false
 
+func _notification(what: int) -> void:
+	super._notification(what)
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		%ButtonLabel.text = tr("Split")
+		if Item.is_live(item):
+			%ItemLabel.text = tr(item.get_item_name())
+
 func _ready() -> void:
 	super._ready()
 	%ButtonLabel.text = tr("Split")
+	%SpinBox.get_line_edit().theme_type_variation = &"QuantityInput"
 	%SpinBox.get_line_edit().text_changed.connect(_on_amount_edited)
 
 func _on_amount_edited(_text: String) -> void:

@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"hamster"
 display_name = "Hamster"
-description = "每5秒补回0.3饥饿值。"
+description = "Restore 0.3 hunger every 5 seconds."
 icon_frame = 4

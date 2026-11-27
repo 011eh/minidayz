@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"farmer"
 display_name = "The Bullet Farmer"
-description = "找到的弹药堆额外增加3发。"
+description = "Ammo stacks you find contain 3 extra rounds."
 icon_frame = 6

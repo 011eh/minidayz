@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://e2qhsa46w4mh"
+path="res://.godot/imported/temperature.fnt-a5591df7c4f31f1740d5edd76060a301.fontdata"
+
+[deps]
+
+source_file="res://gui/theme/fonts/temperature.fnt"
+dest_files=["res://.godot/imported/temperature.fnt-a5591df7c4f31f1740d5edd76060a301.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

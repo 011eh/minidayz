@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"metabolism"
 display_name = "Red+"
-description = "出血造成的生命损失减半。"
+description = "Blood loss from bleeding is halved."
 icon_frame = 13

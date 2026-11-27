@@ -1,8 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://brklqbmf4n8bi"]
+[gd_scene load_steps=2 format=3 uid="uid://brklqbmf4n8bi"]
 
 [ext_resource type="Script" uid="uid://ca68qgyxvae81" path="res://gui/item_card_ui.gd" id="1_jj3p7"]
 
-[ext_resource type="LabelSettings" uid="uid://ir3trg1pchwp" path="res://gui/theme/slot_text.tres" id="text_slot_text"]
 
 [node name="ItemCardUI" type="TextureRect"]
 custom_minimum_size = Vector2(32, 32)
@@ -47,7 +46,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-label_settings = ExtResource("text_slot_text")
+theme_type_variation = &"SlotText"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -60,12 +59,12 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -20.0
-offset_top = -6.5
-offset_bottom = 5.5
+offset_top = -6.0
+offset_bottom = 6.0
 grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
-label_settings = ExtResource("text_slot_text")
+theme_type_variation = &"SlotText"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true

@@ -11,24 +11,24 @@ func capture(world: GameWorld, player_record: Dictionary) -> bool:
 	if action.is_empty():
 		return true
 	if not action.get("kind") in SUPPORTED:
-		error = "此进行中动作尚不能保存，请完成或取消后保存。"
+		error = "This action cannot be saved yet. Finish or cancel it before saving."
 		return false
 	if action.kind in ["planting", "deployment"] and Vector2(player_record.position[0], player_record.position[1]) != world.player.global_position:
-		error = "地堡中的进行中工作不能在入口续接，请完成或取消后保存。"
+		error = "Work inside a bunker cannot resume at the entrance. Finish or cancel it before saving."
 		return false
 	var service := world.player.inventory.item_actions
 	if action.has("sources"):
 		var sources := service.pending_action_sources()
 		if not action.sources is Dictionary or sources.size() != action.sources.size():
-			error = "动作的物品来源已改变。"
+			error = "The action's item source has changed."
 			return false
 		for role in sources:
 			var source: Dictionary = sources[role]
 			if service.resolve_item_source(source) == null:
-				error = "动作的物品或份量已改变。"
+				error = "The action's item or portion has changed."
 				return false
 			if source.get("kind") == "ground" and world.dropped_items.node_for(source.persistent_id) == null:
-				error = "动作的地面材料未能保存。"
+				error = "The action's ground materials could not be saved."
 				return false
 		action.sources = sources
 	if action.has("target"):
@@ -40,7 +40,7 @@ func capture(world: GameWorld, player_record: Dictionary) -> bool:
 				target = world.get_node_or_null(NodePath(action.target))
 			var key := key_for(target, world)
 			if key.is_empty():
-				error = "动作目标没有稳定的世界身份。"
+				error = "The action target has no stable world identity."
 				return false
 			action.target = key
 	return true

@@ -134,12 +134,19 @@ class Context extends RefCounted:
 class ItemAction extends RefCounted:
 	var name: StringName
 	var action: Callable
+	var result_name: StringName
 
-	func _init(action_name: StringName, callback: Callable) -> void:
+	func _init(action_name: StringName, callback: Callable, crafted_item_name: StringName = &"") -> void:
 		name = action_name
+		result_name = crafted_item_name
 		action = func() -> void:
 			if callback.is_valid():
 				callback.call()
+
+	func translated_name() -> String:
+		if name == &"Bandage":
+			return tr("Bandage", "item_action")
+		return tr("Craft %s") % tr(result_name) if result_name != &"" else tr(name)
 
 const RECIPES: RecipeBook = preload("res://item/res/recipes.tres")
 var crafting_recipes: Array[Recipe]:
@@ -251,7 +258,7 @@ func _create_crafting_options(context: Object, item1: Variant, item2: Variant) -
 	var options: Array[ItemAction] = []
 	for recipe in _get_recipes(context, item1, item2):
 		options.append(ItemAction.new("Craft %s" % recipe.result.item_name,
-			_execute_craft.bind(context, recipe, item1, item2, inventory.data_generation)))
+			_execute_craft.bind(context, recipe, item1, item2, inventory.data_generation), recipe.result.item_name))
 	if context.can_query_item(item1) and context.can_query_item(item2) and item1 != item2:
 		for provider in _providers:
 			for choice in provider.collect_pair(item1, item2, context):

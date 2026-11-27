@@ -1,8 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://cyye1q4c7bg6x"]
+[gd_scene load_steps=2 format=3 uid="uid://cyye1q4c7bg6x"]
 
 [ext_resource type="Script" uid="uid://jvfgwquei4ml" path="res://gui/item_ui.gd" id="1_ly8wf"]
 
-[ext_resource type="LabelSettings" uid="uid://ir3trg1pchwp" path="res://gui/theme/slot_text.tres" id="text_slot_text"]
 
 [node name="ItemUI" type="Control"]
 custom_minimum_size = Vector2(30, 30)
@@ -40,7 +39,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-label_settings = ExtResource("text_slot_text")
+theme_type_variation = &"SlotText"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
@@ -52,12 +51,12 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -20.0
-offset_top = -6.5
-offset_bottom = 5.5
+offset_top = -6.0
+offset_bottom = 6.0
 grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
-label_settings = ExtResource("text_slot_text")
+theme_type_variation = &"SlotText"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true

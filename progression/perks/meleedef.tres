@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"meleedef"
 display_name = "Blocker"
-description = "手持近战武器时格挡概率增加10个百分点。"
+description = "Holding a melee weapon adds 10 percentage points of block chance."
 icon_frame = 8

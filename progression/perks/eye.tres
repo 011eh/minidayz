@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"eye"
 display_name = "Nightcrawler"
-description = "夜晚的视野更加明亮。"
+description = "See more clearly at night."
 icon_frame = 14

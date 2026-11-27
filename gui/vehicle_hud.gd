@@ -7,15 +7,19 @@ var player: Player
 var vehicle: DrivableVehicle
 var _player_bindings := SignalBindings.new()
 var _vehicle_bindings := SignalBindings.new()
-@onready var fuel_bar := $Panel/FuelBar as ProgressBar
-@onready var health_bar := $Panel/HealthBar as ProgressBar
-@onready var fuel_label := $Panel/Fuel as Label
-@onready var health_label := $Panel/Health as Label
-@onready var title_label := $Panel/Title as Label
-@onready var warnings := $Panel/Warnings as Label
+@onready var layout: InterfaceLayout = $Layout
+@onready var gauge: Control = %Gauge
+@onready var fuel_bar: TextureProgressBar = %FuelBar
+@onready var health_bar: TextureProgressBar = %HealthBar
+@onready var fuel_warning: TextureRect = %FuelWarning
+@onready var health_warning: TextureRect = %HealthWarning
 
 func _ready() -> void:
 	setup(player)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		refresh()
 
 func _enter_tree() -> void:
 	if is_node_ready():
@@ -60,26 +64,23 @@ func refresh() -> void:
 	if not active:
 		fuel_bar.value = 0.0
 		health_bar.value = 0.0
-		title_label.text = ""
-		fuel_label.text = ""
-		health_label.text = ""
-		warnings.text = ""
+		fuel_warning.hide()
+		health_warning.hide()
+		fuel_warning.tooltip_text = ""
+		health_warning.tooltip_text = ""
 		return
-	title_label.text = tr(String(vehicle.resource.display_name))
 	fuel_bar.max_value = vehicle.resource.max_fuel
 	fuel_bar.value = vehicle.fuel
 	health_bar.max_value = vehicle.resource.max_health
 	health_bar.value = vehicle.health
-	fuel_label.text = "%s %.1f / %.0f" % [tr("Fuel"), vehicle.fuel, vehicle.resource.max_fuel]
-	health_label.text = "%s %.0f / %.0f" % [tr("Condition"), vehicle.health, vehicle.resource.max_health]
-	var messages: Array[String] = []
+	fuel_warning.visible = vehicle.fuel / vehicle.resource.max_fuel < LOW_FUEL_FRACTION
+	health_warning.visible = vehicle.wrecked
+	fuel_warning.tooltip_text = ""
 	if vehicle.fuel <= 0.0:
-		messages.append(tr("No fuel"))
-	elif vehicle.fuel / vehicle.resource.max_fuel < LOW_FUEL_FRACTION:
-		messages.append(tr("Low fuel"))
-	if vehicle.wrecked:
-		messages.append(tr("Disabled"))
-	warnings.text = " · ".join(messages)
+		fuel_warning.tooltip_text = tr("No fuel")
+	elif fuel_warning.visible:
+		fuel_warning.tooltip_text = tr("Low fuel")
+	health_warning.tooltip_text = tr("Disabled") if vehicle.wrecked else ""
 
 func _on_value_changed(_value: float) -> void:
 	refresh()

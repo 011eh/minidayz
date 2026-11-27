@@ -432,7 +432,7 @@ func _case_split(full: bool) -> void:
 	_inventory.put_to_inventory(source)
 	var dialog := _ui.get_node("SplitItemDialog") as SplitItemDialog
 	_ui.show_spin_box(source)
-	dialog.get_node("Background/SpinBox").value = 3
+	dialog.get_node("%SpinBox").value = 3
 	dialog.button_action()
 	_check(source.number == 7, "拆分应从源堆扣除所选数量")
 	if full:
@@ -555,7 +555,7 @@ func _case_dialog_quantity() -> void:
 	var quantities: Array[int] = []
 	dialog.confirmed.connect(func(amount: int) -> void: quantities.append(amount))
 	dialog.show_dialog(source)
-	var spin := dialog.get_node("Background/SpinBox") as SpinBox
+	var spin := dialog.get_node("%SpinBox") as SpinBox
 	_check(spin.value == 5 and spin.max_value == 9, "拆分数量默认一半，上限为原堆减一")
 	spin.value = 3
 	dialog.button_action()
@@ -583,7 +583,7 @@ func _case_dialog_cancel() -> void:
 	dialog.confirmed.connect(func(_amount: int) -> void: submissions[0] += 1)
 	dialog.canceled.connect(func() -> void: submissions[1] += 1)
 	dialog.show_dialog(source)
-	var editor: LineEdit = dialog.get_node("Background/SpinBox").get_line_edit()
+	var editor: LineEdit = dialog.get_node("%SpinBox").get_line_edit()
 	_check(dialog.get_viewport().gui_get_focus_owner() == editor, "拆分打开时数量编辑框获得默认焦点")
 	var event := InputEventAction.new()
 	event.action = &"ui_cancel"
@@ -2074,7 +2074,7 @@ func _case_ground_menu_split(kind: String) -> void:
 	split.action.call()
 	var dialog := _ui.get_node("SplitItemDialog") as SplitItemDialog
 	_check(dialog.visible and dialog.item == item, "地面菜单动作通过绑定接线打开数量对话框")
-	dialog.get_node("Background/SpinBox").value = 3
+	dialog.get_node("%SpinBox").value = 3
 	if kind == "changed":
 		world.instance = _create(ItemTestIds.PROJECT_545_AMMO, 9)
 	elif kind == "freed":
@@ -2529,15 +2529,15 @@ func _case_menu_bounds() -> void:
 		options.append(ItemActions.ItemAction.new("Option %d" % index, Callable()))
 	await _frames(2)
 	var previous_position := card.position
-	for point in [Vector2(400, 200), Vector2.ZERO, Vector2(1075, 0), Vector2(0, 715), Vector2(1075, 715)]:
+	for point in [Vector2(400, 400), Vector2.ZERO, Vector2(1075, 0), Vector2(0, 715), Vector2(1075, 715)]:
 		card.global_position = point
 		menu.set_active(card, &"Menu", options)
 		await _frames(2)
 		_check(viewport.get_visible_rect().encloses(menu.get_menu_rect()), "标题和全部选项均钳在视口内：" + str(point))
 		_check(menu.option_buttons.size() == 6 and viewport.gui_get_focus_owner() == menu.option_buttons[0],
 			"完整菜单保留全部选项并默认聚焦第一项")
-		if point == Vector2(400, 200):
-			_check(menu.global_position.is_equal_approx(card.global_position), "未触边时菜单锚定卡片")
+		if point == Vector2(400, 400):
+			_check(menu.surface.get_global_transform_with_canvas().origin.is_equal_approx(card.get_global_transform_with_canvas().origin), "未触边时菜单锚定卡片")
 	viewport.size = Vector2i(800, 600)
 	await _frames(2)
 	_check(viewport.get_visible_rect().encloses(menu.get_menu_rect()), "视口缩小时仍保留完整菜单")
@@ -2565,7 +2565,8 @@ func _case_menu_input() -> void:
 	var second_card := _find_slot_card(second)
 	var menu: ItemUIMenu = _ui.get(&"item_menu")
 	_ui.toggle_item_menu(first_card, Vector2.ZERO, &"Ammo", _ui.item_actions.create_options(first))
-	_check(menu.visible and menu.global_position.is_equal_approx(first_card.global_position), "右键入口忽略鼠标锚点并使用卡片")
+	await _frames(2)
+	_check(menu.visible and menu.surface.get_global_transform_with_canvas().origin.is_equal_approx(first_card.get_global_transform_with_canvas().origin), "右键入口忽略鼠标锚点并使用卡片")
 	_ui.toggle_item_menu(first_card, Vector2.ZERO, &"Ammo", _ui.item_actions.create_options(first))
 	_check(not menu.visible and menu.active_card == null, "同一卡片再次打开会关闭菜单")
 	_ui.toggle_item_menu(first_card, Vector2.ZERO, &"Ammo", _ui.item_actions.create_options(first))
@@ -2587,6 +2588,21 @@ func _case_menu_input() -> void:
 	_mouse(MOUSE_BUTTON_RIGHT, true, Vector2(20, 20), viewport)
 	_check(not menu.visible and viewport.is_input_handled(), "背景右键关闭菜单并消费事件")
 	_mouse(MOUSE_BUTTON_RIGHT, false, Vector2(20, 20), viewport)
+	_mouse(MOUSE_BUTTON_LEFT, true, first_point, viewport)
+	_check(not menu.visible, "左键按下保持拖放入口")
+	_mouse(MOUSE_BUTTON_LEFT, false, first_point, viewport)
+	_check(menu.visible and menu.active_card == first_card, "真实左键释放打开物品动作菜单")
+	menu.close()
+	_mouse(MOUSE_BUTTON_LEFT, false, first_point, viewport)
+	_check(not menu.visible, "未按下的释放不会打开菜单")
+	_mouse(MOUSE_BUTTON_LEFT, true, first_point, viewport)
+	_mouse(MOUSE_BUTTON_LEFT, false, Vector2(20, 20), viewport)
+	_check(not menu.visible, "卡片外释放取消点按")
+	_mouse(MOUSE_BUTTON_LEFT, true, first_point, viewport)
+	_player.locks.set_locked(self, ControlLocks.ALL, true)
+	_mouse(MOUSE_BUTTON_LEFT, false, first_point, viewport)
+	_check(not menu.visible, "释放时控制锁拒绝打开菜单")
+	_player.locks.set_locked(self, ControlLocks.ALL, false)
 	var executions := {"count": 0}
 	var options: Array[ItemActions.ItemAction] = [ItemActions.ItemAction.new("Inspect", func() -> void: executions.count += 1)]
 	menu.set_active(first_card, &"Ammo", options)
@@ -2801,6 +2817,8 @@ func _case_drag_input(kind: String) -> void:
 			_check(_snapshot_inventory() == before and ItemTestWorld.parent(item) == null, "装备区域拒绝普通物品且不会向丢弃区域穿透")
 		_:
 			_check(target.slot_ref.get_item() == item and source.slot_ref.get_item() == null, "真实子槽移动与装备刀收回保持实例")
+	if kind not in ["occupied_slot", "gear_icon"]:
+		_check(not _ui.get(&"item_menu").visible, "拖放释放不会打开点按菜单")
 	_check(viewport.gui_get_drag_data() == null and (highlight == null or not highlight.visible), "放置结束清除载荷与目标高亮")
 	print("INVENTORY_DRAG_INPUT target=%s source=%s point=%s" % [kind, start, point])
 	_restore_drag_ui(viewport, previous_parent)

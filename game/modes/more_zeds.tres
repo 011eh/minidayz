@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "僵尸大增"
+display_name = "More infected"
 new_run_difficulty = 2
 density_count = 12
 density_delay_seconds = 5.0

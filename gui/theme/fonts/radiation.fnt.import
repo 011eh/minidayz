@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://biecflsp52k3u"
+path="res://.godot/imported/radiation.fnt-b5fe4965c428f1cab3d0122685dc92b2.fontdata"
+
+[deps]
+
+source_file="res://gui/theme/fonts/radiation.fnt"
+dest_files=["res://.godot/imported/radiation.fnt-b5fe4965c428f1cab3d0122685dc92b2.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

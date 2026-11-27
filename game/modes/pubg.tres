@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "大逃杀"
-unavailable_reason = "人类对手与缩圈战场尚未开放。"
+display_name = "Battle royale"
+unavailable_reason = "Human opponents and a shrinking battlefield are unavailable."

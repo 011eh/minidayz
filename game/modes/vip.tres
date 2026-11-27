@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "公敌"
-unavailable_reason = "人类幸存者与追踪任务尚未开放。"
+display_name = "Public enemy"
+unavailable_reason = "Human survivors and tracking tasks are unavailable."

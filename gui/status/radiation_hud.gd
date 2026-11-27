@@ -1,22 +1,25 @@
 class_name RadiationHUD
-extends HBoxContainer
+extends StatusPanel
 
 var actor: Player
-var _label := Label.new()
-var _bar := ProgressBar.new()
 var _bindings := SignalBindings.new()
 
+@onready var _label: Label = %RadiationReading
+@onready var _bar: TextureProgressBar = %Bar
+
+func _enter_tree() -> void:
+	_restore_binding.call_deferred()
+
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_label.add_theme_font_size_override(&"font_size", 12)
-	_label.add_theme_color_override(&"font_color", Color(0.8, 0.9, 0.35))
-	add_child(_label)
-	_bar.custom_minimum_size = Vector2(72, 12)
-	_bar.show_percentage = false
-	_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_bar)
-	visible = false
+	super._ready()
+	refresh()
+
+func _exit_tree() -> void:
+	_bindings.clear()
+
+func _restore_binding() -> void:
+	if is_inside_tree():
+		setup(actor)
 
 func setup(value: Player) -> void:
 	_bindings.clear()
@@ -36,5 +39,5 @@ func refresh() -> void:
 		_bar.value = 0.0
 		return
 	var intensity := maxf(0.0, float(actor.status.radiation_query.call()))
-	_label.text = "☢ %.1f%s" % [actor.status.radiation, "  +%d" % roundi(intensity) if intensity > 0.0 else ""]
+	_label.text = "+%d" % roundi(intensity) if intensity > 0.0 else ""
 	_bar.value = actor.status.radiation

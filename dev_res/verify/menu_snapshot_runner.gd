@@ -2,12 +2,15 @@ extends Node
 
 const OUTPUT := "res://dev_res/verify/out/menu/"
 const SLOT := 17007
-const EXPECTED := OUTPUT + "saved_run_expected.json"
+var _output := OUTPUT
+var _expected := OUTPUT + "saved_run_expected.json"
 const MAX_PLAY_FRAMES_PER_SECOND := 120
 var _failed := false
 var _pause_when_bound := false
 
 func run(args: Dictionary) -> int:
+	_output = str(args.get("--out", OUTPUT)).trim_suffix("/") + "/"
+	_expected = _output + "saved_run_expected.json"
 	if DisplayServer.get_name() == "headless":
 		_check(false, "screenshots require a rendering display")
 		return 1
@@ -17,7 +20,7 @@ func run(args: Dictionary) -> int:
 			or duration_text.to_int() < 0 or duration_text.to_int() > 180:
 		_check(false, "invalid menu capture operation or play duration")
 		return 1
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUTPUT))
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_output))
 	_check(CharacterRoster._profile_path != CharacterUnlocks.PROFILE_PATH,
 		"menu screenshots use an isolated account file")
 	if _failed:
@@ -35,7 +38,7 @@ func run(args: Dictionary) -> int:
 		"create": await _create(menu, duration_text.to_int())
 		"restore": await _restore(menu)
 		"diagnose":
-			var expected := JsonStore.read_record(EXPECTED)
+			var expected := JsonStore.read_record(_expected)
 			_check(expected.error == OK and JsonStore.write_record(SaveSystem.slot_path(SLOT), expected.data) == OK,
 				"recreate the isolated diagnostic slot from the recorded quit snapshot")
 			await _restore(menu)
@@ -58,8 +61,8 @@ func _snapshot(name: String) -> void:
 	# Hidden Windows processes can stop automatic redraws while the paused world is static.
 	RenderingServer.force_draw()
 	var bitmap := get_viewport().get_texture().get_image()
-	_check(bitmap.save_png(OUTPUT + name + ".png") == OK, "save screenshot " + name)
-	print("SCREENSHOT=" + OUTPUT + name + ".png")
+	_check(bitmap.save_png(_output + name + ".png") == OK, "save screenshot " + name)
+	print("SCREENSHOT=" + _output + name + ".png")
 
 func _on_world_changed(world: GameWorld) -> void:
 	if _pause_when_bound and WorldActionContext.is_live(world):
@@ -97,34 +100,36 @@ func _capture(menu: MainMenu) -> void:
 	menu.seed_input.text = "1"
 	await _snapshot("new_game")
 	menu.show_character_details()
-	menu.character_browser.select(CharacterUnlocks.Character.DOC - CharacterProfile.WHITE_ID)
-	menu.character_browser.item_selected.emit(menu.character_browser.selected)
+	var browser = menu.character_browser
+	if browser == null or browser is OptionButton:
+		_check(false, "character browser uses an independent panel")
+		return
+	browser.select(CharacterUnlocks.Character.DOC - CharacterProfile.WHITE_ID)
 	await _frames(3)
-	_check(menu.character_details_dialog.size.y <= get_tree().root.size.y,
-		"initial character information fits the capture height")
+	_check(browser.is_open and get_viewport().get_visible_rect().encloses(browser.get_panel_rect()),
+		"initial character browser panel fits the capture viewport")
 	for id in range(CharacterProfile.WHITE_ID, CharacterProfile.LAST_ID + 1):
-		menu.character_browser.select(id - CharacterProfile.WHITE_ID)
-		menu.character_browser.item_selected.emit(menu.character_browser.selected)
+		browser.select(id - CharacterProfile.WHITE_ID)
 		await _frames(3)
-		var dialog := menu.character_details_dialog
-		var label := menu.character_details_label
-		_check(Rect2(Vector2.ZERO, Vector2(get_tree().root.size)).encloses(Rect2(Vector2(dialog.position), Vector2(dialog.size))),
-			"each character information window fits the capture viewport")
-		_check(label.get_line_count() * label.get_line_height() <= label.size.y + 1.0,
+		_check(get_viewport().get_visible_rect().encloses(browser.get_panel_rect()),
+			"each character browser panel fits the capture viewport")
+		_check(browser.preview_frame.texture != null and browser.preview.texture != null,
+			"each character screenshot includes the selection frame and skin preview")
+		_check(browser.description_label.get_line_count() * browser.description_label.get_line_height() <= browser.description_label.size.y + 1.0,
 			"each character requirement fits its rendered label")
-		_check(Rect2(Vector2.ZERO, Vector2(dialog.size)).encloses(dialog.get_ok_button().get_global_rect()),
-			"each character information close button stays visible")
-	menu.character_browser.select(CharacterUnlocks.Character.DOC - CharacterProfile.WHITE_ID)
-	menu.character_browser.item_selected.emit(menu.character_browser.selected)
+		_check(browser.get_panel_rect().encloses(browser.back_button.get_global_rect()),
+			"each character browser keeps its Back button visible")
+	browser.select(CharacterUnlocks.Character.DOC - CharacterProfile.WHITE_ID)
 	await _frames(3)
-	_check(menu.character_details_dialog.visible and menu.character_details_label.text.contains("绷带包扎 6 次"),
+	var bandage_requirement := CharacterRoster.requirement_message(CharacterUnlocks.Character.DOC).translated()
+	_check(browser.is_open and browser.description_label.text.contains(bandage_requirement),
 		"character information shows the concrete bandage requirement")
-	_check(menu.character_details_dialog.size.y <= get_tree().root.size.y,
-		"character information fits the capture height")
-	_check(Rect2(Vector2.ZERO, Vector2(menu.character_details_dialog.size)).encloses(
-		menu.character_details_dialog.get_ok_button().get_global_rect()), "character information keeps its close button visible")
+	_check(get_viewport().get_visible_rect().encloses(browser.get_panel_rect()),
+		"character browser fits the capture height")
+	_check(browser.get_panel_rect().encloses(browser.back_button.get_global_rect()),
+		"character browser keeps its close button visible")
 	await _snapshot("character_unlocks")
-	menu.character_details_dialog.hide()
+	browser.close()
 	_pause_when_bound = true
 	var world := await _start(menu)
 	if world == null:
@@ -161,7 +166,7 @@ func _create(menu: MainMenu, seconds: int) -> void:
 	_check(world.run_menu.open_pause(), "freeze the live run before save and visual comparison")
 	_check(SaveSystem.save_slot(SLOT) == OK, "manual save before quitting")
 	var result := SaveSystem.inspect_slot(SLOT)
-	var expected_file := FileAccess.open(EXPECTED, FileAccess.WRITE)
+	var expected_file := FileAccess.open(_expected, FileAccess.WRITE)
 	_check(result.error == OK and expected_file != null, "record complete independent process expectation")
 	if expected_file != null:
 		_check(expected_file.store_buffer(FileAccess.get_file_as_bytes(SaveSystem.slot_path(SLOT))), "preserve the exact prior-process slot bytes")
@@ -175,7 +180,7 @@ func _create(menu: MainMenu, seconds: int) -> void:
 	_check(SaveSystem.quit_game() == OK, "quit saves the living paused world through the production entry")
 
 func _restore(menu: MainMenu) -> void:
-	var expected := JsonStore.read_record(EXPECTED)
+	var expected := JsonStore.read_record(_expected)
 	_check(expected.error == OK and SaveSystem.has_slot(SLOT), "separate process finds the prior live save")
 	if expected.error != OK or not SaveSystem.has_slot(SLOT):
 		return
@@ -191,7 +196,7 @@ func _restore(menu: MainMenu) -> void:
 	var runtime_record := SaveSystem._globals()
 	runtime_record["version"] = SaveSystem.VERSION
 	runtime_record["world"] = world.to_dict()
-	var actual_path := OUTPUT + "restored_run_actual.json"
+	var actual_path := _output + "restored_run_actual.json"
 	var write_error := JsonStore.write_record(actual_path, runtime_record)
 	if write_error != OK:
 		print("RESTORE_WRITE_ERROR=%d WORLD_EMPTY=%s SAVE_ERROR=%s" % [write_error, runtime_record.world.is_empty(), world.save_error])
@@ -200,14 +205,14 @@ func _restore(menu: MainMenu) -> void:
 	_check(write_error == OK, "encode the full live aggregate with exact numeric precision")
 	var decoded := JsonStore.read_record(actual_path)
 	_check(decoded.error == OK and decoded.data == expected.data \
-		and FileAccess.get_file_as_bytes(actual_path) == FileAccess.get_file_as_bytes(EXPECTED),
+		and FileAccess.get_file_as_bytes(actual_path) == FileAccess.get_file_as_bytes(_expected),
 		"all restored runtime fields and exact file bytes match the prior process")
 	if decoded.error == OK and decoded.data != expected.data:
 		for key in decoded.data:
 			if decoded.data[key] != expected.data.get(key):
 				print("RESTORE_MISMATCH_SECTION=" + key)
 	print("RESTORE_RUNTIME_EQUAL=%s RESTORE_BYTES_IDENTICAL=%s" % [decoded.error == OK and decoded.data == expected.data,
-		FileAccess.get_file_as_bytes(actual_path) == FileAccess.get_file_as_bytes(EXPECTED)])
+		FileAccess.get_file_as_bytes(actual_path) == FileAccess.get_file_as_bytes(_expected)])
 	_check(FileAccess.get_file_as_bytes(SaveSystem.slot_path(SLOT)) == bytes, "continuing does not rewrite the prior file")
 	world.run_menu.overlay.hide()
 	await _snapshot("world_after_continue")

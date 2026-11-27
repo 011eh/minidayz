@@ -13,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://j020l0mnwh16" path="res://gui/perks/experience_hud.tscn" id="experience_hud"]
 [ext_resource type="PackedScene" uid="uid://cnrb3o46i5kpu" path="res://gui/perks/perk_panel.tscn" id="perks"]
 [ext_resource type="PackedScene" uid="uid://bj7x4se2mstxs" path="res://gui/run_menu.tscn" id="run_menu"]
+[ext_resource type="PackedScene" path="res://gui/hud_navigation.tscn" id="navigation"]
+[ext_resource type="PackedScene" path="res://gui/interaction_hint.tscn" id="interaction_hint"]
 
 [node name="World" type="Node2D" unique_id=1366941172]
 y_sort_enabled = true
@@ -47,12 +49,17 @@ visible = false
 
 [node name="WeaponHUD" parent="UI" unique_id=1975077929 instance=ExtResource("7_weapon_hud")]
 
-[node name="TimeUI" type="VBoxContainer" parent="UI" unique_id=493734135]
-offset_left = 20.0
-offset_top = 100.0
-offset_right = 160.0
-offset_bottom = 152.0
+[node name="TimeUI" type="Control" parent="UI" unique_id=493734135]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("time_ui")
+
+[node name="HUDNavigation" parent="UI" instance=ExtResource("navigation")]
+
+[node name="InteractionHint" parent="UI" instance=ExtResource("interaction_hint")]
 
 [node name="ExperienceHUD" parent="UI" instance=ExtResource("experience_hud") unique_id=1136324874]
 

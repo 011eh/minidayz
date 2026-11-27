@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "持枪僵尸"
+display_name = "Gunner infected"
 new_run_difficulty = 2
 spawn_policy = 1
 spawn_delay_seconds = 5.0

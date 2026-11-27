@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://bw7cej2r6d7c7"]
 
 [ext_resource type="Script" uid="uid://b446skr0j2csr" path="res://gui/floating_log.gd" id="log"]
+[ext_resource type="PackedScene" path="res://gui/interface_layout.tscn" id="layout"]
 
 [node name="FloatingLog" type="Node"]
 script = ExtResource("log")
 
 [node name="Canvas" type="CanvasLayer" parent="."]
 layer = 3
+
+[node name="Layout" parent="Canvas" instance=ExtResource("layout")]

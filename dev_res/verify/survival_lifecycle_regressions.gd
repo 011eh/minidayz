@@ -115,7 +115,8 @@ func _time_reentry() -> void:
 	world.bind_player(replacement)
 	s._check(world.time_ui.clock == TimeSystem and world.time_ui.visible, "无玩家重入后晚绑定恢复时间 UI")
 	TimeSystem.advance(2.3)
-	s._check(world.time_ui.day_label.visible and world.time_ui.day_label.text == "第", "重入提示仍从两秒等待开始")
+	var first_segment := world.time_ui.tr("D|ay| |{day}").split("|")[0]
+	s._check(world.time_ui.day_label.visible and world.time_ui.day_label.text == first_segment, "重入提示仍从两秒等待开始")
 	var elapsed: float = world.time_ui._hint_elapsed
 	world.bind_player(replacement)
 	s._near(world.time_ui._hint_elapsed, elapsed, "普通重复绑定不重置播放中的提示")

@@ -1,5 +1,5 @@
 class_name TimeUI
-extends VBoxContainer
+extends Control
 
 signal hint_segment_shown(segment: int)
 
@@ -19,13 +19,23 @@ var _entry_remaining := INF
 var _hint_elapsed := INF
 var _segments: PackedStringArray = []
 var _shown_segments := 0
+var _hint_day := 1
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		_refresh_time(0)
+		if is_finite(_hint_elapsed):
+			_segments = tr("D|ay| |{day}").format({"day": _hint_day}).split("|")
+			_shown_segments = mini(int(floor((_hint_elapsed + 0.0000001) / CHARACTER_SECONDS)), _segments.size())
+			day_label.text = "".join(_segments.slice(0, _shown_segments))
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var display := DISPLAY_SCENE.instantiate()
 	add_child(display)
-	time_label = display.get_node("TimeLabel")
-	day_label = display.get_node("DayLabel")
+	time_label = display.get_node("Layout/SafeArea/Bounds/Content/Clock/TimeLabel")
+	day_label = display.get_node("Layout/SafeArea/Bounds/Content/DayLabel")
 	click_audio = display.get_node("DayHintAudio")
 	click_audio.stream = AudioStreams.one_shot(click_audio.stream)
 
@@ -61,7 +71,8 @@ func _refresh_time(_minute: int) -> void:
 
 func _show_day(day: int) -> void:
 	_entry_remaining = INF
-	_segments = tr("第| |{day}| 天").format({"day": day}).split("|")
+	_hint_day = day
+	_segments = tr("D|ay| |{day}").format({"day": day}).split("|")
 	_shown_segments = 0
 	_hint_elapsed = 0.0
 	day_label.text = ""

@@ -43,8 +43,7 @@ func setup(host_world: GameWorld) -> void:
 	menu_layer.add_child(dialog)
 	dialog.confirmed.connect(_confirm_entry)
 	dialog.canceled.connect(_clear_pending)
-	dialog.get_node("Background/Title").text = tr("Enter bunker?")
-	dialog.get_node("Background/Button/ButtonLabel").text = tr("Enter")
+	dialog.set_text("Enter bunker?", "Enter")
 	veil.name = &"TransitionVeil"
 	veil.color = Color.BLACK
 	veil.modulate.a = 0.0
@@ -61,8 +60,7 @@ func request_entry(actor: Player, entrance: BunkerEntrance) -> void:
 		return
 	_pending_actor = actor
 	_pending_entrance = entrance
-	dialog.get_node("Background/Title").text = tr("Enter bunker?")
-	dialog.get_node("Background/Button/ButtonLabel").text = tr("Enter")
+	dialog.set_text("Enter bunker?", "Enter")
 	_show_confirmation(actor)
 
 func _show_confirmation(actor: Player) -> void:
@@ -171,8 +169,7 @@ func request_exit(actor: Player) -> void:
 		return
 	_pending_actor = actor
 	_pending_exit = true
-	dialog.get_node("Background/Title").text = tr("Leave bunker?")
-	dialog.get_node("Background/Button/ButtonLabel").text = tr("Leave")
+	dialog.set_text("Leave bunker?", "Leave")
 	_show_confirmation(actor)
 
 func _can_exit(actor: Player) -> bool:

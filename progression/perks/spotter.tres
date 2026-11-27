@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"spotter"
 display_name = "Scout"
-description = "在更远的距离显示敌对幸存者标记。"
+description = "Enemy survivor markers appear from a greater distance."
 icon_frame = 1

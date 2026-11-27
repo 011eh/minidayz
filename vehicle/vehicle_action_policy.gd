@@ -9,7 +9,7 @@ static func allows(actor: Node, feedback := false) -> bool:
 		return false
 	if actor is Player and actor.is_driving():
 		if feedback:
-			actor.show_message(actor.tr("I can't do that inside a vehicle."), &"failure")
+			actor.show_message("I can't do that inside a vehicle.", &"failure")
 		return false
 	return true
 

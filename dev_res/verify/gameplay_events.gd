@@ -1510,7 +1510,7 @@ func _bunker_confirmation_modal(depth: int) -> void:
 	await _frames(4)
 	if not dialog.visible:
 		entrance.request_entry(actor)
-	dialog.get_node("Background/Button").pressed.emit()
+	dialog.get_node("%Button").pressed.emit()
 	await _wait_transition(world.bunker_host)
 	_check(world.world_state.in_bunker and not get_tree().paused, "The dialog button confirms while paused and resumes before migration")
 	var bunker := world.bunker_host.bunker
@@ -1529,7 +1529,7 @@ func _bunker_confirmation_modal(depth: int) -> void:
 		attacker.creature.remove_quietly()
 	exit.interact(actor)
 	_check(dialog.visible and get_tree().paused, "The explicit exit API remains available after contact cancellation")
-	dialog.get_node("Background/Button").pressed.emit()
+	dialog.get_node("%Button").pressed.emit()
 	await _wait_transition(world.bunker_host)
 	_check(not get_tree().paused and not world.world_state.in_bunker, "Exit confirmation resumes the tree before returning to the surface")
 
@@ -1566,7 +1566,7 @@ func _bunker_modal_hold(world: GameWorld, actor: Player, timer: Timer) -> Dictio
 	var time := TimeSystem.survival_seconds
 	var left := timer.time_left
 	_check(left > 0.0 and world.bunker_host.dialog.visible and get_tree().paused, "An active confirmation pauses the scene tree with a nonzero native Timer")
-	_check(world.bunker_host.dialog.can_process() and world.bunker_host.dialog.get_node("Background/Button").can_process(), "The dialog and its button process during the pause")
+	_check(world.bunker_host.dialog.can_process() and world.bunker_host.dialog.get_node("%Button").can_process(), "The dialog and its button process during the pause")
 	await _frames(90)
 	_check(actor.status.to_dict() == status, "Native starvation, bleeding and status clocks remain unchanged across a long confirmation")
 	_check(timer.time_left == left and TimeSystem.survival_seconds == time, "Native service Timer and survival time do not advance while confirming")

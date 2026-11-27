@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "潜行者"
+display_name = "Stalker"
 new_run_difficulty = 2
 radiation_enabled = true

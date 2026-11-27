@@ -6,6 +6,9 @@ signal died
 signal message_requested(message: String, tone: StringName)
 signal vehicle_changed(vehicle: Node)
 
+var message_text := InterfaceMessage.new("")
+var _message_depth := 0
+
 const BLOCK_POPUP := preload("res://character/player/block_popup.tscn")
 
 @onready var status := $Status as PlayerStatus
@@ -128,8 +131,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_cancel") and cancel_current_action():
 		get_viewport().set_input_as_handled()
 
-func show_message(message: String, tone: StringName = &"neutral") -> void:
-	message_requested.emit(message, tone)
+func show_message(message: String, tone: StringName = &"neutral", values: Array = []) -> void:
+	var previous_message := message_text
+	_message_depth += 1
+	message_text = InterfaceMessage.new(message, values)
+	message_requested.emit(message_text.source_text(), tone)
+	_message_depth -= 1
+	if _message_depth > 0:
+		message_text = previous_message
 
 func can_cancel_action() -> bool:
 	if not input_enabled or status.health <= 0.0 or not status.action_runner.active:

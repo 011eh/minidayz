@@ -5,17 +5,41 @@ const NORMAL_RESTORE_ICON: AtlasTexture = preload("res://gui/status/icons/restor
 const FAST_RESTORE_ICON: AtlasTexture = preload("res://gui/status/icons/restore_fast.tres")
 const SICK_FIRST_ICON: AtlasTexture = preload("res://gui/status/icons/sick_first.tres")
 const SICK_SECOND_ICON: AtlasTexture = preload("res://gui/status/icons/sick_second.tres")
+const NORMAL_PANEL_SPACING := 65.0
+const RADIATION_PANEL_SPACING := 62.5
 
 var status: PlayerStatus
 var bleeding_tween: Tween
 var sick_tween: Tween
 var _bindings := SignalBindings.new()
+var radiation_panel: RadiationHUD
+
+@onready var layout: InterfaceLayout = $Layout
+@onready var panels: Control = $Layout/SafeArea/Bounds/Content/Panels
 
 func _ready() -> void:
+	layout.layout_changed.connect(_position_panels)
+	_position_panels()
 	%RestoreIcon.hide()
 	%BleedingIcon.hide()
 	%SickIcon.hide()
 	_disconnect_status()
+
+func _position_panels() -> void:
+	var ordered: Array[Control] = [%HealthPanel, %ThirstPanel, %HungerPanel, %TemperaturePanel]
+	var spacing := NORMAL_PANEL_SPACING
+	if is_instance_valid(radiation_panel):
+		ordered.append(radiation_panel)
+		spacing = roundf(RADIATION_PANEL_SPACING * layout.art_scale) / layout.art_scale
+	for index in range(ordered.size()):
+		ordered[index].position.x = index * spacing
+	panels.size.x = (ordered.size() - 1) * spacing + 60.0
+	panels.position.x = floorf((layout.content.size.x - panels.size.x) * layout.art_scale / 2.0) / layout.art_scale
+
+func add_radiation_panel(value: RadiationHUD) -> void:
+	radiation_panel = value
+	panels.add_child(value)
+	_position_panels()
 
 func setup(value: PlayerStatus) -> void:
 	if is_instance_valid(value) and not value.is_queued_for_deletion() and status == value:
@@ -41,6 +65,7 @@ func _disconnect_status() -> void:
 	_on_bleeding_changed(false)
 	_on_sick_changed(false)
 	%RestoreIcon.hide()
+	%TemperatureReading.text = ""
 	for panel in [%HealthPanel, %ThirstPanel, %HungerPanel, %TemperaturePanel]:
 		panel.set_value(0.0)
 		panel.hide()
@@ -86,3 +111,10 @@ func update_status_ui() -> void:
 	%ThirstPanel.set_value(status.thirst)
 	%HungerPanel.set_value(status.hunger)
 	%TemperaturePanel.set_value(status.temperature)
+	var temperature_delta := status.instantaneous_temperature
+	if temperature_delta > 0.0:
+		%TemperatureReading.text = "+%d" % ceili(temperature_delta)
+	elif temperature_delta < 0.0:
+		%TemperatureReading.text = str(floori(temperature_delta))
+	else:
+		%TemperatureReading.text = ""

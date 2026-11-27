@@ -31,12 +31,12 @@ func execute(item: Item, context: Object, arguments: Array) -> void:
 		return
 	var target := find_for(actor)
 	if target == null:
-		actor.show_message(tr("I need a drivable vehicle for this."), &"failure")
+		actor.show_message("I need a drivable vehicle for this.", &"failure")
 		return
 	var refuelling := item.resource == GASOLINE
 	if not _has_capacity(target, refuelling):
-		actor.show_message(tr("This vehicle already is fully fueled.") if refuelling \
-			else tr("This vehicle is already fully repaired."), &"failure")
+		actor.show_message("This vehicle already is fully fueled." if refuelling \
+			else "This vehicle is already fully repaired.", &"failure")
 		return
 	var duration := REFUEL_SECONDS if refuelling else REPAIR_SECONDS
 	var service: RefCounted = context.service
@@ -133,7 +133,7 @@ func _finish(service: RefCounted, item: NumberItem, record: Dictionary, refuelli
 	var apply := target.refuel.bind(REFUEL_AMOUNT) if refuelling \
 		else target.repair.bind(target.resource.max_health * REPAIR_FRACTION)
 	if not actor.inventory.commit_action([{"item": item, "amount": 1}], null, apply).is_empty():
-		actor.show_message(tr("I've refueled the vehicle.") if refuelling else tr("I've repaired the vehicle."), &"success")
+		actor.show_message("I've refueled the vehicle." if refuelling else "I've repaired the vehicle.", &"success")
 
 func _cancel_actor(actor_ref: WeakRef) -> void:
 	var actor := actor_ref.get_ref() as Player

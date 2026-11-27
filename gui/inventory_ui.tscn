@@ -1,8 +1,8 @@
-[gd_scene load_steps=24 format=3 uid="uid://dai086rmd3g3s"]
+[gd_scene load_steps=26 format=3 uid="uid://dai086rmd3g3s"]
 
 [ext_resource type="Texture2D" uid="uid://dvil1ok7epdck" path="res://asset/images/gui/inventory/gui_inventory_background.png" id="1_2f75n"]
 [ext_resource type="Script" uid="uid://euv7wqynlocj" path="res://gui/inventory_ui.gd" id="2_oohwf"]
-[ext_resource type="Texture2D" uid="uid://lhsw50w1nwyd" path="res://asset/images/gui/inventory/gui_inventory_card_cover.png" id="3_48v0v"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/inventory/gui_card_cover-sheet0.png" id="3_48v0v"]
 [ext_resource type="PackedScene" uid="uid://rcw4wnrlmx6u" path="res://gui/inv_gear_ui.tscn" id="4_06f47"]
 [ext_resource type="PackedScene" uid="uid://brklqbmf4n8bi" path="res://gui/item_card_ui.tscn" id="6_ylots"]
 [ext_resource type="Texture2D" uid="uid://boowax7ow4uom" path="res://asset/images/equipment/weapon/melee/gui_melee.png" id="7_umora"]
@@ -11,57 +11,60 @@
 [ext_resource type="PackedScene" uid="uid://cdhqi2jjctohy" path="res://gui/dialog/split_item_dialog.tscn" id="13_bepnh"]
 [ext_resource type="Script" uid="uid://ca3imjlg576cl" path="res://gui/inventory_drop_zone.gd" id="14_zone"]
 
+[ext_resource type="PackedScene" path="res://gui/interface_layout.tscn" id="15_layout"]
+[ext_resource type="Texture2D" uid="uid://lhsw50w1nwyd" path="res://asset/images/gui/inventory/gui_inventory_card_cover.png" id="16_icons"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_qqu7u"]
 atlas = ExtResource("3_48v0v")
-region = Rect2(179, 134, 48, 46)
+region = Rect2(178, 133, 50, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a3cpn"]
 atlas = ExtResource("3_48v0v")
-region = Rect2(179, 184, 46, 47)
+region = Rect2(178, 183, 47, 49)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_smpb1"]
-atlas = ExtResource("3_48v0v")
+atlas = ExtResource("16_icons")
 region = Rect2(228, 197, 40, 45)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i5uxh"]
 atlas = ExtResource("3_48v0v")
-region = Rect2(128, 185, 39, 42)
+region = Rect2(127, 184, 41, 44)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_37get"]
 atlas = ExtResource("3_48v0v")
-region = Rect2(128, 134, 47, 47)
+region = Rect2(127, 133, 49, 49)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a4l3f"]
-atlas = ExtResource("3_48v0v")
+atlas = ExtResource("16_icons")
 region = Rect2(0, 231, 169, 57)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ttmnv"]
-atlas = ExtResource("3_48v0v")
+atlas = ExtResource("16_icons")
 region = Rect2(178, 245, 45, 30)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e6kn2"]
-atlas = ExtResource("3_48v0v")
+atlas = ExtResource("16_icons")
 region = Rect2(227, 133, 43, 52)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wgb8t"]
 atlas = ExtResource("3_48v0v")
-region = Rect2(62, 66, 97, 65)
+region = Rect2(63, 67, 96, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ad1hj"]
 atlas = ExtResource("3_48v0v")
-region = Rect2(0, 0, 227, 66)
+region = Rect2(1, 1, 225, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6tr5p"]
 atlas = ExtResource("3_48v0v")
-region = Rect2(160, 66, 65, 64)
+region = Rect2(161, 67, 65, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ap3ss"]
 atlas = ExtResource("3_48v0v")
-region = Rect2(62, 132, 62, 55)
+region = Rect2(63, 133, 62, 55)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sjj1a"]
 atlas = ExtResource("3_48v0v")
-region = Rect2(0, 66, 60, 143)
+region = Rect2(1, 67, 60, 143)
 
 [node name="InventoryUI" type="Control"]
 layout_mode = 3
@@ -72,7 +75,11 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_oohwf")
 
-[node name="Panel" type="TextureRect" parent="."]
+[node name="Layout" parent="." instance=ExtResource("15_layout")]
+layout_mode = 1
+
+[node name="Panel" type="TextureRect" parent="Layout/SafeArea/Bounds/Content"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -80,23 +87,23 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -181.0
-offset_top = -141.0
+offset_top = -146.0
 offset_right = 181.0
-offset_bottom = 142.0
+offset_bottom = 137.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_2f75n")
 
-[node name="EquipArea" type="Control" parent="Panel"]
+[node name="EquipArea" type="Control" parent="Layout/SafeArea/Bounds/Content/Panel"]
 unique_name_in_owner = true
 anchors_preset = 0
 offset_left = 122.0
-offset_top = 0.5
+offset_top = 1.0
 offset_right = 355.0
-offset_bottom = 273.5
+offset_bottom = 274.0
 script = ExtResource("14_zone")
 
-[node name="MeleeDropArea" type="Control" parent="Panel"]
+[node name="MeleeDropArea" type="Control" parent="Layout/SafeArea/Bounds/Content/Panel"]
 unique_name_in_owner = true
 offset_left = 222.0
 offset_top = 140.0
@@ -105,36 +112,36 @@ offset_bottom = 204.0
 script = ExtResource("14_zone")
 kind = 1
 
-[node name="Icons" type="Control" parent="Panel"]
+[node name="Icons" type="Control" parent="Layout/SafeArea/Bounds/Content/Panel"]
 layout_mode = 2
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="ClothesBgIcon" type="TextureRect" parent="Panel/Icons"]
+[node name="ClothesBgIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panel/Icons"]
 layout_mode = 1
 anchors_preset = -1
 offset_left = 149.0
-offset_top = 84.0
-offset_right = 197.0
-offset_bottom = 130.0
+offset_top = 83.0
+offset_right = 199.0
+offset_bottom = 131.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("AtlasTexture_qqu7u")
 mouse_filter = 2
 
-[node name="PantsBgIcon" type="TextureRect" parent="Panel/Icons"]
+[node name="PantsBgIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panel/Icons"]
 layout_mode = 1
 anchors_preset = -1
-offset_left = 149.0
-offset_top = 148.0
-offset_right = 195.0
-offset_bottom = 195.0
+offset_left = 146.0
+offset_top = 147.0
+offset_right = 193.0
+offset_bottom = 196.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("AtlasTexture_a3cpn")
 mouse_filter = 2
 
-[node name="HelmetBgIcon" type="TextureRect" parent="Panel/Icons"]
+[node name="HelmetBgIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panel/Icons"]
 layout_mode = 1
 anchors_preset = -1
 offset_left = 235.0
@@ -146,31 +153,31 @@ grow_vertical = 2
 texture = SubResource("AtlasTexture_smpb1")
 mouse_filter = 2
 
-[node name="VestBgIcon" type="TextureRect" parent="Panel/Icons"]
+[node name="VestBgIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panel/Icons"]
 layout_mode = 1
 anchors_preset = -1
-offset_left = 150.0
+offset_left = 149.0
 offset_top = 16.0
-offset_right = 193.0
-offset_bottom = 62.0
+offset_right = 190.0
+offset_bottom = 60.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("AtlasTexture_i5uxh")
 mouse_filter = 2
 
-[node name="BackpackBgIcon" type="TextureRect" parent="Panel/Icons"]
+[node name="BackpackBgIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panel/Icons"]
 layout_mode = 1
 anchors_preset = -1
 offset_left = 214.0
-offset_top = 213.5
-offset_right = 261.0
-offset_bottom = 260.5
+offset_top = 214.0
+offset_right = 263.0
+offset_bottom = 263.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("AtlasTexture_37get")
 mouse_filter = 2
 
-[node name="MainWeaponBgIcon" type="TextureRect" parent="Panel/Icons"]
+[node name="MainWeaponBgIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panel/Icons"]
 layout_mode = 1
 offset_left = 299.0
 offset_top = 196.0
@@ -181,7 +188,7 @@ texture = SubResource("AtlasTexture_a4l3f")
 mouse_filter = 2
 expand_mode = 1
 
-[node name="PistolBgIcon" type="TextureRect" parent="Panel/Icons"]
+[node name="PistolBgIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panel/Icons"]
 layout_mode = 1
 anchors_preset = -1
 offset_left = 301.0
@@ -194,7 +201,7 @@ texture = SubResource("AtlasTexture_ttmnv")
 mouse_filter = 2
 expand_mode = 1
 
-[node name="MeleeWeaponBgIcon" type="TextureRect" parent="Panel/Icons"]
+[node name="MeleeWeaponBgIcon" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panel/Icons"]
 layout_mode = 1
 anchors_preset = -1
 offset_left = 236.0
@@ -207,232 +214,268 @@ texture = SubResource("AtlasTexture_e6kn2")
 mouse_filter = 2
 expand_mode = 1
 
-[node name="Cards" type="Control" parent="Panel"]
+[node name="Cards" type="Control" parent="Layout/SafeArea/Bounds/Content/Panel"]
 layout_mode = 1
 anchors_preset = 0
-offset_left = 122.0
-offset_top = 1.0
-offset_right = 357.0
-offset_bottom = 276.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 362.0
+offset_bottom = 283.0
 mouse_filter = 2
 
-[node name="PlayerSlot" parent="Panel/Cards" instance=ExtResource("4_06f47")]
+[node name="PlayerSlot" parent="Layout/SafeArea/Bounds/Content/Panel/Cards" instance=ExtResource("4_06f47")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 117.0
-offset_top = 90.0
-offset_right = 147.0
-offset_bottom = 120.0
+offset_left = 239.0
+offset_top = 91.0
+offset_right = 269.0
+offset_bottom = 121.0
 max_slot_number = 1
 
-[node name="Icon" parent="Panel/Cards/PlayerSlot" index="0"]
+[node name="Icon" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/PlayerSlot" index="0"]
 visible = false
 
-[node name="Name" parent="Panel/Cards/PlayerSlot/Text" index="0"]
+[node name="Name" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/PlayerSlot/Text" index="0"]
 visible = false
 
-[node name="Durability" parent="Panel/Cards/PlayerSlot/Text" index="1"]
+[node name="Durability" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/PlayerSlot/Text" index="1"]
 visible = false
 
-[node name="Slots" parent="Panel/Cards/PlayerSlot" index="2"]
+[node name="Slots" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/PlayerSlot" index="2"]
 visible = false
 
-[node name="Items" parent="Panel/Cards/PlayerSlot" index="3"]
+[node name="Items" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/PlayerSlot" index="3"]
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 30.0
 offset_bottom = 30.0
 
-[node name="ClothesCard" parent="Panel/Cards" instance=ExtResource("4_06f47")]
+[node name="ClothesCard" parent="Layout/SafeArea/Bounds/Content/Panel/Cards" instance=ExtResource("4_06f47")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 2.0
-offset_top = 74.0
-offset_right = 99.0
-offset_bottom = 139.0
-texture = SubResource("AtlasTexture_wgb8t")
+offset_left = 128.0
+offset_top = 78.0
+offset_right = 219.0
+offset_bottom = 140.0
+texture = null
 max_slot_number = 3
 equipment_type = 1
 
-[node name="PantsCard" parent="Panel/Cards" instance=ExtResource("4_06f47")]
+[node name="Cover" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/ClothesCard"]
+show_behind_parent = true
+mouse_filter = 2
+offset_left = -2.0
+offset_top = -1.0
+offset_right = 94.0
+offset_bottom = 63.0
+texture = SubResource("AtlasTexture_wgb8t")
+
+[node name="PantsCard" parent="Layout/SafeArea/Bounds/Content/Panel/Cards" instance=ExtResource("4_06f47")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 2.0
-offset_top = 139.0
-offset_right = 99.0
+offset_left = 128.0
+offset_top = 142.0
+offset_right = 219.0
 offset_bottom = 204.0
-texture = SubResource("AtlasTexture_wgb8t")
+texture = null
 max_slot_number = 3
 equipment_type = 2
 
-[node name="VestCard" parent="Panel/Cards" instance=ExtResource("4_06f47")]
+[node name="Cover" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/PantsCard"]
+show_behind_parent = true
+mouse_filter = 2
+offset_left = -2.0
+offset_top = -1.0
+offset_right = 94.0
+offset_bottom = 63.0
+texture = SubResource("AtlasTexture_wgb8t")
+
+[node name="VestCard" parent="Layout/SafeArea/Bounds/Content/Panel/Cards" instance=ExtResource("4_06f47")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 2.0
-offset_top = 7.0
-offset_right = 99.0
-offset_bottom = 72.0
-texture = SubResource("AtlasTexture_wgb8t")
+offset_left = 128.0
+offset_top = 12.0
+offset_right = 219.0
+offset_bottom = 74.0
+texture = null
 max_slot_number = 3
 equipment_type = 4
 
-[node name="BackpackCard" parent="Panel/Cards" instance=ExtResource("4_06f47")]
+[node name="Cover" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/VestCard"]
+show_behind_parent = true
+mouse_filter = 2
+offset_left = -2.0
+offset_top = -1.0
+offset_right = 94.0
+offset_bottom = 63.0
+texture = SubResource("AtlasTexture_wgb8t")
+
+[node name="BackpackCard" parent="Layout/SafeArea/Bounds/Content/Panel/Cards" instance=ExtResource("4_06f47")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 2.0
-offset_top = 204.0
-offset_right = 229.0
+offset_left = 128.0
+offset_top = 208.0
+offset_right = 344.0
 offset_bottom = 270.0
-texture = SubResource("AtlasTexture_ad1hj")
+texture = null
 max_slot_number = 7
 equipment_type = 5
 
-[node name="HelmetCard" parent="Panel/Cards" instance=ExtResource("6_ylots")]
+[node name="Cover" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/BackpackCard"]
+show_behind_parent = true
+mouse_filter = 2
+offset_left = -3.0
+offset_top = -1.0
+offset_right = 222.0
+offset_bottom = 63.0
+texture = SubResource("AtlasTexture_ad1hj")
+
+[node name="HelmetCard" parent="Layout/SafeArea/Bounds/Content/Panel/Cards" instance=ExtResource("6_ylots")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 100.0
-offset_top = 7.0
-offset_right = 165.0
-offset_bottom = 71.0
+offset_left = 222.0
+offset_top = 8.0
+offset_right = 287.0
+offset_bottom = 72.0
 texture = SubResource("AtlasTexture_6tr5p")
 equipment_type = 3
 
-[node name="Icon" parent="Panel/Cards/HelmetCard" index="0"]
-offset_left = -16.5
+[node name="Icon" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/HelmetCard" index="0"]
+offset_left = -16.0
 offset_top = -23.0
-offset_right = 15.5
+offset_right = 16.0
 offset_bottom = 9.0
 
-[node name="Info" parent="Panel/Cards/HelmetCard" index="1"]
+[node name="Info" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/HelmetCard" index="1"]
 offset_top = -20.0
 offset_right = -2.0
 offset_bottom = -2.0
 
-[node name="NumberOrDurability" parent="Panel/Cards/HelmetCard/Info" index="0"]
+[node name="NumberOrDurability" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/HelmetCard/Info" index="0"]
 offset_right = -2.0
 offset_bottom = -2.0
 
-[node name="MeleeWeaponCard" parent="Panel/Cards" instance=ExtResource("6_ylots")]
+[node name="MeleeWeaponCard" parent="Layout/SafeArea/Bounds/Content/Panel/Cards" instance=ExtResource("6_ylots")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 100.0
-offset_top = 139.0
-offset_right = 165.0
-offset_bottom = 203.0
+offset_left = 222.0
+offset_top = 140.0
+offset_right = 287.0
+offset_bottom = 204.0
 texture = SubResource("AtlasTexture_6tr5p")
 equipment_type = 8
 
-[node name="Info" parent="Panel/Cards/MeleeWeaponCard" index="1"]
+[node name="Info" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/MeleeWeaponCard" index="1"]
 offset_top = -20.0
 offset_right = -2.0
 offset_bottom = -2.0
 
-[node name="NumberOrDurability" parent="Panel/Cards/MeleeWeaponCard/Info" index="0"]
+[node name="NumberOrDurability" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/MeleeWeaponCard/Info" index="0"]
 offset_right = -2.0
 offset_bottom = -2.0
 
-[node name="PistolCard" parent="Panel/Cards" instance=ExtResource("6_ylots")]
+[node name="PistolCard" parent="Layout/SafeArea/Bounds/Content/Panel/Cards" instance=ExtResource("6_ylots")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 167.0
-offset_top = 5.0
-offset_right = 229.0
-offset_bottom = 60.0
+offset_left = 289.0
+offset_top = 6.0
+offset_right = 351.0
+offset_bottom = 61.0
 texture = SubResource("AtlasTexture_ap3ss")
 equipment_type = 7
 
-[node name="Icon" parent="Panel/Cards/PistolCard" index="0"]
+[node name="Icon" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/PistolCard" index="0"]
 offset_left = -28.0
-offset_top = -27.5
+offset_top = -28.0
 offset_right = 28.0
-offset_bottom = 28.5
+offset_bottom = 28.0
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Info" parent="Panel/Cards/PistolCard" index="1"]
+[node name="Info" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/PistolCard" index="1"]
 offset_top = -20.0
 offset_right = -1.0
 offset_bottom = -1.0
 
-[node name="NumberOrDurability" parent="Panel/Cards/PistolCard/Info" index="0"]
+[node name="NumberOrDurability" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/PistolCard/Info" index="0"]
 anchors_preset = 4
 anchor_top = 0.5
 anchor_right = 0.0
 anchor_bottom = 0.5
 offset_left = 8.0
-offset_top = -5.5
+offset_top = -6.0
 offset_right = 29.0
-offset_bottom = 6.5
+offset_bottom = 6.0
 grow_horizontal = 1
 
-[node name="BulletNumber" parent="Panel/Cards/PistolCard/Info" index="1"]
+[node name="BulletNumber" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/PistolCard/Info" index="1"]
 offset_left = -24.0
-offset_top = -5.5
+offset_top = -6.0
 offset_right = -4.0
-offset_bottom = 6.5
+offset_bottom = 6.0
 
-[node name="MainWeaponCard" parent="Panel/Cards" instance=ExtResource("6_ylots")]
+[node name="MainWeaponCard" parent="Layout/SafeArea/Bounds/Content/Panel/Cards" instance=ExtResource("6_ylots")]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 168.0
-offset_top = 61.0
-offset_right = 228.0
-offset_bottom = 204.0
+offset_left = 290.0
+offset_top = 62.0
+offset_right = 350.0
+offset_bottom = 205.0
 texture = SubResource("AtlasTexture_sjj1a")
 equipment_type = 6
 
-[node name="Icon" parent="Panel/Cards/MainWeaponCard" index="0"]
+[node name="Icon" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/MainWeaponCard" index="0"]
 offset_left = -23.0
-offset_top = -62.5
+offset_top = -63.0
 offset_right = 23.0
-offset_bottom = 62.5
+offset_bottom = 62.0
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Info" parent="Panel/Cards/MainWeaponCard" index="1"]
+[node name="Info" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/MainWeaponCard" index="1"]
 offset_top = -20.0
 offset_right = -1.0
 offset_bottom = -1.0
 
-[node name="NumberOrDurability" parent="Panel/Cards/MainWeaponCard/Info" index="0"]
+[node name="NumberOrDurability" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/MainWeaponCard/Info" index="0"]
 anchors_preset = 4
 anchor_top = 0.5
 anchor_right = 0.0
 anchor_bottom = 0.5
 offset_left = 7.0
-offset_top = -5.5
+offset_top = -6.0
 offset_right = 29.0
-offset_bottom = 6.5
+offset_bottom = 6.0
 grow_horizontal = 1
 
-[node name="BulletNumber" parent="Panel/Cards/MainWeaponCard/Info" index="1"]
+[node name="BulletNumber" parent="Layout/SafeArea/Bounds/Content/Panel/Cards/MainWeaponCard/Info" index="1"]
 offset_left = -23.0
-offset_top = -5.5
+offset_top = -6.0
 offset_right = -3.0
-offset_bottom = 6.5
+offset_bottom = 6.0
 
-[node name="ItemOnGround" type="ScrollContainer" parent="Panel"]
+[node name="ItemOnGround" type="ScrollContainer" parent="Layout/SafeArea/Bounds/Content/Panel"]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 6.0
-offset_right = 120.0
-offset_bottom = 270.0
+offset_left = 11.0
+offset_top = 29.0
+offset_right = 119.0
+offset_bottom = 278.0
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
-[node name="PickPileItems" type="VBoxContainer" parent="Panel/ItemOnGround"]
+[node name="PickPileItems" type="VBoxContainer" parent="Layout/SafeArea/Bounds/Content/Panel/ItemOnGround"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_type_variation = &"InventoryText"
+theme_type_variation = &"GroundItems"
 
 [node name="SplitItemDialog" parent="." instance=ExtResource("13_bepnh")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
 
-[editable path="Panel/Cards/PlayerSlot"]
-[editable path="Panel/Cards/HelmetCard"]
-[editable path="Panel/Cards/MeleeWeaponCard"]
-[editable path="Panel/Cards/PistolCard"]
-[editable path="Panel/Cards/MainWeaponCard"]
+[editable path="Layout/SafeArea/Bounds/Content/Panel/Cards/PlayerSlot"]
+[editable path="Layout/SafeArea/Bounds/Content/Panel/Cards/HelmetCard"]
+[editable path="Layout/SafeArea/Bounds/Content/Panel/Cards/MeleeWeaponCard"]
+[editable path="Layout/SafeArea/Bounds/Content/Panel/Cards/PistolCard"]
+[editable path="Layout/SafeArea/Bounds/Content/Panel/Cards/MainWeaponCard"]

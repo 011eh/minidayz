@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "休闲"
+display_name = "Casual"
 forced_difficulty = 0
 casual_respawn = true

@@ -6,6 +6,7 @@ signal opened_changed(is_open: bool)
 const EQUIPMENT_TYPE = PlayerInventory.EquipmentType
 const PickPileUI = preload('res://gui/pick_pile_item_ui.tscn')
 const ItemMenuScene = preload('res://gui/item_ui_menu.tscn')
+const PANEL_HOTSPOT := Vector2(181, 146)
 
 var player: Player
 var item_actions: ItemActions.Context
@@ -17,6 +18,8 @@ var _is_open := false
 var _player_bindings := SignalBindings.new()
 var _split_source: ItemSlotRef
 var _split_generation := -1
+@onready var layout: InterfaceLayout = $Layout
+@onready var panel: TextureRect = %Panel
 @onready var item_menu: ItemUIMenu = ItemMenuScene.instantiate()
 # Cached: a freed InventoryUI releases its unique names before exit-tree callbacks run.
 @onready var split_dialog := %SplitItemDialog as SplitItemDialog
@@ -50,7 +53,13 @@ func _ready() -> void:
 			item_ui.item_ui_dropped.connect(handle_item_ui_dropped)
 	for card in [helmet_card, main_weapon_card, pistol_card, melee_weapon_card]:
 		card.item_clicked.connect(toggle_item_menu)
-	$Panel.set_drag_forwarding(Callable(), _can_drop_data, _drop_data)
+	panel.set_drag_forwarding(Callable(), _can_drop_data, _drop_data)
+	layout.layout_changed.connect(_position_panel)
+	_position_panel()
+
+func _position_panel() -> void:
+	# The inventory art hotspot lies below its geometric center.
+	panel.position = (layout.content.size * 0.5 - PANEL_HOTSPOT).floor()
 
 func _enter_tree() -> void:
 	call_deferred("_sync_open_state")
@@ -131,6 +140,11 @@ func open_inventory() -> void:
 	if item_actions != null and item_actions.can_act():
 		visible = true
 		_sync_open_state()
+
+func toggle_inventory() -> void:
+	if item_actions != null and item_actions.can_act():
+		visible = not visible
+		_close_item_interactions()
 
 func _release_open_state() -> void:
 	if _is_open:
@@ -232,8 +246,7 @@ func _clear_split_request() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"toggle_inventory") and item_actions != null and item_actions.can_act():
-		visible = not visible
-		_close_item_interactions()
+		toggle_inventory()
 		get_viewport().set_input_as_handled()
 
 func _gui_input(event: InputEvent) -> void:

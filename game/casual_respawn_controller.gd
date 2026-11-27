@@ -72,13 +72,13 @@ func _prepare_respawn() -> void:
 	if _player.is_driving():
 		_player.vehicle.exit()
 	if not _world.bunker_host.return_dead_player_to_surface(_player):
-		_fail("无法退出当前地点，复活已停止。")
+		_fail("Respawn stopped because the current location could not be left.")
 		return
 	_world.inventory_ui.close_inventory()
 	_world.perk_panel.close()
 	_world.minimap.close()
 	if not _player.inventory.drop_all_on_death():
-		_fail("装备无法完整掉落，复活已停止。")
+		_fail("Respawn stopped because the equipment could not be dropped completely.")
 		return
 	_collision_layer = _player.collision_layer
 	_collision_mask = _player.collision_mask
@@ -126,7 +126,7 @@ func tick(seconds: float) -> void:
 			_restore_collision()
 			var position := _world._find_spawn_position(_rng)
 			if not position.is_finite():
-				_fail("地图没有合法的复活位置。")
+				_fail("There is no valid respawn position on this map.")
 				return
 			_player.global_position = position
 			_player.reset_physics_interpolation()
@@ -135,7 +135,7 @@ func tick(seconds: float) -> void:
 			_remaining = SETTLE_SECONDS
 		else:
 			if not _player.revive_casual():
-				_fail("玩家状态无法恢复，复活已停止。")
+				_fail("Respawn stopped because the player state could not be restored.")
 				return
 			_state = State.IDLE
 			_count += 1

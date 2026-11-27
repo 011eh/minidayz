@@ -165,7 +165,7 @@ func _finish_use(actor_ref: WeakRef, generation: int, parent: Node, item: Number
 	var committed := inventory.commit_action(costs, null, _apply_water.bind(actor, item))
 	if committed.is_empty():
 		return
-	_feedback(actor, tr("I've filled it with a waterpump.") if item != null else tr("I've drunk from the water pump."),
+	_feedback(actor, "I've filled it with a waterpump." if item != null else "I've drunk from the water pump.",
 		&"info" if item != null else &"neutral")
 
 func _apply_water(actor: Node, item: NumberItem) -> void:
@@ -187,14 +187,14 @@ func _apply_water(actor: Node, item: NumberItem) -> void:
 
 func _has_water_for(actor: Node, item: NumberItem, restored_thirst: float = NAN) -> bool:
 	if item != null and item.water_remaining >= CONTAINER_CAPACITY:
-		_feedback(actor, tr("It's already full."), &"failure")
+		_feedback(actor, "It's already full.", &"failure")
 		return false
 	if water <= 0.0:
-		_feedback(actor, tr("There's no water in this pump."), &"failure")
+		_feedback(actor, "There's no water in this pump.", &"failure")
 		return false
 	var actor_thirst := (actor.get("status") as PlayerStatus).thirst if is_nan(restored_thirst) else restored_thirst
 	if item == null and actor_thirst >= PlayerStatus.MAX_STATUS_VALUE:
-		_feedback(actor, tr("I don't want to drink."), &"neutral")
+		_feedback(actor, "I don't want to drink.", &"neutral")
 		return false
 	return true
 

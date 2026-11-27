@@ -73,9 +73,12 @@ func _complete_harvest(actor_ref: WeakRef, generation: int, original_parent: Nod
 		return
 	if committed.dropped:
 		if actor.has_method("show_message"):
-			actor.call("show_message", tr("My inventory is full. Dropped at my feet."), &"failure")
+			actor.call("show_message", "My inventory is full. Dropped at my feet.", &"failure")
 	if actor.has_method("show_message"):
-		actor.call("show_message", tr("Collected %s.") % tr(resource.item_name), &"success")
+		if actor is Player:
+			actor.show_message("Collected %s.", &"success", [resource.item_name])
+		else:
+			actor.call("show_message", "Collected %s." % resource.item_name, &"success")
 	harvested.emit(actor, resource.id, quantity)
 
 func _reachable(actor: Node) -> bool:

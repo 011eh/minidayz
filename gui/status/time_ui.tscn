@@ -1,18 +1,61 @@
 [gd_scene format=3 uid="uid://cg8vmvy4nwgd8"]
 
 [ext_resource type="AudioStream" uid="uid://dgbt4rwdr8vn7" path="res://asset/media/effect/empty_click.ogg" id="1_click"]
+[ext_resource type="PackedScene" path="res://gui/interface_layout.tscn" id="layout"]
+[ext_resource type="Theme" path="res://gui/theme/interface.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/gaming/gui_time_bg-sheet0.png" id="clock"]
 
-[node name="TimeDisplay" type="VBoxContainer"]
+[node name="TimeDisplay" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("theme")
 
-[node name="TimeLabel" type="Label" parent="."]
-layout_mode = 2
+[node name="Layout" parent="." instance=ExtResource("layout")]
+
+[node name="Clock" type="TextureRect" parent="Layout/SafeArea/Bounds/Content"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -59.0
+offset_top = 8.0
+offset_bottom = 32.0
+grow_horizontal = 0
 mouse_filter = 2
+texture = ExtResource("clock")
 
-[node name="DayLabel" type="Label" parent="."]
+[node name="TimeLabel" type="Label" parent="Layout/SafeArea/Bounds/Content/Clock"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 2.0
+offset_right = 57.0
+offset_bottom = 21.0
+mouse_filter = 2
+theme_type_variation = &"ClockReading"
+text = "12:00"
+vertical_alignment = 1
+
+[node name="DayLabel" type="Label" parent="Layout/SafeArea/Bounds/Content"]
 visible = false
-layout_mode = 2
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.65
+anchor_right = 0.5
+anchor_bottom = 0.65
+offset_left = -100.0
+offset_top = -15.0
+offset_right = 100.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
+theme_type_variation = &"DayReading"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DayHintAudio" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("1_click")

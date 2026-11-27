@@ -2,59 +2,59 @@
 
 [ext_resource type="Script" uid="uid://d0h3p3e3wcyfk" path="res://gui/inv_gear_ui.gd" id="1_ay1m6"]
 
-[ext_resource type="LabelSettings" uid="uid://c63b1gmd4qila" path="res://gui/theme/compact_text.tres" id="text_compact_text"]
 
 [node name="GearCardUI" type="TextureRect"]
-offset_right = 97.0
-offset_bottom = 66.0
+offset_right = 91.0
+offset_bottom = 62.0
 script = ExtResource("1_ay1m6")
-max_slot_number = null
-equipment_type = null
+max_slot_number = 3
+equipment_type = 0
 
 [node name="Icon" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = 3.99698
-offset_top = 2.00603
-offset_right = 35.997
-offset_bottom = 34.0061
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 29.0
+offset_bottom = 29.0
 expand_mode = 1
 stretch_mode = 3
 mouse_filter = 2
 
 [node name="Text" type="VBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 36.0
-offset_top = 3.0
-offset_right = 89.0
+offset_left = 33.0
+offset_top = 0.0
+offset_right = 91.0
 theme_type_variation = &"InventoryText"
 mouse_filter = 2
 
 [node name="Name" type="Label" parent="Text"]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(53, -1)
+custom_maximum_size = Vector2(58, -1)
 layout_mode = 2
-label_settings = ExtResource("text_compact_text")
+theme_type_variation = &"EquipmentText"
 autowrap_mode = 3
+mouse_filter = 2
 
 [node name="Durability" type="Label" parent="Text"]
 unique_name_in_owner = true
 layout_mode = 2
-label_settings = ExtResource("text_compact_text")
+theme_type_variation = &"EquipmentText"
 
 [node name="Slots" type="HBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 4.94871
-offset_top = 34.0075
-offset_right = 102.949
-offset_bottom = 64.0075
+offset_left = 0.0
+offset_top = 30.0
+offset_right = 91.0
+offset_bottom = 60.0
 theme_type_variation = &"InventorySlots"
 mouse_filter = 2
 
 [node name="Items" type="HBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 4.94871
-offset_top = 34.0075
-offset_right = 102.949
-offset_bottom = 64.0075
+offset_left = 0.0
+offset_top = 30.0
+offset_right = 91.0
+offset_bottom = 60.0
 theme_type_variation = &"InventorySlots"
 mouse_filter = 2

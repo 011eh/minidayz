@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"agronom"
 display_name = "Agronomist"
-description = "采集更多浆果，作物更不易枯萎。"
+description = "Gather more berries and keep crops from withering."
 icon_frame = 15

@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://gui/hud_navigation.gd" id="navigation"]
+[ext_resource type="PackedScene" path="res://gui/interface_layout.tscn" id="layout"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/control/gui_help-sheet0.png" id="pause"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/control/gui_pad_btn-sheet0.png" id="notebook"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/control/gui_btn_inventory-sheet0.png" id="inventory"]
+
+[node name="HUDNavigation" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("navigation")
+
+[node name="Layout" parent="." instance=ExtResource("layout")]
+
+[node name="Pause" type="TextureButton" parent="Layout/SafeArea/Bounds/Content"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -50.0
+offset_top = 32.0
+offset_bottom = 65.0
+grow_horizontal = 0
+focus_mode = 0
+texture_normal = ExtResource("pause")
+
+[node name="Notebook" type="TextureButton" parent="Layout/SafeArea/Bounds/Content"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -50.0
+offset_top = 67.0
+offset_bottom = 100.0
+grow_horizontal = 0
+focus_mode = 0
+texture_normal = ExtResource("notebook")
+
+[node name="Inventory" type="TextureButton" parent="Layout/SafeArea/Bounds/Content"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -50.0
+offset_right = 50.0
+grow_vertical = 0
+focus_mode = 0
+texture_normal = ExtResource("inventory")

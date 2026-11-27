@@ -25,7 +25,7 @@ func try_open(actor: Player) -> bool:
 			or not actor.can_process() or actor.status.health <= 0.0 or not $Contact.overlaps_area(actor.status.heat_probe):
 		return false
 	if locked:
-		actor.show_message(tr("Bunker door locked"))
+		actor.show_message("Bunker door locked")
 		return false
 	opened = true
 	set_deferred(&"collision_layer", 0)

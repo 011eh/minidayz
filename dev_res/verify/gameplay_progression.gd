@@ -576,7 +576,7 @@ func _panel_states() -> void:
 	hud.setup(_player)
 	var notifications: Array[bool] = []
 	_progression.notification_requested.connect(func(): notifications.append(true))
-	_check(panel.grid.columns == 2 and panel.buttons.size() == 16, "two columns and sixteen named perk buttons")
+	_check(panel.grid.columns == 8 and panel.buttons.size() == 16, "eight columns and sixteen named perk buttons")
 	_check(panel.state_for(&"metabolism") == &"locked" and panel.buy_button.disabled, "initially unaffordable")
 	_check(hud.experience_label.text == "XP 0", "constant HUD subtracts baseline")
 	panel.toggle()
@@ -591,7 +591,7 @@ func _panel_states() -> void:
 	_check(panel.cost_label.text == "Score to unlock: 500", "next purchase threshold shown without baseline")
 	_progression.add_xp(316)
 	_check(panel.state_for(&"runner") == &"affordable" and panel.state_for(&"metabolism") == &"learned", "all unlearned entries refresh on experience change")
-	_check(hud.experience_label.text == "XP 500" and "+" in hud.perks_button.text, "HUD updates and shows affordable perk hint")
+	_check(hud.experience_label.text == "XP 500" and hud.notification_icon.visible, "HUD updates and shows affordable perk hint")
 	_check(notifications.size() == 1, "experience notification is emitted once")
 	for button in panel.buttons.values():
 		var icon := button.icon as AtlasTexture

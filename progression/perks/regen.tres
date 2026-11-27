@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"regen"
 display_name = "Survivalist"
-description = "状态健康且生命低于50时额外自然回血。"
+description = "Gain extra natural healing while healthy and below 50 blood."
 icon_frame = 7

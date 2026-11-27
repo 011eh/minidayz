@@ -157,10 +157,10 @@ func _finish_fishing(actor_ref: WeakRef, generation: int, parent: Node, rod: Dur
 		return
 	if item != null:
 		if committed.dropped:
-			_feedback(actor, tr("My inventory is full. Dropped at my feet."), &"failure")
-		_feedback(actor, tr("Gotcha!"), &"success")
+			_feedback(actor, "My inventory is full. Dropped at my feet.", &"failure")
+		_feedback(actor, "Gotcha!", &"success")
 	else:
-		_feedback(actor, tr("Damn, slipped away."), &"failure")
+		_feedback(actor, "Damn, slipped away.", &"failure")
 	fished.emit(actor, project_item_id)
 
 func _consume_nest() -> void:

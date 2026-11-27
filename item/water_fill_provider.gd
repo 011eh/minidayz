@@ -20,10 +20,10 @@ func execute(item: Item, context: Object, arguments: Array) -> void:
 		return
 	var actor := context.inventory.owner as Node
 	if item.water_remaining >= WaterPump.CONTAINER_CAPACITY:
-		actor.call("show_message", tr("It's already full."), &"failure")
+		actor.call("show_message", "It's already full.", &"failure")
 		return
 	var pump := WaterPump.find_for(actor)
 	if pump != null:
 		pump.fill(actor, item)
 	elif is_instance_valid(actor) and actor.has_method("show_message"):
-		actor.call("show_message", tr("I need a water pump for that."), &"failure")
+		actor.call("show_message", "I need a water pump for that.", &"failure")

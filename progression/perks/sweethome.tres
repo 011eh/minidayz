@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"sweethome"
 display_name = "Sweet home"
-description = "室内暖区额外提供50%的热量。"
+description = "Indoor warm areas provide 50% more heat."
 icon_frame = 12

@@ -453,4 +453,4 @@ func _clear_sources() -> void:
 func _feedback() -> void:
 	var actor := get_parent()
 	if WorldActionContext.is_live(actor) and actor.has_method("show_message"):
-		actor.call("show_message", tr("I can't build here."), &"failure")
+		actor.call("show_message", "I can't build here.", &"failure")

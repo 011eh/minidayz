@@ -167,7 +167,7 @@ func _register_cases() -> void:
 	_add_case("combat/ranged_layers_target_layers_sync_after_ready", _case_target_layers_after_ready)
 	_add_case("combat/clothing_zero_durability_drops_cargo", _case_clothing_break)
 	_add_case("combat/player_death_signal", _case_death)
-	_add_case("combat/hud_ammo_and_crosshair", _case_hud)
+	_add_case("combat/hud_reload_and_crosshair", _case_hud)
 	_add_case("combat/combat_components_hud_signals_rebind_and_hint", _case_components_hud)
 	_add_case("combat/combat_components_melee_cast_hits_static_and_rejects_areas", _case_components_melee_cast)
 
@@ -719,13 +719,13 @@ func _case_empty_trigger(project_item_id: int) -> void:
 	var hud := load(HUD_SCENE).instantiate() as WeaponHUD
 	_host.add_child(hud)
 	hud.setup(_player)
-	_check(hud.ammo_label.visible and hud.ammo_label.text == "0 / 30", "空仓保留弹仓 / 备弹计数")
+	_check(not hud.ammo_label.visible and hud.ammo_label.text.is_empty(), "空仓未扣扳机时无常驻弹药文字")
 	_firer.trigger(false, Vector2.ZERO)
 	_firer.trigger(true, Vector2.RIGHT)
-	_check(hud.ammo_label.text == "EMPTY MAGAZINE", "空仓扣扳机才临时提示")
+	_check(hud.ammo_label.visible and hud.ammo_label.text == "EMPTY MAGAZINE", "空仓扣扳机才临时提示")
 	print("EMPTY_TRIGGER weapon=%s clicks=%d reloads=%d hint=%s" % [weapon.get_item_name(), clicks[0], starts[0], hud.ammo_label.text])
 	await _frames(roundi(2.1 * Engine.physics_ticks_per_second))
-	_check(hud.ammo_label.text == "0 / 30", "约 2 秒后恢复弹仓 / 备弹计数")
+	_check(not hud.ammo_label.visible and hud.ammo_label.text.is_empty(), "约 2 秒后清除空仓提示")
 
 func _case_same_frame_reload() -> void:
 	var pistol := _hold_ranged(ItemTestIds.PROJECT_PM)
@@ -1161,7 +1161,7 @@ func _case_hud() -> void:
 	_load_full(pistol)
 	_store(ItemTestIds.PROJECT_9X18_AMMO, 20)
 	hud.refresh()
-	_check(hud.ammo_label.visible and hud.ammo_label.text == "8 / 20", "显示弹仓 / 备弹：%s" % hud.ammo_label.text)
+	_check(not hud.ammo_label.visible and hud.ammo_label.text.is_empty() and pistol.get_round_count() == 8 and _firer.reserve_count(pistol) == 20, "持枪保留实际弹药且无常驻计数")
 	_firer.dispersion = pistol.get_resource().max_spread
 	hud.refresh()
 	_check(hud.crosshair_frame == 0, "最大散布时准星最宽")
@@ -1170,7 +1170,21 @@ func _case_hud() -> void:
 	_check(hud.crosshair_frame == 4, "基础散布时准星最紧")
 	_firer.reload_remaining = 1.0
 	hud.refresh()
-	_check(hud.ammo_label.text == "RELOAD", "换弹时显示 RELOAD")
+	_check(hud.reload_indicator.visible and not hud.ammo_label.visible, "换弹时显示图形并隐藏空仓提示")
+	var initial_region := (hud.reload_spinner.texture as AtlasTexture).region
+	_firer.reload_remaining = 0.01
+	hud._process(0.0)
+	_check((hud.reload_spinner.texture as AtlasTexture).region == Rect2(148, 148, 47, 47) and initial_region != (hud.reload_spinner.texture as AtlasTexture).region, "换弹末尾显示完整进度环的最后一帧")
+	await _frames(2)
+	var viewport_center := hud.layout.content.get_global_transform_with_canvas() * (hud.layout.content.size / 2.0)
+	_player.global_position = _player.get_canvas_transform().affine_inverse() * viewport_center
+	hud._process(0.0)
+	var initial_position := hud.reload_indicator.position
+	_player.position.x += 20.0
+	hud._process(0.0)
+	_check(hud.reload_indicator.position.x > initial_position.x, "换弹图跟随角色屏幕位置")
+	hud.setup(null)
+	_check(not hud.reload_indicator.visible and not hud.crosshair.visible and not hud.ammo_label.visible, "空绑定立即清理所有武器图文")
 
 func _case_components_hud() -> void:
 	var canvas := CanvasLayer.new()
@@ -1182,26 +1196,26 @@ func _case_components_hud() -> void:
 	_load_full(pistol)
 	var reserve := _store(ItemTestIds.PROJECT_9X18_AMMO, 20)
 	await _frames(3)
-	_check(hud.ammo_label.text == "8 / 20", "库存通知自动更新弹仓与备弹")
+	_check(not hud.ammo_label.visible and pistol.get_round_count() == 8 and _firer.reserve_count(pistol) == 20, "库存通知后无常驻计数且弹药正确")
 	reserve.number += 1
 	await _frames(2)
-	_check(hud.ammo_label.text == "8 / 21", "备弹实例变化自动更新计数")
+	_check(not hud.ammo_label.visible and _firer.reserve_count(pistol) == 21, "备弹实例变化后仍无常驻计数")
 	reserve.number -= 1
 	await _frames(2)
-	_check(hud.ammo_label.text == "8 / 20", "备弹数量恢复自动更新计数")
+	_check(not hud.ammo_label.visible and _firer.reserve_count(pistol) == 20, "备弹恢复后仍无常驻计数")
 	_firer.dispersion = pistol.get_resource().basic_spread
 	_check(_firer.fire(pistol, Vector2.RIGHT), "实际开火")
-	_check(hud.ammo_label.text == "7 / 20", "开火信号立即更新弹仓")
+	_check(not hud.ammo_label.visible and pistol.get_round_count() == 7, "开火后弹仓正确且清除提示")
 	_check(_firer.start_reload(), "实际补弹")
-	_check(hud.ammo_label.text == "RELOAD", "换弹开始信号立即更新")
+	_check(hud.reload_indicator.visible and not hud.ammo_label.visible, "换弹开始信号立即显示图形")
 	_firer.tick(pistol.get_resource().reload_time, false)
-	_check(hud.ammo_label.text == "8 / 19", "换弹结束信号更新弹仓与备弹")
+	_check(not hud.reload_indicator.visible and not hud.ammo_label.visible and pistol.get_round_count() == 8 and _firer.reserve_count(pistol) == 19, "换弹结束立即隐藏图形且弹药正确")
 	_player.weapon_hands.request(PlayerInventory.EquipmentType.MELEE_WEAPON)
 	await _frames(9)
 	_check(not hud.ammo_label.visible, "切换冷却结束后自动隐藏弹药")
 	_player.weapon_hands.request(PlayerInventory.EquipmentType.PISTOL)
 	await _frames(9)
-	_check(hud.ammo_label.text == "8 / 19" and hud.ammo_label.visible, "切回手枪自动显示")
+	_check(not hud.ammo_label.visible and pistol.get_round_count() == 8 and _firer.reserve_count(pistol) == 19, "切回手枪无常驻计数且弹药正确")
 	_player.state_machine.transition_to("Aim")
 	hud._process(0.0)
 	_check(hud.crosshair.visible, "进入瞄准后的同一显示帧立即显示准星")
@@ -1230,10 +1244,10 @@ func _case_components_hud() -> void:
 	for round_index in range(pistol.get_round_count()):
 		pistol.consume_round()
 	await _frames(2)
-	_check(hud.ammo_label.text == "0 / 19", "自然空仓仍显示计数")
+	_check(not hud.ammo_label.visible and pistol.get_round_count() == 0 and _firer.reserve_count(pistol) == 19, "自然空仓无常驻计数且备弹不变")
 	_firer.trigger(false, Vector2.ZERO)
 	_firer.trigger(true, Vector2.RIGHT)
-	_check(hud.ammo_label.text == "EMPTY MAGAZINE", "空响信号显示临时提示")
+	_check(hud.ammo_label.visible and hud.ammo_label.text == "EMPTY MAGAZINE", "空响信号显示临时提示")
 	if DisplayServer.get_name() != "headless":
 		DirAccess.make_dir_recursive_absolute("res://dev_res/verify/out/combat_hud")
 		_player.global_position = Vector2(540, 360)
@@ -1243,7 +1257,7 @@ func _case_components_hud() -> void:
 		var screenshot := get_viewport().get_texture().get_image()
 		_check(screenshot != null and screenshot.save_png("res://dev_res/verify/out/combat_hud/hud_empty.png") == OK, "保存实际 HUD 截图")
 	await _frames(roundi(2.1 * Engine.physics_ticks_per_second))
-	_check(hud.ammo_label.text == "0 / 19", "提示结束后自动恢复计数")
+	_check(not hud.ammo_label.visible and hud.ammo_label.text.is_empty() and _firer.reserve_count(pistol) == 19, "提示结束后自动清除且备弹不变")
 
 func _case_components_melee_cast() -> void:
 	_equip(ItemTestIds.PROJECT_CROWBAR)

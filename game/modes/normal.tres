@@ -4,4 +4,4 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "普通生存"
+display_name = "Normal survival"

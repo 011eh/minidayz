@@ -1,13 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://cedqln17eotwh"]
+[gd_scene load_steps=3 format=3 uid="uid://cedqln17eotwh"]
 
 [ext_resource type="Texture2D" uid="uid://dpgmy5gfjginb" path="res://asset/images/gui/inventory/gui_pickpile_panel-sheet0.png" id="1_hee1h"]
 [ext_resource type="Script" uid="uid://bww7daglksnmi" path="res://gui/pick_pile_item_ui.gd" id="2_f1xw3"]
 
-[ext_resource type="LabelSettings" uid="uid://c8k1c604xhbok" path="res://gui/theme/ground_text.tres" id="text_ground_text"]
-[ext_resource type="LabelSettings" uid="uid://ir3trg1pchwp" path="res://gui/theme/slot_text.tres" id="text_slot_text"]
 
 [node name="PickPileItemUI" type="TextureRect"]
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(108, 33)
 offset_right = 108.0
 offset_bottom = 33.0
 texture = ExtResource("1_hee1h")
@@ -15,12 +13,12 @@ script = ExtResource("2_f1xw3")
 
 [node name="Icon" type="TextureRect" parent="."]
 layout_mode = 1
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 31.0
-offset_bottom = 31.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 33.0
+offset_bottom = 33.0
 pivot_offset = Vector2(15, 15)
-expand_mode = 3
+expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 
@@ -36,24 +34,25 @@ color = Color(0, 0, 0, 0)
 
 [node name="Text" type="VBoxContainer" parent="Info"]
 layout_mode = 0
-offset_left = 31.0
+offset_left = 35.0
 offset_right = 106.0
+offset_top = 1.0
 theme_type_variation = &"InventoryText"
 mouse_filter = 2
 
 [node name="Name" type="Label" parent="Info/Text"]
 unique_name_in_owner = true
-custom_maximum_size = Vector2(75, -1)
+custom_maximum_size = Vector2(71, -1)
 layout_mode = 2
 mouse_filter = 2
-label_settings = ExtResource("text_ground_text")
+theme_type_variation = &"GroundItemText"
 autowrap_mode = 3
 
 [node name="NumberOrDurability" type="Label" parent="Info/Text"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-label_settings = ExtResource("text_ground_text")
+theme_type_variation = &"GroundItemText"
 clip_text = true
 
 [node name="BulletNumber" type="Label" parent="Info"]
@@ -69,7 +68,7 @@ offset_bottom = 12.0
 grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
-label_settings = ExtResource("text_slot_text")
+theme_type_variation = &"SlotText"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true

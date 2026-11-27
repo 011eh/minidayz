@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://gui/status/panel.tscn" id="panel"]
+[ext_resource type="Script" path="res://gui/status/radiation_hud.gd" id="script"]
+[ext_resource type="Theme" path="res://gui/theme/interface.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/status/gui_panel-sheet2.png" id="background"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/status/gui_rad_bar-sheet0.png" id="bar"]
+
+[node name="RadiationHUD" instance=ExtResource("panel")]
+theme = ExtResource("theme")
+texture = ExtResource("background")
+script = ExtResource("script")
+
+[node name="Bar" parent="." index="0"]
+value = 0.0
+texture_progress = ExtResource("bar")
+
+[node name="RadiationReading" type="Label" parent="." index="1"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 21.0
+offset_top = 5.0
+offset_right = 59.0
+offset_bottom = 15.0
+mouse_filter = 2
+theme_type_variation = &"RadiationReading"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -23,7 +23,7 @@ func _run() -> void:
 		_error("截图超时")
 		_finish(1))
 	var args := Support.parse_args(OS.get_cmdline_user_args(),
-		["--template", "--seed", "--out", "--level", "--block", "--blocks-wide"], ["--world"])
+		["--template", "--seed", "--out", "--out-dir", "--level", "--block", "--blocks-wide"], ["--world"])
 	if args.has("error"):
 		_error(args.error)
 		_finish(1)
@@ -55,6 +55,7 @@ func _run() -> void:
 	var level_value := levels[0]
 	var blocks_wide := widths[0] if world_mode else 1
 	var path: String = "res://environment/ground.tscn" if world_mode else args["--template"]
+	var output_dir: String = args.get("--out-dir", OUTPUT_DIR)
 	var filename: String = args.get("--out", "")
 	if filename.is_empty():
 		filename = "world_seed%d_level%d_block%d_%d_wide%d.png" % [
@@ -117,12 +118,12 @@ func _run() -> void:
 	if captured == null or captured.is_empty():
 		_error("视口没有图像数据；请用非 headless 模式运行")
 	elif _errors == 0:
-		if DirAccess.make_dir_recursive_absolute(OUTPUT_DIR) != OK:
+		if DirAccess.make_dir_recursive_absolute(output_dir) != OK:
 			_error("无法创建截图目录")
-		elif captured.save_png(OUTPUT_DIR.path_join(filename)) != OK:
+		elif captured.save_png(output_dir.path_join(filename)) != OK:
 			_error("无法保存 PNG")
 		else:
-			print("SNAPSHOT_SAVED %s size=%s" % [OUTPUT_DIR.path_join(filename), CAPTURE_SIZE])
+			print("SNAPSHOT_SAVED %s size=%s" % [output_dir.path_join(filename), CAPTURE_SIZE])
 	_viewport.queue_free()
 	await process_frame
 	_collect_engine_errors()

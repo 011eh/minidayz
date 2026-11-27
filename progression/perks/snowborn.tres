@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"snowborn"
 display_name = "Snowborn"
-description = "环境体温修正增加2。"
+description = "Environmental temperature adjustment increases by 2."
 icon_frame = 5

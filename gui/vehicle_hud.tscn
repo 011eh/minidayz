@@ -1,98 +1,97 @@
-[gd_scene format=3 uid="uid://dy8nxkdfh4cu2"]
+[gd_scene load_steps=11 format=3 uid="uid://dy8nxkdfh4cu2"]
 
 [ext_resource type="Script" uid="uid://cxy7n8fmtirp" path="res://gui/vehicle_hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://gui/interface_layout.tscn" id="layout"]
+[ext_resource type="Theme" path="res://gui/theme/interface.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/vehicle/gui_car_bg-sheet0.png" id="background"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/vehicle/gui_car_condition-sheet0.png" id="condition"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/vehicle/gui_car_fuel-sheet0.png" id="fuel"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/vehicle/gui_car_disable_icon-sheet1.png" id="disabled"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/vehicle/gui_car_nofuel_icon-sheet0.png" id="no_fuel"]
 
-[sub_resource type="StyleBoxFlat" id="Panel_background"]
-bg_color = Color(0.035, 0.045, 0.035, 0.85)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.45, 0.48, 0.4, 1)
+[sub_resource type="AtlasTexture" id="Condition_fill"]
+atlas = ExtResource("condition")
+region = Rect2(0, 0, 5, 35)
 
-[sub_resource type="StyleBoxFlat" id="Bar_background"]
-bg_color = Color(0.16, 0.18, 0.15, 1)
-
-[sub_resource type="StyleBoxFlat" id="Fuel_fill"]
-bg_color = Color(0.8, 0.67, 0.22, 1)
-
-[sub_resource type="StyleBoxFlat" id="Health_fill"]
-bg_color = Color(0.38, 0.67, 0.28, 1)
+[sub_resource type="AtlasTexture" id="Fuel_fill"]
+atlas = ExtResource("fuel")
+region = Rect2(0, 0, 5, 35)
 
 [node name="VehicleHUD" type="Control"]
 visible = false
 layout_mode = 3
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -232.0
-offset_top = 100.0
-offset_right = -20.0
-offset_bottom = 234.0
-grow_horizontal = 0
-mouse_filter = 2
-script = ExtResource("1_hud")
-
-[node name="Panel" type="Panel" parent="."]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("Panel_background")
+theme = ExtResource("theme")
+texture_filter = 1
+script = ExtResource("1_hud")
 
-[node name="Title" type="Label" parent="Panel"]
-offset_left = 12.0
-offset_top = 6.0
-offset_right = 200.0
-offset_bottom = 27.0
-theme_override_font_sizes/font_size = 15
+[node name="Layout" parent="." instance=ExtResource("layout")]
+
+[node name="Gauge" type="Control" parent="Layout/SafeArea/Bounds/Content"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1.0
+offset_top = 58.0
+offset_right = 40.0
+offset_bottom = 111.0
 mouse_filter = 2
 
-[node name="Fuel" type="Label" parent="Panel"]
-offset_left = 12.0
-offset_top = 30.0
-offset_right = 200.0
-offset_bottom = 46.0
-theme_override_font_sizes/font_size = 12
+[node name="HealthBar" type="TextureProgressBar" parent="Layout/SafeArea/Bounds/Content/Gauge"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 3.0
+offset_right = 13.0
+offset_bottom = 38.0
 mouse_filter = 2
-
-[node name="FuelBar" type="ProgressBar" parent="Panel"]
-offset_left = 12.0
-offset_top = 49.0
-offset_right = 200.0
-offset_bottom = 58.0
 step = 0.0
-show_percentage = false
-mouse_filter = 2
-theme_override_styles/background = SubResource("Bar_background")
-theme_override_styles/fill = SubResource("Fuel_fill")
+value = 100.0
+fill_mode = 3
+texture_progress = SubResource("Condition_fill")
 
-[node name="Health" type="Label" parent="Panel"]
-offset_left = 12.0
-offset_top = 66.0
-offset_right = 200.0
-offset_bottom = 82.0
-theme_override_font_sizes/font_size = 12
+[node name="FuelBar" type="TextureProgressBar" parent="Layout/SafeArea/Bounds/Content/Gauge"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 26.0
+offset_top = 3.0
+offset_right = 31.0
+offset_bottom = 38.0
 mouse_filter = 2
-
-[node name="HealthBar" type="ProgressBar" parent="Panel"]
-offset_left = 12.0
-offset_top = 85.0
-offset_right = 200.0
-offset_bottom = 94.0
 step = 0.0
-show_percentage = false
-mouse_filter = 2
-theme_override_styles/background = SubResource("Bar_background")
-theme_override_styles/fill = SubResource("Health_fill")
+value = 100.0
+fill_mode = 3
+texture_progress = SubResource("Fuel_fill")
 
-[node name="Warnings" type="Label" parent="Panel"]
-offset_left = 12.0
-offset_top = 103.0
-offset_right = 200.0
-offset_bottom = 123.0
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.5, 0.25, 1)
+[node name="Background" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Gauge"]
+layout_mode = 0
+offset_right = 39.0
+offset_bottom = 53.0
 mouse_filter = 2
+texture = ExtResource("background")
+
+[node name="HealthWarning" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Gauge"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 5.0
+offset_top = 42.0
+offset_right = 16.0
+offset_bottom = 53.0
+mouse_filter = 2
+texture = ExtResource("disabled")
+
+[node name="FuelWarning" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Gauge"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 23.0
+offset_top = 42.0
+offset_right = 34.0
+offset_bottom = 53.0
+mouse_filter = 2
+texture = ExtResource("no_fuel")

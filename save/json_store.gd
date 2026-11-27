@@ -39,14 +39,15 @@ static func write_record(path: String, record: Dictionary) -> Error:
 static func read_record(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
-		return {"error": FileAccess.get_open_error(), "message": "存档文件无法读取。"}
+		return {"error": FileAccess.get_open_error(), "message": "The save file could not be read."}
 	var encoded := file.get_as_text()
 	file.close()
 	var parser := JSON.new()
 	if parser.parse(encoded) != OK:
-		return {"error": ERR_PARSE_ERROR, "message": "存档文件损坏（第 %d 行）。" % parser.get_error_line()}
+		return {"error": ERR_PARSE_ERROR, "message": "The save file is corrupt (line %s)." % parser.get_error_line(),
+			"display_message": InterfaceMessage.new("The save file is corrupt (line %s).", [parser.get_error_line()])}
 	if not parser.data is Dictionary or not SaveRecord.json_value(parser.data) or not _restore_precision(parser.data):
-		return {"error": ERR_INVALID_DATA, "message": "存档内容格式无效。"}
+		return {"error": ERR_INVALID_DATA, "message": "The save contents are invalid."}
 	return {"error": OK, "data": parser.data, "message": ""}
 
 static func _normalized_numbers(record: Dictionary) -> Dictionary:

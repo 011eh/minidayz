@@ -3,23 +3,92 @@
 [ext_resource type="AudioStream" uid="uid://5ue1cfgs4xt1" path="res://asset/media/effect/md_perk_2.ogg" id="audio"]
 [ext_resource type="Script" uid="uid://d0mbj5srxtqtb" path="res://gui/perks/experience_hud.gd" id="hud"]
 
-[node name="ExperienceHUD" type="HBoxContainer" unique_id=1988035942]
-offset_left = 1010.0
-offset_top = 18.0
-offset_right = 1260.0
-offset_bottom = 54.0
+[ext_resource type="PackedScene" path="res://gui/interface_layout.tscn" id="layout"]
+[ext_resource type="Theme" path="res://gui/theme/interface.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/portrait/gui_btn_perks_notify-sheet0.png" id="notify"]
+
+[node name="ExperienceHUD" type="Control" unique_id=1988035942]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/separation = 16
+theme = ExtResource("theme")
 script = ExtResource("hud")
 
-[node name="Experience" type="Label" parent="." unique_id=813118923]
-layout_mode = 2
+[node name="Layout" parent="." instance=ExtResource("layout")]
+
+[node name="Perks" type="TextureButton" parent="Layout/SafeArea/Bounds/Content" unique_id=1751965723]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 33.0
+offset_bottom = 35.0
+focus_mode = 0
+tooltip_text = "Perks [P]"
+
+[node name="Outerwear" type="TextureRect" parent="Layout/SafeArea/Bounds/Content"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 36.0
+offset_bottom = 35.0
+mouse_filter = 2
+
+[node name="Vest" type="TextureRect" parent="Layout/SafeArea/Bounds/Content"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 36.0
+offset_bottom = 35.0
+mouse_filter = 2
+
+[node name="Backpack" type="TextureRect" parent="Layout/SafeArea/Bounds/Content"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 37.0
+offset_bottom = 35.0
+mouse_filter = 2
+
+[node name="Helmet" type="TextureRect" parent="Layout/SafeArea/Bounds/Content"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 36.0
+offset_bottom = 35.0
+mouse_filter = 2
+
+[node name="Experience" type="Label" parent="Layout/SafeArea/Bounds/Content" unique_id=813118923]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1.0
+offset_top = 38.0
+offset_right = 36.0
+offset_bottom = 47.0
+mouse_filter = 2
+theme_type_variation = &"ExperienceReading"
 text = "XP 0"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Perks" type="Button" parent="." unique_id=1751965723]
-layout_mode = 2
-text = "Perks [P]"
+[node name="Notification" type="TextureRect" parent="Layout/SafeArea/Bounds/Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 30.0
+offset_top = 44.0
+offset_right = 41.0
+offset_bottom = 55.0
+mouse_filter = 2
+texture = ExtResource("notify")
 
 [node name="NotificationAudio" type="AudioStreamPlayer" parent="." unique_id=1969397005]
 stream = ExtResource("audio")

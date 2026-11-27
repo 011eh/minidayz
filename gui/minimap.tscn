@@ -3,14 +3,18 @@
 [ext_resource type="Resource" uid="uid://b2rqojitil0oy" path="res://gui/minimap_icons.tres" id="icons"]
 [ext_resource type="Script" uid="uid://dxoqyl7k2by4a" path="res://gui/minimap.gd" id="map"]
 [ext_resource type="AudioStream" uid="uid://dk1ul671scwge" path="res://asset/media/effect/radio_noise.ogg" id="radio"]
+[ext_resource type="PackedScene" path="res://gui/interface_layout.tscn" id="layout"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/pad/pad_list-sheet0.png" id="paper"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/control/pad_icon_close-sheet0.png" id="close"]
+[ext_resource type="Texture2D" path="res://asset/images/gui/control/pad_page_switch-sheet0.png" id="arrow"]
 
-[sub_resource type="StyleBoxFlat" id="window_style"]
-bg_color = Color(0.72, 0.7, 0.62, 0.98)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.22, 0.25, 0.21, 1)
+[sub_resource type="AtlasTexture" id="close_ink"]
+atlas = ExtResource("close")
+region = Rect2(15, 14, 22, 20)
+
+[sub_resource type="AtlasTexture" id="arrow_ink"]
+atlas = ExtResource("arrow")
+region = Rect2(13, 17, 25, 15)
 
 [node name="Minimap" type="Control"]
 visible = false
@@ -28,53 +32,161 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 color = Color(0, 0, 0, 0.55)
 
-[node name="Window" type="Panel" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -202.0
-offset_right = 200.0
-offset_bottom = 202.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("window_style")
+[node name="Layout" parent="." instance=ExtResource("layout")]
 
-[node name="Title" type="Label" parent="Window"]
-offset_left = 40.0
-offset_top = 8.0
-offset_right = 360.0
-offset_bottom = 32.0
-theme_override_colors/font_color = Color(0.1, 0.12, 0.1, 1)
+[node name="Paper" type="Control" parent="Layout/SafeArea/Bounds/Content"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 202.0
+offset_bottom = 246.0
+
+[node name="Tabs" type="Control" parent="Layout/SafeArea/Bounds/Content/Paper"]
+mouse_filter = 2
+
+[node name="Tasks" type="Button" parent="Layout/SafeArea/Bounds/Content/Paper/Tabs"]
+layout_mode = 0
+offset_left = -64.0
+offset_top = 55.0
+offset_right = 19.0
+offset_bottom = 85.0
+theme_type_variation = &"NotebookTab"
+toggle_mode = true
+text = "Tasks"
+alignment = 0
+
+[node name="Guides" type="Button" parent="Layout/SafeArea/Bounds/Content/Paper/Tabs"]
+layout_mode = 0
+offset_left = -64.0
+offset_top = 95.0
+offset_right = 19.0
+offset_bottom = 125.0
+theme_type_variation = &"NotebookTab"
+toggle_mode = true
+text = "Guides"
+alignment = 0
+
+[node name="Crafting" type="Button" parent="Layout/SafeArea/Bounds/Content/Paper/Tabs"]
+layout_mode = 0
+offset_left = -64.0
+offset_top = 135.0
+offset_right = 19.0
+offset_bottom = 165.0
+theme_type_variation = &"NotebookTab"
+toggle_mode = true
+text = "Crafting"
+alignment = 0
+
+[node name="Map" type="Button" parent="Layout/SafeArea/Bounds/Content/Paper/Tabs"]
+layout_mode = 0
+offset_left = -64.0
+offset_top = 175.0
+offset_right = 19.0
+offset_bottom = 205.0
+theme_type_variation = &"NotebookTab"
+toggle_mode = true
 text = "Map"
+alignment = 0
 
-[node name="Map" type="Control" parent="Window"]
-texture_filter = 1
-offset_left = 40.0
-offset_top = 42.0
-offset_right = 360.0
-offset_bottom = 362.0
+[node name="Background" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Paper"]
+layout_mode = 0
+offset_right = 202.0
+offset_bottom = 246.0
+mouse_filter = 2
+texture = ExtResource("paper")
+
+[node name="PageTitle" type="Label" parent="Layout/SafeArea/Bounds/Content/Paper"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 29.0
+offset_right = 158.0
+offset_bottom = 54.0
+theme_type_variation = &"NotebookTitle"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PageText" type="Label" parent="Layout/SafeArea/Bounds/Content/Paper"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 59.0
+offset_right = 167.0
+offset_bottom = 209.0
+theme_type_variation = &"NotebookText"
+autowrap_mode = 3
+
+[node name="MapScroll" type="ScrollContainer" parent="Layout/SafeArea/Bounds/Content/Paper"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 15.0
+offset_top = 55.0
+offset_right = 175.0
+offset_bottom = 215.0
+follow_focus = true
+
+[node name="Map" type="Control" parent="Layout/SafeArea/Bounds/Content/Paper/MapScroll"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 320)
+layout_mode = 2
 mouse_filter = 2
 
-[node name="Markers" type="Control" parent="Window/Map"]
+[node name="Markers" type="Control" parent="Layout/SafeArea/Bounds/Content/Paper/MapScroll/Map"]
+unique_name_in_owner = true
 mouse_filter = 2
 
-[node name="Player" type="TextureRect" parent="Window/Map"]
+[node name="Player" type="TextureRect" parent="Layout/SafeArea/Bounds/Content/Paper/MapScroll/Map"]
+unique_name_in_owner = true
 mouse_filter = 2
 
-[node name="Close" type="Button" parent="Window"]
-offset_left = 260.0
-offset_top = 368.0
-offset_right = 360.0
-offset_bottom = 396.0
-text = "Close (M)"
+[node name="Close" type="TextureButton" parent="Layout/SafeArea/Bounds/Content/Paper"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 161.0
+offset_top = 17.0
+offset_right = 183.0
+offset_bottom = 37.0
+texture_normal = SubResource("close_ink")
+ignore_texture_size = true
+stretch_mode = 0
+tooltip_text = "Close (M)"
+
+[node name="Previous" type="TextureButton" parent="Layout/SafeArea/Bounds/Content/Paper"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 11.0
+offset_top = 213.0
+offset_right = 36.0
+offset_bottom = 228.0
+texture_normal = SubResource("arrow_ink")
+ignore_texture_size = true
+stretch_mode = 0
+flip_h = true
+tooltip_text = "Previous page"
+
+[node name="Next" type="TextureButton" parent="Layout/SafeArea/Bounds/Content/Paper"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 142.0
+offset_top = 214.0
+offset_right = 167.0
+offset_bottom = 229.0
+texture_normal = SubResource("arrow_ink")
+ignore_texture_size = true
+stretch_mode = 0
+tooltip_text = "Next page"
+
+[node name="PageNumber" type="Label" parent="Layout/SafeArea/Bounds/Content/Paper"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 36.0
+offset_top = 216.0
+offset_right = 142.0
+offset_bottom = 230.0
+theme_type_variation = &"NotebookText"
+horizontal_alignment = 1
 
 [node name="RadioAudio" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("radio")

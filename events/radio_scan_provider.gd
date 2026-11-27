@@ -28,9 +28,9 @@ func execute(item: Item, context: Object, arguments: Array) -> void:
 		return
 	var actor := context.inventory.owner as Player
 	if item.durability <= 0.0:
-		actor.show_message(tr("The radio battery is empty."), &"failure")
+		actor.show_message("The radio battery is empty.", &"failure")
 		return
 	var found := map_state.scan(actor)
 	if found >= 0:
 		(item as DurabilityItem).wear(SCAN_COST)
-		actor.show_message(tr("Wreck locations added to the map.") if found > 0 else tr("No signals nearby."))
+		actor.show_message("Wreck locations added to the map." if found > 0 else "No signals nearby.")

@@ -6,6 +6,8 @@ signal item_clicked(card: InventoryCard, position: Vector2, title: StringName, o
 const EQUIPMENT_TYPE = PlayerInventory.EquipmentType
 const NUMBER_FORMAT = '%d'
 
+var _pressed_item: Item
+
 @onready var icon := $Icon as TextureRect
 @onready var number_or_durability := %NumberOrDurability as Label
 
@@ -60,12 +62,30 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 	else:
 		item_actions.inventory.move(data.source, slot_ref, data.item)
 
+func _notification(what: int) -> void:
+	super._notification(what)
+	if what == NOTIFICATION_DRAG_BEGIN or what == NOTIFICATION_DRAG_END or what == NOTIFICATION_EXIT_TREE:
+		_pressed_item = null
+	elif what == NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree():
+		_pressed_item = null
+
 func _gui_input(event: InputEvent) -> void:
-	if can_drag_item() \
-			and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT \
-			and event.is_pressed() and item_actions != null:
+	if not event is InputEventMouseButton:
+		return
+	if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed and can_drag_item():
+		_pressed_item = null
 		_show_item_menu()
 		accept_event()
+	elif event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_pressed_item = item if can_drag_item() else null
+		else:
+			var clicked := _pressed_item != null and _pressed_item == item and can_drag_item() \
+				and Rect2(Vector2.ZERO, size).has_point(event.position) and not get_viewport().gui_is_dragging()
+			_pressed_item = null
+			if clicked:
+				_show_item_menu()
+				accept_event()
 
 func _show_item_menu() -> void:
 	item_clicked.emit(self, global_position, item.get_item_name(), item_actions.create_options(item))

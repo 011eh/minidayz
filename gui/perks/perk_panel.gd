@@ -8,7 +8,9 @@ const ICON_COLUMNS := 5
 const ICON_STRIDE := 92
 const ICON_SIZE := 90
 const DEFAULT_SELECTION := &"metabolism"
-const STATE_COLORS := {&"learned": Color("a8d09a"), &"affordable": Color("e9c879"), &"locked": Color("8c9299")}
+const PANEL_SIZE := Vector2(788, 350)
+const DISPLAY_ORDER: Array[StringName] = [&"metabolism", &"spotter", &"runner", &"header", &"meleedef", &"meleeatk", &"trunkster", &"agronom", &"sweethome", &"snowborn", &"hamster", &"regen", &"farmer", &"camel", &"hunter", &"eye"]
+const STATE_COLORS := {&"learned": Color(0.65, 0.65, 0.65), &"affordable": Color.WHITE, &"locked": Color(1, 1, 1, 0.5)}
 
 var player: Player
 var selected := DEFAULT_SELECTION
@@ -18,20 +20,35 @@ var is_open: bool:
 var _is_open := false
 var _bindings := SignalBindings.new()
 
-@onready var grid: GridContainer = $Window/Margin/Content/Body/Grid
-@onready var experience_label: Label = $Window/Margin/Content/Experience
-@onready var detail_title: Label = $Window/Margin/Content/Body/Details/Title
-@onready var description_label: Label = $Window/Margin/Content/Body/Details/Description
-@onready var cost_label: Label = $Window/Margin/Content/Body/Details/Cost
-@onready var buy_button: Button = $Window/Margin/Content/Body/Details/Buy
+@onready var layout: InterfaceLayout = $Layout
+@onready var window: PanelContainer = %Window
+@onready var grid_scroll: ScrollContainer = %GridScroll
+@onready var grid: GridContainer = %Grid
+@onready var experience_label: Label = %Experience
+@onready var detail_title: Label = %Title
+@onready var description_label: Label = %Description
+@onready var cost_label: Label = %Cost
+@onready var buy_button: Button = %Buy
+@onready var close_button: TextureButton = %Close
 @onready var learn_audio: AudioStreamPlayer = $LearnAudio
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED and is_node_ready():
+		refresh()
 
 func _ready() -> void:
 	visibility_changed.connect(_sync_open_state)
-	$Window/Margin/Content/Tabs/Close.pressed.connect(close)
+	close_button.pressed.connect(close)
+	layout.layout_changed.connect(_arrange_window)
+	grid_scroll.get_h_scroll_bar().theme_type_variation = &"NotebookHScrollBar"
 	buy_button.pressed.connect(buy_selected)
 	learn_audio.stream = AudioStreams.one_shot(learn_audio.stream)
 	setup(player)
+	_arrange_window()
+
+func _arrange_window() -> void:
+	window.size = Vector2(minf(PANEL_SIZE.x, layout.content.size.x), PANEL_SIZE.y)
+	window.position = ((layout.content.size - window.size) / 2).floor()
 
 func _enter_tree() -> void:
 	if is_node_ready():
@@ -73,22 +90,21 @@ func _build_buttons() -> void:
 	buttons.clear()
 	if not is_instance_valid(player) or player.progression.catalog == null:
 		return
-	for id in player.progression.catalog.layout:
+	for id in DISPLAY_ORDER:
 		var perk := player.progression.catalog.perk(id)
 		if perk == null:
 			continue
 		var button := Button.new()
 		button.name = String(id)
-		button.custom_minimum_size = Vector2(206, 54)
-		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		button.expand_icon = true
-		button.add_theme_constant_override(&"icon_max_width", 44)
-		button.add_theme_font_size_override(&"font_size", 14)
+		button.custom_minimum_size = Vector2(95, 95)
+		button.theme_type_variation = &"PerkIconButton"
+		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var icon := AtlasTexture.new()
 		icon.atlas = ICON_SHEET
 		icon.region = Rect2(Vector2(perk.icon_frame % ICON_COLUMNS, perk.icon_frame / ICON_COLUMNS) * ICON_STRIDE + Vector2.ONE, Vector2.ONE * ICON_SIZE)
 		button.icon = icon
 		button.pressed.connect(select_perk.bind(id))
+		button.focus_entered.connect(_reveal_perk.bind(id))
 		grid.add_child(button)
 		buttons[id] = button
 
@@ -103,31 +119,35 @@ func refresh() -> void:
 	if not is_node_ready():
 		return
 	var progression: PlayerProgression = player.progression if is_instance_valid(player) else null
-	experience_label.text = "Experience: %d" % (progression.display_experience() if progression != null else 0)
+	experience_label.text = tr("Experience: %d") % (progression.display_experience() if progression != null else 0)
 	for id in buttons:
 		var perk := progression.catalog.perk(id)
 		var state := state_for(id)
 		var button := buttons[id]
-		button.text = "%s%s\n%s" % ["> " if id == selected else "", perk.display_name, String(state).capitalize()]
-		button.add_theme_color_override(&"font_color", STATE_COLORS[state])
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color("232b30")
-		style.border_color = STATE_COLORS[state]
-		style.set_border_width_all(2 if id == selected else 1)
-		style.content_margin_left = 5
-		style.content_margin_right = 5
-		button.add_theme_stylebox_override(&"normal", style)
+		button.tooltip_text = tr(perk.display_name)
+		button.theme_type_variation = &"SelectedPerkIconButton" if id == selected else &"PerkIconButton"
+		for color_name in [&"icon_normal_color", &"icon_hover_color", &"icon_pressed_color", &"icon_focus_color"]:
+			button.add_theme_color_override(color_name, STATE_COLORS[state])
 	var chosen := progression.catalog.perk(selected) if progression != null else null
-	detail_title.text = chosen.display_name if chosen != null else "Perks"
-	description_label.text = chosen.description if chosen != null else ""
-	cost_label.text = "Score to unlock: %d" % (progression.next_perk_cost() - ProgressionData.EXPERIENCE_BASELINE) if progression != null else ""
-	buy_button.text = "Learned" if state_for(selected) == &"learned" else "Learn perk"
+	detail_title.text = tr(chosen.display_name) if chosen != null else tr("Perks")
+	description_label.text = tr(chosen.description) if chosen != null else ""
+	cost_label.text = tr("Score to unlock: %d") % (progression.next_perk_cost() - ProgressionData.EXPERIENCE_BASELINE) if progression != null else ""
+	buy_button.text = tr("Learned") if state_for(selected) == &"learned" else tr("Learn perk")
 	buy_button.disabled = not _can_act() or progression == null or not progression.can_buy(selected)
 
 func select_perk(id: StringName) -> void:
 	if buttons.has(id):
 		selected = id
 		refresh()
+		if is_visible_in_tree():
+			buttons[id].grab_focus()
+		_reveal_perk(id)
+
+func _reveal_perk(id: StringName) -> void:
+	var button := buttons[id]
+	# Round outward because the scroll offset is integral even on fractional canvases.
+	grid_scroll.scroll_horizontal = clampi(grid_scroll.scroll_horizontal,
+		ceili(button.position.x + button.size.x - grid_scroll.size.x), floori(button.position.x))
 
 func buy_selected() -> void:
 	if is_open and _can_act() and player.progression.buy_perk(selected):
@@ -138,9 +158,9 @@ func toggle() -> void:
 	if visible:
 		close()
 	elif _can_act():
-		selected = DEFAULT_SELECTION
-		refresh()
 		show()
+		select_perk(DEFAULT_SELECTION)
+		grid_scroll.scroll_horizontal = 0
 
 func close() -> void:
 	hide()

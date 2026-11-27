@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"hunter"
 display_name = "Hunter"
-description = "动物更难发现你。"
+description = "Animals are less likely to spot you."
 icon_frame = 11

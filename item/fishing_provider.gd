@@ -43,6 +43,6 @@ func execute(item: Item, context: Object, arguments: Array) -> void:
 	var nests := FishNest.overlapping(actor)
 	if nests.is_empty():
 		if is_instance_valid(actor) and actor.has_method("show_message"):
-			actor.call("show_message", tr("I don't see any fish nearby."), &"failure")
+			actor.call("show_message", "I don't see any fish nearby.", &"failure")
 		return
 	nests[rng.randi_range(0, nests.size() - 1)].fish(actor, item, rng)

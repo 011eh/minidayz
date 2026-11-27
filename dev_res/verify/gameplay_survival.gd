@@ -598,6 +598,8 @@ func _atmosphere() -> void:
 	_check(view.particles.emitting,"重入恢复天气")
 
 func _time_ui() -> void:
+	var previous_locale := TranslationServer.get_locale()
+	TranslationServer.set_locale("zh")
 	var ui := TimeUI.new()
 	_host.add_child(ui)
 	ui.setup(_clock)
@@ -611,6 +613,7 @@ func _time_ui() -> void:
 	_check(not ui.day_label.visible,"提示到期")
 	ui.setup(null)
 	_check(not ui.visible,"解绑隐藏")
+	TranslationServer.set_locale(previous_locale)
 
 func _empty_magazine() -> void:
 	var weapon: RangedWeapon = ItemCreator.create_item_from_id(load("res://item/res/ranged_weapon/pm.tres").id)
@@ -620,11 +623,11 @@ func _empty_magazine() -> void:
 	var hud: WeaponHUD = load("res://gui/combat/weapon_hud.tscn").instantiate()
 	_host.add_child(hud)
 	hud.setup(_player)
-	_check(hud.ammo_label.text == "0 / 0","无备弹空仓仍显示计数")
+	_check(not hud.ammo_label.visible and hud.ammo_label.text.is_empty(),"空仓无常驻弹药读数")
 	_player.ranged_firer.trigger(true,Vector2.RIGHT)
-	_check(hud.ammo_label.text == "EMPTY MAGAZINE","扣扳机临时提示")
+	_check(hud.ammo_label.visible and hud.ammo_label.text == hud.tr("EMPTY MAGAZINE"),"扣扳机临时提示")
 	await _frames(126)
-	_check(hud.ammo_label.text == "0 / 0","两秒恢复计数")
+	_check(not hud.ammo_label.visible and hud.ammo_label.text.is_empty(),"两秒后隐藏临时提示")
 	hud.setup(null)
 	_check(not hud.ammo_label.visible,"解绑清提示")
 

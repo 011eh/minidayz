@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"trunkster"
 display_name = "Trunk Digger"
-description = "提高车辆后备箱中找到物品的机会。"
+description = "Improve the chance of finding items in car trunks."
 icon_frame = 10

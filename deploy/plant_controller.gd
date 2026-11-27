@@ -207,7 +207,7 @@ func _finish() -> void:
 	if committed.is_empty():
 		crop.free()
 		return
-	actor.show_message(tr("Planted."), &"success")
+	actor.show_message("Planted.", &"success")
 	planted.emit(crop)
 
 func _sources_current(saved_binding := false) -> bool:
@@ -254,4 +254,4 @@ func _feedback(reason: StringName) -> void:
 			message = "I can't do that inside a vehicle."
 		elif reason == &"requires_gardening_tool":
 			message = "It requires a pickaxe, pitchfork or shovel."
-		actor.show_message(tr(message), &"failure")
+		actor.show_message(message, &"failure")

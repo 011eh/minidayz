@@ -52,7 +52,7 @@ func execute(item: Item, context: Object, arguments: Array) -> void:
 	var cooking: bool = arguments[0] == &"cook"
 	var fireplace := _find_fireplace(actor) if cooking else null
 	if cooking and fireplace == null:
-		_feedback(actor, tr("I need an active fireplace for that."), &"failure")
+		_feedback(actor, "I need an active fireplace for that.", &"failure")
 		return
 	var seconds := COOK_SECONDS if cooking else RAW_EAT_SECONDS
 	var service: RefCounted = context.service
@@ -117,7 +117,7 @@ func _finish(actor_ref: WeakRef, service: RefCounted, item: NumberItem, record: 
 		var fireplace := record.fireplace.get_ref() as Node2D
 		if fireplace_query != record.fireplace_query or not _live(fireplace) \
 				or fireplace.get_parent() != record.fireplace_parent or _find_fireplace(actor) != fireplace:
-			_feedback(actor, tr("I need an active fireplace for that."), &"failure")
+			_feedback(actor, "I need an active fireplace for that.", &"failure")
 			return
 		result = ItemCreator.create_item_from_id(COOKED_ITEMS[item.get_item_id()])
 		if result == null:
@@ -128,8 +128,8 @@ func _finish(actor_ref: WeakRef, service: RefCounted, item: NumberItem, record: 
 		return
 	if cooking:
 		if committed.dropped:
-			_feedback(actor, tr("My inventory is full. Dropped at my feet."), &"failure")
-		_feedback(actor, tr("I've cooked a steak."), &"success")
+			_feedback(actor, "My inventory is full. Dropped at my feet.", &"failure")
+		_feedback(actor, "I've cooked a steak.", &"success")
 	else:
 		var effect := committed.value as ItemUseResult
 		if status.health > 0.0:

@@ -6,5 +6,5 @@
 script = ExtResource("perk")
 id = &"camel"
 display_name = "Camel"
-description = "每5秒补回0.3水分。"
+description = "Restore 0.3 water every 5 seconds."
 icon_frame = 3

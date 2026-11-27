@@ -11,12 +11,13 @@ func _initialize() -> void:
 
 func _run() -> void:
 	root.get_node("CharacterRoster").bind_stats(null)
-	var args := Support.parse_args(OS.get_cmdline_user_args(), ["--operation", "--play-seconds"])
+	var args := Support.parse_args(OS.get_cmdline_user_args(), ["--operation", "--play-seconds", "--out"])
 	if args.has("error"):
 		print("ERROR " + args.error)
 		_finish(1)
 		return
-	var account_path := "res://dev_res/verify/out/menu/character_account.json"
+	var output: String = args.get("--out", "res://dev_res/verify/out/menu/")
+	var account_path := output.path_join("character_account.json")
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(account_path.get_base_dir()))
 	if JsonStore.write_record(account_path, {"version": 1, "unlocked": []}) != OK \
 			or root.get_node("CharacterRoster").load_profile(account_path) != OK:

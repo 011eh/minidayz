@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://gui/dialog/dialog.tscn" id="dialog"]
+[ext_resource type="Script" path="res://gui/dialog/menu_dialog.gd" id="script"]
+
+[node name="MenuDialog" instance=ExtResource("dialog")]
+visible = false
+script = ExtResource("script")
