@@ -240,8 +240,11 @@ func _sample_radiation() -> void:
 func _settle_status() -> void:
 	var elapsed := _status_elapsed
 	_status_elapsed = 0.0
-	var hunger_next := hunger - hunger_decrease_rate * elapsed
-	var thirst_next := thirst - thirst_decrease_rate * elapsed
+	var hunger_next := hunger
+	var thirst_next := thirst
+	if not GameConfig.mode_profile.disables_survival:
+		hunger_next -= hunger_decrease_rate * elapsed
+		thirst_next -= thirst_decrease_rate * elapsed
 	if has_survival_perk(&"hamster"):
 		hunger_next += HAMSTER_HUNGER_PER_SECOND * elapsed
 	if has_survival_perk(&"camel"):
@@ -250,13 +253,15 @@ func _settle_status() -> void:
 	thirst = thirst_next
 	instantaneous_temperature = compute_temperature_delta()
 	var temperature_next := temperature + instantaneous_temperature / 2.0 / INFECTION_CHECK_SECONDS * elapsed
-	var bleeding_time := minf(elapsed, bleed_remaining) if is_bleeding else 0.0
+	var bleeding_time := 0.0
+	if is_bleeding:
+		bleeding_time = elapsed if bleed_remaining == SurvivalStats.NO_BLEED_TIMEOUT else minf(elapsed, bleed_remaining)
 	var decrease := STARVATION_DAMAGE_PER_SECOND * (int(hunger_next < 0.0) + int(thirst_next < 0.0)) \
 		+ COLD_DAMAGE_PER_SECOND * int(temperature_next < 0.0 and instantaneous_temperature < 0.0)
 	temperature = temperature_next
 	var bleeding_rate := bleed_rate * (METABOLISM_BLEED_FACTOR if has_survival_perk(&"metabolism") else 1.0)
 	health -= decrease * elapsed + bleeding_rate * bleeding_time
-	if is_bleeding:
+	if is_bleeding and bleed_remaining != SurvivalStats.NO_BLEED_TIMEOUT:
 		bleed_remaining = maxf(0.0, bleed_remaining - elapsed)
 		if bleed_remaining == 0.0:
 			is_bleeding = false

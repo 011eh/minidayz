@@ -6,11 +6,15 @@ extends Node2D
 @onready var sand_layer: TileMapLayer = $SandLayer
 @onready var decoration_layer: TileMapLayer = %DecorationLayer
 @onready var locations_root: Node2D = $Locations
+@onready var north_forest: MapBoundaryForest = $NorthForest
+@onready var south_forest: MapBoundaryForest = $SouthForest
 @onready var _grass_base_data: PackedByteArray = ground_layer.tile_map_data
 
 @export var map_seed: int = 0
 @export_range(0, 3) var level: int = 0
 @export var auto_render_decoration := true
+@export var fixed_layout_scene: PackedScene
+var fixed_layout: Node2D
 
 @export_group("Location Templates")
 @export var templates: BlockTemplateSet
@@ -24,6 +28,13 @@ const PAVEMENT_TERRAIN_SET := 0
 const PAVEMENT_TERRAIN := 1
 const CHECKPOINT_CHANCE := 0.2
 const SAND_TERRAIN_SET := 2
+const WEST_SAND := Rect2(-360, -600, 420, 17520)
+const EAST_SAND := Rect2(16260, -600, 1140, 17520)
+const WEST_WATER := Rect2(-900, -600, 780, 17520)
+const EAST_WATER := Rect2(16560, -600, 900, 17520)
+const CAMERA_BOUNDS := Rect2(-795, -445, 18120, 17251)
+const SAND_ATLAS_ORIGIN := Vector2i(10, 5)
+const WATER_ATLAS_ORIGIN := Vector2i(10, 0)
 const SURFACE_EDGE_EPSILON := 0.001
 const CHECKPOINT_ROAD_TYPES: Array[WorldGrid.BlockType] = [
 	WorldGrid.BlockType.ROAD_H, WorldGrid.BlockType.ROAD_H_UP, WorldGrid.BlockType.ROAD_H_DOWN,
@@ -52,6 +63,12 @@ func placement_surface_reason(shape: Shape2D, transform: Transform2D) -> StringN
 	if shape == null or not transform.is_finite() or not WorldActionContext.is_live(ground_layer) \
 			or not WorldActionContext.is_live(water_layer):
 		return &"invalid_context"
+	if WorldActionContext.is_live(north_forest) and WorldActionContext.is_live(south_forest):
+		var local_bounds := global_transform.affine_inverse() * transform * shape.get_rect()
+		if north_forest.intersects_ground_rect(local_bounds) or south_forest.intersects_ground_rect(local_bounds):
+			return &"map_edge"
+	if _surface_overlay(water_layer, shape, transform):
+		return &"water"
 	var bounds := ground_layer.global_transform.affine_inverse() * transform * shape.get_rect()
 	var first := ground_layer.local_to_map(bounds.position)
 	var last := ground_layer.local_to_map(bounds.end - Vector2.ONE * SURFACE_EDGE_EPSILON)
@@ -61,8 +78,6 @@ func placement_surface_reason(shape: Shape2D, transform: Transform2D) -> StringN
 			var tile := ground_layer.get_cell_tile_data(cell)
 			if tile == null or tile.terrain_set == SAND_TERRAIN_SET:
 				return &"map_edge"
-	if _surface_overlay(water_layer, shape, transform):
-		return &"water"
 	if _surface_overlay(sand_layer, shape, transform):
 		return &"map_edge"
 	return &""
@@ -82,13 +97,17 @@ func _surface_overlay(layer: TileMapLayer, shape: Shape2D, transform: Transform2
 func planting_surface_reason(position: Vector2) -> StringName:
 	if not position.is_finite() or not WorldActionContext.is_live(ground_layer) or not WorldActionContext.is_live(water_layer):
 		return &"invalid_context"
+	if WorldActionContext.is_live(north_forest) and WorldActionContext.is_live(south_forest):
+		var local_position := to_local(position)
+		if north_forest.contains_ground_point(local_position) or south_forest.contains_ground_point(local_position):
+			return &"map_edge"
+	var water_cell := water_layer.local_to_map(water_layer.to_local(position))
+	if water_layer.get_cell_source_id(water_cell) >= 0:
+		return &"water"
 	var cell := ground_layer.local_to_map(ground_layer.to_local(position))
 	var tile := ground_layer.get_cell_tile_data(cell)
 	if tile == null or tile.terrain_set == SAND_TERRAIN_SET:
 		return &"map_edge"
-	var water_cell := water_layer.local_to_map(water_layer.to_local(position))
-	if water_layer.get_cell_source_id(water_cell) >= 0:
-		return &"water"
 	if WorldActionContext.is_live(sand_layer):
 		var sand_cell := sand_layer.local_to_map(sand_layer.to_local(position))
 		if sand_layer.get_cell_source_id(sand_cell) >= 0:
@@ -108,6 +127,15 @@ func regenerate() -> void:
 		grid_rng.randomize()
 	world_seed = grid_rng.seed
 	print("种子：", world_seed)
+	if fixed_layout_scene != null:
+		if is_instance_valid(fixed_layout):
+			remove_child(fixed_layout)
+			fixed_layout.queue_free()
+		fixed_layout = fixed_layout_scene.instantiate()
+		fixed_layout.name = &"FixedLayout"
+		add_child(fixed_layout)
+		fixed_layout.build_ground(self)
+		return
 	grid = WorldGenerator.generate(level, grid_rng)
 	# 草块是稀疏覆盖，重建时恢复完整草地底图并清除上次铺设的路面。
 	_generate_world()
@@ -116,6 +144,7 @@ func regenerate() -> void:
 func _generate_world() -> void:
 	_render_grass_base()
 	_render_water()
+	_render_boundary()
 	_pavement = PavementBuilder.new()
 	_render_locations()
 	_pavement.add_road_blocks(grid)
@@ -254,3 +283,35 @@ func _render_water() -> void:
 	var pattern := tile_set.get_pattern(WATER_PATTERN_ID)
 	for block in grid.blocks_of([WorldGrid.BlockType.WATER]):
 		water_layer.set_pattern(WorldGrid.block_origin_tile(block) + WATER_PATTERN_OFFSET, pattern)
+
+
+func boundary_bounds() -> Rect2:
+	return global_transform * CAMERA_BOUNDS
+
+
+func _render_boundary() -> void:
+	var backdrop := $BoundaryGroundLayer as TileMapLayer
+	backdrop.clear()
+	for x in range(-15, 291):
+		for y in range(-10, 282):
+			if x < 0 or x >= WorldGrid.TOTAL_SIZE_IN_TILE or y < 0 or y >= WorldGrid.TOTAL_SIZE_IN_TILE:
+				backdrop.set_cell(Vector2i(x, y), GROUND_SOURCE_ID, Vector2i(5, 0))
+	sand_layer.clear()
+	_fill_boundary(sand_layer, WEST_SAND, SAND_ATLAS_ORIGIN, false)
+	_fill_boundary(sand_layer, EAST_SAND, SAND_ATLAS_ORIGIN, true)
+	_fill_boundary(water_layer, WEST_WATER, WATER_ATLAS_ORIGIN, false)
+	_fill_boundary(water_layer, EAST_WATER, WATER_ATLAS_ORIGIN, true)
+
+
+func _fill_boundary(layer: TileMapLayer, bounds: Rect2, atlas_origin: Vector2i, east: bool) -> void:
+	var tile_size := Vector2(layer.tile_set.tile_size)
+	var first := Vector2i((bounds.position / tile_size).floor())
+	var end := Vector2i((bounds.end / tile_size).ceil())
+	for x in range(first.x, end.x):
+		var atlas_column := 1
+		if east and x == first.x:
+			atlas_column = 0
+		elif not east and x == end.x - 1:
+			atlas_column = 2
+		for y in range(first.y, end.y):
+			layer.set_cell(Vector2i(x, y), GROUND_SOURCE_ID, atlas_origin + Vector2i(atlas_column, 1))

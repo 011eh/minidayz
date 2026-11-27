@@ -1,6 +1,7 @@
 extends Node
 
 const SLOT := 17005
+const C = CharacterUnlocks.Character
 var _suite: Node
 var _freeze_on_binding := false
 
@@ -17,6 +18,7 @@ func register(suite: Node, entries: Dictionary) -> void:
 	entries["menu_pause_freezes_world_clock_and_preserves_other_locks"] = _pause
 	entries["menu_failed_save_keeps_world_pause_and_previous_file"] = _save_failure
 	entries["menu_death_snapshot_and_casual_bypass"] = _death
+	entries["menu_breach_death_preserves_wave_and_translation"] = _breach_death
 	entries["menu_missing_corrupt_and_incompatible_slot_return_with_message"] = _load_errors
 	entries["menu_same_player_rebind_and_null_binding_release_pause"] = _bindings
 	entries["menu_world_and_home_reentry_restores_subscriptions"] = _reentry
@@ -98,7 +100,7 @@ func _options() -> void:
 	for index in expected.size():
 		_check(menu.mode_choice.get_item_id(index) == expected[index], "mode order matches independent menu data")
 		var mode: int = expected[index]
-		var unavailable := mode in [GameConfig.GameMode.VIP, GameConfig.GameMode.PUBG, GameConfig.GameMode.TARGET_DROP]
+		var unavailable := mode in [GameConfig.GameMode.VIP, GameConfig.GameMode.PUBG]
 		_check(menu.mode_choice.is_item_disabled(index) == unavailable, "dependent modes cannot be selected")
 		if unavailable:
 			_check(not menu.mode_choice.get_popup().get_item_tooltip(index).is_empty(), "unavailable modes have a feature reason")
@@ -125,18 +127,18 @@ func _unlock_details() -> void:
 	var menu := await _menu()
 	menu.show_new_game()
 	var expected := {
-		4: ["击杀 5 只普通僵尸", "任意霰弹枪", "任意难度"],
-		5: ["绷带", "6 次", "任意难度"],
-		6: ["拳头", "10 只僵尸", "任意难度"],
-		7: ["未开放", "待确认"],
-		8: ["Pipe Wrench", "Jacket", "Moto Helmet", "普通或老兵"],
-		9: ["Magnum", "3 名匪徒", "普通或老兵"],
-		10: ["5 名持枪匪徒", "老兵"],
-		11: ["第 8 天 06:00", "老兵"],
-		12: ["Gorka Pants", "Gorka Jacket", "Gorka Helmet", "老兵"],
-		13: ["关卡 3", "UAZ", "Volga", "老兵"],
-		14: ["最低", "最高", "老兵"],
-		15: ["3 次", "任务", "老兵"],
+		C.REDNECK: ["击杀 5 只普通僵尸", "任意霰弹枪", "任意难度"],
+		C.DOC: ["绷带", "6 次", "任意难度"],
+		C.BOXER: ["拳头", "10 只僵尸", "任意难度"],
+		C.MANIAC: ["未开放", "待确认"],
+		C.BIKER: ["Pipe Wrench", "Jacket", "Moto Helmet", "普通或老兵"],
+		C.BANDIT: ["Magnum", "3 名匪徒", "普通或老兵"],
+		C.HANZO: ["5 名持枪匪徒", "老兵"],
+		C.SURVIVALIST: ["第 8 天 06:00", "老兵"],
+		C.VETERAN: ["Gorka Pants", "Gorka Jacket", "Gorka Helmet", "老兵"],
+		C.KATE: ["第 4 岛", "UAZ", "Volga", "老兵"],
+		C.JASMINE: ["最低", "最高", "老兵"],
+		C.AIKA: ["3 次", "任务", "老兵"],
 	}
 	for id in expected:
 		var tooltip := menu.character_choice.get_popup().get_item_tooltip(id - 1)
@@ -149,40 +151,46 @@ func _unlock_details() -> void:
 	if button != null:
 		button.pressed.emit()
 		await _frames()
-		var browser := menu.get("character_browser") as OptionButton
-		var details := menu.get("character_details_label") as Label
-		var dialog := menu.get("character_details_dialog") as AcceptDialog
-		_check(browser != null and details != null and dialog != null, "character browser has a visible description dialog")
-		if browser != null and details != null and dialog != null:
-			_check(dialog.visible and browser.item_count == 15, "browse all fifteen identities including locked characters")
+		var browser = menu.get("character_browser")
+		_check(browser != null and not browser is OptionButton and browser is Control, "character browser uses an independent panel")
+		if browser != null and not browser is OptionButton and browser is Control:
+			_check(browser.is_open and browser.item_count == CharacterProfile.LAST_ID - CharacterProfile.WHITE_ID + 1,
+				"browse all character identities including locked characters")
 			var selected := menu.character_choice.get_selected_id()
-			for id in range(1, 16):
-				_check(not browser.is_item_disabled(id - 1), "every identity remains browsable")
-				browser.select(id - 1)
-				browser.item_selected.emit(id - 1)
+			for id in range(CharacterProfile.WHITE_ID, CharacterProfile.LAST_ID + 1):
+				browser.select(id - CharacterProfile.WHITE_ID)
 				await _frames(3)
-				var window_bounds := Rect2(Vector2(dialog.position), Vector2(dialog.size))
-				var viewport_bounds := Rect2(Vector2.ZERO, Vector2(get_tree().root.size))
-				var close_bounds := dialog.get_ok_button().get_global_rect()
+				var window_bounds: Rect2 = browser.get_panel_rect()
+				var viewport_bounds := get_tree().root.get_visible_rect()
 				_check(viewport_bounds.encloses(window_bounds), "character information window fits the viewport for every identity")
-				_check(Rect2(Vector2.ZERO, Vector2(dialog.size)).encloses(close_bounds),
-					"character information close button stays inside the visible window")
-				_check(details.get_line_count() > 0 and details.get_line_count() * details.get_line_height() <= details.size.y + 1.0,
+				_check(window_bounds.size.is_equal_approx(Vector2(488, 250) * menu.layout.art_scale),
+					"character panel keeps the source dimensions")
+				_check(window_bounds.encloses(browser.back_button.get_global_rect()),
+					"character browser Back button stays inside the visible window")
+				_check(browser.preview_frame.texture != null and browser.preview.texture != null,
+					"character browser shows selection frame and skin preview")
+				_check(browser.preview_frame.size.is_equal_approx(Vector2(37, 41)) and browser.preview.size.is_equal_approx(Vector2(32, 32)),
+					"character preview uses the 37 by 41 frame and 32 by 32 skin region")
+				_check(browser.description_label.get_line_count() > 0
+					and browser.description_label.get_line_count() * browser.description_label.get_line_height() <= browser.description_label.size.y + 1.0,
 					"every character requirement fits its visible label")
 				if not viewport_bounds.encloses(window_bounds):
 					print("CHARACTER_WINDOW id=%d position=%s size=%s minimum=%s label_size=%s lines=%d" % [
-						id, dialog.position, dialog.size, dialog.get_contents_minimum_size(), details.size, details.get_line_count()])
-				_check(details.text.contains(CharacterRoster.character_name(id)), "browser names the chosen identity")
+						id, browser.position, browser.size, browser.panel.size, browser.description_label.size, browser.description_label.get_line_count()])
+				_check(browser.name_label.text == tr(CharacterRoster.character_name(id)), "browser names the chosen identity")
+				_check(browser.left_button.disabled == (id == CharacterProfile.WHITE_ID)
+					and browser.right_button.disabled == (id == CharacterProfile.LAST_ID),
+					"character navigation buttons enforce first and last boundaries")
 				if expected.has(id):
 					for fragment in expected[id]:
-						_check(details.text.contains(fragment), "browsed %s explains %s" % [CharacterRoster.character_name(id), fragment])
+						_check(browser.description_label.text.contains(fragment), "browsed %s explains %s" % [CharacterRoster.character_name(id), fragment])
 				else:
-					_check(details.text.contains("默认可用"), "default identities need no unlock action")
+					_check(browser.description_label.text.contains("默认可用"), "default identities need no unlock action")
 				_check(menu.character_choice.get_selected_id() == selected and int(menu.selected_config().character_id) == selected,
 					"browsing never replaces the actual new-run identity")
-			dialog.get_ok_button().pressed.emit()
+			browser.close()
 			await _frames()
-			_check(not dialog.visible, "the character description can be closed normally")
+			_check(not browser.is_open, "the character browser can be closed normally")
 	_check(CharacterRoster.from_dict({"version": 1, "unlocked": [5, 6]}), "unlock two characters without reopening the menu")
 	_check(not menu.character_choice.is_item_disabled(4) and not menu.character_choice.is_item_disabled(5),
 		"account notification refreshes actual character availability")
@@ -374,7 +382,7 @@ func _character_preference() -> void:
 				_check(FileAccess.get_file_as_bytes(path) == account_bytes, "cancelled overwrite does not confirm a new preference")
 				menu.request_start()
 				CharacterRoster._storage_blocked = true
-				menu.overwrite_dialog.confirmed.emit()
+				menu.overwrite_dialog.confirmed.emit(null)
 				menu.overwrite_dialog.hide()
 				await _frames()
 				_check(get_tree().current_scene == menu and not menu._busy and not menu.message_label.text.is_empty()
@@ -471,6 +479,28 @@ func _death() -> void:
 			and not get_tree().paused and SaveSystem.has_slot(SLOT), "casual death bypasses settlement and preserves its last live slot")
 	await _end()
 
+func _breach_death() -> void:
+	var language := TranslationServer.get_locale()
+	var world := await _begin(GameConfig.GameMode.TARGET_DROP)
+	if world == null:
+		await _end()
+		return
+	world.breach_controller.set_physics_process(false)
+	_check(world.breach_controller.press_button(), "Breach starts the first wave before death")
+	world.player.status.take_damage(DamageInfo.new(1000.0))
+	await _frames()
+	_check(world.run_menu.is_death_screen and get_tree().paused and not SaveSystem.has_slot(SLOT),
+		"Breach death opens settlement and removes the active slot")
+	_check(world.run_menu.death_record.get("breach_wave") == 1, "Breach settlement captures the reached wave")
+	world.breach_controller.wave_number = 99
+	for locale in ["en", "zh"]:
+		TranslationServer.set_locale(locale)
+		await _frames()
+		_check(world.run_menu.stats_label.text.ends_with(tr("Breach (Wave %d)") % 1),
+			"Breach settlement translates the captured wave in %s" % locale)
+	TranslationServer.set_locale(language)
+	await _end()
+
 func _load_errors() -> void:
 	for bytes in [PackedByteArray(), "{".to_utf8_buffer(), "[]".to_utf8_buffer(), "{\"version\":2}".to_utf8_buffer()]:
 		var menu := await _menu()
@@ -487,7 +517,9 @@ func _load_errors() -> void:
 				break
 		var restored := get_tree().current_scene as MainMenu
 		_check(restored != null and not restored.message_label.text.is_empty() \
-			and restored.message_label.text == SaveSystem.last_message and not get_tree().paused, "load failure returns a visible menu message")
+			and restored._message.source_text() == SaveSystem.last_message
+			and restored.message_label.text == SaveSystem.display_message.translated()
+			and not get_tree().paused, "load failure returns a visible menu message")
 		_check(not SaveSystem.has_slot(SLOT) if bytes.is_empty() else FileAccess.get_file_as_bytes(SaveSystem.slot_path(SLOT)) == bytes,
 			"missing or damaged slot is never rewritten")
 		await _end()
@@ -555,7 +587,8 @@ func _reentry() -> void:
 		menu.return_home()
 		await _frames()
 		_check(get_tree().current_scene == world and menu.is_open and get_tree().paused
-			and menu.message_label.text == SaveSystem.last_message
+			and menu._message.source_text() == SaveSystem.last_message
+			and menu.message_label.text == SaveSystem.display_message.translated()
 			and FileAccess.get_file_as_bytes(SaveSystem.slot_path(SLOT)) == slot_bytes,
 			"real failed transition reports its error and preserves pause and saved bytes")
 		SaveSystem.active_slot = SLOT
@@ -573,14 +606,14 @@ func _reentry() -> void:
 	for round_index in 2:
 		get_tree().root.remove_child(home)
 		_check(not CharacterRoster.changed.is_connected(home._refresh_characters)
-			and not CharacterRoster.storage_failed.is_connected(home.show_message),
+			and not CharacterRoster.storage_failed.is_connected(home._show_account_error),
 			"home outside the tree retains no account listeners")
 		get_tree().root.add_child(home)
 		get_tree().current_scene = home
 		await _frames()
 		_check(home.get_child_count() == controls
 			and CharacterRoster.changed.is_connected(home._refresh_characters)
-			and CharacterRoster.storage_failed.is_connected(home.show_message),
+			and CharacterRoster.storage_failed.is_connected(home._show_account_error),
 			"home reentry restores account listeners without rebuilding controls")
 		CharacterRoster.storage_failed.emit("account subscription restored")
 		_check(home.message_label.text == "account subscription restored", "account errors reach the reentered home")

@@ -1,0 +1,1678 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Breach"
+msgstr "Breach"
+
+msgid "Defend the center through repeating infected waves and collect directed airdrops."
+msgstr "Defend the center through repeating infected waves and collect directed airdrops."
+
+msgid "Breach (Wave %d)"
+msgstr "Breach (Wave %d)"
+
+msgid "Press to start the next wave"
+msgstr "Press to start the next wave"
+
+msgid "Wave in progress"
+msgstr "Wave in progress"
+
+msgid "Incoming wave (Wave %d)"
+msgstr "Incoming wave (Wave %d)"
+
+msgid "Area clear, supply drop in your area."
+msgstr "Area clear, supply drop in your area."
+
+msgid "Normal survival. Character unlocks are available."
+msgstr "Normal survival. Character unlocks are available."
+
+msgid "Novice difficulty. Drop your equipment on death, then respawn with your experience and perks."
+msgstr "Novice difficulty. Drop your equipment on death, then respawn with your experience and perks."
+
+msgid "Dangerous locations are radioactive. Watch the radiation meter and use medicine to reduce exposure."
+msgstr "Dangerous locations are radioactive. Watch the radiation meter and use medicine to reduce exposure."
+
+msgid "Civilian and military spawns become gun-wielding infected after a short delay."
+msgstr "Civilian and military spawns become gun-wielding infected after a short delay."
+
+msgid "More infected. Survival time does not increase blizzard intensity."
+msgstr "More infected. Survival time does not increase blizzard intensity."
+
+msgid "Civilian and military spawns become wolves, deer and rabbits. More wildlife."
+msgstr "Civilian and military spawns become wolves, deer and rabbits. More wildlife."
+
+msgid "Seeded modes do not unlock characters."
+msgstr "Seeded modes do not unlock characters."
+
+msgid "Unavailable"
+msgstr "Unavailable"
+
+msgid "Unlocked"
+msgstr "Unlocked"
+
+msgid "Locked"
+msgstr "Locked"
+
+msgid "Map seed must be a valid 64-bit integer."
+msgstr "Map seed must be a valid 64-bit integer."
+
+msgid "The selected mode or character is unavailable."
+msgstr "The selected mode or character is unavailable."
+
+msgid "The selected mode or character is no longer available."
+msgstr "The selected mode or character is no longer available."
+
+msgid "Character preference could not be saved (error %d). Please try again."
+msgstr "Character preference could not be saved (error %d). Please try again."
+
+msgid "Generating world…"
+msgstr "Generating world…"
+
+msgid "Loading…"
+msgstr "Loading…"
+
+msgid "Prepare to leave?"
+msgstr "Prepare to leave?"
+
+msgid "Depart"
+msgstr "Depart"
+
+msgid "Island boat"
+msgstr "Island boat"
+
+msgid "Close"
+msgstr "Close"
+
+msgid "You cannot return to this island after leaving."
+msgstr "You cannot return to this island after leaving."
+
+msgid "Bring %s to repair the boat."
+msgstr "Bring %s to repair the boat."
+
+msgid "Bring %s to refuel the boat."
+msgstr "Bring %s to refuel the boat."
+
+msgid "Use one %s to repair the boat?"
+msgstr "Use one %s to repair the boat?"
+
+msgid "Use one %s to refuel the boat?"
+msgstr "Use one %s to refuel the boat?"
+
+msgid "You need %s."
+msgstr "You need %s."
+
+msgid "Sound settings could not be saved (error %d)."
+msgstr "Sound settings could not be saved (error %d)."
+
+msgid "Continue"
+msgstr "Continue"
+
+msgid "New game"
+msgstr "New game"
+
+msgid "Unlocks"
+msgstr "Unlocks"
+
+msgid "Options"
+msgstr "Options"
+
+msgid "Quit"
+msgstr "Quit"
+
+msgid "Back"
+msgstr "Back"
+
+msgid "Sound"
+msgstr "Sound"
+
+msgid "ON"
+msgstr "ON"
+
+msgid "OFF"
+msgstr "OFF"
+
+msgid "Language"
+msgstr "Language"
+
+msgid "English"
+msgstr "English"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Play"
+msgstr "Play"
+
+msgid "Difficulty"
+msgstr "Difficulty"
+
+msgid "Game mode"
+msgstr "Game mode"
+
+msgid "Character"
+msgstr "Character"
+
+msgid "Map seed"
+msgstr "Map seed"
+
+msgid "Empty for a random map"
+msgstr "Empty for a random map"
+
+msgid "Starting a new game will replace the current save. Continue?"
+msgstr "Starting a new game will replace the current save. Continue?"
+
+msgid "Quit the game?"
+msgstr "Quit the game?"
+
+msgid "Novice"
+msgstr "Novice"
+
+msgid "Regular"
+msgstr "Regular"
+
+msgid "Veteran"
+msgstr "Veteran"
+
+msgid " (unavailable)"
+msgstr " (unavailable)"
+
+msgid " (locked)"
+msgstr " (locked)"
+
+msgid "%s (%s)\n%s"
+msgstr "%s (%s)\n%s"
+
+msgid "%s\nStarting items: %s"
+msgstr "%s\nStarting items: %s"
+
+msgid "Starting perks: %s"
+msgstr "Starting perks: %s"
+
+msgid "Language settings could not be read. The original file was preserved."
+msgstr "Language settings could not be read. The original file was preserved."
+
+msgid "Language settings could not be saved (error %d)."
+msgstr "Language settings could not be saved (error %d)."
+
+msgid "Save game"
+msgstr "Save game"
+
+msgid "Resume"
+msgstr "Resume"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Save and quit"
+msgstr "Save and quit"
+
+msgid "Main menu"
+msgstr "Main menu"
+
+msgid "You are dead"
+msgstr "You are dead"
+
+msgid "Sounds on"
+msgstr "Sounds on"
+
+msgid "Sounds off"
+msgstr "Sounds off"
+
+msgid "Experience"
+msgstr "Experience"
+
+msgid "Survived"
+msgstr "Survived"
+
+msgid "Zombies killed"
+msgstr "Zombies killed"
+
+msgid "Bandits killed"
+msgstr "Bandits killed"
+
+msgid "Karma"
+msgstr "Karma"
+
+msgid "%d min · %d days"
+msgstr "%d min · %d days"
+
+msgid "Survived %.1f minutes · Day %d\nZombies killed %d"
+msgstr "Survived %.1f minutes · Day %d\nZombies killed %d"
+
+msgid "This run has ended."
+msgstr "This run has ended."
+
+msgid "Could not save sound settings (error %d)."
+msgstr "Could not save sound settings (error %d)."
+
+msgid "Tasks"
+msgstr "Tasks"
+
+msgid "Guides"
+msgstr "Guides"
+
+msgid "Crafting"
+msgstr "Crafting"
+
+msgid "Map"
+msgstr "Map"
+
+msgid "Close (M)"
+msgstr "Close (M)"
+
+msgid "Previous page"
+msgstr "Previous page"
+
+msgid "Next page"
+msgstr "Next page"
+
+msgid "Selected stack"
+msgstr "Selected stack"
+
+msgid "%s × %s"
+msgstr "%s × %s"
+
+msgid "(tool)"
+msgstr "(tool)"
+
+msgid "(equipped)"
+msgstr "(equipped)"
+
+msgid "Materials"
+msgstr "Materials"
+
+msgid "Result"
+msgstr "Result"
+
+msgid "Craft time: %s seconds"
+msgstr "Craft time: %s seconds"
+
+msgid "Craft from an item's action menu in your inventory."
+msgstr "Craft from an item's action menu in your inventory."
+
+msgid "%d / %d"
+msgstr "%d / %d"
+
+msgid "PLAYER STATS: BLOOD"
+msgstr "PLAYER STATS: BLOOD"
+
+msgid "If blood drops to zero, you die. You can lose blood from being attacked in melee or from being hit by bullets. You'll also start losing blood if your heat/water/food drops to zero."
+msgstr "If blood drops to zero, you die. You can lose blood from being attacked in melee or from being hit by bullets. You'll also start losing blood if your heat/water/food drops to zero."
+
+msgid "You can stop bleeding with bandages or rags (some clothes can be torn into rags)."
+msgstr "You can stop bleeding with bandages or rags (some clothes can be torn into rags)."
+
+msgid "Use blood bags and saline bags to restore blood."
+msgstr "Use blood bags and saline bags to restore blood."
+
+msgid "PLAYER STATS: HUNGER/THIRST"
+msgstr "PLAYER STATS: HUNGER/THIRST"
+
+msgid "Eat food and drink water to keep your hunger and thirst above zero."
+msgstr "Eat food and drink water to keep your hunger and thirst above zero."
+
+msgid "If your water, food and heat are all over 50%, you will start regenerating blood."
+msgstr "If your water, food and heat are all over 50%, you will start regenerating blood."
+
+msgid "PLAYER STATS: HEAT"
+msgstr "PLAYER STATS: HEAT"
+
+msgid "Hide inside buildings to warm up."
+msgstr "Hide inside buildings to warm up."
+
+msgid "Find warm clothing in a good condition to warm up."
+msgstr "Find warm clothing in a good condition to warm up."
+
+msgid "Start a campfire to warm up."
+msgstr "Start a campfire to warm up."
+
+msgid "Find a tent and deploy it to hide inside from the rain and to warm up a little."
+msgstr "Find a tent and deploy it to hide inside from the rain and to warm up a little."
+
+msgid "LOOTING"
+msgstr "LOOTING"
+
+msgid "Most of the loot can be found in buildings."
+msgstr "Most of the loot can be found in buildings."
+
+msgid "Loot can also be found in car trunks."
+msgstr "Loot can also be found in car trunks."
+
+msgid "You can find edible berries on some bushes."
+msgstr "You can find edible berries on some bushes."
+
+msgid "RESOURCES"
+msgstr "RESOURCES"
+
+msgid "You can chop down trees with an axe. Different types of trees provide different resources.\nAll other useful items can be found in the world."
+msgstr "You can chop down trees with an axe. Different types of trees provide different resources.\nAll other useful items can be found in the world."
+
+msgid "NIGHT"
+msgstr "NIGHT"
+
+msgid "Find a headlamp or night vision goggles to illuminate the night (requires batteries)."
+msgstr "Find a headlamp or night vision goggles to illuminate the night (requires batteries)."
+
+msgid "Flares can illuminate a small area for a brief period after they’re thrown."
+msgstr "Flares can illuminate a small area for a brief period after they’re thrown."
+
+msgid "The fireplace can also illuminate an area for a longer period during the night."
+msgstr "The fireplace can also illuminate an area for a longer period during the night."
+
+msgid "WATER PUMPS"
+msgstr "WATER PUMPS"
+
+msgid "Water pumps may contain water for drinking. You can drink from them, but keep in mind water is limited."
+msgstr "Water pumps may contain water for drinking. You can drink from them, but keep in mind water is limited."
+
+msgid "You can also fill bottles and canteens from water pumps."
+msgstr "You can also fill bottles and canteens from water pumps."
+
+msgid "REPAIRS"
+msgstr "REPAIRS"
+
+msgid "Duct tape adds 15% condition to some gear."
+msgstr "Duct tape adds 15% condition to some gear."
+
+msgid "Select an item in your inventory to see the available repair actions."
+msgstr "Select an item in your inventory to see the available repair actions."
+
+msgid "INVENTORY"
+msgstr "INVENTORY"
+
+msgid "Select an item to open its action menu. Drag items between equipment, storage and the ground."
+msgstr "Select an item to open its action menu. Drag items between equipment, storage and the ground."
+
+msgid "Crafting actions appear when you carry the required materials."
+msgstr "Crafting actions appear when you carry the required materials."
+
+msgid "MAP"
+msgstr "MAP"
+
+msgid "The map shows the current island. Scroll to explore the whole map."
+msgstr "The map shows the current island. Scroll to explore the whole map."
+
+msgid "Use a radio to scan for nearby wrecks. Scanning requires battery power."
+msgstr "Use a radio to scan for nearby wrecks. Scanning requires battery power."
+
+msgid "Perks"
+msgstr "Perks"
+
+msgid "Statistics"
+msgstr "Statistics"
+
+msgid "Close [P]"
+msgstr "Close [P]"
+
+msgid "Experience: %d"
+msgstr "Experience: %d"
+
+msgid "Score to unlock: %d"
+msgstr "Score to unlock: %d"
+
+msgid "Learned"
+msgstr "Learned"
+
+msgid "Learn perk"
+msgstr "Learn perk"
+
+msgid "XP %d"
+msgstr "XP %d"
+
+msgid "Perks [P]"
+msgstr "Perks [P]"
+
+msgid "Sharpshooter"
+msgstr "Sharpshooter"
+
+msgid "Scout"
+msgstr "Scout"
+
+msgid "Sprinter"
+msgstr "Sprinter"
+
+msgid "Camel"
+msgstr "Camel"
+
+msgid "Hamster"
+msgstr "Hamster"
+
+msgid "Snowborn"
+msgstr "Snowborn"
+
+msgid "The Bullet Farmer"
+msgstr "The Bullet Farmer"
+
+msgid "Survivalist"
+msgstr "Survivalist"
+
+msgid "Blocker"
+msgstr "Blocker"
+
+msgid "Puncher"
+msgstr "Puncher"
+
+msgid "Trunk Digger"
+msgstr "Trunk Digger"
+
+msgid "Hunter"
+msgstr "Hunter"
+
+msgid "Sweet home"
+msgstr "Sweet home"
+
+msgid "Red+"
+msgstr "Red+"
+
+msgid "Nightcrawler"
+msgstr "Nightcrawler"
+
+msgid "Agronomist"
+msgstr "Agronomist"
+
+msgid "Normal survival"
+msgstr "Normal survival"
+
+msgid "Casual"
+msgstr "Casual"
+
+msgid "Stalker"
+msgstr "Stalker"
+
+msgid "Battle royale"
+msgstr "Battle royale"
+
+msgid "Public enemy"
+msgstr "Public enemy"
+
+msgid "Gunner infected"
+msgstr "Gunner infected"
+
+msgid "More infected"
+msgstr "More infected"
+
+msgid "Wildlife"
+msgstr "Wildlife"
+
+msgid "Targeted airdrop"
+msgstr "Targeted airdrop"
+
+msgid "Precision ranged attacks gain 10 percentage points of headshot chance."
+msgstr "Precision ranged attacks gain 10 percentage points of headshot chance."
+
+msgid "Enemy survivor markers appear from a greater distance."
+msgstr "Enemy survivor markers appear from a greater distance."
+
+msgid "Movement speed increases by 10."
+msgstr "Movement speed increases by 10."
+
+msgid "Restore 0.3 water every 5 seconds."
+msgstr "Restore 0.3 water every 5 seconds."
+
+msgid "Restore 0.3 hunger every 5 seconds."
+msgstr "Restore 0.3 hunger every 5 seconds."
+
+msgid "Environmental temperature adjustment increases by 2."
+msgstr "Environmental temperature adjustment increases by 2."
+
+msgid "Ammo stacks you find contain 3 extra rounds."
+msgstr "Ammo stacks you find contain 3 extra rounds."
+
+msgid "Gain extra natural healing while healthy and below 50 blood."
+msgstr "Gain extra natural healing while healthy and below 50 blood."
+
+msgid "Holding a melee weapon adds 10 percentage points of block chance."
+msgstr "Holding a melee weapon adds 10 percentage points of block chance."
+
+msgid "Melee attacks gain 10 percentage points of critical hit chance."
+msgstr "Melee attacks gain 10 percentage points of critical hit chance."
+
+msgid "Animals are less likely to spot you."
+msgstr "Animals are less likely to spot you."
+
+msgid "See more clearly at night."
+msgstr "See more clearly at night."
+
+msgid "Blood loss from bleeding is halved."
+msgstr "Blood loss from bleeding is halved."
+
+msgid "Gather more berries and keep crops from withering."
+msgstr "Gather more berries and keep crops from withering."
+
+msgid "Indoor warm areas provide 50% more heat."
+msgstr "Indoor warm areas provide 50% more heat."
+
+msgid "Improve the chance of finding items in car trunks."
+msgstr "Improve the chance of finding items in car trunks."
+
+msgid ".22lr Ammo"
+msgstr ".22lr Ammo"
+
+msgid ".357 Ammo"
+msgstr ".357 Ammo"
+
+msgid ".45 ACP Ammo"
+msgstr ".45 ACP Ammo"
+
+msgid "12cal Ammo"
+msgstr "12cal Ammo"
+
+msgid "5.45x39 Ammo"
+msgstr "5.45x39 Ammo"
+
+msgid "5.56x45 Ammo"
+msgstr "5.56x45 Ammo"
+
+msgid "7.62 Ammo"
+msgstr "7.62 Ammo"
+
+msgid "7.62x39 Ammo"
+msgstr "7.62x39 Ammo"
+
+msgid "9mm Ammo"
+msgstr "9mm Ammo"
+
+msgid "9x18 Ammo"
+msgstr "9x18 Ammo"
+
+msgid "9x39 Ammo"
+msgstr "9x39 Ammo"
+
+msgid "ACOG Scope"
+msgstr "ACOG Scope"
+
+msgid "Apple"
+msgstr "Apple"
+
+msgid "Army Helmet"
+msgstr "Army Helmet"
+
+msgid "Army Knife"
+msgstr "Army Knife"
+
+msgid "Ashwood Stick"
+msgstr "Ashwood Stick"
+
+msgid "Assault Vest"
+msgstr "Assault Vest"
+
+msgid "Bag"
+msgstr "Bag"
+
+msgid "Balaklava"
+msgstr "Balaklava"
+
+msgid "Banana"
+msgstr "Banana"
+
+msgid "Bandage"
+msgstr "Bandage"
+
+msgid "Bandana"
+msgstr "Bandana"
+
+msgid "Bandolier"
+msgstr "Bandolier"
+
+msgid "Barbed Wire"
+msgstr "Barbed Wire"
+
+msgid "Baseball Cap"
+msgstr "Baseball Cap"
+
+msgid "Baseball bat"
+msgstr "Baseball bat"
+
+msgid "Basic Fishing Rod"
+msgstr "Basic Fishing Rod"
+
+msgid "Battery"
+msgstr "Battery"
+
+msgid "Bear Trap"
+msgstr "Bear Trap"
+
+msgid "Beartrap planted."
+msgstr "Beartrap planted."
+
+msgid "Bell Pepper"
+msgstr "Bell Pepper"
+
+msgid "Beret"
+msgstr "Beret"
+
+msgid "Big Fish Fillet"
+msgstr "Big Fish Fillet"
+
+msgid "Bilberry"
+msgstr "Bilberry"
+
+msgid "Blood Bag"
+msgstr "Blood Bag"
+
+msgid "Build fence"
+msgstr "Build fence"
+
+msgid "Bulletproof Vest"
+msgstr "Bulletproof Vest"
+
+msgid "Bunker closed"
+msgstr "Bunker closed"
+
+msgid "Bunker door locked"
+msgstr "Bunker door locked"
+
+msgid "Burlap Sack"
+msgstr "Burlap Sack"
+
+msgid "Butcher Knife"
+msgstr "Butcher Knife"
+
+msgid "Campfire Kit"
+msgstr "Campfire Kit"
+
+msgid "Canned Bean"
+msgstr "Canned Bean"
+
+msgid "Canned Tuna"
+msgstr "Canned Tuna"
+
+msgid "Canteen"
+msgstr "Canteen"
+
+msgid "Car Toolbox"
+msgstr "Car Toolbox"
+
+msgid "Choke"
+msgstr "Choke"
+
+msgid "Civilian Tent"
+msgstr "Civilian Tent"
+
+msgid "Claymore"
+msgstr "Claymore"
+
+msgid "Cleaning Kit"
+msgstr "Cleaning Kit"
+
+msgid "Cloak Brown"
+msgstr "Cloak Brown"
+
+msgid "Cloudberry"
+msgstr "Cloudberry"
+
+msgid "Collected %s."
+msgstr "Collected %s."
+
+msgid "Composite Arrow"
+msgstr "Composite Arrow"
+
+msgid "Cook"
+msgstr "Cook"
+
+msgid "Cooked Rabbit Meat"
+msgstr "Cooked Rabbit Meat"
+
+msgid "Cooked Steak"
+msgstr "Cooked Steak"
+
+msgid "Cowboy Hat"
+msgstr "Cowboy Hat"
+
+msgid "Craft %s"
+msgstr "Craft %s"
+
+msgid "Crafted %s."
+msgstr "Crafted %s."
+
+msgid "Crafted Arrow"
+msgstr "Crafted Arrow"
+
+msgid "Cranberry"
+msgstr "Cranberry"
+
+msgid "Crossbow"
+msgstr "Crossbow"
+
+msgid "Crowbar"
+msgstr "Crowbar"
+
+msgid "Crusader_helmet"
+msgstr "Crusader_helmet"
+
+msgid "Damn, slipped away."
+msgstr "Damn, slipped away."
+
+msgid "Disabled"
+msgstr "Disabled"
+
+msgid "Down Jacket"
+msgstr "Down Jacket"
+
+msgid "Dress"
+msgstr "Dress"
+
+msgid "Duct Tape"
+msgstr "Duct Tape"
+
+msgid "D|ay| |{day}"
+msgstr "D|ay| |{day}"
+
+msgid "EMPTY MAGAZINE"
+msgstr "EMPTY MAGAZINE"
+
+msgid "Energy Drink"
+msgstr "Energy Drink"
+
+msgid "F1 Grenade"
+msgstr "F1 Grenade"
+
+msgid "Fill"
+msgstr "Fill"
+
+msgid "Fire axe"
+msgstr "Fire axe"
+
+msgid "Fish"
+msgstr "Fish"
+
+msgid "Flare"
+msgstr "Flare"
+
+msgid "Gasmask"
+msgstr "Gasmask"
+
+msgid "Gasoline"
+msgstr "Gasoline"
+
+msgid "Gorka Helmet"
+msgstr "Gorka Helmet"
+
+msgid "Gorka Jacket"
+msgstr "Gorka Jacket"
+
+msgid "Gorka Pants"
+msgstr "Gorka Pants"
+
+msgid "Gotcha!"
+msgstr "Gotcha!"
+
+msgid "Hacksaw"
+msgstr "Hacksaw"
+
+msgid "Hard Helmet"
+msgstr "Hard Helmet"
+
+msgid "Hatchet"
+msgstr "Hatchet"
+
+msgid "Headlamp"
+msgstr "Headlamp"
+
+msgid "Heat Pack"
+msgstr "Heat Pack"
+
+msgid "Herring"
+msgstr "Herring"
+
+msgid "High Capacity Vest"
+msgstr "High Capacity Vest"
+
+msgid "Hoodie Gray"
+msgstr "Hoodie Gray"
+
+msgid "Hoodie Red"
+msgstr "Hoodie Red"
+
+msgid "Hunter Backpack"
+msgstr "Hunter Backpack"
+
+msgid "Hunter Jacket"
+msgstr "Hunter Jacket"
+
+msgid "Hunter Knife"
+msgstr "Hunter Knife"
+
+msgid "Hunter Pants"
+msgstr "Hunter Pants"
+
+msgid "I can't build here."
+msgstr "I can't build here."
+
+msgid "I can't craft that right now."
+msgstr "I can't craft that right now."
+
+msgid "I can't do that inside a vehicle."
+msgstr "I can't do that inside a vehicle."
+
+msgid "I don't see any fish nearby."
+msgstr "I don't see any fish nearby."
+
+msgid "I don't want to drink."
+msgstr "I don't want to drink."
+
+msgid "I need a drivable vehicle for this."
+msgstr "I need a drivable vehicle for this."
+
+msgid "I need a water pump for that."
+msgstr "I need a water pump for that."
+
+msgid "I need an active fireplace for that."
+msgstr "I need an active fireplace for that."
+
+msgid "I've cooked a steak."
+msgstr "I've cooked a steak."
+
+msgid "I've drunk %s."
+msgstr "I've drunk %s."
+
+msgid "I've drunk from the water pump."
+msgstr "I've drunk from the water pump."
+
+msgid "I've eaten %s."
+msgstr "I've eaten %s."
+
+msgid "I've filled it with a waterpump."
+msgstr "I've filled it with a waterpump."
+
+msgid "I've refueled the vehicle."
+msgstr "I've refueled the vehicle."
+
+msgid "I've repaired the vehicle."
+msgstr "I've repaired the vehicle."
+
+msgid "I've used %s."
+msgstr "I've used %s."
+
+msgid "I've eaten Raw steak."
+msgstr "I've eaten Raw steak."
+
+msgid "I've used Cooked steak."
+msgstr "I've used Cooked steak."
+
+msgid "Improvised Bag"
+msgstr "Improvised Bag"
+
+msgid "Improvised Bow"
+msgstr "Improvised Bow"
+
+msgid "Interact [E]"
+msgstr "Interact [E]"
+
+msgid "Inventory [Tab]"
+msgstr "Inventory [Tab]"
+
+msgid "It's already full."
+msgstr "It's already full."
+
+msgid "Jacket"
+msgstr "Jacket"
+
+msgid "Jeans"
+msgstr "Jeans"
+
+msgid "Kevlar Vest"
+msgstr "Kevlar Vest"
+
+msgid "Kvas"
+msgstr "Kvas"
+
+msgid "Landmine"
+msgstr "Landmine"
+
+msgid "Light"
+msgstr "Light"
+
+msgid "Long Range Scope"
+msgstr "Long Range Scope"
+
+msgid "Low fuel"
+msgstr "Low fuel"
+
+msgid "M4 Carbine"
+msgstr "M4 Carbine"
+
+msgid "MRE Ration 1"
+msgstr "MRE Ration 1"
+
+msgid "MRE Ration 2"
+msgstr "MRE Ration 2"
+
+msgid "Magpul"
+msgstr "Magpul"
+
+msgid "Matches"
+msgstr "Matches"
+
+msgid "Molotov"
+msgstr "Molotov"
+
+msgid "Morphine"
+msgstr "Morphine"
+
+msgid "Moto Helmet"
+msgstr "Moto Helmet"
+
+msgid "Moto Helmet Red"
+msgstr "Moto Helmet Red"
+
+msgid "Mountain Backpack"
+msgstr "Mountain Backpack"
+
+msgid "Mushroom"
+msgstr "Mushroom"
+
+msgid "My inventory is full. Dropped at my feet."
+msgstr "My inventory is full. Dropped at my feet."
+
+msgid "NVG"
+msgstr "NVG"
+
+msgid "No fuel"
+msgstr "No fuel"
+
+msgid "No signals nearby."
+msgstr "No signals nearby."
+
+msgid "Nota Cola"
+msgstr "Nota Cola"
+
+msgid "Notebook [M]"
+msgstr "Notebook [M]"
+
+msgid "Nuko Cola"
+msgstr "Nuko Cola"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Orel Jacket"
+msgstr "Orel Jacket"
+
+msgid "Orel Pants"
+msgstr "Orel Pants"
+
+msgid "PSO-1 Scope"
+msgstr "PSO-1 Scope"
+
+msgid "PU Scope"
+msgstr "PU Scope"
+
+msgid "Pan"
+msgstr "Pan"
+
+msgid "Papers"
+msgstr "Papers"
+
+msgid "Paramedic Jacket"
+msgstr "Paramedic Jacket"
+
+msgid "Paramedic Pants"
+msgstr "Paramedic Pants"
+
+msgid "Pause [Esc]"
+msgstr "Pause [Esc]"
+
+msgid "Pepper Seeds Pack"
+msgstr "Pepper Seeds Pack"
+
+msgid "Perch"
+msgstr "Perch"
+
+msgid "Pickaxe"
+msgstr "Pickaxe"
+
+msgid "Pipe Wrench"
+msgstr "Pipe Wrench"
+
+msgid "Pipsi"
+msgstr "Pipsi"
+
+msgid "Pitchfork"
+msgstr "Pitchfork"
+
+msgid "Plant"
+msgstr "Plant"
+
+msgid "Planted."
+msgstr "Planted."
+
+msgid "Player Pocket"
+msgstr "Player Pocket"
+
+msgid "Police Hat"
+msgstr "Police Hat"
+
+msgid "Press Vest"
+msgstr "Press Vest"
+
+msgid "Protective Case"
+msgstr "Protective Case"
+
+msgid "RDS Scope"
+msgstr "RDS Scope"
+
+msgid "Rabbit Meat"
+msgstr "Rabbit Meat"
+
+msgid "Radio"
+msgstr "Radio"
+
+msgid "Rag"
+msgstr "Rag"
+
+msgid "Raider Jacket"
+msgstr "Raider Jacket"
+
+msgid "Raincoat Blue"
+msgstr "Raincoat Blue"
+
+msgid "Rare Kolt 1911"
+msgstr "Rare Kolt 1911"
+
+msgid "Raw Steak"
+msgstr "Raw Steak"
+
+msgid "Refuel"
+msgstr "Refuel"
+
+msgid "Repair"
+msgstr "Repair"
+
+msgid "Rice"
+msgstr "Rice"
+
+msgid "Rope"
+msgstr "Rope"
+
+msgid "Ruffe"
+msgstr "Ruffe"
+
+msgid "Saline Bag"
+msgstr "Saline Bag"
+
+msgid "Salmon"
+msgstr "Salmon"
+
+msgid "Sawed IZH-43"
+msgstr "Sawed IZH-43"
+
+msgid "Sawed Mosin"
+msgstr "Sawed Mosin"
+
+msgid "Sawed Repeater"
+msgstr "Sawed Repeater"
+
+msgid "Scan"
+msgstr "Scan"
+
+msgid "School Backpack"
+msgstr "School Backpack"
+
+msgid "Sewing Kit"
+msgstr "Sewing Kit"
+
+msgid "Shirt Gray"
+msgstr "Shirt Gray"
+
+msgid "Shirt Green"
+msgstr "Shirt Green"
+
+msgid "Shovel"
+msgstr "Shovel"
+
+msgid "Silencer 5.45"
+msgstr "Silencer 5.45"
+
+msgid "Silencer 5.56"
+msgstr "Silencer 5.56"
+
+msgid "Sledgehammer"
+msgstr "Sledgehammer"
+
+msgid "Small Fish Fillet"
+msgstr "Small Fish Fillet"
+
+msgid "Soviet Vest"
+msgstr "Soviet Vest"
+
+msgid "Spinning Fishing Rod"
+msgstr "Spinning Fishing Rod"
+
+msgid "Spite"
+msgstr "Spite"
+
+msgid "Split"
+msgstr "Split"
+
+msgid "Sweater"
+msgstr "Sweater"
+
+msgid "Sword"
+msgstr "Sword"
+
+msgid "Tactical Bacon"
+msgstr "Tactical Bacon"
+
+msgid "Taloon Backpack"
+msgstr "Taloon Backpack"
+
+msgid "Tetracycline"
+msgstr "Tetracycline"
+
+msgid "The radio battery is empty."
+msgstr "The radio battery is empty."
+
+msgid "There's no water in this pump."
+msgstr "There's no water in this pump."
+
+msgid "This vehicle already is fully fueled."
+msgstr "This vehicle already is fully fueled."
+
+msgid "This vehicle is already fully repaired."
+msgstr "This vehicle is already fully repaired."
+
+msgid "Tomato"
+msgstr "Tomato"
+
+msgid "Tomato Seeds Pack"
+msgstr "Tomato Seeds Pack"
+
+msgid "Tortilla Backpack"
+msgstr "Tortilla Backpack"
+
+msgid "Tracksuit Jacket"
+msgstr "Tracksuit Jacket"
+
+msgid "Tracksuit Pants"
+msgstr "Tracksuit Pants"
+
+msgid "Tshirt"
+msgstr "Tshirt"
+
+msgid "Ushanka"
+msgstr "Ushanka"
+
+msgid "Vitamins"
+msgstr "Vitamins"
+
+msgid "Warm Hat"
+msgstr "Warm Hat"
+
+msgid "Water Bottle"
+msgstr "Water Bottle"
+
+msgid "Welding Mask"
+msgstr "Welding Mask"
+
+msgid "Whiskey"
+msgstr "Whiskey"
+
+msgid "Wood Piles"
+msgstr "Wood Piles"
+
+msgid "Wood Sticks"
+msgstr "Wood Sticks"
+
+msgid "Worker Pants"
+msgstr "Worker Pants"
+
+msgid "Wreck locations added to the map."
+msgstr "Wreck locations added to the map."
+
+msgid "Zucchini"
+msgstr "Zucchini"
+
+msgid "Zucchini Seeds Pack"
+msgstr "Zucchini Seeds Pack"
+
+msgid "Load into main"
+msgstr "Load into main"
+
+msgid "Load into sidearm"
+msgstr "Load into sidearm"
+
+msgid "Consume"
+msgstr "Consume"
+
+msgid "Eject"
+msgstr "Eject"
+
+msgid "Eat raw"
+msgstr "Eat raw"
+
+msgid "Deploy"
+msgstr "Deploy"
+
+msgid "I can't plant here."
+msgstr "I can't plant here."
+
+msgid "It requires a pickaxe, pitchfork or shovel."
+msgstr "It requires a pickaxe, pitchfork or shovel."
+
+msgid "AK-74"
+msgstr "AK-74"
+
+msgid "AKM"
+msgstr "AKM"
+
+msgid "AKS74U"
+msgstr "AKS74U"
+
+msgid "AUG"
+msgstr "AUG"
+
+msgid "Amphibia"
+msgstr "Amphibia"
+
+msgid "Bizon"
+msgstr "Bizon"
+
+msgid "FN CAL"
+msgstr "FN CAL"
+
+msgid "FNX-45"
+msgstr "FNX-45"
+
+msgid "Glock"
+msgstr "Glock"
+
+msgid "Groza"
+msgstr "Groza"
+
+msgid "IZH-43"
+msgstr "IZH-43"
+
+msgid "Kolt 1911"
+msgstr "Kolt 1911"
+
+msgid "L85"
+msgstr "L85"
+
+msgid "MAC-10"
+msgstr "MAC-10"
+
+msgid "MP5K"
+msgstr "MP5K"
+
+msgid "Madsen"
+msgstr "Madsen"
+
+msgid "Magnum"
+msgstr "Magnum"
+
+msgid "Mosin"
+msgstr "Mosin"
+
+msgid "PB"
+msgstr "PB"
+
+msgid "PM"
+msgstr "PM"
+
+msgid "RPK"
+msgstr "RPK"
+
+msgid "Remington 870"
+msgstr "Remington 870"
+
+msgid "Repeater"
+msgstr "Repeater"
+
+msgid "SKS"
+msgstr "SKS"
+
+msgid "SV-98"
+msgstr "SV-98"
+
+msgid "SVD"
+msgstr "SVD"
+
+msgid "Saiga-12"
+msgstr "Saiga-12"
+
+msgid "Sporter 22"
+msgstr "Sporter 22"
+
+msgid "UMP-45"
+msgstr "UMP-45"
+
+msgid "VSS"
+msgstr "VSS"
+
+msgid "%02d:%02d"
+msgstr "%02d:%02d"
+
+msgctxt "item_action"
+msgid "Bandage"
+msgstr "Bandage"
+
+msgid "Enter bunker?"
+msgstr "Enter bunker?"
+
+msgid "Enter"
+msgstr "Enter"
+
+msgid "Leave bunker?"
+msgstr "Leave bunker?"
+
+msgid "Leave"
+msgstr "Leave"
+
+msgid "Invalid save slot."
+msgstr "Invalid save slot."
+
+msgid "There is no active game to save."
+msgstr "There is no active game to save."
+
+msgid "Game saved."
+msgstr "Game saved."
+
+msgid "Could not write the save (error %s)."
+msgstr "Could not write the save (error %s)."
+
+msgid "The saved configuration could not be restored."
+msgstr "The saved configuration could not be restored."
+
+msgid "The saved world or player is invalid."
+msgstr "The saved world or player is invalid."
+
+msgid "The game was closed while loading."
+msgstr "The game was closed while loading."
+
+msgid "The saved world could not be restored."
+msgstr "The saved world could not be restored."
+
+msgid "Game loaded."
+msgstr "Game loaded."
+
+msgid "The new game configuration is invalid."
+msgstr "The new game configuration is invalid."
+
+msgid "The selected mode is unavailable."
+msgstr "The selected mode is unavailable."
+
+msgid "The character is locked or requires unavailable features."
+msgstr "The character is locked or requires unavailable features."
+
+msgid "The game scene could not be created."
+msgstr "The game scene could not be created."
+
+msgid "The game was closed while starting."
+msgstr "The game was closed while starting."
+
+msgid "World generation failed."
+msgstr "World generation failed."
+
+msgid "The save format is invalid."
+msgstr "The save format is invalid."
+
+msgid "This save version is incompatible. Please start a new game."
+msgstr "This save version is incompatible. Please start a new game."
+
+msgid "The old save could not be converted."
+msgstr "The old save could not be converted."
+
+msgid "The save is missing a complete %s record."
+msgstr "The save is missing a complete %s record."
+
+msgid "The saved configuration, clock, weather, statistics or world identity is invalid."
+msgstr "The saved configuration, clock, weather, statistics or world identity is invalid."
+
+msgid "The saved player is invalid or already dead."
+msgstr "The saved player is invalid or already dead."
+
+msgid "Could not delete the ended run (error %s)."
+msgstr "Could not delete the ended run (error %s)."
+
+msgid "The save file could not be read."
+msgstr "The save file could not be read."
+
+msgid "The save file is corrupt (line %s)."
+msgstr "The save file is corrupt (line %s)."
+
+msgid "The save contents are invalid."
+msgstr "The save contents are invalid."
+
+msgid "This action cannot be saved yet. Finish or cancel it before saving."
+msgstr "This action cannot be saved yet. Finish or cancel it before saving."
+
+msgid "Work inside a bunker cannot resume at the entrance. Finish or cancel it before saving."
+msgstr "Work inside a bunker cannot resume at the entrance. Finish or cancel it before saving."
+
+msgid "The action's item source has changed."
+msgstr "The action's item source has changed."
+
+msgid "The action's item or portion has changed."
+msgstr "The action's item or portion has changed."
+
+msgid "The action's ground materials could not be saved."
+msgstr "The action's ground materials could not be saved."
+
+msgid "The action target has no stable world identity."
+msgstr "The action target has no stable world identity."
+
+msgid "The player position, direction or required data is invalid."
+msgstr "The player position, direction or required data is invalid."
+
+msgid "The character identity is invalid."
+msgstr "The character identity is invalid."
+
+msgid "The held equipment slot is invalid."
+msgstr "The held equipment slot is invalid."
+
+msgid "The fishing random state is invalid."
+msgstr "The fishing random state is invalid."
+
+msgid "The survival random state is invalid."
+msgstr "The survival random state is invalid."
+
+msgid "The pending action format is invalid."
+msgstr "The pending action format is invalid."
+
+msgid "The pending action type is invalid."
+msgstr "The pending action type is invalid."
+
+msgid "The pending consumption item or portion is invalid."
+msgstr "The pending consumption item or portion is invalid."
+
+msgid "The inventory items could not be rebuilt."
+msgstr "The inventory items could not be rebuilt."
+
+msgid "The held equipment is no longer in the inventory."
+msgstr "The held equipment is no longer in the inventory."
+
+msgid "The inventory equipment or item ownership is invalid."
+msgstr "The inventory equipment or item ownership is invalid."
+
+msgid "The survival state or remaining action time is invalid."
+msgstr "The survival state or remaining action time is invalid."
+
+msgid "The experience or perk state is invalid."
+msgstr "The experience or perk state is invalid."
+
+msgid "Sound settings could not be read. The original file was preserved."
+msgstr "Sound settings could not be read. The original file was preserved."
+
+msgid "Unavailable: requires travel between islands."
+msgstr "Unavailable: requires travel between islands."
+
+msgid "Unavailable: requires human survivors and tasks."
+msgstr "Unavailable: requires human survivors and tasks."
+
+msgid "This character does not exist."
+msgstr "This character does not exist."
+
+msgid "Available by default."
+msgstr "Available by default."
+
+msgid "On any difficulty, kill %s regular zombies with any shotgun."
+msgstr "On any difficulty, kill %s regular zombies with any shotgun."
+
+msgid "On any difficulty, start bandaging while bleeding and complete %s bandages."
+msgstr "On any difficulty, start bandaging while bleeding and complete %s bandages."
+
+msgid "On any difficulty, kill %s zombies with your fists."
+msgstr "On any difficulty, kill %s zombies with your fists."
+
+msgid "On Regular or Veteran, the bandit kill requirement is awaiting confirmation."
+msgstr "On Regular or Veteran, the bandit kill requirement is awaiting confirmation."
+
+msgid "On Regular or Veteran, equip a Pipe Wrench, a Jacket and a Moto Helmet or Moto Helmet Red together."
+msgstr "On Regular or Veteran, equip a Pipe Wrench, a Jacket and a Moto Helmet or Moto Helmet Red together."
+
+msgid "On Regular or Veteran, kill %s bandits with a Magnum."
+msgstr "On Regular or Veteran, kill %s bandits with a Magnum."
+
+msgid "On Veteran, kill %s armed bandits."
+msgstr "On Veteran, kill %s armed bandits."
+
+msgid "On Veteran, survive until 06:00 on day %s."
+msgstr "On Veteran, survive until 06:00 on day %s."
+
+msgid "On Veteran, equip Gorka Pants, a Gorka Jacket and a Gorka Helmet together."
+msgstr "On Veteran, equip Gorka Pants, a Gorka Jacket and a Gorka Helmet together."
+
+msgid "On Veteran, drive both a UAZ and a Volga on island %s."
+msgstr "On Veteran, drive both a UAZ and a Volga on island %s."
+
+msgid "On Veteran, reach the lowest karma and then the highest karma in one run."
+msgstr "On Veteran, reach the lowest karma and then the highest karma in one run."
+
+msgid "On Veteran, complete %s friendly survivor tasks."
+msgstr "On Veteran, complete %s friendly survivor tasks."
+
+msgid "The character profile version is incompatible."
+msgstr "The character profile version is incompatible."
+
+msgid "The character profile contents are invalid."
+msgstr "The character profile contents are invalid."
+
+msgid "The character profile could not be read. The original file was preserved."
+msgstr "The character profile could not be read. The original file was preserved."
+
+msgid "Could not write the character profile (error %s). Please try again."
+msgstr "Could not write the character profile (error %s). Please try again."
+
+msgid "Respawn stopped because the current location could not be left."
+msgstr "Respawn stopped because the current location could not be left."
+
+msgid "Respawn stopped because the equipment could not be dropped completely."
+msgstr "Respawn stopped because the equipment could not be dropped completely."
+
+msgid "There is no valid respawn position on this map."
+msgstr "There is no valid respawn position on this map."
+
+msgid "Respawn stopped because the player state could not be restored."
+msgstr "Respawn stopped because the player state could not be restored."
+
+msgid "A persistent world object has no stable path."
+msgstr "A persistent world object has no stable path."
+
+msgid "The saved world state does not match the generated objects."
+msgstr "The saved world state does not match the generated objects."
+
+msgid "There is no valid player spawn on this map."
+msgstr "There is no valid player spawn on this map."
+
+msgid "The saved world state could not be restored."
+msgstr "The saved world state could not be restored."
+
+msgid "The current world or player state cannot be saved."
+msgstr "The current world or player state cannot be saved."
+
+msgid "The surface services cannot be saved right now. Please try again."
+msgstr "The surface services cannot be saved right now. Please try again."
+
+msgid "Structures or crops are being updated. Please save again shortly."
+msgstr "Structures or crops are being updated. Please save again shortly."
+
+msgid "The identity or ownership of dropped player items cannot be saved."
+msgstr "The identity or ownership of dropped player items cannot be saved."
+
+msgid "Structures or crops cannot be saved right now. Please try again."
+msgstr "Structures or crops cannot be saved right now. Please try again."
+
+msgid "Dropped player items cannot be saved right now. Please try again."
+msgstr "Dropped player items cannot be saved right now. Please try again."
+
+msgid "Vehicles cannot be saved right now. Please try again."
+msgstr "Vehicles cannot be saved right now. Please try again."
+
+msgid "Special locations or airdrops cannot be saved right now. Please try again."
+msgstr "Special locations or airdrops cannot be saved right now. Please try again."
+
+msgid "The pending action cannot be saved."
+msgstr "The pending action cannot be saved."
+
+msgid "Please wait for respawn to finish before saving."
+msgstr "Please wait for respawn to finish before saving."
+
+msgid "The world state contains data that cannot be saved."
+msgstr "The world state contains data that cannot be saved."
+
+msgid "The saved player or pending action could not be restored."
+msgstr "The saved player or pending action could not be restored."
+
+msgid "There is no suitable road spawn for a vehicle on this map."
+msgstr "There is no suitable road spawn for a vehicle on this map."
+
+msgid "Human opponents and a shrinking battlefield are unavailable."
+msgstr "Human opponents and a shrinking battlefield are unavailable."
+
+msgid "Human survivors and tracking tasks are unavailable."
+msgstr "Human survivors and tracking tasks are unavailable."
+
+msgid "Airdrop wave defense is unavailable."
+msgstr "Airdrop wave defense is unavailable."
+
+msgid "Normal survival: %s"
+msgstr "Normal survival: %s"
+
+msgid "White"
+msgstr "White"
+
+msgid "Yellow"
+msgstr "Yellow"
+
+msgid "Black"
+msgstr "Black"
+
+msgid "Redneck"
+msgstr "Redneck"
+
+msgid "Doc"
+msgstr "Doc"
+
+msgid "Boxer"
+msgstr "Boxer"
+
+msgid "Maniac"
+msgstr "Maniac"
+
+msgid "Biker"
+msgstr "Biker"
+
+msgid "Bandit"
+msgstr "Bandit"
+
+msgid "Hanzo"
+msgstr "Hanzo"
+
+msgid "Kate"
+msgstr "Kate"
+
+msgid "Jasmine"
+msgstr "Jasmine"
+
+msgid "Aika"
+msgstr "Aika"
+
+msgid "Chinese"
+msgstr "Chinese"
+
+msgid "%s %s"
+msgstr "%s %s"

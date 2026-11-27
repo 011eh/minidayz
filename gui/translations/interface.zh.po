@@ -1,0 +1,1678 @@
+msgid ""
+msgstr ""
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Breach"
+msgstr "波次防守"
+
+msgid "Defend the center through repeating infected waves and collect directed airdrops."
+msgstr "守住中心，击退循环感染者波次并收集定向空投。"
+
+msgid "Breach (Wave %d)"
+msgstr "波次防守（第 %d 波）"
+
+msgid "Press to start the next wave"
+msgstr "按下开始下一波"
+
+msgid "Wave in progress"
+msgstr "波次进行中"
+
+msgid "Incoming wave (Wave %d)"
+msgstr "感染者来袭（第 %d 波）"
+
+msgid "Area clear, supply drop in your area."
+msgstr "区域已清空，补给空投已到达附近。"
+
+msgid "Normal survival. Character unlocks are available."
+msgstr "普通生存。可达成角色解锁条件。"
+
+msgid "Novice difficulty. Drop your equipment on death, then respawn with your experience and perks."
+msgstr "新手难度。死亡丢下装备，随后复活，保留经验与天赋。"
+
+msgid "Dangerous locations are radioactive. Watch the radiation meter and use medicine to reduce exposure."
+msgstr "危险地点有辐射。留意辐射读数，使用药品降低辐射。"
+
+msgid "Civilian and military spawns become gun-wielding infected after a short delay."
+msgstr "平民和军队出生点在开局等待后改为持枪僵尸。"
+
+msgid "More infected. Survival time does not increase blizzard intensity."
+msgstr "僵尸密度提高，存活时间不触发暴风雪升级。"
+
+msgid "Civilian and military spawns become wolves, deer and rabbits. More wildlife."
+msgstr "平民和军队出生点改为狼、鹿与兔，动物密度提高。"
+
+msgid "Seeded modes do not unlock characters."
+msgstr "种子模式不解锁角色。"
+
+msgid "Unavailable"
+msgstr "未开放"
+
+msgid "Unlocked"
+msgstr "已解锁"
+
+msgid "Locked"
+msgstr "未解锁"
+
+msgid "Map seed must be a valid 64-bit integer."
+msgstr "地图种子必须是有效的64位整数。"
+
+msgid "The selected mode or character is unavailable."
+msgstr "所选模式或角色尚未开放。"
+
+msgid "The selected mode or character is no longer available."
+msgstr "所选模式或角色已不可用。"
+
+msgid "Character preference could not be saved (error %d). Please try again."
+msgstr "角色选择保存失败（错误码 %d）；请重试。"
+
+msgid "Generating world…"
+msgstr "正在生成世界…"
+
+msgid "Loading…"
+msgstr "正在载入…"
+
+msgid "Prepare to leave?"
+msgstr "准备出发吗？"
+
+msgid "Depart"
+msgstr "出发"
+
+msgid "Island boat"
+msgstr "离岛船"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "You cannot return to this island after leaving."
+msgstr "出发后无法返回这座岛。"
+
+msgid "Bring %s to repair the boat."
+msgstr "修船需要%s。"
+
+msgid "Bring %s to refuel the boat."
+msgstr "给船加油需要%s。"
+
+msgid "Use one %s to repair the boat?"
+msgstr "用一件%s修船吗？"
+
+msgid "Use one %s to refuel the boat?"
+msgstr "用一份%s给船加油吗？"
+
+msgid "You need %s."
+msgstr "你需要 %s。"
+
+msgid "Sound settings could not be saved (error %d)."
+msgstr "声音设置保存失败（错误码 %d）。"
+
+msgid "Continue"
+msgstr "继续"
+
+msgid "New game"
+msgstr "新游戏"
+
+msgid "Unlocks"
+msgstr "解锁"
+
+msgid "Options"
+msgstr "选项"
+
+msgid "Quit"
+msgstr "退出"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Sound"
+msgstr "声音"
+
+msgid "ON"
+msgstr "开"
+
+msgid "OFF"
+msgstr "关"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "English"
+msgstr "English"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Play"
+msgstr "开始"
+
+msgid "Difficulty"
+msgstr "难度"
+
+msgid "Game mode"
+msgstr "游戏模式"
+
+msgid "Character"
+msgstr "角色"
+
+msgid "Map seed"
+msgstr "地图种子"
+
+msgid "Empty for a random map"
+msgstr "留空以生成随机地图"
+
+msgid "Starting a new game will replace the current save. Continue?"
+msgstr "开始新游戏将覆盖当前存档。继续吗？"
+
+msgid "Quit the game?"
+msgstr "退出游戏吗？"
+
+msgid "Novice"
+msgstr "新手"
+
+msgid "Regular"
+msgstr "普通"
+
+msgid "Veteran"
+msgstr "老兵"
+
+msgid " (unavailable)"
+msgstr "（未开放）"
+
+msgid " (locked)"
+msgstr "（未解锁）"
+
+msgid "%s (%s)\n%s"
+msgstr "%s（%s）\n%s"
+
+msgid "%s\nStarting items: %s"
+msgstr "%s\n初始物品：%s"
+
+msgid "Starting perks: %s"
+msgstr "初始天赋：%s"
+
+msgid "Language settings could not be read. The original file was preserved."
+msgstr "语言设置无法读取，保留原文件。"
+
+msgid "Language settings could not be saved (error %d)."
+msgstr "语言设置保存失败（错误码 %d）。"
+
+msgid "Save game"
+msgstr "保存游戏"
+
+msgid "Resume"
+msgstr "继续游戏"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Save and quit"
+msgstr "保存并退出"
+
+msgid "Main menu"
+msgstr "主菜单"
+
+msgid "You are dead"
+msgstr "你已死亡"
+
+msgid "Sounds on"
+msgstr "声音开启"
+
+msgid "Sounds off"
+msgstr "声音关闭"
+
+msgid "Experience"
+msgstr "经验"
+
+msgid "Survived"
+msgstr "存活时间"
+
+msgid "Zombies killed"
+msgstr "击杀僵尸"
+
+msgid "Bandits killed"
+msgstr "击杀匪徒"
+
+msgid "Karma"
+msgstr "善恶值"
+
+msgid "%d min · %d days"
+msgstr "%d 分钟 · %d 天"
+
+msgid "Survived %.1f minutes · Day %d\nZombies killed %d"
+msgstr "存活 %.1f 分钟 · 第 %d 天\n击杀僵尸 %d"
+
+msgid "This run has ended."
+msgstr "本次生存已结束。"
+
+msgid "Could not save sound settings (error %d)."
+msgstr "声音设置保存失败（错误码 %d）。"
+
+msgid "Tasks"
+msgstr "任务"
+
+msgid "Guides"
+msgstr "指南"
+
+msgid "Crafting"
+msgstr "制作"
+
+msgid "Map"
+msgstr "地图"
+
+msgid "Close (M)"
+msgstr "关闭（M）"
+
+msgid "Previous page"
+msgstr "上一页"
+
+msgid "Next page"
+msgstr "下一页"
+
+msgid "Selected stack"
+msgstr "所选整堆"
+
+msgid "%s × %s"
+msgstr "%s × %s"
+
+msgid "(tool)"
+msgstr "（工具）"
+
+msgid "(equipped)"
+msgstr "（已装备）"
+
+msgid "Materials"
+msgstr "材料"
+
+msgid "Result"
+msgstr "产物"
+
+msgid "Craft time: %s seconds"
+msgstr "制作耗时：%s 秒"
+
+msgid "Craft from an item's action menu in your inventory."
+msgstr "在背包中打开物品动作菜单进行制作。"
+
+msgid "%d / %d"
+msgstr "%d / %d"
+
+msgid "PLAYER STATS: BLOOD"
+msgstr "玩家状态：血量"
+
+msgid "If blood drops to zero, you die. You can lose blood from being attacked in melee or from being hit by bullets. You'll also start losing blood if your heat/water/food drops to zero."
+msgstr "血量降至零时就会死亡。近战攻击、子弹命中都会损失血量。体温、水分或饥饿值降至零时也会开始失血。"
+
+msgid "You can stop bleeding with bandages or rags (some clothes can be torn into rags)."
+msgstr "绷带或碎布可以止血，部分衣物可以撕成碎布。"
+
+msgid "Use blood bags and saline bags to restore blood."
+msgstr "使用血袋或盐水袋恢复血量。"
+
+msgid "PLAYER STATS: HUNGER/THIRST"
+msgstr "玩家状态：饥饿与口渴"
+
+msgid "Eat food and drink water to keep your hunger and thirst above zero."
+msgstr "吃食物、喝水，避免饥饿和水分降至零。"
+
+msgid "If your water, food and heat are all over 50%, you will start regenerating blood."
+msgstr "水分、饥饿值和体温都高于50%时，血量会开始恢复。"
+
+msgid "PLAYER STATS: HEAT"
+msgstr "玩家状态：体温"
+
+msgid "Hide inside buildings to warm up."
+msgstr "躲进建筑物中取暖。"
+
+msgid "Find warm clothing in a good condition to warm up."
+msgstr "寻找耐久良好的保暖衣物。"
+
+msgid "Start a campfire to warm up."
+msgstr "点燃篝火取暖。"
+
+msgid "Find a tent and deploy it to hide inside from the rain and to warm up a little."
+msgstr "寻找并搭起帐篷，可以避雨并稍微取暖。"
+
+msgid "LOOTING"
+msgstr "搜寻物资"
+
+msgid "Most of the loot can be found in buildings."
+msgstr "大部分物资都能在建筑物中找到。"
+
+msgid "Loot can also be found in car trunks."
+msgstr "汽车后备箱也可能有物资。"
+
+msgid "You can find edible berries on some bushes."
+msgstr "部分灌木上有可食用的浆果。"
+
+msgid "RESOURCES"
+msgstr "资源"
+
+msgid "You can chop down trees with an axe. Different types of trees provide different resources.\nAll other useful items can be found in the world."
+msgstr "斧头可以砍树，不同树种提供不同资源。\n其它有用的物品可以在世界中找到。"
+
+msgid "NIGHT"
+msgstr "夜晚"
+
+msgid "Find a headlamp or night vision goggles to illuminate the night (requires batteries)."
+msgstr "寻找头灯或夜视仪来照亮夜晚，需要电池。"
+
+msgid "Flares can illuminate a small area for a brief period after they’re thrown."
+msgstr "投出的照明弹可以短暂照亮一小片区域。"
+
+msgid "The fireplace can also illuminate an area for a longer period during the night."
+msgstr "篝火也可以在夜晚持续照亮周围。"
+
+msgid "WATER PUMPS"
+msgstr "水泵"
+
+msgid "Water pumps may contain water for drinking. You can drink from them, but keep in mind water is limited."
+msgstr "水泵可能存有饮用水，可以直接饮用，但水量有限。"
+
+msgid "You can also fill bottles and canteens from water pumps."
+msgstr "也可以用水泵灌满水瓶和水壶。"
+
+msgid "REPAIRS"
+msgstr "修理"
+
+msgid "Duct tape adds 15% condition to some gear."
+msgstr "胶带可以为部分装备恢复15%耐久。"
+
+msgid "Select an item in your inventory to see the available repair actions."
+msgstr "在背包中选择物品，查看可用的修理动作。"
+
+msgid "INVENTORY"
+msgstr "背包"
+
+msgid "Select an item to open its action menu. Drag items between equipment, storage and the ground."
+msgstr "点击物品打开动作菜单。拖动物品可以在装备、容器和地面之间移动。"
+
+msgid "Crafting actions appear when you carry the required materials."
+msgstr "携带所需材料时会显示制作动作。"
+
+msgid "MAP"
+msgstr "地图"
+
+msgid "The map shows the current island. Scroll to explore the whole map."
+msgstr "地图显示当前岛屿，滚动查看完整地图。"
+
+msgid "Use a radio to scan for nearby wrecks. Scanning requires battery power."
+msgstr "使用收音机扫描附近的残骸，扫描会消耗电量。"
+
+msgid "Perks"
+msgstr "天赋"
+
+msgid "Statistics"
+msgstr "统计"
+
+msgid "Close [P]"
+msgstr "关闭 [P]"
+
+msgid "Experience: %d"
+msgstr "经验：%d"
+
+msgid "Score to unlock: %d"
+msgstr "解锁所需经验：%d"
+
+msgid "Learned"
+msgstr "已学习"
+
+msgid "Learn perk"
+msgstr "学习天赋"
+
+msgid "XP %d"
+msgstr "经验 %d"
+
+msgid "Perks [P]"
+msgstr "天赋 [P]"
+
+msgid "Sharpshooter"
+msgstr "神枪手"
+
+msgid "Scout"
+msgstr "侦察兵"
+
+msgid "Sprinter"
+msgstr "短跑健将"
+
+msgid "Camel"
+msgstr "骆驼"
+
+msgid "Hamster"
+msgstr "仓鼠"
+
+msgid "Snowborn"
+msgstr "冰雪之子"
+
+msgid "The Bullet Farmer"
+msgstr "子弹农夫"
+
+msgid "Survivalist"
+msgstr "生存专家"
+
+msgid "Blocker"
+msgstr "格挡大师"
+
+msgid "Puncher"
+msgstr "重拳手"
+
+msgid "Trunk Digger"
+msgstr "后备箱猎手"
+
+msgid "Hunter"
+msgstr "猎人"
+
+msgid "Sweet home"
+msgstr "温暖的家"
+
+msgid "Red+"
+msgstr "新陈代谢"
+
+msgid "Nightcrawler"
+msgstr "夜行者"
+
+msgid "Agronomist"
+msgstr "农艺师"
+
+msgid "Normal survival"
+msgstr "普通生存"
+
+msgid "Casual"
+msgstr "休闲"
+
+msgid "Stalker"
+msgstr "潜行者"
+
+msgid "Battle royale"
+msgstr "大逃杀"
+
+msgid "Public enemy"
+msgstr "公敌"
+
+msgid "Gunner infected"
+msgstr "持枪僵尸"
+
+msgid "More infected"
+msgstr "僵尸大增"
+
+msgid "Wildlife"
+msgstr "野生动物"
+
+msgid "Targeted airdrop"
+msgstr "定向空投"
+
+msgid "Precision ranged attacks gain 10 percentage points of headshot chance."
+msgstr "精准远程攻击的爆头概率增加10个百分点。"
+
+msgid "Enemy survivor markers appear from a greater distance."
+msgstr "在更远的距离显示敌对幸存者标记。"
+
+msgid "Movement speed increases by 10."
+msgstr "移动速度增加10。"
+
+msgid "Restore 0.3 water every 5 seconds."
+msgstr "每5秒补回0.3水分。"
+
+msgid "Restore 0.3 hunger every 5 seconds."
+msgstr "每5秒补回0.3饥饿值。"
+
+msgid "Environmental temperature adjustment increases by 2."
+msgstr "环境体温修正增加2。"
+
+msgid "Ammo stacks you find contain 3 extra rounds."
+msgstr "找到的弹药堆额外增加3发。"
+
+msgid "Gain extra natural healing while healthy and below 50 blood."
+msgstr "状态健康且生命低于50时额外自然回血。"
+
+msgid "Holding a melee weapon adds 10 percentage points of block chance."
+msgstr "手持近战武器时格挡概率增加10个百分点。"
+
+msgid "Melee attacks gain 10 percentage points of critical hit chance."
+msgstr "近战攻击的暴击概率增加10个百分点。"
+
+msgid "Animals are less likely to spot you."
+msgstr "动物更难发现你。"
+
+msgid "See more clearly at night."
+msgstr "夜晚的视野更加明亮。"
+
+msgid "Blood loss from bleeding is halved."
+msgstr "出血造成的生命损失减半。"
+
+msgid "Gather more berries and keep crops from withering."
+msgstr "采集更多浆果，作物更不易枯萎。"
+
+msgid "Indoor warm areas provide 50% more heat."
+msgstr "室内暖区额外提供50%的热量。"
+
+msgid "Improve the chance of finding items in car trunks."
+msgstr "提高车辆后备箱中找到物品的机会。"
+
+msgid ".22lr Ammo"
+msgstr ".22 LR 弹药"
+
+msgid ".357 Ammo"
+msgstr ".357 弹药"
+
+msgid ".45 ACP Ammo"
+msgstr ".45 ACP 弹药"
+
+msgid "12cal Ammo"
+msgstr "12号霰弹"
+
+msgid "5.45x39 Ammo"
+msgstr "5.45×39 弹药"
+
+msgid "5.56x45 Ammo"
+msgstr "5.56×45 弹药"
+
+msgid "7.62 Ammo"
+msgstr "7.62 弹药"
+
+msgid "7.62x39 Ammo"
+msgstr "7.62×39 弹药"
+
+msgid "9mm Ammo"
+msgstr "9毫米弹药"
+
+msgid "9x18 Ammo"
+msgstr "9×18 弹药"
+
+msgid "9x39 Ammo"
+msgstr "9×39 弹药"
+
+msgid "ACOG Scope"
+msgstr "ACOG 瞄准镜"
+
+msgid "Apple"
+msgstr "苹果"
+
+msgid "Army Helmet"
+msgstr "军用头盔"
+
+msgid "Army Knife"
+msgstr "军刀"
+
+msgid "Ashwood Stick"
+msgstr "白蜡木棍"
+
+msgid "Assault Vest"
+msgstr "突击背心"
+
+msgid "Bag"
+msgstr "布袋"
+
+msgid "Balaklava"
+msgstr "巴拉克拉瓦头套"
+
+msgid "Banana"
+msgstr "香蕉"
+
+msgid "Bandage"
+msgstr "绷带"
+
+msgid "Bandana"
+msgstr "头巾"
+
+msgid "Bandolier"
+msgstr "弹带"
+
+msgid "Barbed Wire"
+msgstr "铁丝网"
+
+msgid "Baseball Cap"
+msgstr "棒球帽"
+
+msgid "Baseball bat"
+msgstr "棒球棍"
+
+msgid "Basic Fishing Rod"
+msgstr "基础鱼竿"
+
+msgid "Battery"
+msgstr "电池"
+
+msgid "Bear Trap"
+msgstr "捕兽夹"
+
+msgid "Beartrap planted."
+msgstr "捕兽夹已布好。"
+
+msgid "Bell Pepper"
+msgstr "甜椒"
+
+msgid "Beret"
+msgstr "贝雷帽"
+
+msgid "Big Fish Fillet"
+msgstr "大鱼片"
+
+msgid "Bilberry"
+msgstr "蓝莓"
+
+msgid "Blood Bag"
+msgstr "血袋"
+
+msgid "Build fence"
+msgstr "建造围栏"
+
+msgid "Bulletproof Vest"
+msgstr "防弹背心"
+
+msgid "Bunker closed"
+msgstr "地堡已关闭"
+
+msgid "Bunker door locked"
+msgstr "地堡门已锁"
+
+msgid "Burlap Sack"
+msgstr "麻袋"
+
+msgid "Butcher Knife"
+msgstr "屠刀"
+
+msgid "Campfire Kit"
+msgstr "篝火套件"
+
+msgid "Canned Bean"
+msgstr "豆子罐头"
+
+msgid "Canned Tuna"
+msgstr "金枪鱼罐头"
+
+msgid "Canteen"
+msgstr "水壶"
+
+msgid "Car Toolbox"
+msgstr "汽车工具箱"
+
+msgid "Choke"
+msgstr "收束器"
+
+msgid "Civilian Tent"
+msgstr "民用帐篷"
+
+msgid "Claymore"
+msgstr "阔剑雷"
+
+msgid "Cleaning Kit"
+msgstr "清洁套件"
+
+msgid "Cloak Brown"
+msgstr "棕色斗篷"
+
+msgid "Cloudberry"
+msgstr "云莓"
+
+msgid "Collected %s."
+msgstr "采集了%s。"
+
+msgid "Composite Arrow"
+msgstr "复合箭"
+
+msgid "Cook"
+msgstr "烹饪"
+
+msgid "Cooked Rabbit Meat"
+msgstr "熟兔肉"
+
+msgid "Cooked Steak"
+msgstr "熟牛排"
+
+msgid "Cowboy Hat"
+msgstr "牛仔帽"
+
+msgid "Craft %s"
+msgstr "制作%s"
+
+msgid "Crafted %s."
+msgstr "制作了%s。"
+
+msgid "Crafted Arrow"
+msgstr "自制箭"
+
+msgid "Cranberry"
+msgstr "蔓越莓"
+
+msgid "Crossbow"
+msgstr "弩"
+
+msgid "Crowbar"
+msgstr "撬棍"
+
+msgid "Crusader_helmet"
+msgstr "十字军头盔"
+
+msgid "Damn, slipped away."
+msgstr "可恶，溜走了。"
+
+msgid "Disabled"
+msgstr "已损坏"
+
+msgid "Down Jacket"
+msgstr "羽绒服"
+
+msgid "Dress"
+msgstr "连衣裙"
+
+msgid "Duct Tape"
+msgstr "胶带"
+
+msgid "D|ay| |{day}"
+msgstr "第| |{day}| 天"
+
+msgid "EMPTY MAGAZINE"
+msgstr "弹匣已空"
+
+msgid "Energy Drink"
+msgstr "能量饮料"
+
+msgid "F1 Grenade"
+msgstr "F1 手榴弹"
+
+msgid "Fill"
+msgstr "灌满"
+
+msgid "Fire axe"
+msgstr "消防斧"
+
+msgid "Fish"
+msgstr "钓鱼"
+
+msgid "Flare"
+msgstr "信号棒"
+
+msgid "Gasmask"
+msgstr "防毒面具"
+
+msgid "Gasoline"
+msgstr "汽油"
+
+msgid "Gorka Helmet"
+msgstr "戈尔卡头盔"
+
+msgid "Gorka Jacket"
+msgstr "戈尔卡夹克"
+
+msgid "Gorka Pants"
+msgstr "戈尔卡裤"
+
+msgid "Gotcha!"
+msgstr "抓到了！"
+
+msgid "Hacksaw"
+msgstr "钢锯"
+
+msgid "Hard Helmet"
+msgstr "安全帽"
+
+msgid "Hatchet"
+msgstr "短柄斧"
+
+msgid "Headlamp"
+msgstr "头灯"
+
+msgid "Heat Pack"
+msgstr "暖宝宝"
+
+msgid "Herring"
+msgstr "鲱鱼"
+
+msgid "High Capacity Vest"
+msgstr "大容量背心"
+
+msgid "Hoodie Gray"
+msgstr "灰色连帽衫"
+
+msgid "Hoodie Red"
+msgstr "红色连帽衫"
+
+msgid "Hunter Backpack"
+msgstr "猎人背包"
+
+msgid "Hunter Jacket"
+msgstr "猎人夹克"
+
+msgid "Hunter Knife"
+msgstr "猎刀"
+
+msgid "Hunter Pants"
+msgstr "猎人裤"
+
+msgid "I can't build here."
+msgstr "这里无法建造。"
+
+msgid "I can't craft that right now."
+msgstr "现在无法制作。"
+
+msgid "I can't do that inside a vehicle."
+msgstr "车内无法这样操作。"
+
+msgid "I don't see any fish nearby."
+msgstr "附近没有发现鱼。"
+
+msgid "I don't want to drink."
+msgstr "我现在不想喝水。"
+
+msgid "I need a drivable vehicle for this."
+msgstr "需要一辆可驾驶的车辆。"
+
+msgid "I need a water pump for that."
+msgstr "需要一个水泵。"
+
+msgid "I need an active fireplace for that."
+msgstr "需要一堆燃烧的篝火。"
+
+msgid "I've cooked a steak."
+msgstr "烤好了肉。"
+
+msgid "I've drunk %s."
+msgstr "喝了%s。"
+
+msgid "I've drunk from the water pump."
+msgstr "从水泵喝了水。"
+
+msgid "I've eaten %s."
+msgstr "吃了%s。"
+
+msgid "I've filled it with a waterpump."
+msgstr "用水泵灌满了容器。"
+
+msgid "I've refueled the vehicle."
+msgstr "已给车辆加油。"
+
+msgid "I've repaired the vehicle."
+msgstr "已修好车辆。"
+
+msgid "I've used %s."
+msgstr "使用了%s。"
+
+msgid "I've eaten Raw steak."
+msgstr "吃了生肉。"
+
+msgid "I've used Cooked steak."
+msgstr "吃了熟肉。"
+
+msgid "Improvised Bag"
+msgstr "简易背包"
+
+msgid "Improvised Bow"
+msgstr "简易弓"
+
+msgid "Interact [E]"
+msgstr "交互 [E]"
+
+msgid "Inventory [Tab]"
+msgstr "背包 [Tab]"
+
+msgid "It's already full."
+msgstr "已经满了。"
+
+msgid "Jacket"
+msgstr "夹克"
+
+msgid "Jeans"
+msgstr "牛仔裤"
+
+msgid "Kevlar Vest"
+msgstr "凯夫拉背心"
+
+msgid "Kvas"
+msgstr "格瓦斯"
+
+msgid "Landmine"
+msgstr "地雷"
+
+msgid "Light"
+msgstr "点燃"
+
+msgid "Long Range Scope"
+msgstr "远程瞄准镜"
+
+msgid "Low fuel"
+msgstr "油量不足"
+
+msgid "M4 Carbine"
+msgstr "M4 卡宾枪"
+
+msgid "MRE Ration 1"
+msgstr "军用口粮一型"
+
+msgid "MRE Ration 2"
+msgstr "军用口粮二型"
+
+msgid "Magpul"
+msgstr "快拔弹匣套"
+
+msgid "Matches"
+msgstr "火柴"
+
+msgid "Molotov"
+msgstr "燃烧瓶"
+
+msgid "Morphine"
+msgstr "吗啡"
+
+msgid "Moto Helmet"
+msgstr "摩托车头盔"
+
+msgid "Moto Helmet Red"
+msgstr "红色摩托车头盔"
+
+msgid "Mountain Backpack"
+msgstr "登山背包"
+
+msgid "Mushroom"
+msgstr "蘑菇"
+
+msgid "My inventory is full. Dropped at my feet."
+msgstr "背包已满，物品已放在脚下。"
+
+msgid "NVG"
+msgstr "夜视仪"
+
+msgid "No fuel"
+msgstr "没有燃油"
+
+msgid "No signals nearby."
+msgstr "附近没有信号。"
+
+msgid "Nota Cola"
+msgstr "诺塔可乐"
+
+msgid "Notebook [M]"
+msgstr "笔记本 [M]"
+
+msgid "Nuko Cola"
+msgstr "核子可乐"
+
+msgid "Orange"
+msgstr "橙子"
+
+msgid "Orel Jacket"
+msgstr "奥廖尔夹克"
+
+msgid "Orel Pants"
+msgstr "奥廖尔裤"
+
+msgid "PSO-1 Scope"
+msgstr "PSO-1 瞄准镜"
+
+msgid "PU Scope"
+msgstr "PU 瞄准镜"
+
+msgid "Pan"
+msgstr "平底锅"
+
+msgid "Papers"
+msgstr "纸张"
+
+msgid "Paramedic Jacket"
+msgstr "医护夹克"
+
+msgid "Paramedic Pants"
+msgstr "医护裤"
+
+msgid "Pause [Esc]"
+msgstr "暂停 [Esc]"
+
+msgid "Pepper Seeds Pack"
+msgstr "甜椒种子包"
+
+msgid "Perch"
+msgstr "河鲈"
+
+msgid "Pickaxe"
+msgstr "镐"
+
+msgid "Pipe Wrench"
+msgstr "管钳"
+
+msgid "Pipsi"
+msgstr "皮普西汽水"
+
+msgid "Pitchfork"
+msgstr "草叉"
+
+msgid "Plant"
+msgstr "种植"
+
+msgid "Planted."
+msgstr "种好了。"
+
+msgid "Player Pocket"
+msgstr "随身口袋"
+
+msgid "Police Hat"
+msgstr "警帽"
+
+msgid "Press Vest"
+msgstr "记者背心"
+
+msgid "Protective Case"
+msgstr "防护箱"
+
+msgid "RDS Scope"
+msgstr "红点瞄准镜"
+
+msgid "Rabbit Meat"
+msgstr "兔肉"
+
+msgid "Radio"
+msgstr "收音机"
+
+msgid "Rag"
+msgstr "破布"
+
+msgid "Raider Jacket"
+msgstr "掠夺者夹克"
+
+msgid "Raincoat Blue"
+msgstr "蓝色雨衣"
+
+msgid "Rare Kolt 1911"
+msgstr "稀有 Kolt 1911"
+
+msgid "Raw Steak"
+msgstr "生牛排"
+
+msgid "Refuel"
+msgstr "加油"
+
+msgid "Repair"
+msgstr "修理"
+
+msgid "Rice"
+msgstr "大米"
+
+msgid "Rope"
+msgstr "绳子"
+
+msgid "Ruffe"
+msgstr "梅花鲈"
+
+msgid "Saline Bag"
+msgstr "生理盐水袋"
+
+msgid "Salmon"
+msgstr "鲑鱼"
+
+msgid "Sawed IZH-43"
+msgstr "锯短 IZH-43"
+
+msgid "Sawed Mosin"
+msgstr "锯短莫辛"
+
+msgid "Sawed Repeater"
+msgstr "锯短连发步枪"
+
+msgid "Scan"
+msgstr "扫描"
+
+msgid "School Backpack"
+msgstr "学生背包"
+
+msgid "Sewing Kit"
+msgstr "缝纫套件"
+
+msgid "Shirt Gray"
+msgstr "灰色衬衫"
+
+msgid "Shirt Green"
+msgstr "绿色衬衫"
+
+msgid "Shovel"
+msgstr "铲子"
+
+msgid "Silencer 5.45"
+msgstr "5.45 消音器"
+
+msgid "Silencer 5.56"
+msgstr "5.56 消音器"
+
+msgid "Sledgehammer"
+msgstr "大锤"
+
+msgid "Small Fish Fillet"
+msgstr "小鱼片"
+
+msgid "Soviet Vest"
+msgstr "苏式背心"
+
+msgid "Spinning Fishing Rod"
+msgstr "旋转鱼竿"
+
+msgid "Spite"
+msgstr "斯派特汽水"
+
+msgid "Split"
+msgstr "拆分"
+
+msgid "Sweater"
+msgstr "毛衣"
+
+msgid "Sword"
+msgstr "剑"
+
+msgid "Tactical Bacon"
+msgstr "战术培根"
+
+msgid "Taloon Backpack"
+msgstr "塔龙背包"
+
+msgid "Tetracycline"
+msgstr "四环素"
+
+msgid "The radio battery is empty."
+msgstr "收音机电池已耗尽。"
+
+msgid "There's no water in this pump."
+msgstr "水泵已经没水了。"
+
+msgid "This vehicle already is fully fueled."
+msgstr "车辆油箱已经满了。"
+
+msgid "This vehicle is already fully repaired."
+msgstr "车辆已经完好。"
+
+msgid "Tomato"
+msgstr "番茄"
+
+msgid "Tomato Seeds Pack"
+msgstr "番茄种子包"
+
+msgid "Tortilla Backpack"
+msgstr "托尔蒂亚背包"
+
+msgid "Tracksuit Jacket"
+msgstr "运动夹克"
+
+msgid "Tracksuit Pants"
+msgstr "运动裤"
+
+msgid "Tshirt"
+msgstr "T恤"
+
+msgid "Ushanka"
+msgstr "俄式毛帽"
+
+msgid "Vitamins"
+msgstr "维生素"
+
+msgid "Warm Hat"
+msgstr "保暖帽"
+
+msgid "Water Bottle"
+msgstr "水瓶"
+
+msgid "Welding Mask"
+msgstr "焊接面罩"
+
+msgid "Whiskey"
+msgstr "威士忌"
+
+msgid "Wood Piles"
+msgstr "木堆"
+
+msgid "Wood Sticks"
+msgstr "木棍"
+
+msgid "Worker Pants"
+msgstr "工装裤"
+
+msgid "Wreck locations added to the map."
+msgstr "残骸位置已标在地图上。"
+
+msgid "Zucchini"
+msgstr "西葫芦"
+
+msgid "Zucchini Seeds Pack"
+msgstr "西葫芦种子包"
+
+msgid "Load into main"
+msgstr "装入主武器"
+
+msgid "Load into sidearm"
+msgstr "装入副武器"
+
+msgid "Consume"
+msgstr "食用"
+
+msgid "Eject"
+msgstr "退弹"
+
+msgid "Eat raw"
+msgstr "生吃"
+
+msgid "Deploy"
+msgstr "部署"
+
+msgid "I can't plant here."
+msgstr "这里无法种植。"
+
+msgid "It requires a pickaxe, pitchfork or shovel."
+msgstr "需要镐、草叉或铲子。"
+
+msgid "AK-74"
+msgstr "AK-74"
+
+msgid "AKM"
+msgstr "AKM"
+
+msgid "AKS74U"
+msgstr "AKS74U"
+
+msgid "AUG"
+msgstr "AUG"
+
+msgid "Amphibia"
+msgstr "Amphibia"
+
+msgid "Bizon"
+msgstr "Bizon"
+
+msgid "FN CAL"
+msgstr "FN CAL"
+
+msgid "FNX-45"
+msgstr "FNX-45"
+
+msgid "Glock"
+msgstr "Glock"
+
+msgid "Groza"
+msgstr "Groza"
+
+msgid "IZH-43"
+msgstr "IZH-43"
+
+msgid "Kolt 1911"
+msgstr "Kolt 1911"
+
+msgid "L85"
+msgstr "L85"
+
+msgid "MAC-10"
+msgstr "MAC-10"
+
+msgid "MP5K"
+msgstr "MP5K"
+
+msgid "Madsen"
+msgstr "Madsen"
+
+msgid "Magnum"
+msgstr "Magnum"
+
+msgid "Mosin"
+msgstr "Mosin"
+
+msgid "PB"
+msgstr "PB"
+
+msgid "PM"
+msgstr "PM"
+
+msgid "RPK"
+msgstr "RPK"
+
+msgid "Remington 870"
+msgstr "Remington 870"
+
+msgid "Repeater"
+msgstr "Repeater"
+
+msgid "SKS"
+msgstr "SKS"
+
+msgid "SV-98"
+msgstr "SV-98"
+
+msgid "SVD"
+msgstr "SVD"
+
+msgid "Saiga-12"
+msgstr "Saiga-12"
+
+msgid "Sporter 22"
+msgstr "Sporter 22"
+
+msgid "UMP-45"
+msgstr "UMP-45"
+
+msgid "VSS"
+msgstr "VSS"
+
+msgid "%02d:%02d"
+msgstr "%02d:%02d"
+
+msgctxt "item_action"
+msgid "Bandage"
+msgstr "包扎"
+
+msgid "Enter bunker?"
+msgstr "进入地堡？"
+
+msgid "Enter"
+msgstr "进入"
+
+msgid "Leave bunker?"
+msgstr "离开地堡？"
+
+msgid "Leave"
+msgstr "离开"
+
+msgid "Invalid save slot."
+msgstr "存档槽号无效。"
+
+msgid "There is no active game to save."
+msgstr "当前没有可保存的游戏。"
+
+msgid "Game saved."
+msgstr "游戏已保存。"
+
+msgid "Could not write the save (error %s)."
+msgstr "存档写入失败（错误码 %s）。"
+
+msgid "The saved configuration could not be restored."
+msgstr "存档配置无法恢复。"
+
+msgid "The saved world or player is invalid."
+msgstr "存档中的世界或玩家记录无效。"
+
+msgid "The game was closed while loading."
+msgstr "载入期间游戏已关闭。"
+
+msgid "The saved world could not be restored."
+msgstr "存档世界无法恢复。"
+
+msgid "Game loaded."
+msgstr "游戏已载入。"
+
+msgid "The new game configuration is invalid."
+msgstr "开局配置无效。"
+
+msgid "The selected mode is unavailable."
+msgstr "所选模式尚未开放。"
+
+msgid "The character is locked or requires unavailable features."
+msgstr "角色尚未解锁或所需玩法未开放。"
+
+msgid "The game scene could not be created."
+msgstr "游戏场景无法创建。"
+
+msgid "The game was closed while starting."
+msgstr "开局期间游戏已关闭。"
+
+msgid "World generation failed."
+msgstr "世界生成失败。"
+
+msgid "The save format is invalid."
+msgstr "存档格式无效。"
+
+msgid "This save version is incompatible. Please start a new game."
+msgstr "存档版本不兼容，请开始新游戏。"
+
+msgid "The old save could not be converted."
+msgstr "旧存档转换失败。"
+
+msgid "The save is missing a complete %s record."
+msgstr "存档缺少完整的 %s 记录。"
+
+msgid "The saved configuration, clock, weather, statistics or world identity is invalid."
+msgstr "存档配置、时钟、天气、统计或世界标识无效。"
+
+msgid "The saved player is invalid or already dead."
+msgstr "存档玩家无效或已经死亡。"
+
+msgid "Could not delete the ended run (error %s)."
+msgstr "死亡存档无法删除（错误码 %s）。"
+
+msgid "The save file could not be read."
+msgstr "存档文件无法读取。"
+
+msgid "The save file is corrupt (line %s)."
+msgstr "存档文件损坏（第 %s 行）。"
+
+msgid "The save contents are invalid."
+msgstr "存档内容格式无效。"
+
+msgid "This action cannot be saved yet. Finish or cancel it before saving."
+msgstr "此进行中动作尚不能保存，请完成或取消后保存。"
+
+msgid "Work inside a bunker cannot resume at the entrance. Finish or cancel it before saving."
+msgstr "地堡中的进行中工作不能在入口续接，请完成或取消后保存。"
+
+msgid "The action's item source has changed."
+msgstr "动作的物品来源已改变。"
+
+msgid "The action's item or portion has changed."
+msgstr "动作的物品或份量已改变。"
+
+msgid "The action's ground materials could not be saved."
+msgstr "动作的地面材料未能保存。"
+
+msgid "The action target has no stable world identity."
+msgstr "动作目标没有稳定的世界身份。"
+
+msgid "The player position, direction or required data is invalid."
+msgstr "玩家位置、朝向或必要数据无效。"
+
+msgid "The character identity is invalid."
+msgstr "角色身份无效。"
+
+msgid "The held equipment slot is invalid."
+msgstr "手持装备槽无效。"
+
+msgid "The fishing random state is invalid."
+msgstr "钓鱼随机状态无效。"
+
+msgid "The survival random state is invalid."
+msgstr "生存随机状态无效。"
+
+msgid "The pending action format is invalid."
+msgstr "进行中动作格式无效。"
+
+msgid "The pending action type is invalid."
+msgstr "进行中动作类型无效。"
+
+msgid "The pending consumption item or portion is invalid."
+msgstr "进行中消费的物品或份量无效。"
+
+msgid "The inventory items could not be rebuilt."
+msgstr "库存物品无法重建。"
+
+msgid "The held equipment is no longer in the inventory."
+msgstr "手持装备已不在库存中。"
+
+msgid "The inventory equipment or item ownership is invalid."
+msgstr "库存装备或物品归属无效。"
+
+msgid "The survival state or remaining action time is invalid."
+msgstr "生存状态或动作余量无效。"
+
+msgid "The experience or perk state is invalid."
+msgstr "经验或天赋状态无效。"
+
+msgid "Sound settings could not be read. The original file was preserved."
+msgstr "声音设置无法读取，保留原文件。"
+
+msgid "Unavailable: requires travel between islands."
+msgstr "未开放：需要关卡切换。"
+
+msgid "Unavailable: requires human survivors and tasks."
+msgstr "未开放：需要人类幸存者与任务。"
+
+msgid "This character does not exist."
+msgstr "角色不存在。"
+
+msgid "Available by default."
+msgstr "默认可用。"
+
+msgid "On any difficulty, kill %s regular zombies with any shotgun."
+msgstr "任意难度，用任意霰弹枪击杀 %s 只普通僵尸。"
+
+msgid "On any difficulty, start bandaging while bleeding and complete %s bandages."
+msgstr "任意难度，出血时开始并成功完成绷带包扎 %s 次。"
+
+msgid "On any difficulty, kill %s zombies with your fists."
+msgstr "任意难度，用拳头击杀 %s 只僵尸。"
+
+msgid "On Regular or Veteran, the bandit kill requirement is awaiting confirmation."
+msgstr "普通或老兵难度，匪徒击杀条件待确认。"
+
+msgid "On Regular or Veteran, equip a Pipe Wrench, a Jacket and a Moto Helmet or Moto Helmet Red together."
+msgstr "普通或老兵难度，同时装备 Pipe Wrench、Jacket，以及 Moto Helmet 或 Moto Helmet Red。"
+
+msgid "On Regular or Veteran, kill %s bandits with a Magnum."
+msgstr "普通或老兵难度，用 Magnum 击杀 %s 名匪徒。"
+
+msgid "On Veteran, kill %s armed bandits."
+msgstr "老兵难度，击杀 %s 名持枪匪徒。"
+
+msgid "On Veteran, survive until 06:00 on day %s."
+msgstr "老兵难度，存活到第 %s 天 06:00。"
+
+msgid "On Veteran, equip Gorka Pants, a Gorka Jacket and a Gorka Helmet together."
+msgstr "老兵难度，同时装备 Gorka Pants、Gorka Jacket 和 Gorka Helmet。"
+
+msgid "On Veteran, drive both a UAZ and a Volga on island %s."
+msgstr "老兵难度，在第 %s 岛分别驾驶 UAZ 和 Volga。"
+
+msgid "On Veteran, reach the lowest karma and then the highest karma in one run."
+msgstr "老兵难度，在一局中先让声望达到最低，再达到最高。"
+
+msgid "On Veteran, complete %s friendly survivor tasks."
+msgstr "老兵难度，完成 %s 次友方幸存者任务。"
+
+msgid "The character profile version is incompatible."
+msgstr "角色档案版本不兼容。"
+
+msgid "The character profile contents are invalid."
+msgstr "角色档案内容无效。"
+
+msgid "The character profile could not be read. The original file was preserved."
+msgstr "角色档案无法读取；保留原文件。"
+
+msgid "Could not write the character profile (error %s). Please try again."
+msgstr "角色档案写入失败（错误码 %s）；请稍后重试。"
+
+msgid "Respawn stopped because the current location could not be left."
+msgstr "无法退出当前地点，复活已停止。"
+
+msgid "Respawn stopped because the equipment could not be dropped completely."
+msgstr "装备无法完整掉落，复活已停止。"
+
+msgid "There is no valid respawn position on this map."
+msgstr "地图没有合法的复活位置。"
+
+msgid "Respawn stopped because the player state could not be restored."
+msgstr "玩家状态无法恢复，复活已停止。"
+
+msgid "A persistent world object has no stable path."
+msgstr "世界持久对象缺少稳定路径。"
+
+msgid "The saved world state does not match the generated objects."
+msgstr "世界持久状态与生成对象不匹配。"
+
+msgid "There is no valid player spawn on this map."
+msgstr "地图没有合法的玩家出生点。"
+
+msgid "The saved world state could not be restored."
+msgstr "存档世界状态无法恢复。"
+
+msgid "The current world or player state cannot be saved."
+msgstr "当前世界或玩家状态不能保存。"
+
+msgid "The surface services cannot be saved right now. Please try again."
+msgstr "地表服务状态不能保存，请稍后重试。"
+
+msgid "Structures or crops are being updated. Please save again shortly."
+msgstr "运行期结构或作物正在提交变更，请稍后保存。"
+
+msgid "The identity or ownership of dropped player items cannot be saved."
+msgstr "玩家地面物品的身份或归属不能保存。"
+
+msgid "Structures or crops cannot be saved right now. Please try again."
+msgstr "运行期结构或作物状态不能保存，请稍后重试。"
+
+msgid "Dropped player items cannot be saved right now. Please try again."
+msgstr "玩家地面物品状态不能保存，请稍后重试。"
+
+msgid "Vehicles cannot be saved right now. Please try again."
+msgstr "载具状态不能保存，请稍后重试。"
+
+msgid "Special locations or airdrops cannot be saved right now. Please try again."
+msgstr "特殊地点或空投状态不能保存，请稍后重试。"
+
+msgid "The pending action cannot be saved."
+msgstr "进行中动作不能保存。"
+
+msgid "Please wait for respawn to finish before saving."
+msgstr "玩家复活尚未完成，暂时不能保存。"
+
+msgid "The world state contains data that cannot be saved."
+msgstr "世界状态包含无法保存的数据。"
+
+msgid "The saved player or pending action could not be restored."
+msgstr "存档玩家或进行中动作无法恢复。"
+
+msgid "There is no suitable road spawn for a vehicle on this map."
+msgstr "地图没有可用的直路载具出生位置。"
+
+msgid "Human opponents and a shrinking battlefield are unavailable."
+msgstr "人类对手与缩圈战场尚未开放。"
+
+msgid "Human survivors and tracking tasks are unavailable."
+msgstr "人类幸存者与追踪任务尚未开放。"
+
+msgid "Airdrop wave defense is unavailable."
+msgstr "空投波次防守尚未开放。"
+
+msgid "Normal survival: %s"
+msgstr "普通生存模式：%s"
+
+msgid "White"
+msgstr "White"
+
+msgid "Yellow"
+msgstr "Yellow"
+
+msgid "Black"
+msgstr "Black"
+
+msgid "Redneck"
+msgstr "Redneck"
+
+msgid "Doc"
+msgstr "Doc"
+
+msgid "Boxer"
+msgstr "Boxer"
+
+msgid "Maniac"
+msgstr "Maniac"
+
+msgid "Biker"
+msgstr "Biker"
+
+msgid "Bandit"
+msgstr "Bandit"
+
+msgid "Hanzo"
+msgstr "Hanzo"
+
+msgid "Kate"
+msgstr "Kate"
+
+msgid "Jasmine"
+msgstr "Jasmine"
+
+msgid "Aika"
+msgstr "Aika"
+
+msgid "Chinese"
+msgstr "中文"
+
+msgid "%s %s"
+msgstr "%s %s"

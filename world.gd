@@ -6,6 +6,7 @@ signal creature_killed(creature: CreatureBody, killer: Node)
 signal world_prepared
 signal world_failed(message: String)
 signal player_bound(player: Player)
+signal arrival_started
 
 const SPAWN_WEST_X := 600.0
 const SPAWN_NORTH_MARGIN := 1500.0
@@ -14,6 +15,12 @@ const SPAWN_CLEARANCE := 2.0
 const CREATURE_REWARDS := preload("res://progression/creature_rewards.tres")
 const HUNTER_DETECTION_RADIUS := 250.0
 const NIGHTCRAWLER_STRENGTH := 0.9
+const ARRIVAL_BOAT_OFFSET := Vector2(-145.0, 0.0)
+const PREVIOUS_LEVEL_OFFSET := 1
+const LAST_LEVEL := 3
+const ARRIVAL_RESTORE_DELAY := 0.5
+const BOUNDARY_RESOURCE_SEARCH_STEP := 4.0
+const BOUNDARY_RESOURCE_SEARCH_STEPS := 255
 
 @onready var ground: Ground = $Ground
 @onready var entities: Node2D = $Entities
@@ -29,6 +36,8 @@ var _perk_lock_player: Player
 @onready var atmosphere: WorldAtmosphere = $Atmosphere
 @onready var time_ui: TimeUI = $UI/TimeUI
 @onready var run_menu: RunMenu = $UI/RunMenu
+@onready var hud_navigation: HUDNavigation = $UI/HUDNavigation
+@onready var interaction_hint: InteractionHint = $UI/InteractionHint
 
 var is_world_ready := false
 var is_world_prepared := false
@@ -45,8 +54,16 @@ var event_sites: Array[Node2D] = []
 var world_state: WorldState
 var bunker_host: BunkerHost
 var airdrop_system: AirdropSystem
+var breach_world: BreachWorld
+var breach_controller: BreachWaveController
+var breach_hud: BreachHUD
 var minimap_state: MinimapState
 var minimap: Minimap
+var island_boat: IslandBoat
+var island_travel_enabled := false
+var level_change_controller: LevelChangeController
+var _pending_player_record := {}
+var arrival_boat: ArrivalBoat
 var _map_lock_player: Player
 var _radio_player: Player
 var _progression_bindings := SignalBindings.new()
@@ -69,6 +86,8 @@ var _suspended_player_ticks: Array[WeakRef] = []
 var save_error := ""
 var restore_failed := false
 var startup_error := ""
+var _boundary_offsets: Dictionary = {}
+var _moved_boundary_bodies: Array[Node] = []
 
 func _enter_tree() -> void:
 	add_to_group(&"game_world")
@@ -81,6 +100,8 @@ func _enter_tree() -> void:
 	_started_usec = Time.get_ticks_usec()
 	$Ground.map_seed = GameConfig.map_seed
 	$Ground.level = GameConfig.level
+	if GameConfig.mode_profile.breach_enabled:
+		$Ground.fixed_layout_scene = preload("res://game/breach_world.tscn")
 	$Entities/Player.set_input_enabled(false)
 
 func _ready() -> void:
@@ -89,6 +110,8 @@ func _ready() -> void:
 		inventory_ui.opened_changed.connect(_on_inventory_opened_changed)
 	perk_panel.opened_changed.connect(_on_perks_opened_changed)
 	experience_hud.toggle_requested.connect(perk_panel.toggle)
+	hud_navigation.inventory_requested.connect(inventory_ui.toggle_inventory)
+	hud_navigation.pause_requested.connect(run_menu.open_pause)
 	player.inventory.world_root = self
 	_configure_deployment(player)
 	loot_service.bind_world(self, entities, [player], ground.world_seed)
@@ -96,11 +119,25 @@ func _ready() -> void:
 	airdrop_system.name = &"AirdropSystem"
 	add_child(airdrop_system)
 	airdrop_system.setup(loot_service, ground.world_seed)
+	if GameConfig.mode_profile.breach_enabled:
+		BreachAirdropCatalog.register_all(airdrop_system)
 	player.item_drop_target.container = entities
 	player.item_drop_target.register_ground_item = loot_service.register_ground_item
 	world_state = WorldState.new()
 	world_state.name = &"WorldState"
 	add_child(world_state)
+	level_change_controller = LevelChangeController.new()
+	level_change_controller.name = &"LevelChangeController"
+	add_child(level_change_controller)
+	level_change_controller.setup(self)
+	island_travel_enabled = GameConfig.game_mode == GameConfig.GameMode.NORMAL and ground.level < LAST_LEVEL
+	if island_travel_enabled:
+		island_boat = preload("res://events/island_boat.tscn").instantiate() as IslandBoat
+		island_boat.name = &"IslandBoat"
+		entities.add_child(island_boat)
+		island_boat.discovered_changed.connect(_on_boat_discovered)
+		island_boat.tree_exiting.connect(_on_island_boat_exiting.bind(island_boat))
+		island_boat.tree_entered.connect(_on_island_boat_entered.bind(island_boat))
 	bunker_host = BunkerHost.new()
 	bunker_host.name = &"BunkerHost"
 	add_child(bunker_host)
@@ -114,9 +151,10 @@ func _ready() -> void:
 	$UI.add_child(minimap)
 	minimap.opened_changed.connect(_on_map_opened_changed)
 	minimap.setup(minimap_state, player)
+	hud_navigation.notebook_requested.connect(minimap.toggle)
 	_bind_radio_provider()
 	VehicleObstacle.install(ground.locations_root)
-	if GameConfig.mode_profile.replaces_spawn_points():
+	if GameConfig.mode_profile.replaces_spawn_points() and not GameConfig.mode_profile.breach_enabled:
 		spawn_mode_controller = SpawnModeController.new()
 		spawn_mode_controller.name = &"SpawnModeController"
 		add_child(spawn_mode_controller)
@@ -131,18 +169,15 @@ func _ready() -> void:
 		radiation_controller.name = &"RadiationController"
 		add_child(radiation_controller)
 		radiation_controller.setup(self)
-		radiation_hud = RadiationHUD.new()
-		radiation_hud.name = &"RadiationHUD"
-		$UI.add_child(radiation_hud)
-		radiation_hud.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-		radiation_hud.position = Vector2(145.0, 30.0)
+		radiation_hud = preload("res://gui/status/radiation_hud.tscn").instantiate()
+		status_ui.add_radiation_panel(radiation_hud)
 		radiation_hud.setup(player)
 	_configure_tree_sorting(ground.locations_root)
 	if not persistent_nodes.capture(self, ground.locations_root):
-		_fail_start("世界持久对象缺少稳定路径。")
+		_fail_start("A persistent world object has no stable path.")
 		return
 	if not pending_nodes.is_empty() and not persistent_nodes.from_dict(pending_nodes):
-		_fail_start("世界持久状态与生成对象不匹配。")
+		_fail_start("The saved world state does not match the generated objects.")
 		return
 	if not pending_nodes.is_empty():
 		persistent_nodes.suspend_ticks()
@@ -157,9 +192,18 @@ func _ready() -> void:
 		await get_tree().process_frame
 	if not is_inside_tree() or is_queued_for_deletion():
 		return
+	if not _prepare_boundary_resources():
+		_fail_start("There is no safe position for a boundary resource.")
+		return
+	if is_instance_valid(island_boat):
+		var boat_rng := RandomNumberGenerator.new()
+		boat_rng.seed = hash([ground.world_seed, "island_boat"])
+		if not island_boat.setup(self, ground.level, boat_rng):
+			_fail_start("There is no accessible boat landing on this map.")
+			return
 	var spawn := _find_spawn_position()
 	if not is_finite(spawn.x):
-		_fail_start("地图没有合法的玩家出生点。")
+		_fail_start("There is no valid player spawn on this map.")
 		return
 	player.global_position = spawn
 	player.progression.reset()
@@ -170,12 +214,15 @@ func _ready() -> void:
 	experience_hud.setup(player)
 	weapon_hud.setup(player)
 	run_menu.setup(self, player)
+	hud_navigation.setup(player)
+	interaction_hint.setup(player)
 	vehicle_hud = preload("res://gui/vehicle_hud.tscn").instantiate()
 	$UI.add_child(vehicle_hud)
 	vehicle_hud.setup(player)
 	_start_vehicles(not deferred_start)
 	if not deferred_start:
 		_start_creatures()
+		_setup_breach_mode()
 		TimeSystem.initialize_level(ground.level)
 		WeatherSystem.rng.seed = hash([ground.world_seed, "weather"])
 	player.status.setup_environment(TimeSystem, WeatherSystem)
@@ -187,7 +234,7 @@ func _ready() -> void:
 		persistent_nodes.suspend_ticks()
 		surface_services.suspend_ticks(self)
 		if not _pending_record.is_empty() and not _restore_world_objects():
-			_fail_start("存档世界状态无法恢复。")
+			_fail_start("The saved world state could not be restored.")
 			return
 		world_prepared.emit()
 		return
@@ -213,7 +260,7 @@ func to_dict() -> Dictionary:
 	if _capturing_world or _restoring_world or _finishing_start or not is_world_ready or restore_failed \
 			or not WorldActionContext.is_live(player) or player.status.health <= 0.0 \
 			or not player.status.can_restore() or not player.progression.can_restore():
-		save_error = "当前世界或玩家状态不能保存。"
+		save_error = "The current world or player state cannot be saved."
 		return {}
 	_capturing_world = true
 	var data := _capture_world()
@@ -225,13 +272,13 @@ func _capture_world() -> Dictionary:
 	# Environment snapshots synchronize completed refill cycles before object states are read.
 	var services := surface_services.to_dict(self)
 	if services.is_empty():
-		save_error = "地表服务状态不能保存，请稍后重试。"
+		save_error = "The surface services cannot be saved right now. Please try again."
 		return {}
 	if not runtime_objects.capture(entities, player):
-		save_error = "运行期结构或作物正在提交变更，请稍后保存。"
+		save_error = "Structures or crops are being updated. Please save again shortly."
 		return {}
 	if not dropped_items.capture(entities, loot_service, player.inventory.item_actions.pending_action_sources()):
-		save_error = "玩家地面物品的身份或归属不能保存。"
+		save_error = "The identity or ownership of dropped player items cannot be saved."
 		return {}
 	var runtime := runtime_objects.to_dict()
 	var dropped := dropped_items.to_dict()
@@ -239,25 +286,26 @@ func _capture_world() -> Dictionary:
 	var saved_player := player.to_dict()
 	var nodes := persistent_nodes.to_dict()
 	var events := world_events.to_dict(self, saved_player, nodes)
-	for section in [[runtime, "运行期结构或作物"], [dropped, "玩家地面物品"],
-			[vehicles, "载具"], [events, "特殊地点或空投"]]:
+	for section in [[runtime, "Structures or crops cannot be saved right now. Please try again."], [dropped, "Dropped player items cannot be saved right now. Please try again."],
+			[vehicles, "Vehicles cannot be saved right now. Please try again."], [events, "Special locations or airdrops cannot be saved right now. Please try again."]]:
 		if section[0].is_empty():
-			save_error = "%s状态不能保存，请稍后重试。" % section[1]
+			save_error = section[1]
 			return {}
 	if not world_actions.capture(self, saved_player):
-		save_error = world_actions.error if not world_actions.error.is_empty() else "进行中动作不能保存。"
+		save_error = world_actions.error if not world_actions.error.is_empty() else "The pending action cannot be saved."
 		return {}
 	var data := {"seed": str(ground.world_seed), "level": ground.level, "player": saved_player,
 		"nodes": nodes, "services": services, "runtime": runtime, "dropped": dropped,
 		"vehicles": vehicles, "events": events,
+		"breach": breach_controller.to_dict() if WorldActionContext.is_live(breach_controller) else {},
 		"spawn_mode": spawn_mode_controller.to_dict() if WorldActionContext.is_live(spawn_mode_controller) else {},
 		"radiation": radiation_controller.to_dict() if WorldActionContext.is_live(radiation_controller) else {},
 		"casual": casual_respawn_controller.to_dict() if WorldActionContext.is_live(casual_respawn_controller) else {}}
 	if WorldActionContext.is_live(casual_respawn_controller) and data.casual.is_empty():
-		save_error = "玩家复活尚未完成，暂时不能保存。"
+		save_error = "Please wait for respawn to finish before saving."
 		return {}
 	if not SaveRecord.json_value(data):
-		save_error = "世界状态包含无法保存的数据。"
+		save_error = "The world state contains data that cannot be saved."
 		return {}
 	var diagnostic := {}
 	if PlayerRecord.prepare(saved_player, player.progression.catalog, diagnostic) == null:
@@ -267,14 +315,23 @@ func _capture_world() -> Dictionary:
 
 func from_dict(data: Dictionary) -> bool:
 	if is_inside_tree() or is_world_ready or is_world_prepared or _restoring_world or _capturing_world \
+			or not _pending_record.is_empty() or not _pending_player_record.is_empty() \
 			or not SaveRecord.json_value(data) or not SaveRecord.integer_text(data.get("seed")) \
-			or data.seed.to_int() != GameConfig.map_seed or not SaveRecord.integer(data.get("level"), 0, 3) \
+			or data.seed.to_int() != GameConfig.map_seed or not SaveRecord.integer(data.get("level"), 0, LAST_LEVEL) \
 			or int(data.level) != GameConfig.level:
 		return false
-	for key in ["player", "nodes", "services", "runtime", "dropped", "vehicles", "events", "spawn_mode", "radiation", "casual"]:
-		if not data.get(key) is Dictionary:
+	var normalized := data.duplicate(true)
+	if not GameConfig.mode_profile.breach_enabled and not normalized.has("breach"):
+		normalized["breach"] = {}
+	for key in ["player", "nodes", "services", "runtime", "dropped", "vehicles", "events", "breach", "spawn_mode", "radiation", "casual"]:
+		if not normalized.get(key) is Dictionary:
 			return false
-	if GameConfig.mode_profile.replaces_spawn_points():
+	if GameConfig.mode_profile.breach_enabled:
+		if not BreachWaveController.valid_record(normalized.breach):
+			return false
+	elif not normalized.breach.is_empty():
+		return false
+	if GameConfig.mode_profile.replaces_spawn_points() and not GameConfig.mode_profile.breach_enabled:
 		if not SpawnModeController.valid_record(data.spawn_mode, GameConfig.mode_profile):
 			return false
 	elif not data.spawn_mode.is_empty():
@@ -294,9 +351,17 @@ func from_dict(data: Dictionary) -> bool:
 		return false
 	if not data.player.status.action.get("sources", {}) is Dictionary:
 		return false
-	_pending_record = data.duplicate(true)
+	_pending_record = normalized
 	pending_nodes = _pending_record.nodes.duplicate(true)
 	deferred_start = true
+	return true
+
+func set_pending_player_record(record: Dictionary) -> bool:
+	if not deferred_start or is_inside_tree() or is_world_ready or is_world_prepared or restore_failed \
+			or not _pending_record.is_empty() or not _pending_player_record.is_empty() \
+			or PlayerRecord.prepare(record, ($Entities/Player/Progression as PlayerProgression).catalog) == null:
+		return false
+	_pending_player_record = record.duplicate(true)
 	return true
 
 func _restore_world_objects() -> bool:
@@ -315,6 +380,7 @@ func _restore_world_objects() -> bool:
 	if restored:
 		# Restore posture before overlap queries; inventory/status/progression are committed later.
 		player.global_position = Vector2(data.player.position[0], data.player.position[1])
+		restored = _move_restored_player_from_boundary()
 	_restoring_world = false
 	return restored
 
@@ -335,7 +401,7 @@ func finish_start() -> bool:
 		if not player.from_dict(_pending_record.player, world_actions.resolve.bind(self, float(_pending_record.player.status.values.thirst))) \
 				or not vehicle_spawner.restore_driver(player):
 			_finishing_start = false
-			_fail_start("存档玩家或进行中动作无法恢复。")
+			_fail_start("The saved player or pending action could not be restored.")
 			return false
 		for frame in range(2):
 			await get_tree().physics_frame
@@ -343,11 +409,39 @@ func finish_start() -> bool:
 			if not WorldActionContext.is_live(self) or restore_failed or player != actor or not WorldActionContext.is_live(actor):
 				_finishing_start = false
 				return false
-	elif not vehicle_spawner.spawn_initial():
-		_finishing_start = false
-		_fail_start("地图没有可用的直路载具出生位置。")
-		return false
+	elif not _pending_player_record.is_empty():
+		var prepared_spawn := player.global_position
+		_pending_player_record.position = [prepared_spawn.x, prepared_spawn.y]
+		arrival_boat = preload("res://events/arrival_boat.tscn").instantiate() as ArrivalBoat
+		arrival_boat.name = &"ArrivalBoat"
+		entities.add_child(arrival_boat)
+		arrival_boat.setup(ground.level - PREVIOUS_LEVEL_OFFSET, prepared_spawn + ARRIVAL_BOAT_OFFSET)
+		arrival_started.emit()
+		await get_tree().create_timer(ARRIVAL_RESTORE_DELAY).timeout
+		if not WorldActionContext.is_live(self) or restore_failed or player != actor or not WorldActionContext.is_live(actor):
+			_finishing_start = false
+			return false
+		if not player.from_dict(_pending_player_record):
+			_finishing_start = false
+			_fail_start("The player record could not be restored on the new island.")
+			return false
+		_pending_player_record.clear()
+		if not vehicle_spawner.spawn_initial():
+			_finishing_start = false
+			_fail_start("There is no suitable road spawn for a vehicle on this map.")
+			return false
+	else:
+		if not vehicle_spawner.spawn_initial():
+			_finishing_start = false
+			_fail_start("There is no suitable road spawn for a vehicle on this map.")
+			return false
 	_start_creatures()
+	_setup_breach_mode()
+	if not _pending_record.is_empty() and breach_controller != null and _pending_record.get("breach", {}).size() > 0:
+		if not breach_controller.from_dict(_pending_record.breach):
+			_finishing_start = false
+			_fail_start("The saved wave creatures could not be restored.")
+			return false
 	_pending_record.clear()
 	pending_nodes.clear()
 	_resume_player_ticks()
@@ -391,6 +485,26 @@ func refresh_event_sites() -> void:
 	if is_instance_valid(minimap):
 		minimap.refresh_grid()
 		minimap.refresh_markers()
+	if is_instance_valid(breach_controller):
+		_setup_breach_mode()
+
+func can_offer_boat_coordinates() -> bool:
+	return WorldActionContext.is_live(self) and island_travel_enabled and is_world_ready and not restore_failed \
+		and WorldActionContext.is_live(island_boat) and island_boat.world == self and not island_boat.discovered
+
+func _on_boat_discovered() -> void:
+	if is_instance_valid(minimap_state) and minimap_state.is_inside_tree():
+		minimap_state.markers_changed.emit()
+
+func _on_island_boat_exiting(boat: IslandBoat) -> void:
+	if island_boat == boat:
+		island_boat = null
+		_on_boat_discovered()
+
+func _on_island_boat_entered(boat: IslandBoat) -> void:
+	if island_boat == null and entities.is_ancestor_of(boat):
+		island_boat = boat
+		_on_boat_discovered()
 
 func _configure_tree_sorting(root: Node) -> void:
 	if root is ChoppableTree:
@@ -414,6 +528,8 @@ func bind_player(value: Player) -> void:
 	loot_service.set_players(loot_players)
 	if creature_spawner != null and surface_active:
 		creature_spawner.set_player(player)
+	if is_instance_valid(breach_controller):
+		breach_controller.set_player(player)
 	if vehicle_spawner != null:
 		vehicle_spawner.set_player(player if surface_active else null)
 	status_ui.setup(player.status if player != null else null)
@@ -424,6 +540,8 @@ func bind_player(value: Player) -> void:
 	experience_hud.setup(player)
 	weapon_hud.setup(player)
 	run_menu.setup(self, player)
+	hud_navigation.setup(player)
+	interaction_hint.setup(player)
 	if is_instance_valid(vehicle_hud):
 		vehicle_hud.setup(player)
 	if is_instance_valid(minimap):
@@ -440,6 +558,8 @@ func bind_player(value: Player) -> void:
 		player.item_drop_target.container = entities
 		player.item_drop_target.register_ground_item = loot_service.register_ground_item
 		_configure_player_camera()
+		if is_instance_valid(breach_world):
+			_configure_player_camera(Rect2(breach_world.global_position, breach_world.MAP_SIZE))
 		if is_world_ready and player.status.health > 0.0:
 			player.set_input_enabled(true)
 	if not surface_active:
@@ -455,7 +575,7 @@ func _start_vehicles(spawn_initial := true) -> void:
 	vehicle_spawner.bind(entities, ground.grid, ground.to_global(Vector2.ZERO), ground.world_seed)
 	vehicle_spawner.set_player(player)
 	if spawn_initial and not vehicle_spawner.spawn_initial():
-		push_error("地图没有可用的直路载具出生位置。")
+		push_error("There is no suitable road spawn for a vehicle on this map.")
 
 func _start_creatures() -> void:
 	creature_spawner = CreatureSpawner.new()
@@ -466,21 +586,183 @@ func _start_creatures() -> void:
 	creature_spawner.creature_damaged.connect(_on_creature_damaged)
 	add_child(creature_spawner)
 	var map_origin := ground.to_global(Vector2.ZERO)
-	var map_pixels := float(WorldGrid.SIZE_IN_BLOCKS * WorldGrid.BLOCK_PX)
+	var map_pixels := float(ground.grid.size_in_blocks * WorldGrid.BLOCK_PX)
 	creature_spawner.bind(entities, player, Rect2(map_origin, Vector2.ONE * map_pixels), hash([ground.world_seed, "creatures"]),
 		ground.grid, ground.locations_root, map_origin)
 
+func _setup_breach_mode() -> void:
+	if not GameConfig.mode_profile.breach_enabled or not is_instance_valid(creature_spawner):
+		return
+	breach_world = ground.fixed_layout as BreachWorld
+	if not is_instance_valid(breach_controller):
+		breach_controller = BreachWaveController.new()
+		breach_controller.name = &"BreachWaveController"
+		add_child(breach_controller)
+	breach_controller.setup(self, creature_spawner, player, breach_world.center_global())
+	breach_controller.set_spawn_positions(breach_world.spawn_positions_global())
+	breach_world.wave_button.setup(breach_controller)
+	creature_spawner.set_physics_process(false)
+	_configure_player_camera(Rect2(breach_world.global_position, breach_world.MAP_SIZE))
+	if not is_instance_valid(breach_hud):
+		breach_hud = preload("res://gui/breach_hud.tscn").instantiate()
+		breach_hud.name = &"BreachHUD"
+		$UI.add_child(breach_hud)
+	breach_hud.setup(breach_controller)
+
+func commit_breach_supplies(first_group: int, second_group: int) -> bool:
+	if breach_controller == null or not is_instance_valid(airdrop_system) \
+			or not is_instance_valid(breach_world):
+		return false
+	var position := breach_controller.center
+	return airdrop_system.drop_batch(
+		[position + BreachWorld.SUPPLY_DROP_OFFSET, position + BreachWorld.WEAPON_DROP_OFFSET],
+		[first_group, second_group])
+
 func _configure_player_camera(bounds := Rect2()) -> void:
 	var camera := player.get_node("Camera2D") as Camera2D
-	var map_pixels := WorldGrid.SIZE_IN_BLOCKS * WorldGrid.BLOCK_PX
 	if not bounds.has_area():
-		bounds = Rect2(ground.to_global(Vector2.ZERO), Vector2.ONE * map_pixels)
+		bounds = ground.boundary_bounds()
 	camera.limit_left = floori(bounds.position.x)
 	camera.limit_top = floori(bounds.position.y)
 	camera.limit_right = ceili(bounds.end.x)
 	camera.limit_bottom = ceili(bounds.end.y)
 	camera.reset_smoothing()
 	camera.force_update_scroll()
+
+
+func _prepare_boundary_resources() -> bool:
+	_boundary_offsets.clear()
+	_moved_boundary_bodies.clear()
+	for template in ground.locations_root.get_children():
+		var slots := template.get_node_or_null("Slots")
+		if slots == null:
+			continue
+		for slot in slots.get_children():
+			if not slot is Node2D:
+				continue
+			var bodies := slot.find_children("*", "PhysicsBody2D", true, false)
+			if slot is PhysicsBody2D:
+				bodies.append(slot)
+			if not _resource_touches_boundary(slot, bodies):
+				continue
+			var excluded: Array[RID] = []
+			for body: PhysicsBody2D in bodies:
+				excluded.append(body.get_rid())
+			var local_position := ground.to_local(slot.global_position)
+			var direction := 1.0 if local_position.y < CoastalFishing.MAP_PIXELS * 0.5 else -1.0
+			var moved := false
+			for step in range(1, BOUNDARY_RESOURCE_SEARCH_STEPS + 1):
+				var offset := Vector2(0, direction * BOUNDARY_RESOURCE_SEARCH_STEP * step)
+				if not _boundary_slot_clear(slot, bodies, excluded, offset):
+					continue
+				slot.global_position += offset
+				_moved_boundary_bodies.append_array(bodies)
+				for key in persistent_nodes.to_dict():
+					var node := persistent_nodes.node_for(key)
+					if node == slot or slot.is_ancestor_of(node):
+						_boundary_offsets[key] = offset
+				moved = true
+				break
+			if not moved:
+				push_error("No safe boundary resource position " + str(slot.get_path()))
+				return false
+	return true
+
+
+func _resource_touches_boundary(slot: Node2D, bodies: Array[Node]) -> bool:
+	if slot is BerryBush:
+		var point := ground.to_local(slot.global_position)
+		if ground.north_forest.contains_ground_point(point) or ground.south_forest.contains_ground_point(point):
+			return true
+	for body: PhysicsBody2D in bodies:
+		for owner_id in body.get_shape_owners():
+			var transform := ground.global_transform.affine_inverse() * body.global_transform * body.shape_owner_get_transform(owner_id)
+			for index in range(body.shape_owner_get_shape_count(owner_id)):
+				var bounds := transform * body.shape_owner_get_shape(owner_id, index).get_rect()
+				if ground.north_forest.intersects_ground_rect(bounds) or ground.south_forest.intersects_ground_rect(bounds):
+					return true
+	return false
+
+
+func _boundary_slot_clear(slot: Node2D, bodies: Array[Node], excluded: Array[RID], offset: Vector2) -> bool:
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.collision_mask = PhysicsLayers.WORLD
+	query.exclude = excluded
+	for body: PhysicsBody2D in bodies:
+		for owner_id in body.get_shape_owners():
+			for index in range(body.shape_owner_get_shape_count(owner_id)):
+				query.shape = body.shape_owner_get_shape(owner_id, index)
+				query.transform = (body.global_transform * body.shape_owner_get_transform(owner_id)).translated(offset)
+				if not ground.placement_surface_reason(query.shape, query.transform).is_empty() \
+						or not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty() \
+						or _boundary_hits_moved_shape(query):
+					return false
+	if slot is BerryBush:
+		var position: Vector2 = slot.global_position + offset
+		if not ground.planting_surface_reason(position).is_empty():
+			return false
+		var player_body := player.get_node("CollisionShape2D") as CollisionShape2D
+		query.shape = player_body.shape
+		query.transform = player_body.global_transform.translated(position + Vector2(0, 20) - player.global_position)
+		query.margin = SPAWN_CLEARANCE
+		if not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty() or _boundary_hits_moved_shape(query):
+			return false
+	return true
+
+
+func _boundary_hits_moved_shape(query: PhysicsShapeQueryParameters2D) -> bool:
+	for body: PhysicsBody2D in _moved_boundary_bodies:
+		for owner_id in body.get_shape_owners():
+			if body.is_shape_owner_disabled(owner_id):
+				continue
+			var transform := body.global_transform * body.shape_owner_get_transform(owner_id)
+			for index in range(body.shape_owner_get_shape_count(owner_id)):
+				if query.shape.collide(query.transform, body.shape_owner_get_shape(owner_id, index), transform):
+					return true
+	return false
+
+
+func _move_restored_player_from_boundary() -> bool:
+	var body := player.get_node("CollisionShape2D") as CollisionShape2D
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = body.shape
+	query.collision_mask = player.collision_mask
+	query.exclude = [player.get_rid()]
+	query.margin = SPAWN_CLEARANCE
+	query.transform = body.global_transform
+	var local_bounds: Rect2 = ground.global_transform.affine_inverse() * query.transform * query.shape.get_rect()
+	if not ground.north_forest.intersects_ground_rect(local_bounds) \
+			and not ground.south_forest.intersects_ground_rect(local_bounds):
+		return true
+	if get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty():
+		return true
+	var saved_position := player.global_position
+	var target: String = _pending_record.player.status.action.get("target", "")
+	if target.begins_with("template/"):
+		saved_position += _boundary_offsets.get(target.trim_prefix("template/"), Vector2.ZERO)
+	else:
+		var nearest_key := ""
+		var nearest_distance := INF
+		for key in _boundary_offsets:
+			var node := persistent_nodes.node_for(key)
+			if node == null:
+				continue
+			var distance: float = node.global_position.distance_squared_to(saved_position)
+			if distance < nearest_distance:
+				nearest_distance = distance
+				nearest_key = key
+		if nearest_key != "":
+			saved_position += _boundary_offsets[nearest_key]
+	var direction := 1.0 if ground.to_local(saved_position).y < CoastalFishing.MAP_PIXELS * 0.5 else -1.0
+	for step in range(BOUNDARY_RESOURCE_SEARCH_STEPS + 1):
+		var position := saved_position + Vector2(0, direction * BOUNDARY_RESOURCE_SEARCH_STEP * step)
+		query.transform = body.global_transform
+		query.transform.origin += position - player.global_position
+		if get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty():
+			player.global_position = position
+			_pending_record.player.position = [position.x, position.y]
+			return true
+	return false
 
 func _resume_world() -> void:
 	if not is_inside_tree() or is_queued_for_deletion():
@@ -494,6 +776,8 @@ func _resume_world() -> void:
 	_bind_radio_provider()
 	if is_instance_valid(bunker_host):
 		bunker_host.resume()
+	if is_instance_valid(breach_controller):
+		breach_controller.refresh_tracked_members()
 
 func _restore_time_ui() -> void:
 	if is_inside_tree() and time_ui.clock != TimeSystem:
@@ -532,6 +816,8 @@ func debug_advance(seconds: float) -> void:
 		remaining -= step
 
 func _find_spawn_position(rng: RandomNumberGenerator = null) -> Vector2:
+	if GameConfig.mode_profile.breach_enabled:
+		return ground.fixed_layout.player_spawn_global()
 	if rng == null:
 		rng = RandomNumberGenerator.new()
 		rng.seed = ground.world_seed
@@ -561,13 +847,16 @@ func _block_center(block: Vector2i) -> Vector2:
 	return ground.to_global(WorldGrid.block_origin_px(block) + Vector2.ONE * WorldGrid.BLOCK_PX * 0.5)
 
 func is_spawn_position_valid(candidate: Vector2) -> bool:
+	if not candidate.is_finite() or not is_instance_valid(player) or ground.grid == null:
+		return false
 	var local := ground.to_local(candidate)
-	var map_pixels := float(WorldGrid.SIZE_IN_BLOCKS * WorldGrid.BLOCK_PX)
+	var map_pixels := float(ground.grid.size_in_blocks * WorldGrid.BLOCK_PX)
 	if not Rect2(Vector2.ZERO, Vector2.ONE * map_pixels).grow(-WorldGrid.TILE_PX).has_point(local):
 		return false
-	var block := Vector2i(floori(local.x / WorldGrid.BLOCK_PX), floori(local.y / WorldGrid.BLOCK_PX))
-	if ground.grid.get_block(block) != WorldGrid.BlockType.EMPTY:
-		return false
+	if not GameConfig.mode_profile.breach_enabled:
+		var block := Vector2i(floori(local.x / WorldGrid.BLOCK_PX), floori(local.y / WorldGrid.BLOCK_PX))
+		if ground.grid.get_block(block) != WorldGrid.BlockType.EMPTY:
+			return false
 	for building in _buildings:
 		if building.footprint_contains(candidate, SPAWN_CLEARANCE):
 			return false

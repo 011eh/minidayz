@@ -8,7 +8,9 @@ const GROUPS := {"items": "res://dev_res/verify/gameplay_items.gd", "core": "res
 	"player": "res://dev_res/verify/gameplay_player.gd", "progression": "res://dev_res/verify/gameplay_progression.gd",
 	"harvest": "res://dev_res/verify/gameplay_harvest.gd", "deploy": "res://dev_res/verify/gameplay_deploy.gd",
 	"vehicle": "res://dev_res/verify/gameplay_vehicle.gd", "events": "res://dev_res/verify/gameplay_events.gd",
-	"save": "res://dev_res/verify/gameplay_save.gd", "modes": "res://dev_res/verify/gameplay_modes.gd"}
+	"save": "res://dev_res/verify/gameplay_save.gd", "modes": "res://dev_res/verify/gameplay_modes.gd",
+	"level_change": "res://dev_res/verify/level_change_checks.gd",
+	"map_boundary": "res://dev_res/verify/gameplay_map_boundary.gd"}
 
 var _log := Support.EngineLog.new()
 
@@ -17,6 +19,7 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	TranslationServer.set_locale("en")
 	root.get_node("CharacterRoster").bind_stats(null)
 	var args := Support.parse_args(OS.get_cmdline_user_args(), ["--only", "--case"], ["--list"])
 	var group: String = args.get("--only", "items")

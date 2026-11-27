@@ -58,15 +58,15 @@ Test-DocumentPattern $battleDoc '运行时添加|玩家就绪时挂上' $false '
 Test-DocumentPattern $battleDoc 'BulletHitbox.*场景预置' $true 'scene-authored bullet hitbox'
 
 Test-DocumentPattern 'todo/docs/README.md' '当前 `player` 共 33 例、`items` 共 227 例、`core` 共 143 例' $true 'module case counts'
-$aggregateCasePattern = '十六个玩法组共 4148 例：`player` 33、`core` 143、`items` 227、`loot` 169、`combat` 142、`creature` 74、`status_services` 27、`survival` 264.*`progression` 31、`buildings` 111、`harvest` 910、`deploy` 1071、`vehicle` 416、`events` 120、`save` 324、`modes` 86'
+$aggregateCasePattern = '十八个玩法组共 4172 例：`player` 33、`core` 143、`items` 227、`loot` 169、`combat` 142、`creature` 74、`status_services` 27、`survival` 264.*`progression` 31、`buildings` 113、`harvest` 910、`deploy` 1071、`vehicle` 416、`events` 120、`save` 324、`modes` 104、`level_change` 1.*`map_boundary` 6'
 Test-DocumentPattern 'todo/docs/README.md' $aggregateCasePattern $true 'aggregate case counts'
 Test-DocumentPattern 'todo/docs/校验与工具.md' '`player`（33 例）' $true 'tooling player case count'
 Test-DocumentPattern 'dev_res/verify/README.md' '--only player` \| `CASES=33 FAILED=0`' $true 'verification player case count'
 Test-DocumentPattern 'dev_res/verify/README.md' $aggregateCasePattern $true 'verification aggregate case counts'
 Test-DocumentPattern 'dev_res/verify/README.md' '--group tests[^\r\n]*SCENES=13 ERRORS=0' $true 'verification test scene count'
 Test-DocumentPattern 'dev_res/verify/README.md' '--group tests[^\r\n]*SCENES=14' $false 'obsolete test scene count'
-Test-DocumentPattern 'dev_res/verify/README.md' '--group gui[^\r\n]*目前\s+20\s+个' $true 'GUI scene listing count'
-Test-DocumentPattern 'dev_res/verify/README.md' '--group gui[^\r\n]*(?:SCENES=|目前\s+)(?!20(?:\D|$))\d+' $false 'conflicting GUI scene count'
+Test-DocumentPattern 'dev_res/verify/README.md' '--group gui[^\r\n]*目前\s+25\s+个' $true 'GUI scene listing count'
+Test-DocumentPattern 'dev_res/verify/README.md' '--group gui[^\r\n]*(?:SCENES=|目前\s+)(?!25(?:\D|$))\d+' $false 'conflicting GUI scene count'
 
 $gameplayCaseCounts = [ordered]@{
     player = 33
@@ -78,13 +78,14 @@ $gameplayCaseCounts = [ordered]@{
     status_services = 27
     survival = 264
     progression = 31
-    buildings = 111
+    buildings = 113
     harvest = 910
     deploy = 1071
     vehicle = 416
     events = 120
     save = 324
     modes = 86
+    map_boundary = 6
 }
 $gameplayTotal = ($gameplayCaseCounts.Values | Measure-Object -Sum).Sum
 foreach ($path in 'todo/docs/README.md', 'todo/docs/校验与工具.md', 'dev_res/verify/README.md') {
@@ -97,7 +98,7 @@ foreach ($path in 'todo/docs/README.md', 'todo/docs/校验与工具.md', 'dev_re
         if ($summary.Groups['total_after'].Success) {
             $actualTotal = $summary.Groups['total_after'].Value
         }
-        if ($groupCount -notin @('十六', '16') -or [int]$actualTotal -ne $gameplayTotal) {
+        if ($groupCount -notin @('十七', '17') -or [int]$actualTotal -ne $gameplayTotal) {
             $script:failures++
             Write-Output ('FAIL gameplay aggregate count: ' + $path + ' [' + $summary.Value + ']')
         }
