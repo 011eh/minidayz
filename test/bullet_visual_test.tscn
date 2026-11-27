@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://test/bullet_visual_test.gd" id="1_demo"]
+
+[node name="BulletVisualTest" type="Node2D"]
+script = ExtResource("1_demo")
