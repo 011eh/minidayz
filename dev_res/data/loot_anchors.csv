@@ -84,21 +84,21 @@ res://environment/building/village_yard.tscn,LootPoint2,50.0,-66.0,4,GENERAL,fal
 res://environment/building/village_yard.tscn,LootPoint3,-74.0,-23.0,3,CLOTHING,false,village_yard室内（数据对象 t295）,5465,map_generation.decoded.txt,true
 res://environment/building/village_yellow.tscn,LootPoint1,-74.0,-45.0,3,CLOTHING,false,village_yellow室内（数据对象 t296）,5411,map_generation.decoded.txt,true
 res://environment/building/village_yellow.tscn,LootPoint2,2.0,-58.0,1,FOOD,false,village_yellow室内（数据对象 t296）,5414,map_generation.decoded.txt,true
-res://environment/objects/car_regular.tscn,LootPoint_color_0,27.5,2.0,101,VEHICLE_CIVILIAN,true,车体（数据对象 t203）与车辆搜索区域（数据对象 t232）,5021,map_generation.decoded.txt,true
-res://environment/objects/car_regular.tscn,LootPoint_color_1,27.5,2.0,101,VEHICLE_CIVILIAN,true,车体（数据对象 t204）与车辆搜索区域（数据对象 t232）,4996,map_generation.decoded.txt,true
-res://environment/objects/car_regular.tscn,LootPoint_color_2,-28.5,1.0,101,VEHICLE_CIVILIAN,true,车体（数据对象 t205）与车辆搜索区域（数据对象 t232）,5046,map_generation.decoded.txt,true
-res://environment/objects/car_regular.tscn,LootPoint_color_3,-29.5,6.0,103,VEHICLE_POLICE,true,车体（数据对象 t181）与车辆搜索区域（数据对象 t232）,5116,map_generation.decoded.txt,true
-res://environment/objects/car_regular_vert.tscn,LootPoint_color_0,-2.5,-48.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t476）与车辆搜索区域（数据对象 t232）,5034,map_generation.decoded.txt,true
-res://environment/objects/car_regular_vert.tscn,LootPoint_color_1,-2.5,-48.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t480）与车辆搜索区域（数据对象 t232）,5009,map_generation.decoded.txt,true
-res://environment/objects/car_regular_vert.tscn,LootPoint_color_2,-2.5,-48.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t478）与车辆搜索区域（数据对象 t232）,5058,map_generation.decoded.txt,true
-res://environment/objects/car_regular_vert.tscn,LootPoint_color_3,-2.5,-48.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t479）与车辆搜索区域（数据对象 t232）,5071,map_generation.decoded.txt,true
-res://environment/objects/car_police_vert.tscn,LootPoint_color_0,0.5,-50.0,103,VEHICLE_POLICE,true,车体（数据对象 t477）与车辆搜索区域（数据对象 t232）,5128,map_generation.decoded.txt,true
-res://environment/objects/car_van.tscn,LootPoint_color_0,-59.0,16.5,102,VEHICLE_UTILITY,true,车体（数据对象 t228）与车辆搜索区域（数据对象 t232）,5105,map_generation.decoded.txt,true
-res://environment/objects/car_van.tscn,LootPoint_color_1,-59.0,16.5,102,VEHICLE_UTILITY,true,车体（数据对象 t230）与车辆搜索区域（数据对象 t232）,5094,map_generation.decoded.txt,true
-res://environment/objects/car_van.tscn,LootPoint_color_2,-59.0,17.5,102,VEHICLE_UTILITY,true,车体（数据对象 t229）与车辆搜索区域（数据对象 t232）,5083,map_generation.decoded.txt,true
-res://environment/objects/car_hatch.tscn,LootPoint_color_0,-54.5,-2.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t858）与车辆搜索区域（数据对象 t232）,5170,map_generation.decoded.txt,true
-res://environment/objects/car_hatch.tscn,LootPoint_color_1,-54.5,-2.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t857）与车辆搜索区域（数据对象 t232）,5157,map_generation.decoded.txt,true
-res://environment/objects/car_hatch.tscn,LootPoint_color_2,-54.5,-2.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t859）与车辆搜索区域（数据对象 t232）,5183,map_generation.decoded.txt,true
+res://environment/objects/car_regular.tscn,LootPoint_color_0,-64.5,2,101,VEHICLE_CIVILIAN,true,车体（数据对象 t203）与车辆搜索区域（数据对象 t232）,5021,map_generation.decoded.txt,true
+res://environment/objects/car_regular.tscn,LootPoint_color_1,-64.5,2,101,VEHICLE_CIVILIAN,true,车体（数据对象 t204）与车辆搜索区域（数据对象 t232）,4996,map_generation.decoded.txt,true
+res://environment/objects/car_regular.tscn,LootPoint_color_2,-63.5,1,101,VEHICLE_CIVILIAN,true,车体（数据对象 t205）与车辆搜索区域（数据对象 t232）,5046,map_generation.decoded.txt,true
+res://environment/objects/car_regular.tscn,LootPoint_color_3,-64.5,6,103,VEHICLE_POLICE,true,车体（数据对象 t181）与车辆搜索区域（数据对象 t232）,5116,map_generation.decoded.txt,true
+res://environment/objects/car_regular_vert.tscn,LootPoint_color_0,-5.5,-47.7,101,VEHICLE_CIVILIAN,true,车体（数据对象 t476）与车辆搜索区域（数据对象 t232）,5034,map_generation.decoded.txt,true
+res://environment/objects/car_regular_vert.tscn,LootPoint_color_1,-5.5,-47.2,101,VEHICLE_CIVILIAN,true,车体（数据对象 t480）与车辆搜索区域（数据对象 t232）,5009,map_generation.decoded.txt,true
+res://environment/objects/car_regular_vert.tscn,LootPoint_color_2,-5.5,-46.7,101,VEHICLE_CIVILIAN,true,车体（数据对象 t478）与车辆搜索区域（数据对象 t232）,5058,map_generation.decoded.txt,true
+res://environment/objects/car_regular_vert.tscn,LootPoint_color_3,-5.5,-46.2,101,VEHICLE_CIVILIAN,true,车体（数据对象 t479）与车辆搜索区域（数据对象 t232）,5071,map_generation.decoded.txt,true
+res://environment/objects/car_police_vert.tscn,LootPoint_color_0,1.5,-49,103,VEHICLE_POLICE,true,车体（数据对象 t477）与车辆搜索区域（数据对象 t232）,5128,map_generation.decoded.txt,true
+res://environment/objects/car_van.tscn,LootPoint_color_0,-58,16.5,102,VEHICLE_UTILITY,true,车体（数据对象 t228）与车辆搜索区域（数据对象 t232）,5105,map_generation.decoded.txt,true
+res://environment/objects/car_van.tscn,LootPoint_color_1,-58,16.5,102,VEHICLE_UTILITY,true,车体（数据对象 t230）与车辆搜索区域（数据对象 t232）,5094,map_generation.decoded.txt,true
+res://environment/objects/car_van.tscn,LootPoint_color_2,-58,17.5,102,VEHICLE_UTILITY,true,车体（数据对象 t229）与车辆搜索区域（数据对象 t232）,5083,map_generation.decoded.txt,true
+res://environment/objects/car_hatch.tscn,LootPoint_color_0,-50.5,10.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t858）与车辆搜索区域（数据对象 t232）,5170,map_generation.decoded.txt,true
+res://environment/objects/car_hatch.tscn,LootPoint_color_1,-50.5,10.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t857）与车辆搜索区域（数据对象 t232）,5157,map_generation.decoded.txt,true
+res://environment/objects/car_hatch.tscn,LootPoint_color_2,-50.5,10.5,101,VEHICLE_CIVILIAN,true,车体（数据对象 t859）与车辆搜索区域（数据对象 t232）,5183,map_generation.decoded.txt,true
 res://environment/objects/hammer_crash_h.tscn,LootPoint1,-58.0,25.0,18,ARMORY,false,水平装甲车残骸（数据对象 t434）,2624,game_events.decoded.txt,true
 res://environment/objects/hammer_crash_h.tscn,LootPoint2,-6.0,33.0,18,ARMORY,false,水平装甲车残骸（数据对象 t434）,2621,game_events.decoded.txt,true
 res://environment/objects/hammer_crash_h.tscn,LootPoint3,39.0,31.0,18,ARMORY,false,水平装甲车残骸（数据对象 t434）,2618,game_events.decoded.txt,true

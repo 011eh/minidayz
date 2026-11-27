@@ -1,10 +1,13 @@
 class_name PlayerDetectionArea
 extends Area2D
 
+signal interaction_target_changed(target: InteractionArea)
+
 const INTERACT_DEBOUNCE_MSEC := 100
 
 var detectable_list: Array[InteractionArea] = []
 var _last_interact_msec := -INTERACT_DEBOUNCE_MSEC
+var _interaction_target: InteractionArea
 @onready var reach_area := $ReachArea as Area2D
 @onready var _player := owner as Player
 
@@ -12,6 +15,48 @@ func _ready() -> void:
 	area_entered.connect(_on_area_entered)
 	area_exited.connect(_on_area_exited)
 	reach_area.area_entered.connect(_on_reach_entered)
+
+func _process(_delta: float) -> void:
+	_refresh_interaction_target()
+
+func _exit_tree() -> void:
+	_set_interaction_target(null)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_DISABLED:
+		_set_interaction_target(null)
+
+func _refresh_interaction_target() -> void:
+	var target: InteractionArea
+	if is_instance_valid(_player) and _player.is_inside_tree() and not _player.is_queued_for_deletion() \
+			and _player.input_enabled and _player.status.health > 0.0 \
+			and not _player.is_driving() and _player.locks.allows(ControlLocks.INTERACT):
+		target = get_interaction_target()
+	_set_interaction_target(target)
+
+func _set_interaction_target(target: InteractionArea) -> void:
+	if target == _interaction_target:
+		return
+	if is_instance_valid(_interaction_target):
+		_interaction_target.set_targeted_by_player(_player, false)
+	_interaction_target = target
+	if is_instance_valid(_interaction_target):
+		_interaction_target.set_targeted_by_player(_player, true)
+	interaction_target_changed.emit(_interaction_target)
+
+func get_interaction_target() -> InteractionArea:
+	var reachable := get_interactable_list()
+	if not reachable.is_empty():
+		return reachable.front() as InteractionArea
+	var closest: InteractionArea
+	var closest_distance := INF
+	for area in detectable_list:
+		if _is_live_interaction_area(area) and area.can_interact():
+			var distance := global_position.distance_squared_to(area.global_position)
+			if distance < closest_distance:
+				closest = area
+				closest_distance = distance
+	return closest
 
 func _on_area_entered(area: Variant) -> void:
 	if _is_live_interaction_area(area) and not detectable_list.has(area):
@@ -60,10 +105,9 @@ func request_interaction() -> void:
 		_interact(areas.front())
 	else:
 		_sort_detectable()
-		for area in detectable_list:
-			if area.can_interact():
-				_player.approach(area)
-				return
+		var target := get_interaction_target()
+		if target != null:
+			_player.approach(target)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed(&"interact"):

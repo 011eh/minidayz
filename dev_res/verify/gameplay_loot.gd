@@ -642,15 +642,22 @@ func _case_vehicle_appearance(name: String) -> void:
 		await _frames()
 		var search := vehicle.get_node("InteractionArea") as SearchableInteraction
 		_check(point.position == vehicle.variants[row].loot_position \
-			and search.global_position.distance_to(point.global_position) <= 96.0, "搜索区域随车色锚点移动到邻近可达空位")
-		var query := PhysicsShapeQueryParameters2D.new()
-		var clearance := CircleShape2D.new()
-		clearance.radius = 12.0
-		query.shape = clearance
-		query.collision_mask = 2
-		query.transform.origin = search.global_position
-		_check(_host.get_world_2d().direct_space_state.intersect_shape(query).is_empty(), "每种车色的搜索落点都可达")
-		search.interact(_player)
+			and point.pool == vehicle.variants[row].loot_pool, "车色绑定对应落点和搜索池")
+		var tail_positions := {
+			"car_regular": Vector2(-54, -7),
+			"car_regular_vert": Vector2(-5.5, -46),
+			"car_police_vert": Vector2(1.5, -46),
+			"car_van": Vector2(-49, -3),
+			"car_hatch": Vector2(-45, -8.5),
+		}
+		_player.global_position = vehicle.to_global(-tail_positions[name])
+		await _frames(3)
+		_check(not _player.detection_area.get_interactable_list().has(search), "车头不能立即搜索后备箱")
+		_player.global_position = vehicle.to_global(tail_positions[name])
+		await _frames(3)
+		_check(not _player.test_move(_player.global_transform, Vector2.ZERO), "车尾搜索站位无实体接触")
+		_check(_player.detection_area.get_interactable_list().has(search), "车尾真实伸手区触及后备箱")
+		_player.detection_area.request_interaction()
 		_check(vehicle.is_opened() and point.pool == vehicle.variants[row].loot_pool \
 			and WorldItem.data_of(point.get_spawned_item()) != null, "车色与开启状态不改变对应搜索池")
 		point.get_spawned_item().queue_free()
@@ -659,18 +666,18 @@ func _case_vehicle_appearance(name: String) -> void:
 
 func _case_vehicle_search_shapes() -> void:
 	var expected_shapes := {
-		"car_police_vert": Vector3(10.0, 43.0, PI / 2.0),
-		"car_regular": Vector3(8.5, 38.0, 0.0),
-		"car_regular_vert": Vector3(5.5, 57.0, 0.0),
-		"car_van": Vector3(12.5, 44.0, 0.0),
-		"car_hatch": Vector3(7.0, 30.0, 0.0),
+		"car_police_vert": [Vector2(34, 22)],
+		"car_regular": [Vector2(32, 32), Vector2(32, 32), Vector2(32, 32), Vector2(26, 29)],
+		"car_regular_vert": [Vector2(34, 22), Vector2(34, 22), Vector2(34, 22), Vector2(34, 22)],
+		"car_van": [Vector2(16, 44), Vector2(16, 44), Vector2(16, 44)],
+		"car_hatch": [Vector2(23, 34), Vector2(23, 34), Vector2(23, 34)],
 	}
 	var expected_offsets := {
-		"car_police_vert": [Vector2(0, -5)],
-		"car_regular": [Vector2(31, 0), Vector2(31, 0), Vector2(-31, 0), Vector2(-31, 0)],
-		"car_regular_vert": [Vector2(0, -5), Vector2(0, -5), Vector2(0, -5), Vector2(0, -5)],
-		"car_van": [Vector2(-6, 0), Vector2(-6, 0), Vector2(-6, 0)],
-		"car_hatch": [Vector2.ZERO, Vector2.ZERO, Vector2.ZERO],
+		"car_police_vert": [Vector2(0, 16.5)],
+		"car_regular": [Vector2(28, -9.5), Vector2(28, -9.5), Vector2(28, -9.5), Vector2(28, -14.5)],
+		"car_regular_vert": [Vector2(0, 16.5), Vector2(0, 16.5), Vector2(0, 16.5), Vector2(0, 16.5)],
+		"car_van": [Vector2(21.5, -19.5), Vector2(21.5, -19.5), Vector2(21.5, -19.5)],
+		"car_hatch": [Vector2(25.5, -11), Vector2(25.5, -11), Vector2(25.5, -11)],
 	}
 	var vehicle_index := 0
 	for vehicle_name in expected_shapes:
@@ -679,13 +686,9 @@ func _case_vehicle_search_shapes() -> void:
 		var search := vehicle.get_node("InteractionArea") as SearchableInteraction
 		var point := vehicle.get_node("LootAnchors/LootPoint") as LootPoint
 		var collision := search.get_node("CollisionShape2D") as CollisionShape2D
-		var capsule := collision.shape as CapsuleShape2D
-		var expected: Vector3 = expected_shapes[vehicle_name]
-		_check(capsule != null and is_equal_approx(capsule.radius, expected.x) \
-			and is_equal_approx(capsule.height, expected.y) \
-			and is_equal_approx(collision.rotation, expected.z) \
-			and capsule.height > capsule.radius * 2.0,
-			"%s 使用沿车尾方向的胶囊交互区" % vehicle_name)
+		var rectangle := collision.shape as RectangleShape2D
+		_check(rectangle != null and is_zero_approx(collision.rotation),
+			"%s 使用与后备箱盖对齐的矩形交互区" % vehicle_name)
 		for row in range(vehicle.variants.size()):
 			vehicle._color_row = row
 			var variant := vehicle.get_variant()
@@ -695,25 +698,27 @@ func _case_vehicle_search_shapes() -> void:
 				vehicle.rotation = 0.4 if transformed else 0.0
 				vehicle.scale = Vector2(-1.25, 0.75) if transformed else Vector2.ONE
 				search._select_vehicle_appearance()
+				_check(rectangle != null and rectangle.size.is_equal_approx(expected_shapes[vehicle_name][row]),
+					"%s 车色 %d 的矩形尺寸覆盖车尾" % [vehicle_name, row])
 				_check(point.position == variant.loot_position and point.pool == variant.loot_pool,
 					"%s 车色 %d 保留掉落锚点和池" % [vehicle_name, row])
-				_check(collision.position.is_zero_approx(), "%s 胶囊中心不叠加场景预览偏移" % vehicle_name)
+				_check(collision.position.is_zero_approx(), "%s 矩形中心不叠加场景预览偏移" % vehicle_name)
 				if not variant.search_offset.is_zero_approx():
 					_check(collision.global_position.distance_to(point.to_global(expected_offsets[vehicle_name][row])) < 0.01,
-						"%s 车色 %d 的胶囊中心按完整变换位于锚点外侧" % [vehicle_name, row])
+						"%s 车色 %d 的矩形中心按完整变换对齐车尾" % [vehicle_name, row])
 			vehicle.rotation = 0.0
 			vehicle.scale = Vector2.ONE
 			search._select_vehicle_appearance()
 			await _frames(2)
 			var query := PhysicsShapeQueryParameters2D.new()
-			query.shape = capsule
+			query.shape = rectangle
 			query.transform = collision.global_transform
 			query.collision_mask = 1
 			query.collide_with_areas = true
 			query.collide_with_bodies = false
 			_check(_host.get_world_2d().direct_space_state.intersect_shape(query).any(
 				func(hit: Dictionary) -> bool: return hit.collider == search),
-				"%s 车色 %d 的胶囊参与实际交互查询" % [vehicle_name, row])
+				"%s 车色 %d 的矩形参与实际交互查询" % [vehicle_name, row])
 			_check(search.can_interact(), "%s 车色 %d 保留未搜索交互能力" % [vehicle_name, row])
 		vehicle.queue_free()
 		await _frames(2)
@@ -813,19 +818,21 @@ func _main_world_body() -> void:
 		return
 	var search := vehicle.get_node("InteractionArea") as SearchableInteraction
 	var point := vehicle.get_node("LootAnchors/LootPoint") as LootPoint
-	world.player.global_position = search.global_position + Vector2(0, 42)
+	const TRUNK_APPROACH_START := Vector2(-78, -7)
+	world.player.global_position = vehicle.to_global(TRUNK_APPROACH_START)
 	var start := world.player.global_position
 	world.player.set_physics_process(true)
-	Input.action_press(&"move_up")
+	Input.action_press(&"move_right")
 	await _frames(24)
-	Input.action_release(&"move_up")
+	Input.action_release(&"move_right")
 	world.player.set_physics_process(false)
 	world.player.velocity = Vector2.ZERO
 	await _frames(3)
-	print("LOOT_MAIN_APPROACH vehicle=%s player=%s search=%s radius=%.1f interactable=%s" % [
+	print("LOOT_MAIN_APPROACH vehicle=%s player=%s search=%s search_bounds=%s interactable=%s" % [
 		vehicle.scene_file_path, world.player.global_position, search.global_position,
-		search.get_node("CollisionShape2D").shape.radius, world.player.detection_area.get_interactable_list()])
-	_check(world.player.global_position.y < start.y, "使用移动输入走到实际车辆旁")
+		search.get_node("CollisionShape2D").shape.get_rect().size,
+		world.player.detection_area.get_interactable_list()])
+	_check(world.player.global_position.x > start.x, "使用移动输入走到实际车辆后备箱旁")
 	_check(world.player.detection_area.get_interactable_list().has(search), "玩家实际交互探针检测车辆搜索区")
 	world.player.detection_area.request_interaction()
 	await _frames()

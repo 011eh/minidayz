@@ -16,6 +16,8 @@
 
 [ext_resource type="Resource" uid="uid://7xrkt27fhnji" path="res://loot/pools/food.tres" id="loot_pool_food"]
 
+[ext_resource type="PackedScene" path="res://environment/components/sort_segment.tscn" id="front_wall_segment"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c0hwl"]
 size = Vector2(20, 5)
 
@@ -75,6 +77,7 @@ rotation = 1.5708
 shape = SubResource("CapsuleShape2D_5yvx8")
 
 [node name="Pillar" type="Sprite2D" parent="Inside" index="2"]
+z_index = 2
 position = Vector2(257, 32)
 texture = SubResource("AtlasTexture_6cbk2")
 offset = Vector2(0, -33)
@@ -83,6 +86,9 @@ offset = Vector2(0, -33)
 position = Vector2(-276, -6)
 texture = ExtResource("3_ucp1f")
 offset = Vector2(0, -281)
+y_sort_enabled = true
+region_enabled = true
+region_rect = Rect2(0, 0, 545, 217)
 
 [node name="Door" parent="." index="3" instance=ExtResource("4_eyudc")]
 position = Vector2(-182, -2)
@@ -197,3 +203,27 @@ shape = SubResource("RectangleShape2D_interior_2")
 [node name="Shape" type="CollisionShape2D" parent="RoofZone" unique_id=1634429146]
 position = Vector2(-3.5, -181.5)
 shape = SubResource("RectangleShape2D_roof")
+
+[node name="FrontWallDoor" parent="Outside" instance=ExtResource("front_wall_segment")]
+position = Vector2(0, 8)
+texture = ExtResource("3_ucp1f")
+region_rect = Rect2(0, 217, 193, 70)
+draw_offset = Vector2(0, -72)
+
+[node name="FrontWallDoor2" parent="Outside" instance=ExtResource("front_wall_segment")]
+position = Vector2(0, 2)
+texture = ExtResource("3_ucp1f")
+region_rect = Rect2(193, 217, 139, 70)
+draw_offset = Vector2(193, -66)
+
+[node name="FrontWallDoor3" parent="Outside" instance=ExtResource("front_wall_segment")]
+position = Vector2(0, 3)
+texture = ExtResource("3_ucp1f")
+region_rect = Rect2(332, 217, 78, 70)
+draw_offset = Vector2(332, -67)
+
+[node name="FrontWallDoor4" parent="Outside" instance=ExtResource("front_wall_segment")]
+position = Vector2(0, 3)
+texture = ExtResource("3_ucp1f")
+region_rect = Rect2(410, 217, 135, 70)
+draw_offset = Vector2(410, -67)

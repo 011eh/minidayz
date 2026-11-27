@@ -9,40 +9,52 @@
 [sub_resource type="Resource" id="vehicle_variant_0"]
 script = ExtResource("vehicle_variant")
 display_name = "car_regular variant 1"
-loot_position = Vector2(27.5, 2)
-search_offset = Vector2(31, 0)
+loot_position = Vector2(-64.5, 2)
+search_offset = Vector2(28, -9.5)
 loot_pool = ExtResource("loot_pool_vehicle_civilian")
+search_size = Vector2(32, 32)
+highlight_position = Vector2(-48.5, -21)
+highlight_region = Rect2(8, 7, 24, 27)
 
 [sub_resource type="Resource" id="vehicle_variant_1"]
 script = ExtResource("vehicle_variant")
 display_name = "car_regular variant 2"
 sprite_row = 1
-loot_position = Vector2(27.5, 2)
-search_offset = Vector2(31, 0)
+loot_position = Vector2(-64.5, 2)
+search_offset = Vector2(28, -9.5)
 loot_pool = ExtResource("loot_pool_vehicle_civilian")
+search_size = Vector2(32, 32)
+highlight_position = Vector2(-48.5, -21)
+highlight_region = Rect2(8, 7, 24, 27)
 
 [sub_resource type="Resource" id="vehicle_variant_2"]
 script = ExtResource("vehicle_variant")
 display_name = "car_regular variant 3"
 sprite_row = 2
-loot_position = Vector2(-28.5, 1)
-search_offset = Vector2(-31, 0)
+loot_position = Vector2(-63.5, 1)
+search_offset = Vector2(28, -9.5)
 loot_pool = ExtResource("loot_pool_vehicle_civilian")
+search_size = Vector2(32, 32)
+highlight_position = Vector2(-47.5, -22)
+highlight_region = Rect2(8, 7, 24, 27)
 
 [sub_resource type="Resource" id="vehicle_variant_3"]
 script = ExtResource("vehicle_variant")
 display_name = "car_regular variant 4"
 sprite_row = 3
-loot_position = Vector2(-29.5, 6)
-search_offset = Vector2(-31, 0)
+loot_position = Vector2(-64.5, 6)
+search_offset = Vector2(28, -14.5)
 loot_pool = ExtResource("loot_pool_vehicle_police")
+search_size = Vector2(26, 29)
+highlight_position = Vector2(-48.5, -22)
+highlight_region = Rect2(8, 7, 24, 27)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(92, 35)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_interaction_area_collision_shape_2d"]
-radius = 8.5
-height = 38.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_search"]
+resource_local_to_scene = true
+size = Vector2(32, 32)
 
 [node name="CarRegular" unique_id=1904100092 instance=ExtResource("1_base")]
 y_sort_enabled = true
@@ -63,10 +75,10 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_body")
 
 [node name="LootPoint" parent="LootAnchors" index="0" unique_id=1161483184]
-position = Vector2(-57, 0)
+position = Vector2(-64.5, 2)
 
 [node name="InteractionArea" parent="." index="3" unique_id=2075432540]
-position = Vector2(-57, 0)
+position = Vector2(-36.5, -7.5)
 
 [node name="CollisionShape2D" parent="InteractionArea" index="0" unique_id=1560439251]
-shape = SubResource("CapsuleShape2D_interaction_area_collision_shape_2d")
+shape = SubResource("RectangleShape2D_search")

@@ -54,7 +54,6 @@ const ORIGINAL_HUNTER_WEAPON_POINT := "spawn1"
 const ORIGINAL_HUNTER_SUPPLIES_POINT := "spawn2"
 const ORIGINAL_HUNTER_MEAT_POINT := "spawn3"
 const DEER_STAND_DROP_Y_OFFSET := 15.0
-enum OriginalSearchShape { HORIZONTAL_CIVILIAN, VAN, HORIZONTAL_POLICE, VERTICAL_CIVILIAN, VERTICAL_POLICE, HATCHBACK }
 enum OriginalWreckFrame { HORIZONTAL, VERTICAL }
 
 var _manifest: PackedStringArray = ["scene,point_name,x,y,pool_id,pool_name,requires_search,original_object,source_line,source_file,periodic_respawn"]
@@ -284,31 +283,60 @@ func _vehicle_base() -> void:
 		_save_text(path, text)
 
 func _vehicles() -> void:
+	var loot_positions := {
+		"car_regular": [Vector2(-64.5, 2), Vector2(-64.5, 2), Vector2(-63.5, 1), Vector2(-64.5, 6)],
+		"car_regular_vert": [Vector2(-5.5, -47.7), Vector2(-5.5, -47.2), Vector2(-5.5, -46.7), Vector2(-5.5, -46.2)],
+		"car_police_vert": [Vector2(1.5, -49)],
+		"car_van": [Vector2(-58, 16.5), Vector2(-58, 16.5), Vector2(-58, 17.5)],
+		"car_hatch": [Vector2(-50.5, 2.5), Vector2(-50.5, 2.5), Vector2(-50.5, 2.5)],
+	}
+	var search_offsets := {
+		"car_regular": [Vector2(28, -9.5), Vector2(28, -9.5), Vector2(28, -9.5), Vector2(28, -14.5)],
+		"car_regular_vert": [Vector2(0, 16.5), Vector2(0, 16.5), Vector2(0, 16.5), Vector2(0, 16.5)],
+		"car_police_vert": [Vector2(0, 16.5)],
+		"car_van": [Vector2(21.5, -19.5), Vector2(21.5, -19.5), Vector2(21.5, -19.5)],
+		"car_hatch": [Vector2(25.5, -11), Vector2(25.5, -11), Vector2(25.5, -11)],
+	}
+	var search_sizes := {
+		"car_regular": [Vector2(32, 32), Vector2(32, 32), Vector2(32, 32), Vector2(26, 29)],
+		"car_regular_vert": [Vector2(34, 22), Vector2(34, 22), Vector2(34, 22), Vector2(34, 22)],
+		"car_police_vert": [Vector2(34, 22)],
+		"car_van": [Vector2(16, 44), Vector2(16, 44), Vector2(16, 44)],
+		"car_hatch": [Vector2(23, 34), Vector2(23, 34), Vector2(23, 34)],
+	}
+	var highlight_positions := {
+		"car_regular": [Vector2(-48.5, -21), Vector2(-48.5, -21), Vector2(-47.5, -22), Vector2(-48.5, -22)],
+		"car_regular_vert": [Vector2(-21.5, -37.7), Vector2(-21.5, -37.2), Vector2(-21.5, -36.7), Vector2(-21.5, -36.2)],
+		"car_police_vert": [Vector2(-14.5, -39)],
+		"car_van": [Vector2(-40, -23.5), Vector2(-40, -23.5), Vector2(-40, -22.5)],
+		"car_hatch": [Vector2(-35.5, -22.5), Vector2(-35.5, -22.5), Vector2(-35.5, -22.5)],
+	}
+	var highlight_regions := {
+		"car_regular": Rect2(8, 7, 24, 27), "car_regular_vert": Rect2(46, 14, 32, 13),
+		"car_police_vert": Rect2(46, 14, 32, 13), "car_van": Rect2(17, 41, 7, 41),
+		"car_hatch": Rect2(51, 48, 21, 28),
+	}
+	var vector_properties := {
+		"search_offset": search_offsets, "search_size": search_sizes, "highlight_position": highlight_positions,
+	}
 	var definitions := [
 		["car_regular", [ORIGINAL_RED_CAR, ORIGINAL_BLUE_CAR, ORIGINAL_GRAY_CAR, ORIGINAL_POLICE_CAR],
-			[OriginalSearchShape.HORIZONTAL_CIVILIAN, OriginalSearchShape.HORIZONTAL_CIVILIAN, OriginalSearchShape.HORIZONTAL_CIVILIAN, OriginalSearchShape.HORIZONTAL_POLICE], [false, false, true, true], Source.LegacyPool.VEHICLE_CIVILIAN],
+			Source.LegacyPool.VEHICLE_CIVILIAN],
 		["car_regular_vert", [ORIGINAL_RED_VERTICAL_CAR, ORIGINAL_BLUE_VERTICAL_CAR, ORIGINAL_GRAY_VERTICAL_CAR, ORIGINAL_GREEN_VERTICAL_CAR],
-			[OriginalSearchShape.VERTICAL_CIVILIAN, OriginalSearchShape.VERTICAL_CIVILIAN, OriginalSearchShape.VERTICAL_CIVILIAN, OriginalSearchShape.VERTICAL_CIVILIAN], [false, false, false, false], Source.LegacyPool.VEHICLE_CIVILIAN],
-		["car_police_vert", [ORIGINAL_VERTICAL_POLICE_CAR], [OriginalSearchShape.VERTICAL_POLICE], [false], Source.LegacyPool.VEHICLE_POLICE],
-		["car_van", [ORIGINAL_RED_VAN, ORIGINAL_BLUE_VAN, ORIGINAL_BLACK_VAN], [OriginalSearchShape.VAN, OriginalSearchShape.VAN, OriginalSearchShape.VAN], [false, false, false], Source.LegacyPool.VEHICLE_UTILITY],
-		["car_hatch", [ORIGINAL_RED_HATCHBACK, ORIGINAL_GRAY_HATCHBACK, ORIGINAL_WHITE_HATCHBACK], [OriginalSearchShape.HATCHBACK, OriginalSearchShape.HATCHBACK, OriginalSearchShape.HATCHBACK], [false, false, false], Source.LegacyPool.VEHICLE_CIVILIAN],
+			Source.LegacyPool.VEHICLE_CIVILIAN],
+		["car_police_vert", [ORIGINAL_VERTICAL_POLICE_CAR], Source.LegacyPool.VEHICLE_POLICE],
+		["car_van", [ORIGINAL_RED_VAN, ORIGINAL_BLUE_VAN, ORIGINAL_BLACK_VAN], Source.LegacyPool.VEHICLE_UTILITY],
+		["car_hatch", [ORIGINAL_RED_HATCHBACK, ORIGINAL_GRAY_HATCHBACK, ORIGINAL_WHITE_HATCHBACK], Source.LegacyPool.VEHICLE_CIVILIAN],
 	]
-	var search_frames := _frames(ORIGINAL_CAR_SEARCH_AREA)
 	for definition in definitions:
 		var path: String = OBJECT_ROOT + definition[0] + ".tscn"
 		var instance := (load(path) as PackedScene).instantiate()
-		var sprite := instance.get_node(^"Sprite") as Sprite2D
 		var anchors := instance.get_node(^"LootAnchors") as Node2D
 		var positions := PackedVector2Array()
 		var pools := PackedInt32Array()
 		for index in range(definition[1].size()):
-			var frame: Array = _frames(definition[1][index])[ORIGINAL_PRIMARY_FRAME]
-			var search: Array = search_frames[definition[2][index]]
-			var offset := _point_pixel(search, "loot") - Vector2(search[ORIGINAL_FRAME_WIDTH] * search[ORIGINAL_FRAME_ORIGIN_X], search[ORIGINAL_FRAME_HEIGHT] * search[ORIGINAL_FRAME_ORIGIN_Y]).round()
-			if definition[3][index]:
-				offset.x = -offset.x
-			positions.append(_sprite_point(sprite, frame, ORIGINAL_CAR_SEARCH_ANCHOR) + offset - anchors.position)
-			pools.append(Source.LegacyPool.VEHICLE_POLICE if definition[0] == "car_regular" and index == 3 else definition[4])
+			positions.append(loot_positions[definition[0]][index] - anchors.position)
+			pools.append(Source.LegacyPool.VEHICLE_POLICE if definition[0] == "car_regular" and index == 3 else definition[2])
 		var text := FileAccess.get_file_as_string(path).replace("\r\n", "\n")
 		if not "variants =" in text:
 			text = _add_external(text, "res://environment/objects/vehicle_variant.gd", "Script", "vehicle_variant")
@@ -318,6 +346,11 @@ func _vehicles() -> void:
 				var id := "Resource_" + Resource.generate_scene_unique_id()
 				var sub := "[sub_resource type=\"Resource\" id=\"%s\"]\nscript = ExtResource(\"vehicle_variant\")\ndisplay_name = \"%s variant %d\"\nsprite_row = %d\nloot_position = Vector2(%s, %s)\nloot_pool = ExtResource(\"loot_pool_%s\")\n\n" % [
 					id, definition[0], index + 1, index, positions[index].x, positions[index].y, Source.key_for_legacy_pool(pools[index])]
+				for property in vector_properties:
+					var value: Vector2 = vector_properties[property][definition[0]][index]
+					sub += "%s = Vector2(%s, %s)\n" % [property, value.x, value.y]
+				var region: Rect2 = highlight_regions[definition[0]]
+				sub += "highlight_region = Rect2(%s, %s, %s, %s)\n\n" % [region.position.x, region.position.y, region.size.x, region.size.y]
 				text = text.insert(text.find("[node "), sub)
 				variants.append("SubResource(\"%s\")" % id)
 			var header_end := text.find("\n", text.find("[node "))

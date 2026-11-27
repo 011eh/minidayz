@@ -12,6 +12,7 @@ y_sort_enabled = true
 script = ExtResource("1_8uotd")
 
 [node name="Inside" type="Sprite2D" parent="." unique_id=383514004]
+z_index = -2
 unique_name_in_owner = true
 y_sort_enabled = true
 centered = false

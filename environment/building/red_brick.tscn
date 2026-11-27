@@ -18,6 +18,8 @@
 
 [ext_resource type="Resource" uid="uid://7xrkt27fhnji" path="res://loot/pools/food.tres" id="loot_pool_food"]
 
+[ext_resource type="PackedScene" path="res://environment/components/sort_segment.tscn" id="front_wall_segment"]
+
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_vcsir"]
 a = Vector2(5, -11)
 b = Vector2(5, 9)
@@ -51,6 +53,9 @@ shape = SubResource("SegmentShape2D_vcsir")
 position = Vector2(-168, -5)
 texture = ExtResource("3_e0u7v")
 offset = Vector2(0, -229)
+y_sort_enabled = true
+region_enabled = true
+region_rect = Rect2(0, 0, 336, 167)
 
 [node name="Door" parent="." index="3" instance=ExtResource("4_6vkpy")]
 position = Vector2(-9, -7)
@@ -106,3 +111,9 @@ shape = SubResource("RectangleShape2D_interior_1")
 [node name="Shape" type="CollisionShape2D" parent="RoofZone" unique_id=1618200516]
 position = Vector2(0, -137.5)
 shape = SubResource("RectangleShape2D_roof")
+
+[node name="FrontWallDoor" parent="Outside" instance=ExtResource("front_wall_segment")]
+position = Vector2(0, 2)
+texture = ExtResource("3_e0u7v")
+region_rect = Rect2(0, 167, 336, 67)
+draw_offset = Vector2(0, -64)

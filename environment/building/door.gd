@@ -49,6 +49,18 @@ const CLOSE_METAL_SOUND: AudioStream = preload("res://asset/media/action/close_d
 	set(value):
 		interaction_rotation = value
 		_schedule_geometry()
+@export var sort_offset_y := 4.0:
+	set(value):
+		sort_offset_y = value
+		if is_instance_valid(_sort_visual):
+			_update_sort_visual_offset()
+@export var opened_texture: Texture2D:
+	set(value):
+		opened_texture = value
+		if value != null:
+			hframes = 1
+			vframes = 1
+@export var opened_offset := Vector2.ZERO
 @export var metal_sound := false
 @export var opened := false:
 	get:
@@ -66,8 +78,17 @@ var _opened := false
 var _leaves: Array[CollisionShape2D] = []
 var _geometry_pending := false
 var _sound: AudioStreamPlayer2D
+var _sort_visual: Node2D
+var _sort_sprite: Sprite2D
+var _visual_rect := Rect2()
+var _closed_texture: Texture2D
 
 func _ready() -> void:
+	if opened_texture != null:
+		hframes = 1
+		vframes = 1
+	y_sort_enabled = true
+	_setup_sort_visual()
 	_rebuild_geometry()
 	if not Engine.is_editor_hint():
 		$InteractionArea.interaction_inputted.connect(func() -> void: opened = not opened)
@@ -76,8 +97,20 @@ func _exit_tree() -> void:
 	if is_instance_valid(_sound):
 		_sound.stop()
 
+func _draw() -> void:
+	if is_instance_valid(_sort_sprite):
+		# Retain the authored texture for scene saving, but draw only the sorting child.
+		RenderingServer.canvas_item_clear(get_canvas_item())
+
 func set_fade(alpha: float) -> void:
 	self_modulate.a = alpha
+	if is_instance_valid(_sort_sprite):
+		_sort_sprite.self_modulate.a = alpha
+
+func visual_rect() -> Rect2:
+	if _visual_rect.has_area():
+		return _visual_rect
+	return super.get_rect()
 
 func restore_opened(value: bool) -> void:
 	_opened = value
@@ -88,6 +121,31 @@ func _schedule_geometry() -> void:
 		return
 	_geometry_pending = true
 	call_deferred("_rebuild_geometry")
+
+func _setup_sort_visual() -> void:
+	if _sort_visual != null or texture == null:
+		return
+	_closed_texture = texture
+	_visual_rect = super.get_rect()
+	_sort_visual = Node2D.new()
+	_sort_visual.name = &"SortVisual"
+	_sort_visual.y_sort_enabled = true
+	_sort_sprite = Sprite2D.new()
+	_sort_sprite.name = &"Sprite"
+	_sort_sprite.texture = texture
+	_sort_sprite.centered = centered
+	_sort_sprite.hframes = 1 if opened_texture != null else hframes
+	_sort_sprite.vframes = 1 if opened_texture != null else vframes
+	_sort_sprite.frame = 0 if opened_texture != null else frame
+	_sort_sprite.self_modulate = self_modulate
+	_update_sort_visual_offset()
+	_sort_visual.add_child(_sort_sprite)
+	add_child(_sort_visual, false, Node.INTERNAL_MODE_BACK)
+
+func _update_sort_visual_offset() -> void:
+	_sort_visual.position.y = sort_offset_y
+	var draw_offset := opened_offset if _opened and opened_texture != null else offset
+	_sort_sprite.offset = draw_offset - _sort_visual.position
 
 func _rebuild_geometry() -> void:
 	_geometry_pending = false
@@ -121,7 +179,11 @@ func _rebuild_geometry() -> void:
 	_apply_state()
 
 func _apply_state() -> void:
-	frame = 1 if opened else 0
+	frame = 0 if opened_texture != null else int(opened)
+	if is_instance_valid(_sort_sprite):
+		_sort_sprite.texture = opened_texture if opened and opened_texture != null else _closed_texture
+		_sort_sprite.frame = 0 if opened_texture != null else frame
+		_update_sort_visual_offset()
 	for leaf in _leaves:
 		leaf.set_deferred("disabled", opened)
 

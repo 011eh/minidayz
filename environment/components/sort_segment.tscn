@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://environment/components/sort_segment.gd" id="1_sort"]
+
+[node name="SortSegment" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_sort")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+centered = false

@@ -945,7 +945,42 @@
 		]
 	},
 	"military_shtab.tscn": {
-		"doors": [],
+		"doors": [
+			{
+				"interaction_length": 18.0,
+				"interaction_offset": [
+					9.0,
+					26.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5708,
+				"leaves": [
+					{
+						"a": [0.0, 0.0],
+						"b": [26.0, 0.0],
+						"position": [-4.0, 26.0]
+					}
+				],
+				"name": "DoorLeft"
+			},
+			{
+				"interaction_length": 18.0,
+				"interaction_offset": [
+					9.0,
+					26.0
+				],
+				"interaction_radius": 3.0,
+				"interaction_rotation": 1.5708,
+				"leaves": [
+					{
+						"a": [0.0, 0.0],
+						"b": [26.0, 0.0],
+						"position": [-4.0, 26.0]
+					}
+				],
+				"name": "DoorRight"
+			}
+		],
 		"footprint": [
 			-176.0,
 			-154.0,
@@ -1423,8 +1458,8 @@
 			{
 				"interaction_length": 14.0,
 				"interaction_offset": [
-					14.0,
-					-3.8000099658966064
+                    8.5,
+                    -0.1
 				],
 				"interaction_radius": 2.8499999046325684,
 				"interaction_rotation": 1.5707999467849731,

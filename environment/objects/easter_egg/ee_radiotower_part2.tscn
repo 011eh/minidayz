@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dd4hgdho77yt5"]
 
 [ext_resource type="Texture2D" uid="uid://dh6y8vwbr3x1i" path="res://asset/images/environment/easter_gg/ee_radiotower_part2-sheet0.png" id="2_texture"]
+[ext_resource type="PackedScene" path="res://environment/components/sort_segment.tscn" id="3_segment"]
 
 [sub_resource type="AtlasTexture" id="Atlas"]
 atlas = ExtResource("2_texture")
@@ -8,10 +9,13 @@ region = Rect2(0, 0, 150, 367)
 
 [node name="EeRadiotowerPart2" type="Node2D" unique_id=470005287]
 editor_description = "彩蛋无线电塔顶部（对象 t699），仅静态外观。顶部独立绘制在玩家上方。"
-z_index = 1
 y_sort_enabled = true
+z_index = 1
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1222592950]
-texture = SubResource("Atlas")
-centered = false
-offset = Vector2(-51, -330)
+visible = false
+
+[node name="TopSegment" parent="." instance=ExtResource("3_segment")]
+texture = ExtResource("2_texture")
+region_rect = Rect2(0, 0, 150, 367)
+draw_offset = Vector2(-51, -330)

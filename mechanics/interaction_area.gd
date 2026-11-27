@@ -39,3 +39,6 @@ func interact(actor: Node) -> void:
 
 func _on_interact(_actor: Node) -> void:
 	pass
+
+func set_targeted_by_player(_player: Node, _targeted: bool) -> void:
+	pass

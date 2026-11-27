@@ -8,32 +8,41 @@
 [sub_resource type="Resource" id="vehicle_variant_0"]
 script = ExtResource("vehicle_variant")
 display_name = "car_van variant 1"
-loot_position = Vector2(-59, 16.5)
-search_offset = Vector2(-6, 0)
+loot_position = Vector2(-58, 16.5)
+search_offset = Vector2(21.5, -19.5)
 loot_pool = ExtResource("loot_pool_vehicle_utility")
+search_size = Vector2(16, 44)
+highlight_position = Vector2(-40, -23.5)
+highlight_region = Rect2(17, 41, 7, 41)
 
 [sub_resource type="Resource" id="vehicle_variant_1"]
 script = ExtResource("vehicle_variant")
 display_name = "car_van variant 2"
 sprite_row = 1
-loot_position = Vector2(-59, 16.5)
-search_offset = Vector2(-6, 0)
+loot_position = Vector2(-58, 16.5)
+search_offset = Vector2(21.5, -19.5)
 loot_pool = ExtResource("loot_pool_vehicle_utility")
+search_size = Vector2(16, 44)
+highlight_position = Vector2(-40, -23.5)
+highlight_region = Rect2(17, 41, 7, 41)
 
 [sub_resource type="Resource" id="vehicle_variant_2"]
 script = ExtResource("vehicle_variant")
 display_name = "car_van variant 3"
 sprite_row = 2
-loot_position = Vector2(-59, 17.5)
-search_offset = Vector2(-6, 0)
+loot_position = Vector2(-58, 17.5)
+search_offset = Vector2(21.5, -19.5)
 loot_pool = ExtResource("loot_pool_vehicle_utility")
+search_size = Vector2(16, 44)
+highlight_position = Vector2(-40, -22.5)
+highlight_region = Rect2(17, 41, 7, 41)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(94, 32)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_interaction_area_collision_shape_2d"]
-radius = 12.5
-height = 44.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_search"]
+resource_local_to_scene = true
+size = Vector2(16, 44)
 
 [node name="CarVan" unique_id=1480334249 instance=ExtResource("1_base")]
 y_sort_enabled = true
@@ -52,12 +61,11 @@ position = Vector2(8, 7)
 shape = SubResource("RectangleShape2D_body")
 
 [node name="LootPoint" parent="LootAnchors" index="0" unique_id=2124211280]
-position = Vector2(-59, 16.5)
+position = Vector2(-58, 16.5)
 
 [node name="InteractionArea" parent="." index="3" unique_id=1310222107]
-position = Vector2(8, 7)
+position = Vector2(-36.5, -3)
 one_shot = true
 
 [node name="CollisionShape2D" parent="InteractionArea" index="0" unique_id=1560439251]
-position = Vector2(-60, 4)
-shape = SubResource("CapsuleShape2D_interaction_area_collision_shape_2d")
+shape = SubResource("RectangleShape2D_search")

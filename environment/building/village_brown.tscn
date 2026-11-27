@@ -14,6 +14,8 @@
 
 [ext_resource type="Resource" uid="uid://7xrkt27fhnji" path="res://loot/pools/food.tres" id="loot_pool_food"]
 
+[ext_resource type="PackedScene" path="res://environment/components/sort_segment.tscn" id="front_wall_segment"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ni6o2"]
 atlas = ExtResource("5_qqa8f")
 region = Rect2(62, 130, 42, 49)
@@ -42,6 +44,9 @@ polygon = PackedVector2Array(73, 25, 33, 25, 33, 41, 28, 41, 28, 47, 73, 47)
 position = Vector2(-87, -1)
 texture = ExtResource("3_ie820")
 offset = Vector2(0, -154)
+y_sort_enabled = true
+region_enabled = true
+region_rect = Rect2(0, 0, 172, 93)
 
 [node name="Door" parent="." index="3" instance=ExtResource("4_h6gdl")]
 position = Vector2(61, -2)
@@ -76,3 +81,9 @@ shape = SubResource("RectangleShape2D_interior_1")
 [node name="Shape" type="CollisionShape2D" parent="RoofZone" unique_id=1378508341]
 position = Vector2(-1, -113)
 shape = SubResource("RectangleShape2D_roof")
+
+[node name="FrontWallDoor" parent="Outside" instance=ExtResource("front_wall_segment")]
+position = Vector2(0, 3)
+texture = ExtResource("3_ie820")
+region_rect = Rect2(0, 93, 172, 63)
+draw_offset = Vector2(0, -64)

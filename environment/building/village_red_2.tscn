@@ -18,6 +18,8 @@
 
 [ext_resource type="Resource" uid="uid://dh52j2uqiqdu2" path="res://loot/pools/clothing.tres" id="loot_pool_clothing"]
 
+[ext_resource type="PackedScene" path="res://environment/components/sort_segment.tscn" id="front_wall_segment"]
+
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_bbbwx"]
 a = Vector2(-3, 0)
 b = Vector2(11, 0)
@@ -55,6 +57,9 @@ shape = SubResource("SegmentShape2D_bbbwx")
 position = Vector2(-113, -13)
 texture = ExtResource("3_naolr")
 offset = Vector2(0, -168)
+y_sort_enabled = true
+region_enabled = true
+region_rect = Rect2(0, 0, 245, 112)
 
 [node name="Door" parent="." index="3" unique_id=1419311717 instance=ExtResource("4_m4iye")]
 position = Vector2(-56, -9)
@@ -64,7 +69,7 @@ offset = Vector2(0, -29.45)
 leaf_length = 17
 leaf_rise = -0.20000100135803223
 leaf_offset = Vector2(0, 0)
-interaction_offset = Vector2(14, -3.8000099658966064)
+interaction_offset = Vector2(8.5, -0.1)
 interaction_radius = 2.8499999046325684
 interaction_length = 14
 interaction_rotation = 1.5707999467849731
@@ -103,3 +108,9 @@ shape = SubResource("RectangleShape2D_interior_1")
 [node name="Shape" type="CollisionShape2D" parent="RoofZone" unique_id=2141177823]
 position = Vector2(0, -112)
 shape = SubResource("RectangleShape2D_roof")
+
+[node name="FrontWallDoor" parent="Outside" instance=ExtResource("front_wall_segment")]
+position = Vector2(0, 8)
+texture = ExtResource("3_naolr")
+region_rect = Rect2(0, 112, 245, 68)
+draw_offset = Vector2(0, -64)

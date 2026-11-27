@@ -16,6 +16,8 @@
 
 [ext_resource type="Resource" uid="uid://dh52j2uqiqdu2" path="res://loot/pools/clothing.tres" id="loot_pool_clothing"]
 
+[ext_resource type="PackedScene" path="res://environment/components/sort_segment.tscn" id="front_wall_segment"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_8nmac"]
 atlas = ExtResource("5_cqf52")
 region = Rect2(62, 130, 42, 49)
@@ -41,6 +43,9 @@ polygon = PackedVector2Array(1, 52, 9.74312, 52, 10, 47, 6, 47, 6, 22, 22, 22, 2
 position = Vector2(-79, -1)
 texture = ExtResource("3_nku5o")
 offset = Vector2(-6, -154)
+y_sort_enabled = true
+region_enabled = true
+region_rect = Rect2(0, 0, 170, 89)
 
 [node name="Door" parent="." index="3" unique_id=1545685005 instance=ExtResource("4_wjwtc")]
 position = Vector2(-70, -6)
@@ -86,3 +91,9 @@ shape = SubResource("RectangleShape2D_roof")
 [node name="InteriorZone" parent="." unique_id=1786865532]
 
 [node name="RoofZone" parent="." unique_id=1619714956]
+
+[node name="FrontWallDoor" parent="Outside" instance=ExtResource("front_wall_segment")]
+position = Vector2(0, -1)
+texture = ExtResource("3_nku5o")
+region_rect = Rect2(0, 89, 170, 66)
+draw_offset = Vector2(-6, -64)

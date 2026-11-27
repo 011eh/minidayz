@@ -8,31 +8,41 @@
 [sub_resource type="Resource" id="vehicle_variant_0"]
 script = ExtResource("vehicle_variant")
 display_name = "car_hatch variant 1"
-loot_position = Vector2(-54.5, -2.5)
-search_offset = Vector2(0, 0)
+loot_position = Vector2(-50.5, 10.5)
+search_offset = Vector2(25.5, -11)
 loot_pool = ExtResource("loot_pool_vehicle_civilian")
+search_size = Vector2(23, 34)
+highlight_position = Vector2(-35.5, -22.5)
+highlight_region = Rect2(51, 48, 21, 28)
 
 [sub_resource type="Resource" id="vehicle_variant_1"]
 script = ExtResource("vehicle_variant")
 display_name = "car_hatch variant 2"
 sprite_row = 1
-loot_position = Vector2(-54.5, -2.5)
-search_offset = Vector2(0, 0)
+loot_position = Vector2(-50.5, 10.5)
+search_offset = Vector2(25.5, -11)
 loot_pool = ExtResource("loot_pool_vehicle_civilian")
+search_size = Vector2(23, 34)
+highlight_position = Vector2(-35.5, -22.5)
+highlight_region = Rect2(51, 48, 21, 28)
 
 [sub_resource type="Resource" id="vehicle_variant_2"]
 script = ExtResource("vehicle_variant")
 display_name = "car_hatch variant 3"
 sprite_row = 2
-loot_position = Vector2(-54.5, -2.5)
-search_offset = Vector2(0, 0)
+loot_position = Vector2(-50.5, 10.5)
+search_offset = Vector2(25.5, -11)
 loot_pool = ExtResource("loot_pool_vehicle_civilian")
+search_size = Vector2(23, 34)
+highlight_position = Vector2(-35.5, -22.5)
+highlight_region = Rect2(51, 48, 21, 28)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(71, 27)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nilfj"]
-radius = 7.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_search"]
+resource_local_to_scene = true
+size = Vector2(23, 34)
 
 [node name="CarHatch" unique_id=1054574416 instance=ExtResource("1_base")]
 y_sort_enabled = true
@@ -55,10 +65,10 @@ shape = SubResource("RectangleShape2D_body")
 position = Vector2(0, -8)
 
 [node name="LootPoint" parent="LootAnchors" index="0" unique_id=1687885123]
-position = Vector2(-43, 8)
+position = Vector2(-50.5, 10.5)
 
 [node name="InteractionArea" parent="." index="3" unique_id=1921861692]
-position = Vector2(-43, 0)
+position = Vector2(-25, -8.5)
 
 [node name="CollisionShape2D" parent="InteractionArea" index="0" unique_id=1560439251]
-shape = SubResource("CapsuleShape2D_nilfj")
+shape = SubResource("RectangleShape2D_search")

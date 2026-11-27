@@ -10,17 +10,31 @@
 
 [ext_resource type="Texture2D" uid="uid://nnverfmqgv2r" path="res://asset/images/building/b_military_shtab_table_2.png" id="5_gsjqa"]
 
+[ext_resource type="PackedScene" uid="uid://csmgm1i7qal0u" path="res://environment/building/door.tscn" id="6_door"]
+
+[ext_resource type="Texture2D" uid="uid://x5830pt2w0vm" path="res://asset/images/building/door.png" id="7_door_texture"]
+
 [ext_resource type="PackedScene" uid="uid://dqh7mg2vpj5s5" path="res://loot/loot_point.tscn" id="loot_point"]
 
 [ext_resource type="Resource" uid="uid://c2031685u07eo" path="res://loot/pools/advanced_military.tres" id="loot_pool_advanced_military"]
 
 [ext_resource type="Resource" uid="uid://d3dgwi4f14h3q" path="res://loot/pools/police_ammo.tres" id="loot_pool_police_ammo"]
 
+[ext_resource type="PackedScene" path="res://environment/components/sort_segment.tscn" id="front_wall_segment"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_interior_1"]
 size = Vector2(338, 78)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_roof"]
 size = Vector2(351, 99)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shtab_closed"]
+atlas = ExtResource("7_door_texture")
+region = Rect2(93, 166, 20, 35)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shtab_opened"]
+atlas = ExtResource("7_door_texture")
+region = Rect2(117, 142, 20, 47)
 
 [node name="Building" instance=ExtResource("1_3c3xa")]
 indoor_heat = 5.0
@@ -35,12 +49,14 @@ position = Vector2(164, 41)
 polygon = PackedVector2Array(-163, -47, 186, -47, 186, 52, 10, 52, 10, 46, -3, 46, -3, 41, 9, 41, 9, 32, 15, 32, 15, 47, 65, 47, 65, 27, 75, 27, 75, 1, 9, 1, 9, -5, 159, -5, 159, 1, 81, 1, 81, 47, 181, 47, 169, 47, 169, 29, 181, 29.0688, 181, -39, -39, -39, -39, 47, -27, 47, -27, 41, -22, 41, -21.9653, 52, -44, 52, -44, 43, -61, 43, -61, 30, -56, 30, -56, 38, -45, 38, -45, -30, -121, -30, -121, -26, -158, -26, -158, 38, -86, 38, -86, 30, -81, 30, -81, 43, -163, 43)
 
 [node name="Table1" type="Sprite2D" parent="Inside" index="2"]
+z_index = 2
 position = Vector2(229, 83)
 texture = ExtResource("4_h5e1v")
 centered = false
 offset = Vector2(0, -18)
 
 [node name="Table2" type="Sprite2D" parent="Inside" index="3"]
+z_index = 2
 position = Vector2(331, 83)
 texture = ExtResource("5_gsjqa")
 centered = false
@@ -50,6 +66,39 @@ offset = Vector2(0, -18)
 position = Vector2(-177, -10)
 texture = ExtResource("3_453yt")
 offset = Vector2(0, -184)
+y_sort_enabled = true
+region_enabled = true
+region_rect = Rect2(0, 0, 353, 108)
+
+[node name="DoorLeft" parent="." index="2" instance=ExtResource("6_door")]
+position = Vector2(-92, -52)
+texture = SubResource("AtlasTexture_shtab_closed")
+hframes = 1
+opened_texture = SubResource("AtlasTexture_shtab_opened")
+offset = Vector2(-1, -1)
+opened_offset = Vector2(-1, -1)
+leaf_length = 26
+leaf_offset = Vector2(-4, 26)
+sort_offset_y = 30.0
+interaction_offset = Vector2(9, 26)
+interaction_radius = 3
+interaction_length = 18
+interaction_rotation = 1.5708
+
+[node name="DoorRight" parent="." index="3" instance=ExtResource("6_door")]
+position = Vector2(-34, -43)
+texture = SubResource("AtlasTexture_shtab_closed")
+hframes = 1
+opened_texture = SubResource("AtlasTexture_shtab_opened")
+offset = Vector2(-1, -1)
+opened_offset = Vector2(-1, -1)
+leaf_length = 26
+leaf_offset = Vector2(-4, 26)
+sort_offset_y = 30.0
+interaction_offset = Vector2(9, 26)
+interaction_radius = 3
+interaction_length = 18
+interaction_rotation = 1.5708
 
 [node name="LootAnchors" type="Node2D" parent="." unique_id=1565467851]
 
@@ -85,3 +134,15 @@ shape = SubResource("RectangleShape2D_interior_1")
 [node name="Shape" type="CollisionShape2D" parent="RoofZone" unique_id=1553520544]
 position = Vector2(-0.5, -143.5)
 shape = SubResource("RectangleShape2D_roof")
+
+[node name="FrontWallDoorLeft" parent="Outside" instance=ExtResource("front_wall_segment")]
+position = Vector2(0, -12)
+texture = ExtResource("3_453yt")
+region_rect = Rect2(0, 108, 123, 89)
+draw_offset = Vector2(0, -64)
+
+[node name="FrontWallDoorRight" parent="Outside" instance=ExtResource("front_wall_segment")]
+position = Vector2(0, -3)
+texture = ExtResource("3_453yt")
+region_rect = Rect2(123, 108, 230, 89)
+draw_offset = Vector2(123, -73)

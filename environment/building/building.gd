@@ -39,6 +39,9 @@ func footprint_contains(global_point: Vector2, margin: float = 0.0) -> bool:
 func _update_exterior_occlusion() -> void:
 	var inside := has_players_inside()
 	%Outside.self_modulate.a = 0.0 if inside else (OCCLUDED_ROOF_ALPHA if roof_zone.has_players() else 1.0)
+	for segment in %Outside.get_children():
+		if segment is SortSegment:
+			segment.modulate.a = %Outside.self_modulate.a
 	var occupied := interior_zone.occupied_shapes()
 	for door in _doors:
 		if is_instance_valid(door):
@@ -47,7 +50,7 @@ func _update_exterior_occlusion() -> void:
 func _overlaps_occupied_zone(door: Door, occupied: Array[CollisionShape2D]) -> bool:
 	if occupied.is_empty():
 		return false
-	var bounds := door.get_rect()
+	var bounds := door.visual_rect()
 	if not bounds.has_area():
 		return false
 	var sprite_shape := RectangleShape2D.new()

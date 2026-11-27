@@ -8,15 +8,19 @@
 [sub_resource type="Resource" id="vehicle_variant_0"]
 script = ExtResource("vehicle_variant")
 display_name = "car_police_vert variant 1"
-loot_position = Vector2(0.5, -50)
-search_offset = Vector2(0, -5)
+loot_position = Vector2(1.5, -49)
+search_offset = Vector2(0, 16.5)
 loot_pool = ExtResource("loot_pool_vehicle_police")
+search_size = Vector2(34, 22)
+highlight_position = Vector2(-14.5, -39)
+highlight_region = Rect2(46, 14, 32, 13)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(38, 64)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_interaction_area_collision_shape_2d"]
-height = 43.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_search"]
+resource_local_to_scene = true
+size = Vector2(34, 22)
 
 [node name="CarPoliceVert" unique_id=956313090 instance=ExtResource("1_base")]
 y_sort_enabled = true
@@ -35,11 +39,10 @@ position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_body")
 
 [node name="LootPoint" parent="LootAnchors" index="0" unique_id=1524010904]
-position = Vector2(1, -48)
+position = Vector2(1.5, -49)
 
 [node name="InteractionArea" parent="." index="3" unique_id=409011945]
-position = Vector2(1, -48)
+position = Vector2(1.5, -32.5)
 
 [node name="CollisionShape2D" parent="InteractionArea" index="0" unique_id=1560439251]
-rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_interaction_area_collision_shape_2d")
+shape = SubResource("RectangleShape2D_search")

@@ -5,6 +5,7 @@ signal search_finished(found_any: bool)
 
 @export var search_root: Node
 var _searched := false
+var _targeting_players: Array[Node] = []
 
 func _ready() -> void:
 	call_deferred("_bind_points")
@@ -16,6 +17,7 @@ func _bind_points() -> void:
 	for point in loot_points():
 		point.bind_search(self)
 	_select_vehicle_appearance()
+	_update_highlight()
 
 func _select_vehicle_appearance() -> void:
 	var container := get_container()
@@ -24,8 +26,17 @@ func _select_vehicle_appearance() -> void:
 		return
 	var variant := vehicle.get_variant()
 	var collision := get_node_or_null(^"CollisionShape2D") as CollisionShape2D
+	var highlight := vehicle.get_node_or_null(^"Sprite/LootHighlight") as Sprite2D
+	if variant != null:
+		if highlight != null:
+			highlight.position = highlight.get_parent().to_local(vehicle.to_global(variant.highlight_position))
+			highlight.region_rect = variant.highlight_region
+		if collision != null and variant.search_size.x > 0.0 and variant.search_size.y > 0.0:
+			var rectangle := collision.shape as RectangleShape2D
+			if rectangle != null:
+				rectangle.size = variant.search_size
 	if variant != null and not variant.search_offset.is_zero_approx() and collision != null:
-		# 变体偏移定位胶囊中心，场景预览的子节点偏移不能再次叠加。
+		# 变体偏移定位交互中心，场景预览的子节点偏移不能再次叠加。
 		collision.position = Vector2.ZERO
 	for point in loot_points():
 		point.select_appearance(variant)
@@ -36,6 +47,21 @@ func _select_vehicle_appearance() -> void:
 		var service := point.get_service()
 		if is_instance_valid(service) and (variant == null or variant.search_offset.is_zero_approx()):
 			global_position = service.find_drop_position(global_position, self)
+	_update_highlight()
+
+func set_targeted_by_player(player: Node, targeted: bool) -> void:
+	if targeted:
+		if not _targeting_players.has(player):
+			_targeting_players.append(player)
+	else:
+		_targeting_players.erase(player)
+	_update_highlight()
+
+func _update_highlight() -> void:
+	var highlight := get_node_or_null(^"../Sprite/LootHighlight") as Sprite2D
+	if highlight == null:
+		return
+	highlight.visible = can_interact() and not _targeting_players.is_empty()
 
 func is_searched() -> bool:
 	return _searched
@@ -62,6 +88,7 @@ func restore_searched(value: bool) -> void:
 			vehicle.open()
 		else:
 			vehicle.close()
+	_update_highlight()
 
 func reset_search() -> void:
 	_searched = false
@@ -71,6 +98,7 @@ func reset_search() -> void:
 	var vehicle := get_container() as Vehicle
 	if vehicle != null:
 		vehicle.close()
+	_update_highlight()
 
 func can_interact() -> bool:
 	return super.can_interact() and not _searched
@@ -106,4 +134,5 @@ func _on_interact(_actor: Node) -> void:
 			point.select_appearance(vehicle.get_variant())
 		found_any = point.respawn(service.rng_for(point)) != null or found_any
 	_searched = true
+	_update_highlight()
 	search_finished.emit(found_any)

@@ -139,17 +139,29 @@ func _boundaries(file: String) -> void:
 					for index in rects.size():
 						var room_occupied := _rect(rects[index]).intersects(Rect2(point - Vector2(2, 2), Vector2(2, 2)))
 						faded = faded or (room_occupied and _door_overlaps_room(building, child, index))
-					_check(is_equal_approx(child.self_modulate.a, 0.25 if faded else 1.0), "门透明度与其暖区占用一致")
+					var sprite := child.get_node("SortVisual/Sprite") as Sprite2D
+					_check(is_equal_approx(sprite.self_modulate.a, 0.25 if faded else 1.0), "门贴图透明度与其暖区占用一致")
 
 func _door_overlaps_room(building: Building, door: Door, index: int) -> bool:
 	var room: CollisionShape2D = building.interior_zone.get_child(index)
 	var room_rect: Rect2 = room.global_transform * room.shape.get_rect()
-	var door_rect: Rect2 = door.global_transform * door.get_rect()
+	var door_rect: Rect2 = door.global_transform * door.visual_rect()
 	return room_rect.intersects(door_rect)
 
 func _door(file: String, data: Dictionary) -> void:
 	var building := _building(file)
 	var door: Door = building.get_node(data.name)
+	var doorway_player: Player
+	if file == "military_shtab.tscn":
+		doorway_player = _player()
+		await _frames()
+		_check(_shtab_crossing_blocked(building, door, doorway_player), "关闭门阻挡真实门洞")
+		var authored_offset := door.leaf_offset
+		door.leaf_offset = Vector2.ZERO
+		await _frames()
+		_check(not _shtab_crossing_blocked(building, door, doorway_player), "门扇移回图像锚点会漏掉真实门洞")
+		door.leaf_offset = authored_offset
+		await _frames()
 	var leaves := door.get_node("StaticBody2D").get_children(true)
 	_check(leaves.size() == data.leaves.size(), "门扇数保持")
 	for index in leaves.size():
@@ -167,7 +179,10 @@ func _door(file: String, data: Dictionary) -> void:
 	door.toggled.connect(func(value: bool) -> void: events.append(value))
 	door.opened = true
 	await _frames()
-	_check(door.frame == 1 and leaves.all(func(leaf: CollisionShape2D) -> bool: return leaf.disabled), "打开的门完全无碰撞")
+	var open_frame := 0 if door.opened_texture != null else 1
+	_check(door.frame == open_frame and leaves.all(func(leaf: CollisionShape2D) -> bool: return leaf.disabled), "打开的门完全无碰撞")
+	if doorway_player != null:
+		_check(not _shtab_crossing_blocked(building, door, doorway_player), "打开门后真实门洞可通行")
 	var sound := door.get_node_or_null("DoorSound") as AudioStreamPlayer2D
 	var metal := file in ["fire_station.tscn", "garage_blue.tscn", "garage_brown.tscn"]
 	_check(door.metal_sound == metal, "消防站和车库用金属音效")
@@ -179,6 +194,14 @@ func _door(file: String, data: Dictionary) -> void:
 	_check(door.frame == 0 and leaves.all(func(leaf: CollisionShape2D) -> bool: return not leaf.disabled), "关闭恢复全部阻挡")
 	_check(events == [true, false], "关闭通知一次")
 	_check_door_sound(sound, "close_door_metal.ogg" if metal else "close_door.ogg", -5.0 if metal else 0.0)
+	if doorway_player != null:
+		_check(_shtab_crossing_blocked(building, door, doorway_player), "再次关闭阻挡真实门洞")
+
+func _shtab_crossing_blocked(building: Building, door: Door, player: Player) -> bool:
+	var from := player.global_transform
+	var x := -83.0 if door.name == &"DoorLeft" else -25.0
+	from.origin = building.to_global(Vector2(x, -26))
+	return player.test_move(from, Vector2(0, 36), null, 0.08, true)
 
 func _check_door_sound(sound: AudioStreamPlayer2D, file: String, db: float) -> void:
 	var expected := load("res://asset/media/action/" + file) as AudioStreamOggVorbis
@@ -298,8 +321,10 @@ func _fire_station() -> void:
 	player.global_position = outside
 	await _frames()
 	_check_fire_doors(building, [0])
-	second.global_position = outside
+	second.global_position = building.to_global(_rect(_records["fire_station.tscn"].roof).get_center())
 	await _frames()
+	_check(building.roof_zone.has_players() and not building.has_players_inside(), "最后一名室内玩家移至屋后")
+	_check(is_equal_approx(building.get_node("Outside").self_modulate.a, 0.25), "屋后只淡出屋顶")
 	_check_fire_doors(building, [])
 
 func _check_fire_doors(building: Building, occupied_rooms: Array) -> void:
@@ -308,7 +333,8 @@ func _check_fire_doors(building: Building, occupied_rooms: Array) -> void:
 		var faded := false
 		for index in occupied_rooms:
 			faded = faded or _door_overlaps_room(building, door, index)
-		_check(is_equal_approx(door.self_modulate.a, 0.25 if faded else 1.0), "按占用暖区分开淡出：" + str(label))
+		var sprite := door.get_node("SortVisual/Sprite") as Sprite2D
+		_check(is_equal_approx(sprite.self_modulate.a, 0.25 if faded else 1.0), "门贴图按占用暖区淡出：" + str(label))
 
 func _world_sensor_scope() -> void:
 	var worlds: Array[GameWorld] = []
@@ -457,6 +483,16 @@ func _world_paths() -> void:
 		print("WORLD_PATH_COMPARISON seed=%d nodes=%d equal=%s" % [seed_value, paths[0].size(), paths[0] == paths[1]])
 
 func _door_geometry() -> void:
+	var door := _building("village_yellow.tscn").get_node("Door") as Door
+	var anchor := door.get_node("SortVisual") as Node2D
+	var sprite := anchor.get_node("Sprite") as Sprite2D
+	var bounds := sprite.global_transform * sprite.get_rect()
+	var old_y := anchor.global_position.y
+	_check(door.y_sort_enabled and anchor.y_sort_enabled, "门与排序段贯通 Y 排序链")
+	_check(bounds.is_equal_approx(door.global_transform * door.visual_rect()), "排序偏移保持门贴图的原位置")
+	door.sort_offset_y += 5.0
+	_check(is_equal_approx(anchor.global_position.y, old_y + 5.0), "入树后可移动实际门排序锚点")
+	_check(bounds.is_equal_approx(sprite.global_transform * sprite.get_rect()), "移动排序锚点保持门贴图原位置")
 	var first: Door = load("res://environment/building/door_double.tscn").instantiate()
 	var second: Door = load("res://environment/building/door_double.tscn").instantiate()
 	_host.add_child(first)
@@ -470,3 +506,42 @@ func _door_geometry() -> void:
 	_check(first.get_node("StaticBody2D").get_child(0, true).shape.b == Vector2(40, 0), "导出长度生效")
 	_check(second.get_node("StaticBody2D").get_child_count(true) == 2 \
 		and second.get_node("StaticBody2D").get_child(0, true).shape.b == Vector2(14, 0), "门实例形状互不污染")
+	for file in _records:
+		if _records[file].doors.is_empty():
+			continue
+		var building: Building = load("res://environment/building/" + file).instantiate()
+		var textures := {}
+		var rectangles := {}
+		for data in _records[file].doors:
+			var authored := building.get_node(NodePath(data.name)) as Door
+			textures[data.name] = authored.texture
+			rectangles[data.name] = authored.get_rect()
+		_host.add_child(building)
+		var packed := PackedScene.new()
+		_check(packed.pack(building) == OK, file + " 入树后整栋建筑可打包")
+		var restored := packed.instantiate()
+		_host.add_child(restored)
+		for data in _records[file].doors:
+			var original := building.get_node(NodePath(data.name)) as Door
+			var copy := restored.get_node(NodePath(data.name)) as Door
+			_check(original.texture == textures[data.name], file + " 就绪后保留可序列化门纹理")
+			_check(original.get_rect().is_equal_approx(rectangles[data.name]), file + " 就绪后保留门根局部矩形")
+			_check(copy.texture == textures[data.name], file + " 打包往返保留门纹理")
+			_check(copy.has_node("SortVisual/Sprite"), file + " 打包往返重建实际门图")
+		var directory := "res://dev_res/verify/out/door_scene_roundtrip"
+		_check(DirAccess.make_dir_recursive_absolute(directory) == OK, "可创建建筑保存目录")
+		var saved_path := directory.path_join(file)
+		_check(ResourceSaver.save(packed, saved_path) == OK, file + " 整栋建筑保存到磁盘")
+		var disk_scene := ResourceLoader.load(saved_path, "PackedScene", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
+		var reopened := disk_scene.instantiate()
+		_host.add_child(reopened)
+		for data in _records[file].doors:
+			var copy := reopened.get_node(NodePath(data.name)) as Door
+			_check(copy.texture != null, file + " 磁盘重开保留门纹理")
+			_check(copy.get_rect().is_equal_approx(rectangles[data.name]), file + " 磁盘重开保留门矩形")
+			_check(copy.has_node("SortVisual/Sprite"), file + " 磁盘重开重建实际门图")
+			if copy.texture != null:
+				_check(copy.texture.get_image().get_data() == textures[data.name].get_image().get_data(), file + " 磁盘重开保留门纹理像素")
+		building.free()
+		restored.free()
+		reopened.free()

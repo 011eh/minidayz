@@ -6,6 +6,8 @@
 
 [ext_resource type="Resource" uid="uid://cn73ri4v7v70c" path="res://loot/pools/vehicle_civilian.tres" id="loot_pool_vehicle_civilian"]
 
+[ext_resource type="Texture2D" path="res://asset/images/environment/car/car_loot_point.png" id="loot_highlight"]
+
 [sub_resource type="CircleShape2D" id="loot_search_shape"]
 radius = 20.0
 
@@ -34,3 +36,10 @@ script = ExtResource("loot_search")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1560439251]
 shape = SubResource("loot_search_shape")
+
+[node name="LootHighlight" type="Sprite2D" parent="Sprite"]
+visible = false
+texture = ExtResource("loot_highlight")
+centered = false
+region_enabled = true
+region_filter_clip_enabled = true

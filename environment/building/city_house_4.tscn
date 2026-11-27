@@ -22,6 +22,8 @@
 
 [ext_resource type="Resource" uid="uid://7xrkt27fhnji" path="res://loot/pools/food.tres" id="loot_pool_food"]
 
+[ext_resource type="PackedScene" path="res://environment/components/sort_segment.tscn" id="front_wall_segment"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mnj7j"]
 size = Vector2(16, 13)
 
@@ -65,24 +67,28 @@ shape = SubResource("RectangleShape2D_kevbp")
 polygon = PackedVector2Array(98, 54, 114, 54, 114, 67, 110, 67, 108, 68, 108, 78, 106, 81, 94, 81, 93, 79, 92.3482, 73.7859, 92, 71, 82, 71, 82, 59, 98, 59)
 
 [node name="Table1" type="Sprite2D" parent="Inside" index="2"]
+z_index = 2
 position = Vector2(81, 74)
 texture = ExtResource("4_tn38b")
 centered = false
 offset = Vector2(0, -20)
 
 [node name="Table2" type="Sprite2D" parent="Inside" index="3"]
+z_index = 2
 position = Vector2(98, 62)
 texture = SubResource("AtlasTexture_4ux7k")
 centered = false
 offset = Vector2(0, -8)
 
 [node name="Table3" type="Sprite2D" parent="Inside" index="4"]
+z_index = 2
 position = Vector2(29, 71)
 texture = ExtResource("5_1akrr")
 centered = false
 offset = Vector2(0, -20)
 
 [node name="Table4" type="Sprite2D" parent="Inside" index="5"]
+z_index = 2
 position = Vector2(24, 87)
 texture = ExtResource("6_v3kht")
 centered = false
@@ -92,6 +98,9 @@ offset = Vector2(0, -10)
 position = Vector2(-114, -1)
 texture = ExtResource("3_npueu")
 offset = Vector2(0, -289)
+y_sort_enabled = true
+region_enabled = true
+region_rect = Rect2(0, 0, 229, 190)
 
 [node name="Door" parent="." index="3" instance=ExtResource("7_gxycc")]
 position = Vector2(62, -40)
@@ -134,3 +143,9 @@ shape = SubResource("RectangleShape2D_interior_1")
 [node name="Shape" type="CollisionShape2D" parent="RoofZone" unique_id=1618837235]
 position = Vector2(0.5, -199)
 shape = SubResource("RectangleShape2D_roof")
+
+[node name="FrontWallDoor" parent="Outside" instance=ExtResource("front_wall_segment")]
+position = Vector2(0, -35)
+texture = ExtResource("3_npueu")
+region_rect = Rect2(0, 190, 229, 100)
+draw_offset = Vector2(0, -64)
