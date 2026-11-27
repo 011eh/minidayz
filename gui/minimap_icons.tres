@@ -31,6 +31,10 @@ region = Rect2(28, 28, 20, 20)
 atlas = ExtResource("marks")
 region = Rect2(55, 21, 7, 7)
 
+[sub_resource type="AtlasTexture" id="boat_marker"]
+atlas = ExtResource("hints_extra")
+region = Rect2(14, 14, 13, 8)
+
 [resource]
 script = ExtResource("script")
 atlas = ExtResource("tiles")
@@ -59,6 +63,7 @@ default_frames = PackedStringArray("FOREST", "VILLAGE", "CITY", "MILITARY", "HOS
 marker_textures = Dictionary[StringName, Texture2D]({
 &"AIRDROP": SubResource("airdrop"),
 &"BUNKER": SubResource("bunker"),
+&"BOAT": SubResource("boat_marker"),
 &"HAMMER_WRECK": SubResource("armored"),
 &"HELI_WRECK": SubResource("helicopter"),
 &"HIDDEN_STORAGE": SubResource("storage"),
@@ -68,6 +73,7 @@ marker_textures = Dictionary[StringName, Texture2D]({
 marker_hotspots = Dictionary[StringName, Vector2]({
 &"AIRDROP": Vector2(5, 5),
 &"BUNKER": Vector2(6, 8),
+&"BOAT": Vector2(9, 4),
 &"HAMMER_WRECK": Vector2(3, 3),
 &"HELI_WRECK": Vector2(10, 10),
 &"HIDDEN_STORAGE": Vector2(5, 5),

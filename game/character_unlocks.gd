@@ -12,7 +12,7 @@ const PROFILE_PATH := "user://profile.json"
 const VERSION := 1
 const CHARACTER_NAMES := ["White", "Yellow", "Black", "Redneck", "Doc", "Boxer", "Maniac", "Biker",
 	"Bandit", "Hanzo", "Survivalist", "Veteran", "Kate", "Jasmine", "Aika"]
-const UNAVAILABLE := [Character.MANIAC, Character.BANDIT, Character.HANZO, Character.KATE, Character.JASMINE, Character.AIKA]
+const UNAVAILABLE := [Character.MANIAC, Character.BANDIT, Character.HANZO, Character.JASMINE, Character.AIKA]
 const SHOTGUN_KILLS_REQUIRED := 5
 const BANDAGES_REQUIRED := 6
 const FIST_KILLS_REQUIRED := 10
@@ -32,7 +32,12 @@ const PROJECT_GORKA_PANTS := 112
 const PROJECT_GORKA_JACKET := 98
 const PROJECT_GORKA_HELMET := 127
 
-var last_message := ""
+var display_message := InterfaceMessage.new("")
+var last_message: String:
+	get:
+		return display_message.source_text()
+	set(value):
+		display_message = InterfaceMessage.new(value)
 var _unlocked: Array[int] = []
 var _preferred_character := Character.WHITE
 var _profile_path := PROFILE_PATH
@@ -84,44 +89,45 @@ func remember_character(character_id: int) -> Error:
 	return result
 
 static func unavailable_reason(character_id: int) -> String:
-	if character_id == Character.KATE:
-		return "未开放：需要关卡切换。"
 	if character_id in UNAVAILABLE:
-		return "未开放：需要人类幸存者与任务。"
-	return "" if is_open(character_id) else "角色不存在。"
+		return "Unavailable: requires human survivors and tasks."
+	return "" if is_open(character_id) else "This character does not exist."
 
 static func unlock_requirement(character_id: int) -> String:
-	var requirement := ""
+	return requirement_message(character_id).source_text()
+
+static func requirement_message(character_id: int) -> InterfaceMessage:
+	var requirement: InterfaceMessage
 	match character_id:
 		Character.WHITE, Character.YELLOW, Character.BLACK:
-			return "默认可用。"
+			return InterfaceMessage.new("Available by default.")
 		Character.REDNECK:
-			requirement = "任意难度，用任意霰弹枪击杀 %d 只普通僵尸。" % SHOTGUN_KILLS_REQUIRED
+			requirement = InterfaceMessage.new("On any difficulty, kill %s regular zombies with any shotgun.", [SHOTGUN_KILLS_REQUIRED])
 		Character.DOC:
-			requirement = "任意难度，出血时开始并成功完成绷带包扎 %d 次。" % BANDAGES_REQUIRED
+			requirement = InterfaceMessage.new("On any difficulty, start bandaging while bleeding and complete %s bandages.", [BANDAGES_REQUIRED])
 		Character.BOXER:
-			requirement = "任意难度，用拳头击杀 %d 只僵尸。" % FIST_KILLS_REQUIRED
+			requirement = InterfaceMessage.new("On any difficulty, kill %s zombies with your fists.", [FIST_KILLS_REQUIRED])
 		Character.MANIAC:
-			requirement = "普通或老兵难度，匪徒击杀条件待确认。"
+			requirement = InterfaceMessage.new("On Regular or Veteran, the bandit kill requirement is awaiting confirmation.")
 		Character.BIKER:
-			requirement = "普通或老兵难度，同时装备 Pipe Wrench、Jacket，以及 Moto Helmet 或 Moto Helmet Red。"
+			requirement = InterfaceMessage.new("On Regular or Veteran, equip a Pipe Wrench, a Jacket and a Moto Helmet or Moto Helmet Red together.")
 		Character.BANDIT:
-			requirement = "普通或老兵难度，用 Magnum 击杀 %d 名匪徒。" % MAGNUM_BANDITS_REQUIRED
+			requirement = InterfaceMessage.new("On Regular or Veteran, kill %s bandits with a Magnum.", [MAGNUM_BANDITS_REQUIRED])
 		Character.HANZO:
-			requirement = "老兵难度，击杀 %d 名持枪匪徒。" % ARMED_BANDITS_REQUIRED
+			requirement = InterfaceMessage.new("On Veteran, kill %s armed bandits.", [ARMED_BANDITS_REQUIRED])
 		Character.SURVIVALIST:
-			requirement = "老兵难度，存活到第 %d 天 06:00。" % SURVIVAL_DAYS_REQUIRED
+			requirement = InterfaceMessage.new("On Veteran, survive until 06:00 on day %s.", [SURVIVAL_DAYS_REQUIRED])
 		Character.VETERAN:
-			requirement = "老兵难度，同时装备 Gorka Pants、Gorka Jacket 和 Gorka Helmet。"
+			requirement = InterfaceMessage.new("On Veteran, equip Gorka Pants, a Gorka Jacket and a Gorka Helmet together.")
 		Character.KATE:
-			requirement = "老兵难度，在关卡 %d 分别驾驶 UAZ 和 Volga。" % VEHICLE_UNLOCK_LEVEL
+			requirement = InterfaceMessage.new("On Veteran, drive both a UAZ and a Volga on island %s.", [VEHICLE_UNLOCK_LEVEL + 1])
 		Character.JASMINE:
-			requirement = "老兵难度，在一局中先让声望达到最低，再达到最高。"
+			requirement = InterfaceMessage.new("On Veteran, reach the lowest karma and then the highest karma in one run.")
 		Character.AIKA:
-			requirement = "老兵难度，完成 %d 次友方幸存者任务。" % TASKS_REQUIRED
+			requirement = InterfaceMessage.new("On Veteran, complete %s friendly survivor tasks.", [TASKS_REQUIRED])
 		_:
-			return "角色不存在。"
-	return "普通生存模式：" + requirement
+			return InterfaceMessage.new("This character does not exist.")
+	return InterfaceMessage.new("Normal survival: %s", [requirement])
 
 func to_dict() -> Dictionary:
 	var record := {"version": VERSION, "unlocked": _unlocked.duplicate()}
@@ -170,14 +176,16 @@ func load_profile(path: String = PROFILE_PATH) -> Error:
 	if result.error == OK and not valid_record(result.data):
 		var incompatible: bool = SaveRecord.integer(result.data.get("version")) and int(result.data.version) != VERSION
 		result = {"error": ERR_FILE_UNRECOGNIZED if incompatible else ERR_INVALID_DATA,
-			"message": "角色档案版本不兼容。" if incompatible else "角色档案内容无效。"}
+			"message": "The character profile version is incompatible." if incompatible else "The character profile contents are invalid."}
 	_storage_blocked = result.error != OK
 	if result.error == OK:
 		_replace_record(result.data)
 		last_message = ""
 		changed.emit()
 	else:
-		_fail("角色档案无法读取；保留原文件。" + result.get("message", ""))
+		var text := InterfaceMessage.new("%s %s", [InterfaceMessage.new("The character profile could not be read. The original file was preserved."),
+			result.get("display_message", InterfaceMessage.new(result.get("message", "")))])
+		_fail(text.source_text(), text)
 	_busy = false
 	return result.error
 
@@ -194,14 +202,15 @@ func _write_profile(record: Dictionary) -> Error:
 		return ERR_FILE_UNRECOGNIZED
 	var result := JsonStore.write_record(_profile_path, record)
 	if result != OK:
-		_fail("角色档案写入失败（错误码 %d）；请稍后重试。" % result)
+		var text := InterfaceMessage.new("Could not write the character profile (error %s). Please try again.", [result])
+		_fail(text.source_text(), text)
 	else:
 		last_message = ""
 	return result
 
-func _fail(message: String) -> void:
+func _fail(message: String, text: InterfaceMessage = null) -> void:
 	if last_message != message:
-		last_message = message
+		display_message = text if text != null else InterfaceMessage.new(message)
 		storage_failed.emit(message)
 
 func bind_stats(stats: RunStats) -> bool:

@@ -112,6 +112,12 @@ func advance(seconds: float) -> void:
 			_minute_elapsed = 0.0
 			_step_minute()
 
+func advance_game_minutes(minutes: int) -> void:
+	if _restoring or minutes <= 0:
+		return
+	for _index in minutes:
+		_step_minute()
+
 func _step_minute() -> void:
 	var previous_hour := hour()
 	var previous_night := is_night()

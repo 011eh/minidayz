@@ -12,6 +12,7 @@ const GORKA_PANTS := 112
 const GORKA_JACKET := 98
 const GORKA_HELMET := 127
 const TEST_LETHAL_DAMAGE := 10000.0
+const UNAVAILABLE_CHARACTERS := [C.MANIAC, C.BANDIT, C.HANZO, C.JASMINE, C.AIKA]
 var _suite: Node
 
 func register(suite: Node, entries: Dictionary) -> void:
@@ -24,7 +25,8 @@ func register(suite: Node, entries: Dictionary) -> void:
 	entries["roster_survival_day_boundary_and_veteran_requirement"] = _survival
 	entries["roster_survival_real_clock_dawn_and_restore"] = _survival_clock
 	entries["roster_gorka_equipment_slots_and_veteran_requirement"] = _gorka
-	entries["roster_human_and_level_requirements_remain_unavailable"] = _future_requirements
+	entries["roster_human_requirements_remain_unavailable_and_island_travel_opens_kate"] = _future_requirements
+	entries["roster_kate_selection_and_account_persistence"] = _kate_profile
 	entries["roster_every_seed_mode_blocks_unlocks_but_keeps_account"] = _seed_modes
 	entries["roster_invalid_contexts_cannot_qualify"] = _bad_contexts
 	entries["roster_profile_complete_two_file_round_trips"] = _profile_round_trips
@@ -51,13 +53,16 @@ func _catalog() -> void:
 	var roster := CharacterUnlocks.new()
 	var names := ["White", "Yellow", "Black", "Redneck", "Doc", "Boxer", "Maniac", "Biker", "Bandit", "Hanzo",
 		"Survivalist", "Veteran", "Kate", "Jasmine", "Aika"]
-	for id in range(1, 16):
+	for id in range(C.WHITE, C.AIKA + 1):
 		_check(CharacterUnlocks.character_name(id) == names[id - 1], "all fifteen character names match the menu")
 		_check(roster.is_unlocked(id) == (id <= 3), "only the three base survivors start unlocked")
 		_check(roster.can_select(id) == (id <= 3), "all other survivors require earned account data")
-		if id in [7, 9, 10, 13, 14, 15]:
+		if id in UNAVAILABLE_CHARACTERS:
 			_check(not CharacterUnlocks.is_open(id) and not CharacterUnlocks.unavailable_reason(id).is_empty(),
 				"characters needing absent gameplay explain why selection is disabled")
+		if id == C.KATE:
+			_check(CharacterUnlocks.is_open(id) and CharacterUnlocks.unavailable_reason(id).is_empty(),
+				"Kate is selectable after the island travel feature is available")
 	for id in [-1, 0, 16]:
 		_check(not roster.is_unlocked(id) and not roster.can_select(id) and CharacterUnlocks.character_name(id).is_empty(),
 			"unknown characters never fall back to a selectable survivor")
@@ -205,9 +210,25 @@ func _future_requirements() -> void:
 	context.stats.bandits_killed = 100
 	_check(not _earned(context, C.MANIAC), "unidentified melee-hit flag is not guessed from total bandit kills")
 	var roster := CharacterUnlocks.new()
-	_check(roster.from_dict({"version": 1, "unlocked": [7, 9, 10, 13, 14, 15]}), "future account unlocks remain representable")
-	for id in [7, 9, 10, 13, 14, 15]:
+	_check(roster.from_dict({"version": 1, "unlocked": UNAVAILABLE_CHARACTERS + [C.KATE]}), "future account unlocks remain representable")
+	for id in UNAVAILABLE_CHARACTERS:
 		_check(roster.is_unlocked(id) and not roster.can_select(id), "an imported unlock does not enable absent gameplay")
+	_check(roster.can_select(C.KATE), "an earned Kate account unlock enables selection")
+	roster.free()
+
+func _kate_profile() -> void:
+	var path := OUTPUT + "kate_account.json"
+	var expected := {"version": 1, "unlocked": [C.KATE], "preferred_character": C.KATE}
+	var roster := CharacterUnlocks.new()
+	_check(JsonStore.write_record(path, {"version": 1, "unlocked": [C.KATE]}) == OK
+		and roster.load_profile(path) == OK and roster.can_select(C.KATE), "old Kate account unlocks become selectable")
+	_check(roster.remember_character(C.KATE) == OK and roster.to_dict() == expected,
+		"Kate preference is committed with the existing account unlock")
+	roster.free()
+	roster = CharacterUnlocks.new()
+	_check(roster.load_profile(path) == OK and roster.can_select(C.KATE) and roster.preferred_character() == C.KATE,
+		"a fresh account instance restores selectable Kate and her preference")
+	_check(CharacterUnlocks.unlock_requirement(C.KATE).contains("island 4"), "Kate description uses the fourth island number")
 	roster.free()
 
 func _seed_modes() -> void:

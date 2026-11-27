@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://events/island_boat.gd" id="1_boat"]
+[ext_resource type="Texture2D" path="res://asset/images/building/b_exit-sheet0.png" id="2_texture"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(84, 48)
+
+[node name="IslandBoat" type="Node2D"]
+script = ExtResource("1_boat")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_texture")
+region_enabled = true
+region_rect = Rect2(144, 1, 82, 39)
+
+[node name="Contact" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Contact"]
+shape = SubResource("shape")

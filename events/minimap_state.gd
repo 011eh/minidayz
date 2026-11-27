@@ -73,6 +73,8 @@ func marker_snapshot() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if not WorldActionContext.is_live(world):
 		return result
+	if is_instance_valid(world.island_boat) and WorldActionContext.is_live(world.island_boat) and world.island_boat.discovered:
+		result.append(_marker("island_boat", &"BOAT", world.island_boat.global_position))
 	for record in world.ground.grid.feature_snapshot():
 		var block: Vector2i = record.block
 		var site := _site_at(block)
