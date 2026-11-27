@@ -128,7 +128,7 @@ func _generate_digest(scene: PackedScene, seed_value: int, level_value: int, key
 	var result := {
 		"grid": _grid_digest(ground),
 		"ground": _layer_digest(ground.get_node_or_null("GroundLayer"), key + ":ground"),
-		"water": _layer_digest(ground.get_node_or_null("WaterLayer"), key + ":water"),
+		"water": _layer_digest(ground.get_node_or_null("WaterLayer"), key + ":water", true),
 		"pavement": _pavement_digest(ground.pavement_cells),
 		"decoration": _layer_digest(ground.get_node_or_null("DecorationLayer"), key + ":decoration"),
 		"objects": _objects_digest(ground),
@@ -405,12 +405,15 @@ func _grid_digest(ground: Ground) -> String:
 	return ",".join(values).sha256_text()
 
 
-func _layer_digest(layer: TileMapLayer, context: String) -> String:
+func _layer_digest(layer: TileMapLayer, context: String, content_only := false) -> String:
 	var lines: PackedStringArray = []
 	if layer == null:
 		_error("W1 缺少 TileMapLayer：%s" % context)
 		return ""
 	for cell: Vector2i in Support.sorted_cells(layer.get_used_cells()):
+		# 世界基线覆盖内容网格，外围水带由地图边界用例逐格检查。
+		if content_only and not Rect2i(0, 0, WorldGrid.TOTAL_SIZE_IN_TILE, WorldGrid.TOTAL_SIZE_IN_TILE).has_point(cell):
+			continue
 		var atlas := layer.get_cell_atlas_coords(cell)
 		lines.append("%d,%d,%d,%d,%d,%d" % [cell.x, cell.y, layer.get_cell_source_id(cell),
 			atlas.x, atlas.y, layer.get_cell_alternative_tile(cell)])

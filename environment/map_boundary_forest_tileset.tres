@@ -1,0 +1,39 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://asset/images/environment/tilemap_forest.png" id="1_forest"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_forest"]
+texture = ExtResource("1_forest")
+texture_region_size = Vector2i(150, 150)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygons_count = 1
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.8448, 25.0, 75, 25.0, 75, 75, -40.0, 75)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygons_count = 1
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-75, 25.0, 75, 25.0, 75, 75, -75, 75)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygons_count = 1
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-75, 25.0, 19.0001, 25.0, 45.0, 75, -75, 75)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygons_count = 1
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40.0, -75, 75, -75, 75, 75, -40.0, 75)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygons_count = 1
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-75, -75, 75, -75, 75, 75, -75, 75)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygons_count = 1
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-75, -75, 45.0, -75, 45.0, 75, -75, 75)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygons_count = 1
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-40.0, -75, 75, -75, 75, 36.0, -39.9999, 26.7499)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygons_count = 1
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-75, -75, 75, -75, 75, 36.0, -75, 36.0)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygons_count = 1
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-75, -75, 45.0, -75, 34.9999, 36.0, -75, 36.0)
+[resource]
+tile_size = Vector2i(150, 150)
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("TileSetAtlasSource_forest")

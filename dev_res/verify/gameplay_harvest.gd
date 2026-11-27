@@ -2283,7 +2283,7 @@ func _case_pump_refresh(kind: String) -> void:
 
 func _visible_messages(log: FloatingLog) -> Array[Label]:
 	var labels: Array[Label] = []
-	for wrapper in log.get_node("Canvas").get_children():
+	for wrapper in log.layout.content.get_children():
 		if not wrapper.is_queued_for_deletion():
 			labels.append(wrapper.get_child(0).get_child(0) as Label)
 	return labels
@@ -2291,7 +2291,7 @@ func _visible_messages(log: FloatingLog) -> Array[Label]:
 func _message_labels(log: FloatingLog, central: bool) -> Array[Label]:
 	var labels: Array[Label] = []
 	for label in _visible_messages(log):
-		if (label.label_settings.font_size == 16) == central:
+		if (label.theme_type_variation == &"CentralFloatingText") == central:
 			labels.append(label)
 	return labels
 
@@ -2303,6 +2303,8 @@ func _step_messages(log: FloatingLog, seconds: float) -> void:
 			tween.custom_step(seconds)
 
 func _case_floating_timing(kind: String) -> void:
+	get_window().size = Vector2i(1280, 672)
+	await get_tree().process_frame
 	await get_tree().process_frame
 	var log := _player.floating_log as FloatingLog
 	var shown: Array = []
@@ -2327,7 +2329,7 @@ func _case_floating_timing(kind: String) -> void:
 			_step_messages(log, 2.75)
 			_check(head.modulate.a == 1.0 and is_zero_approx(head.get_parent().position.y), "三秒时头顶仍在五秒停留段")
 			if center != null:
-				_check(is_equal_approx(center.modulate.a, 0.5) and is_equal_approx(center.get_parent().position.y, -72.0), "中央三秒时处于淡出中点且持续24像素每秒")
+				_check(is_equal_approx(center.modulate.a, 0.5) and is_equal_approx(center.get_parent().position.y, -72.0), "中央三秒时处于淡出中点且持续24像素每秒，实际=%s/%s" % [center.modulate.a, center.get_parent().position.y])
 			_step_messages(log, 0.5)
 			_check(not head.get_parent().get_parent().is_queued_for_deletion(), "中央寿命结束时头顶仍可读")
 			if center != null:
@@ -2345,7 +2347,7 @@ func _case_floating_timing(kind: String) -> void:
 				"新消息保留旧头顶，中央文字按各自寿命保留")
 			var before: float = center.get_parent().position.y
 			_step_messages(log, 0.25)
-			_check(is_equal_approx(center.get_parent().position.y - before, -12.0), "所有已有中央文字改为48像素每秒，无位置跳变")
+			_check(is_equal_approx(center.get_parent().position.y - before, -12.0), "所有已有中央文字改为48像素每秒，无位置跳变，实际=%s" % [center.get_parent().position.y - before])
 			var expected_alpha := 1.0 if kind == "replace_fade_in" else 0.25 if kind == "replace_fade_out" else 0.75
 			_check(is_equal_approx(center.modulate.a, expected_alpha), "清等待保留未完成淡入或淡出，只跳过停留段")
 			var remaining := 1.0 if kind == "replace_fade_in" else 0.25 if kind == "replace_fade_out" else 0.75
@@ -2354,9 +2356,11 @@ func _case_floating_timing(kind: String) -> void:
 			_check(not head.get_parent().get_parent().is_queued_for_deletion(), "更新中央生命周期不提前移除头顶文字")
 
 func _case_floating_message(kind: String) -> void:
+	get_window().size = Vector2i(1280, 672)
 	var log := _player.floating_log as FloatingLog
 	var shown: Array = []
 	log.message_shown.connect(func(message: String, tone: StringName): shown.append([message, tone]))
+	await get_tree().process_frame
 	await get_tree().process_frame
 	match kind:
 		"tones":
@@ -2388,12 +2392,16 @@ func _case_floating_message(kind: String) -> void:
 			await get_tree().process_frame
 			_player.show_message("Central")
 			var label := _visible_messages(log).back() as Label
-			_check(label.get_parent().get_parent().position == get_viewport().get_visible_rect().get_center() and label.label_settings.font_size == 16, "真实库存opened_changed使新消息在视口中央字号加倍")
+			_check(label.get_parent().get_parent().position.is_equal_approx((log.layout.content.size / 2.0).floor()) \
+				and label.label_settings.font_size == 2 * log.layout.content.get_theme_font_size(&"font_size", &"FloatingText"), "真实库存opened_changed使新消息在安全区中央字号加倍")
 			ui.hide()
+			_player.global_position = _player.get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect().get_center()
 			_player.show_message("Head")
 			label = _visible_messages(log).back() as Label
-			_check(label.get_parent().get_parent().position == _player.get_global_transform_with_canvas().origin - Vector2(0, 25) \
-				and label.label_settings.font_size == 8, "关闭库存恢复头顶锚点与原字号")
+			var actor_anchor := log.layout.content.get_global_transform_with_canvas().affine_inverse() * _player.get_global_transform_with_canvas().origin
+			var expected_anchor := (actor_anchor - Vector2(0, 25)).floor()
+			_check(label.get_parent().get_parent().position.is_equal_approx(expected_anchor) \
+				and label.theme_type_variation == &"FloatingText", "关闭库存恢复头顶锚点、统一倍率与安全区约束，实际=%s，期望=%s，内容=%s" % [label.get_parent().get_parent().position, expected_anchor, log.layout.content.size])
 			var other := load("res://character/player/player.tscn").instantiate() as Player
 			_host.add_child(other)
 			other.set_physics_process(false)
@@ -2402,7 +2410,7 @@ func _case_floating_message(kind: String) -> void:
 			ui.show()
 			_player.show_message("Old player")
 			label = _visible_messages(log).back() as Label
-			_check(label.label_settings.font_size == 8, "界面重绑不再改变旧玩家浮字锚点")
+			_check(label.theme_type_variation == &"FloatingText", "界面重绑不再改变旧玩家浮字锚点")
 			ui.free()
 		"consumption":
 			for entry in [["apple", ItemTestIds.PROJECT_APPLE, "I've eaten Apple."],
@@ -2911,6 +2919,11 @@ func _coastal_ground(parent: Node2D) -> Node2D:
 	ground.name = "Ground"
 	var source: Node = load("res://environment/ground.tscn").instantiate()
 	var sand := source.get_node("SandLayer") as TileMapLayer
+	# The fixture keeps only SandLayer, so invoke the same boundary renderer that
+	# populates the runtime coastal cells before detaching that layer.
+	source.sand_layer = sand
+	source.water_layer = source.get_node("WaterLayer") as TileMapLayer
+	source._render_boundary()
 	sand.owner = null
 	source.remove_child(sand)
 	ground.add_child(sand)

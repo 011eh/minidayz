@@ -2832,6 +2832,9 @@ func _coastal_json_state() -> void:
 	var fixture := _loot_fixture()
 	var source: Node = load("res://environment/ground.tscn").instantiate()
 	var sand := source.get_node("SandLayer") as TileMapLayer
+	source.sand_layer = sand
+	source.water_layer = source.get_node("WaterLayer") as TileMapLayer
+	source._render_boundary()
 	sand.owner = null
 	source.remove_child(sand)
 	source.free()

@@ -378,7 +378,7 @@ func _case_vitamin_timer_phase(healthy: bool) -> void:
 	var ui := load(STATUS_UI_SCENE).instantiate() as StatusUI
 	_host.add_child(ui)
 	ui.setup(status)
-	var icon := ui.get_node("HealthPanel/RestoreIcon") as TextureRect
+	var icon := ui.get_node("%HealthPanel/RestoreIcon") as TextureRect
 	for frame in range(Engine.physics_ticks_per_second * 2 + 2):
 		if status.clock_time - start >= 2.0 - 0.000001:
 			break
@@ -440,34 +440,34 @@ func _case_status_ui() -> void:
 	_ui.get_parent().add_child(ui)
 	ui.setup(status)
 	ui.setup(status)
-	var thirst_panel := ui.get_node("ThirstPanel") as StatusPanel
+	var thirst_panel := ui.get_node("%ThirstPanel") as StatusPanel
 	thirst_panel.set_value(0.000001)
 	_check(thirst_panel.get_node("AlertIcon").visible, "近零状态条显示警示")
 	thirst_panel.set_value(0.1)
 	_check(not thirst_panel.get_node("AlertIcon").visible, "非零状态条关闭警示")
 	ui.update_status_ui()
-	_near(ui.get_node("HealthPanel/Bar").value, 35.0, "初次绑定刷新生命")
-	_near(ui.get_node("ThirstPanel/Bar").value, 75.0, "初次绑定刷新口渴")
-	_near(ui.get_node("HungerPanel/Bar").value, 65.0, "初次绑定刷新饥饿")
-	_near(ui.get_node("TemperaturePanel/Bar").value, 85.0, "初次绑定刷新体温")
+	_near(ui.get_node("%HealthPanel/Bar").value, 35.0, "初次绑定刷新生命")
+	_near(ui.get_node("%ThirstPanel/Bar").value, 75.0, "初次绑定刷新口渴")
+	_near(ui.get_node("%HungerPanel/Bar").value, 65.0, "初次绑定刷新饥饿")
+	_near(ui.get_node("%TemperaturePanel/Bar").value, 85.0, "初次绑定刷新体温")
 	status.take_damage(DamageInfo.new(5.0))
 	_near(other.status.health, 72.0, "两个玩家状态互不共享")
 	other.status.hunger = 90
 	other.status.start_vitamins(10.0)
 	ui.setup(other.status)
-	_near(ui.get_node("HealthPanel/Bar").value, 72.0, "重绑立即刷新新实例初值")
-	_check(ui.get_node("HealthPanel/RestoreIcon").texture == ui.FAST_RESTORE_ICON,
+	_near(ui.get_node("%HealthPanel/Bar").value, 72.0, "重绑立即刷新新实例初值")
+	_check(ui.get_node("%HealthPanel/RestoreIcon").texture == ui.FAST_RESTORE_ICON,
 		"重绑初始显示正在生效的快速回血图标")
 	status.health = 5.0
 	status.status_changed.emit()
 	status.is_bleeding = true
 	status.is_sick = true
-	_near(ui.get_node("HealthPanel/Bar").value, 72.0, "旧实例信号不得修改重绑界面")
-	_check(not ui.get_node("HealthPanel/BleedingIcon").visible and not ui.get_node("HealthPanel/SickIcon").visible,
+	_near(ui.get_node("%HealthPanel/Bar").value, 72.0, "旧实例信号不得修改重绑界面")
+	_check(not ui.get_node("%HealthPanel/BleedingIcon").visible and not ui.get_node("%HealthPanel/SickIcon").visible,
 		"旧实例异常状态不泄漏到新界面")
 	ui.setup(null)
 	other.status.status_changed.emit()
-	_check(ui.status == null and not ui.get_node("HealthPanel/RestoreIcon").visible, "显式解除状态绑定")
+	_check(ui.status == null and not ui.get_node("%HealthPanel/RestoreIcon").visible, "显式解除状态绑定")
 
 func _case_damage() -> void:
 	var status := _player.status
@@ -636,7 +636,7 @@ func _case_two_ui_split() -> void:
 	_check(first_dialog.visible and not second_dialog.visible, "创建第二界面不劫持旧拆分回调")
 	var submissions := [0]
 	first_dialog.confirmed.connect(func(_amount: int) -> void: submissions[0] += 1)
-	first_dialog.get_node("Background/SpinBox").value = 3
+	first_dialog.get_node("%SpinBox").value = 3
 	first_dialog.button_action()
 	_check(submissions[0] == 1 and item.number == 7 and _inventory.count_item(ItemTestIds.PROJECT_545_AMMO) == 10,
 		"第一个对话框确认仍将拆分结果送回第一个库存")
@@ -868,8 +868,8 @@ func _case_world_spawn(map_seed: int, level: int) -> void:
 	_check(world.player.can_control() and world.inventory_ui.player == world.player and world.status_ui.status == world.player.status,
 		"玩家可操作且两个界面绑定主场景实例")
 	var camera := world.player.get_node("Camera2D") as Camera2D
-	_check(camera.limit_left == 0 and camera.limit_top == 0 and camera.limit_right == 16320 and camera.limit_bottom == 16320,
-		"相机限制在十六乘十六地块的像素边界")
+	_check(camera.limit_left == -795 and camera.limit_top == -445 and camera.limit_right == 17325 and camera.limit_bottom == 16806,
+		"相机可显示内容矩形外的沙水和森林边界")
 	_check(world.y_sort_enabled and world.entities.y_sort_enabled and world.ground.y_sort_enabled and world.ground.locations_root.y_sort_enabled,
 		"玩家实体与地点共享从 World 开始的 y-sort 链")
 	_check(not world.is_spawn_position_valid(Vector2(-1, -1)), "出生合法性拒绝地图外坐标")
@@ -1413,8 +1413,7 @@ func _case_contract_world_binding() -> void:
 	_check(first_building.roof_zone.has_players() and not second_building.roof_zone.has_players(), "新增玩家进入所属世界区域，不影响远处世界")
 	_near(first_building.get_node("Outside").self_modulate.a, 0.25, "替换玩家实际淡出所属屋顶")
 	_near(second_building.get_node("Outside").self_modulate.a, 1.0, "替换玩家不改变远处世界透明度")
-	var map_pixels := WorldGrid.SIZE_IN_BLOCKS * WorldGrid.BLOCK_PX
-	_check(camera.limit_left == 0 and camera.limit_top == 0 and camera.limit_right == map_pixels and camera.limit_bottom == map_pixels,
+	_check(camera.limit_left == -795 and camera.limit_top == -445 and camera.limit_right == 17325 and camera.limit_bottom == 16806,
 		"重建玩家同时配置所属地图相机边界")
 	first.bind_player(null)
 	_check(first.status_ui.status == null and first.inventory_ui.player == null , "世界解绑清理状态与库存界面入口")
@@ -1683,7 +1682,7 @@ func _case_world_child_scene_binding() -> void:
 	world.bind_player(player)
 	_check(player.inventory.world_root == world and player.inventory.find_item(ItemTestIds.PROJECT_ROPE) == item \
 		and player.status.health == 47.0 and player.global_position == original_position, "返回地表保留状态、库存身份和返回位置")
-	_check(camera.limit_left == 0 and camera.limit_top == 0 and camera.limit_right == 16320 and camera.limit_bottom == 16320,
+	_check(camera.limit_left == -795 and camera.limit_top == -445 and camera.limit_right == 17325 and camera.limit_bottom == 16806,
 		"返回地表显式重绑恢复地图相机边界")
 	print("CONTRACT_CHILD_SCENE ui_processing=%s drop_in_child=%s child_bounds=%s return_world_root=%s" % [
 		ui_processing, child_drop, child_bounds, player.inventory.world_root == world])
@@ -1696,20 +1695,20 @@ func _case_contract_unbind() -> void:
 	_player.status.is_sick = true
 	_player.status.start_vitamins(10.0)
 	ui.setup(_player.status)
-	_check(ui.get_node("HealthPanel/BleedingIcon").visible and ui.get_node("HealthPanel/SickIcon").visible \
-		and not ui.get_node("HealthPanel/RestoreIcon").visible, "异常状态图标显示且健康门控禁止恢复")
+	_check(ui.get_node("%HealthPanel/BleedingIcon").visible and ui.get_node("%HealthPanel/SickIcon").visible \
+		and not ui.get_node("%HealthPanel/RestoreIcon").visible, "异常状态图标显示且健康门控禁止恢复")
 	var old_status := _player.status
 	_player.free()
 	_check(not is_instance_valid(old_status), "旧状态已实际释放")
 	ui.setup(null)
 	ui.setup(null)
-	_check(ui.status == null and not ui.get_node("HealthPanel/BleedingIcon").visible \
-		and not ui.get_node("HealthPanel/SickIcon").visible and not ui.get_node("HealthPanel/RestoreIcon").visible,
+	_check(ui.status == null and not ui.get_node("%HealthPanel/BleedingIcon").visible \
+		and not ui.get_node("%HealthPanel/SickIcon").visible and not ui.get_node("%HealthPanel/RestoreIcon").visible,
 		"实际释放后空绑定清除全部图标")
 	for panel_name in ["HealthPanel", "ThirstPanel", "HungerPanel", "TemperaturePanel"]:
-		var panel := ui.get_node(panel_name)
+		var panel := ui.get_node("%" + panel_name)
 		_check(not panel.visible and panel.get_node("Bar").value == 0.0, "无绑定面板采用明确空展示")
 	var replacement := _add_player(Vector2(300, 300))
 	ui.setup(replacement.status)
-	_check(ui.get_node("HealthPanel").visible and ui.get_node("HealthPanel/Bar").value == 100.0,
+	_check(ui.get_node("%HealthPanel").visible and ui.get_node("%HealthPanel/Bar").value == 100.0,
 		"空绑定之后可恢复新玩家展示")
